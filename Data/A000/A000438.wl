@@ -1,0 +1,51 @@
+<|"ID" -> "A000438", "Sequence" -> {1, 1, 6, 6240, 1225566720, 
+   252282619805368320, 98758655816833727741338583040}, 
+ "Name" -> "Number of 1-factorizations of complete graph K_{2n}.", 
+ "Comments" -> {}, "References" -> 
+  {"CRC Handbook of Combinatorial Designs (see pages 655, 720-723).", "N. T. \
+Gridgeman, Latin Squares Under Restriction and a Jumboization, J. Rec. Math., \
+5 (1972), 198-202.", "W. D. Wallis, 1-Factorizations of complete graphs, pp. \
+593-631 in Jeffrey H. Dinitz and D. R. Stinson, Contemporary Design Theory, \
+Wiley, 1992."}, "Links" -> {"Jeffrey H. Dinitz, David K. Garnick, and Brendan \
+D. McKay, <a \
+href=\"https://citeseerx.ist.psu.edu/pdf/543b194a218555b552b6650f84e34f1a4e4e\
+f5e8\">There are 526,915,620 nonisomorphic one-factorizations of K_{12}</a>, \
+J. Combin. Des. 2 (1994), no. 4, 273-285.", "Ahana Ghoshal, Carlos de Gois, \
+Kiara Hansenne, Otfried G\[UDoubleDot]hne, and Hai-Chau Nguyen, <a \
+href=\"https://arxiv.org/abs/2512.11726\">Qubits in second quantisation in \
+fermionic simulators</a>, arXiv:2512.11726 [quant-ph], 2025. See References."\
+, "Alan Hartman, and Alexander Rosa, <a \
+href=\"https://doi.org/10.1016/S0195-6698(85)80020-2\">Cyclic \
+one-factorization of the complete graph</a>, European J. Combin. 6(1) (1985) \
+45-48.", "Dieter Jungnickel, and Vladimir D. Tonchev, <a \
+href=\"https://arxiv.org/abs/1709.06044\">Counting Steiner triple systems \
+with classical parameters and prescribed rank</a>, arXiv:1709.06044 \
+[math.CO], 2017.", "Petteri Kaski, and Patric R. J. \
+\[CapitalODoubleDot]sterg\[ARing]rd, <a \
+href=\"https://doi.org/10.1002/jcd.20188\">There are \
+1,132,835,421,602,062,347 nonisomorphic one-factorizations of K14</a>, J. \
+Comb. Designs 17 (2009) 147-159.", "Mario Krenn, Xuemei Gu, and Anton \
+Zeilinger, <a href=\"https://arxiv.org/abs/1705.06646\">Quantum Experiments \
+and Graphs: Multiparty States as coherent superpositions of Perfect \
+Matchings</a>, arXiv:1705.06646 [quant-ph], 2017 and <a \
+href=\"https://doi.org/10.1103/PhysRevLett.119.240403\">Phys. Rev. Lett. 119, \
+240403</a>, 2017. [Mario Krenn said in an email, \"We would not have \
+discovered this connection between quantum mechanical experiments and graph \
+theory, thus the physical interpretations and all the generalisations we are \
+developing right now, without you and A000438.\"]", "D. V. Zinoviev, <a \
+href=\"https://www.mathnet.ru/eng/ppi2154\">On the number of 1-factorizations \
+of a complete graph</a> [in Russian], Problemy Peredachi Informatsii, 50 (No. \
+4), 2014, 71-78.", "<a href=\"/index/To#tournament\">Index entries for \
+sequences related to tournaments</a>"}, "Formulae" -> {}, "Examples" -> {}, 
+ "CrossReferences" -> 
+  {"Cf. A000474, A003191, A035481, A035483. Equals A036981 / (2n+1)!."}, 
+ "Keywords" -> {"nonn", "hard", "more", "nice"}, "Offset" -> {1, 3}, 
+ "Author" -> "_N. J. A. Sloane_", "Extensions" -> 
+  {"For K_16 the answer is approximately 1.48 * 10^44 and for K_18 1.52 * \
+10^63. - Dinitz et al.", "a(7) found by Patric \
+\[CapitalODoubleDot]sterg\[ARing]rd and Petteri Kaski \
+(petteri.kaski(AT)cs.helsinki.fi), Sep 19 2007"}, "MathematicaCode" -> {}, 
+ "MapleCode" -> {}, "OtherCode" -> <||>, 
+ "FormerIDs" -> {"#57", "Dec", "20", "2025", "11:10:53"}, 
+ "CrossReferenceIDs" -> {"A000474", "A003191", "A035481", "A035483", 
+   "A036981"}|>

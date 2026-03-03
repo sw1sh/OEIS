@@ -1,0 +1,38 @@
+<|"ID" -> "A000197", "Sequence" -> {1, 1, 2, 720, 620448401733239439360000}, 
+ "Name" -> "a(n) = (n!)!.", "Comments" -> {"The sequence 1, 2, 720!, 4!!!!, \
+... ,n!!...! (n times) grows too rapidly to have its own entry. See \
+Hofstadter.", "a(n) is divisible by 2^A245087(n) but not by 2^(A245087(n)+1), \
+A245087 being the number of trailing zeros in its binary expansion. Also, for \
+n>1, the largest prime divisor of a(n) is the largest prime <= n!, which is \
+listed in A006990(n). - _Stanislav Sykora_, Jul 14 2014", "See b-file for \
+a(5), which has 199 digits and is too large to include. - _Jianing Song_, Jun \
+28 2018"}, "References" -> 
+  {"Archimedeans Problems Drive, Eureka, 37 (1974), 11.", "Douglas R. \
+Hofstadter, Fluid concepts & creative analogies: computer models of the \
+fundamental mechanisms of thought, Basic Books, 1995, pages 44-46. [From \
+Colin Rowat, Sep 30 2011]", "N. J. A. Sloane, A Handbook of Integer \
+Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane \
+and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, \
+1995 (includes this sequence)."}, "Links" -> {"Franklin T. Adams-Watters, <a \
+href=\"/A000197/b000197.txt\">Table of n, a(n) for n=0..5</a>", "Rudolph \
+Ondrejka, <a href=\"http://dx.doi.org/10.1090/S0025-5718-70-99856-X\">1273 \
+exact factorials</a>, Math. Comp., 24 (1970), 231.", "Eric Weisstein's World \
+of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/Factorial.html\">Factorial</a>.", "<a \
+href=\"/index/Fa#factorial\">Index entries for sequences related to factorial \
+numbers</a>"}, "Formulae" -> 
+  {"a(n) = A000142(A000142(n)). - _Wesley Ivan Hurt_, Jul 14 2014", 
+   "Sum_{n>=0} 1/a(n) = A336686. - _Amiram Eldar_, Mar 10 2021"}, 
+ "Examples" -> {}, "CrossReferences" -> 
+  {"Cf. A063979. - _Robert G. Wilson v_, Dec 04 2008", 
+   "Cf. A152168. - _Alois P. Heinz_, Aug 04 2013", 
+   "Cf. A000142, A006990, A245087."}, "Keywords" -> {"nonn", "easy"}, 
+ "Offset" -> {0, 3}, "Author" -> "_N. J. A. Sloane_", "Extensions" -> {}, 
+ "MathematicaCode" -> 
+  {"Table[(n!)!, {n, 0, 5}] (* _Wesley Ivan Hurt_, Jul 14 2014 *)"}, 
+ "MapleCode" -> {"A000197:=n->(n!)!: seq(A000197(n), n=0..5); # _Wesley Ivan \
+Hurt_, Jul 14 2014"}, "OtherCode" -> 
+  <|"Magma" -> {"[Factorial(Factorial(n)) : n in [0..5]]; // _Wesley Ivan \
+Hurt_, Jul 14 2014"}|>, "FormerIDs" -> {"M2187", "N0874", "#52", "Feb", "16", 
+   "2025", "08:32:20"}, "CrossReferenceIDs" -> 
+  {"A000142", "A006990", "A063979", "A152168", "A245087"}|>

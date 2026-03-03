@@ -1,0 +1,70 @@
+<|"ID" -> "A000387", "Sequence" -> {0, 0, 1, 0, 6, 20, 135, 924, 7420, 66744, 
+   667485, 7342280, 88107426, 1145396460, 16035550531, 240533257860, 
+   3848532125880, 65425046139824, 1177650830516985, 22375365779822544, 
+   447507315596451070, 9397653627525472260, 206748379805560389951}, 
+ "Name" -> "Rencontres numbers: number of permutations of [n] with exactly \
+two fixed points.", "Comments" -> {"Also: odd permutations of length n with \
+no fixed points. - Martin Wohlgemuth (mail(AT)matroid.com), May 31 2003", "Al\
+so number of cycles of length 2 in all derangements of [n]. Example: a(4)=6 \
+because in the derangements of [4], namely (1432), (1342), (13)(24), (1423), \
+(12)(34), (1243), (1234), (1324), and (14)(23), we have altogether 6 cycles \
+of length 2. - _Emeric Deutsch_, Mar 31 2009"}, 
+ "References" -> {"A. Kaufmann, Introduction \[AGrave] la combinatorique en \
+vue des applications, Dunod, Paris, 1968 (see p. 92).", 
+   "J. Riordan, An Introduction to Combinatorial Analysis, Wiley, 1958, p. \
+65.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 \
+(includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The \
+Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this \
+sequence)."}, "Links" -> {"Chai Wah Wu, <a \
+href=\"/A000387/b000387.txt\">Table of n, a(n) for n = 0..200</a> (first 100 \
+terms from T. D. Noe)", "Bashir Ali and A. Umar, <a \
+href=\"http://www.seams-bull-math.ynu.edu.cn/downloadfile.jsp?filemenu=_20080\
+5&amp;filename=Some Combinatorial Properties of the Alternating \
+Group.pdf\">Some combinatorial properties of the alternating group</a>, \
+Southeast Asian Bulletin Math. 32 (2008), 823-830.", "FindStat - \
+Combinatorial Statistic Finder, <a \
+href=\"http://www.findstat.org/St000022\">The number of fixed points of a \
+permutation</a>", "G. Gordon and E. McMahon, <a \
+href=\"https://www.jstor.org/stable/10.4169/000298910X523353\">Moving faces \
+to other places: facet derangements</a>, Amer. Math. Monthly, 117 (2010), \
+865-88.", "Piotr Miska, <a \
+href=\"https://arxiv.org/abs/1508.01987\">Arithmetic Properties of the \
+Sequence of Derangements and its Generalizations</a>, arXiv:1508.01987 \
+[math.NT], 2015. (see Chapter 5 p. 44)", "J. M. Thomas, <a \
+href=\"http://dx.doi.org/10.1090/S0002-9904-1925-04036-7\">The number of even \
+and odd absolute permutations of n letters</a>, Bull. Amer. Math. Soc. 31 \
+(1925), 303-304.", "M. Wohlgemuth, <a \
+href=\"http://matheplanet.com/matheplanet/nuke/html/print.php?sid=444\">Deran\
+gements revisited</a>", "<a \
+href=\"/index/Per#IntegerPermutationCatAuto\">Index entries for sequences \
+related to permutations with fixed points</a>"}, 
+ "Formulae" -> {"a(n) = Sum_{j=2..n-2} (-1)^j*n!/(2!*j!) = A008290(n,2).", 
+   "a(n) = (n!/2) * Sum_{i=0..n-2} ((-1)^i)/i!.", 
+   "a(n) = A000166(n) - A003221(n).", 
+   "a(n) = A000166(n-2)*binomial(n, 2). - _David Wasserman_, Aug 13 2004", 
+   "E.g.f.: z^2*exp(-z)/(2*(1-z)). - _Emeric Deutsch_, Jul 22 2009", 
+   "a(n) ~ n!*exp(-1)/2. - _Steven Finch_, Mar 11 2022", "a(n) = n*a(n-1) + \
+(-1^n)*n*(n-1)/2, a(0) = 0. - _Chai Wah Wu_, Sep 23 2014", "a(n) = A003221(n) \
++ (-1)^n*(n-1) (see Miska). - _Michel Marcus_, Aug 11 2015", "O.g.f.: \
+(1/2)*Sum_{k>=2} k!*x^k/(1 + x)^(k+1). - _Ilya Gutkovskiy_, Apr 13 2017", "D-\
+finite with recurrence +(-n+2)*a(n) +n*(n-3)*a(n-1) +n*(n-1)*a(n-2)=0. - _R. \
+J. Mathar_, Jul 06 2023"}, "Examples" -> {"a(4)=6 because we have 1243, 1432, \
+1324, 4231, 3214, and 2134. - _Emeric Deutsch_, Mar 31 2009"}, 
+ "CrossReferences" -> {"Column k=2 of A008290.", "Cf. A003221.", 
+   "A diagonal of A008291.", "Cf. A170942."}, "Keywords" -> {"nonn", "easy"}, 
+ "Offset" -> {0, 5}, "Author" -> "_N. J. A. Sloane_", 
+ "Extensions" -> {"Prepended a(0)=a(1)=0, _Joerg Arndt_, Apr 22 2016"}, 
+ "MathematicaCode" -> {"Table[Subfactorial[n - 2]*Binomial[n, 2], {n, 0, 22}] \
+(* _Zerinvary Lajos_, Jul 10 2009 *)"}, 
+ "MapleCode" -> {"A000387:= n-> -add((n-1)!*add((-1)^k/(k-1)!, j=0..n-1), \
+k=1..n-1)/2: seq(A000387(n), n=0..25); # _Zerinvary Lajos_, May 18 2007", 
+   "A000387 := n -> (-1)^n*(hypergeom([-n,1],[],1)+n-1)/2:", 
+   "seq(simplify(A000387(n)), n=0..22); # _Peter Luschny_, May 09 2017"}, 
+ "OtherCode" -> <|"Python" -> {"A000387_list, m, x = [], 1, 0\nfor n in \
+range(201):\nx, m = x*n + m*(n*(n-1)//2), -m\nA000387_list.append(x) # _Chai \
+Wah Wu_, Sep 23 2014"}, "PARI" -> {"my(x='x+O('x^33)); concat([0,0], Vec( \
+serlaplace(exp(-x)/(1-x)*(x^2/2!)) ) ) \\\\ _Joerg Arndt_, Feb 19 2014", "a(n\
+) = ( n!*sum(r=2, n, (-1)^r/r!) - (-1)^(n-1)*(n-1))/2; \\\\ _Michel Marcus_, \
+Apr 22 2016"}|>, "FormerIDs" -> {"M4138", "N1716", "#115", "Jan", "15", 
+   "2026", "10:22:24"}, "CrossReferenceIDs" -> 
+  {"A003221", "A008290", "A008291", "A170942"}|>

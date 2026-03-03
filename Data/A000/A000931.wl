@@ -1,0 +1,513 @@
+<|"ID" -> "A000931", "Sequence" -> {1, 0, 0, 1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 
+   9, 12, 16, 21, 28, 37, 49, 65, 86, 114, 151, 200, 265, 351, 465, 616, 816, 
+   1081, 1432, 1897, 2513, 3329, 4410, 5842, 7739, 10252, 13581, 17991, 
+   23833, 31572, 41824, 55405, 73396, 97229, 128801, 170625, 226030, 299426}, 
+ "Name" -> "Padovan sequence (or Padovan numbers): a(n) = a(n-2) + a(n-3) \
+with a(0) = 1, a(1) = a(2) = 0.", "Comments" -> 
+  {"Number of compositions of n into parts congruent to 2 mod 3 (offset -1). \
+- _Vladeta Jovovic_, Feb 09 2005", "a(n) is the number of compositions of n \
+into parts that are odd and >= 3. Example: a(10)=3 counts 3+7, 5+5, 7+3. - \
+_David Callan_, Jul 14 2006", "Referred to as N0102 in R. K. Guy's \"Anyone \
+for Twopins?\" - _Rainer Rosenthal_, Dec 05 2006", "Zagier conjectures that \
+a(n+3) is the maximum number of multiple zeta values of weight n > 1 which \
+are linearly independent over the rationals. - _Jonathan Sondow_ and Sergey \
+Zlobin (sirg_zlobin(AT)mail.ru), Dec 20 2006", "Starting with offset 6: (1, \
+1, 2, 2, 3, 4, 5, ...) = INVERT transform of A106510: (1, 1, -1, 0, 1, -1, 0, \
+1, -1, ...). - _Gary W. Adamson_, Oct 10 2008", "Starting with offset 7, the \
+sequence 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, 28, ... is called the Fibonacci \
+quilt sequence by Catral et al., in Fib. Q. 2017. - _N. J. A. Sloane_, Dec 24 \
+2021", "Triangle A145462: right border = A000931 starting with offset 6. Row \
+sums = Padovan sequence starting with offset 7. - _Gary W. Adamson_, Oct 10 \
+2008", "Starting with offset 3 = row sums of triangle A146973 and INVERT \
+transform of [1, -1, 2, -2, 3, -3, ...]. - _Gary W. Adamson_, Nov 03 2008", "\
+a(n+5) corresponds to the diagonal sums of \"triangle\": 1; 1; 1,1; 1,1; \
+1,2,1; 1,2,1; 1,3,3,1; 1,3,3,1; 1,4,6,4,1; ..., rows of Pascal's triangle \
+(A007318) repeated. - _Philippe Del\[EAcute]ham_, Dec 12 2008", "With offset \
+3: (1, 0, 1, 1, 1, 2, 2, ...) convolved with the tribonacci numbers prefaced \
+with a \"1\": (1, 1, 1, 2, 4, 7, 13, ...) = the tribonacci numbers, A000073. \
+(Cf. triangle A153462.) - _Gary W. Adamson_, Dec 27 2008", "a(n) is also the \
+number of strings of length (n-8) from an alphabet {A, B} with no more than \
+one A or 2 B's consecutively. (E.g., n = 4: {ABAB,ABBA,BABA,BABB,BBAB} and \
+a(4+8) = 5.) - _Toby Gottfried_, Mar 02 2010", "p(n):=A000931(n+3), n >= 1, \
+is the number of partitions of the numbers {1,2,3,...,n} into lists of length \
+two or three containing neighboring numbers. The 'or' is inclusive. For n=0 \
+one takes p(0)=1. For details see the W. Lang link. There the explicit \
+formula for p(n) (analog of the Binet-de Moivre formula for Fibonacci \
+numbers) is also given. Padovan sequences with different inputs are also \
+considered there. - _Wolfdieter Lang_, Jun 15 2010", "Equals the INVERTi \
+transform of Fibonacci numbers prefaced with three 1's, i.e., (1 + x + x^2 + \
+x^3 + x^4 + 2x^5 + 3x^6 + 5x^7 + 8x^8 + 13x^9 + ...). - _Gary W. Adamson_, \
+Apr 01 2011", "When run backwards gives (-1)^n*A050935(n).", "a(n) is the top \
+left entry of the n-th power of the 3 X 3 matrix [0, 0, 1; 1, 0, 1; 0, 1, 0] \
+or of the 3 X 3 matrix [0, 1, 0; 0, 0, 1; 1, 1, 0]. - _R. J. Mathar_, Feb 03 \
+2014", "Figure 4 of Brauchart et al., 2014, shows a way to \"visualize the \
+Padovan sequence as cuboid spirals, where the dimensions of each cuboid made \
+up by the previous ones are given by three consecutive numbers in the \
+sequence\". - _N. J. A. Sloane_, Mar 26 2014", "a(n) is the number of closed \
+walks from a vertex of a unidirectional triangle containing an opposing \
+directed edge (arc) between the second and third vertices. Equivalently the \
+(1,1) entry of A^n where the adjacency matrix of digraph is \
+A=(0,1,0;0,0,1;1,1,0). - _David Neil McGrath_, Dec 19 2014", "Number of \
+compositions of n-3 (n >= 4) into 2's and 3's. Example: a(12)=5 because we \
+have 333, 3222, 2322, 2232, and 2223. - _Emeric Deutsch_, Dec 28 2014", "The \
+Hoffman (2015) paper \"offers significant evidence that the number of \
+quantities needed to generate the weight-n multiple harmonic sums mod p is\" \
+a(n). - _N. J. A. Sloane_, Jun 24 2016", "a(n) gives the number of \
+compositions of n-5 into odd parts where the order of the 1's does not \
+matter. For example, a(11)=4 counts the following compositions of 6: \
+(5,1)=(1,5), (3,3), (3,1,1,1)=(1,3,1,1)=(1,1,3,1)=(1,1,1,3), (1,1,1,1,1,1). - \
+_Gregory L. Simay_, Aug 04 2016", "For n > 6, a(n) is the number of maximal \
+matchings in the (n-5)-path graph, maximal independent vertex sets and \
+minimal vertex covers in the (n-6)-path graph, and minimal edge covers in the \
+(n-5)-pan graph and (n-3)-path graphs. - _Eric W. Weisstein_, Mar 30, Aug 03, \
+and Aug 07 2017", 
+   "From _James Mitchell_ and _Wilf A. Wilson_, Jul 21 2017: (Start)", "a(2n \
++ 5) + 2n - 4, n > 2, is the number of maximal subsemigroups of the monoid of \
+order-preserving mappings on a set with n elements.", "a(n + 6) + n - 3, n > \
+3, is the number of maximal subsemigroups of the monoid of order-preserving \
+or reversing mappings on a set with n elements.", "(End)", "Has the property \
+that the largest of any four consecutive terms equals the sum of the two \
+smallest. - _N. J. A. Sloane_, Aug 29 2017 [_David Nacin_ points out that \
+there are many sequences with this property, such as \
+1,1,1,2,1,1,1,2,1,1,1,2,... or 2,3,4,5,2,3,4,5,2,3,4,5,... or 2,2,1,3,3,   \
+4,1,4,    5,5,1,6,6,   7,1,7,   8,8,1,9,9,   10,1,10, ...  (spaces added for \
+clarity), and a conjecture I made here in 2017 was simply wrong. I have \
+deleted it. - _N. J. A. Sloane_, Oct 23 2018]", "a(n) is also the number of \
+maximal cliques in the (n+6)-path complement graph. - _Eric W. Weisstein_, \
+Apr 12 2018", "a(n+8) is the number of solus bitstrings of length n with no \
+runs of 3 zeros. - _Steven Finch_, Mar 25 2020", "Named after the architect \
+Richard Padovan (b. 1935). - _Amiram Eldar_, Jun 08 2021", "Shannon et al. \
+(2006) credit a French architecture student G\[EAcute]rard Cordonnier with \
+the discovery of these numbers.", "For n >= 3, a(n) is the number of \
+sequences of 0s and 1s of length (n-2) that begin with a 0, end with a 0, \
+contain no two consecutive 0s, and contain no three consecutive 1s. - _Yifan \
+Xie_, Oct 20 2022", "For n >= 2, a(n+5) is the number of ways to tile the 1xn \
+board with dominoes and squares (ie. size 1x1) such that are either none or \
+one squares between dominoes, none or one squares at both ends of the board, \
+and there is at least one domino. For example, for n=6, a(11)=4 since the \
+tilings are |2|2, |22|, 2|2| and 222 (where 2 represents a domino and | a \
+square). - _Enrique Navarrete_, Aug 31 2024"}, 
+ "References" -> {"Allen, Michael A., and Kenneth Edwards. \"Identities \
+relating permanents of some classes of (0, 1) Toeplitz matrices to \
+generalized Fibonacci numbers.\" The Fibonacci Quarterly 63.2 (2025): \
+163-177.", "Benjamin, Arthur T., and Delaney Cohn. \"Counting on Padovan \
+Numbers.\" The Fibonacci Quarterly 63.2 (2025): 275-290.", "A. T. Benjamin \
+and J. J. Quinn, Proofs that really count: the art of combinatorial proof, \
+M.A.A. 2003, p. 47, ex. 4.", "Minerva Catral, Pari L. Ford, Pamela E. Harris, \
+Steven J. Miller, Dawn Nelson, Zhao Pan, and Huanzhong Xu, Legal \
+Decompositions Arising from Non-positive Linear Recurrences, Fib. Quart., \
+55:3 (2017), 252-275. [Note that there is an earlier version of this paper, \
+with only five authors, on the arXiv in 2016. Note to editors: do not merge \
+these two citations. - _N. J. A. Sloane_, Dec 24 2021]", "Richard K. Guy, \
+\"Anyone for Twopins?\" in D. A. Klarner, editor, The Mathematical Gardner. \
+Prindle, Weber and Schmidt, Boston, 1981, pp. 10-11.", "Silvia Heubach and \
+Toufik Mansour, Combinatorics of Compositions and Words, CRC Press, 2010.", "\
+A. G. Shannon, P. G. Anderson and A. F. Horadam, Properties of Cordonnier, \
+Perrin and Van der Laan numbers, International Journal of Mathematical \
+Education in Science and Technology, Volume 37:7 (2006), 825-831. See P_n.", 
+   "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 \
+(includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The \
+Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this \
+sequence).", "Ian Stewart, L'univers des nombres, \"La sculpture et les \
+nombres\", pp. 19-20, Belin-Pour La Science, Paris, 2000.", "Hans van der \
+Laan, Het plastische getal. XV lessen over de grondslagen van de \
+architectonische ordonnantie. Leiden, E.J. Brill, 1967.", "Don Zagier, Values \
+of zeta functions and their applications, in First European Congress of \
+Mathematics (Paris, 1992), Vol. II, A. Joseph et al. (eds.), \
+Birkh\[ADoubleDot]user, Basel, 1994, pp. 497-512."}, 
+ "Links" -> {"Indranil Ghosh, <a href=\"/A000931/b000931.txt\">Table of n, \
+a(n) for n = 0..8180</a> (terms 0..1000 from T. D. Noe)", "Kou\[EGrave]ssi \
+Norbert Ad\[EAcute]dji, Japhet Odjoumani, and Alain Togb\[EAcute], <a \
+href=\"http://dml.cz/dmlcz/151790\">Padovan and Perrin numbers as products of \
+two generalized Lucas numbers</a>, Archivum Mathematicum, Vol. 59 (2023), No. \
+4, 315-337.", "David Applegate, Marc LeBrun and N. J. A. Sloane, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL14/Sloane/carry2.html\">Dismal \
+Arithmetic</a>, J. Int. Seq. 14 (2011) # 11.9.8.", "Andrei Asinowski, Cyril \
+Banderier and Valerie Roitner, <a \
+href=\"https://lipn.univ-paris13.fr/~banderier/Papers/several_patterns.pdf\">\
+Generating functions for lattice paths with several forbidden patterns</a>, \
+(2019).", "Mohamadou Bachabi and Alain S. Togb\[EAcute], <a \
+href=\"https://hrcak.srce.hr/file/464241\">Products of Fermat or Mersenne \
+numbers in some sequences</a>, Math. Comm. (2024) Vol. 29, 265-285.", "Cristi\
+na Ballantine and Mircea Merca, <a \
+href=\"http://dx.doi.org/10.1186/s13660-015-0952-5\">Padovan numbers as sums \
+over partitions into odd parts</a>, Journal of Inequalities and Applications, \
+(2016) 2016:1. doi:10.1186/s13660-015-0952-5.", "Barry Balof, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Balof/balof19.html\">Restri\
+cted tilings and bijections</a>, J. Integer Seq., Vol. 15, No. 2 (2012), \
+Article 12.2.3, 17 pp.", "Jean-Luc Baril, <a \
+href=\"https://doi.org/10.37236/665\">Classical sequences revisited with \
+permutations avoiding dotted pattern</a>, Electronic Journal of \
+Combinatorics, Vol. 18, No. 1 (2011), #P178.", "Jean-Luc Baril, <a \
+href=\"https://doi.org/10.46298/dmtcs.2158\">Avoiding patterns in irreducible \
+permutations</a>, Discrete Mathematics and Theoretical Computer Science, Vol. \
+17, No. 3 (2016), pp. 13-30. See Table 4.", "Jean-Luc Baril and Jean-Marcel \
+Pallo, <a href=\"http://jl.baril.u-bourgogne.fr/filter.pdf\">A Motzkin filter \
+in the Tamari lattice</a>, Discrete Mathematics, Vol. 338, No. 8 (2015), pp. \
+1370-1378.", "Daniel Birmajer, Juan B. Gil and Michael D. Weiner, <a \
+href=\"https://arxiv.org/abs/1505.06339\">Linear recurrence sequences with \
+indices in arithmetic progression and their sums</a>, arXiv preprint \
+arXiv:1505.06339 [math.NT], 2015.", "Daniel Birmajer, Juan B. Gil and Michael \
+D. Weiner, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL18/Gil/gil3.html\">Linear \
+Recurrence Sequences and Their Convolutions via Bell Polynomials</a>, Journal \
+of Integer Sequences, Vol. 18 (2015), #15.1.2.", "Khadidja Boubellouta and \
+Mohamed Kerada, <a href=\"https://doi.org/10.29371/2019.16.SI04\">Some \
+Identities and Generating Functions for Padovan Numbers</a>, Tamap Journal of \
+Mathematics and Statistics (2019), Article SI04.", "Olivier Bouillot, <a \
+href=\"https://arxiv.org/abs/1404.0992\">The Algebra of Multitangent \
+Functions</a>, arXiv:1404.0992 [math.NT], 2014.", "Johann S. Brauchart, Peter \
+D. Dragnev and Edward B. Saff, <a href=\"https://arxiv.org/abs/1402.3367\">An \
+Electrostatics Problem on the Sphere Arising from a Nearby Point Charge</a>, \
+arXiv preprint arXiv:1402.3367 [math-ph], 2014. See Section 2, where the \
+Padovan sequence is represented as a spiral of cubes (see Comments above). - \
+_N. J. A. Sloane_, Mar 26 2014", "Ulrich Brenner, Anna Hermann and Jannik \
+Silvanus, <a href=\"https://arxiv.org/abs/2012.05550\">Constructing \
+Depth-Optimum Circuits for Adders and AND-OR Paths</a>, arXiv:2012.05550 \
+[cs.DM], 2020.", "D. J. Broadhurst and D. Kreimer, <a \
+href=\"https://doi.org/10.1016/S0370-2693(96)01623-1\">Association of \
+multiple zeta values with positive knots via Feynman diagrams up to 9 \
+loops</a>, Phys. Lett B., Vol. 393, No. 3-4 (1997), pp. 403-412. \
+UTA-PHYS-96-44; <a href=\"http://arXiv.org/abs/hep-th/9609128\">arXiv \
+preprint</a>, arXiv:hep-th/9609128, 1996. Table 1 K_n.", "Francis Brown, <a \
+href=\"https://arxiv.org/abs/1102.1310\">On the decomposition of motivic \
+multiple zeta values</a>, arXiv:1102.1310 [math.NT], 2011.", "Minerva Catral, \
+Pari L. Ford, Pamela E. Harris, Steven J. Miller and Dawn Nelson, <a \
+href=\"https://arxiv.org/abs/1606.09312\">Legal Decompositions Arising from \
+Non-positive Linear Recurrences</a>, arXiv preprint arXiv:1606.09312 \
+[math.CO], 2016. [Note that there is a 2017 paper in the Fib. Quart. with the \
+same title but with seven authors - see References above. -_N. J. A. Sloane_, \
+Dec 24 2021]", "Fr\[EAcute]d\[EAcute]ric Chapoton, <a \
+href=\"https://arxiv.org/abs/2108.08534\">Multiple T-values with one \
+parameter</a>, arXiv:2108.08534 [math.NT], 2021. See p. 5.", "Phyllis Chinn \
+and Silvia Heubach, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL6/Heubach/heubach5.html\">Inte\
+ger Sequences Related to Compositions without 2's</a>, J. Integer Seqs., Vol. \
+6 (2003), Article 03.2.3.", "Moshe Cohen, <a \
+href=\"https://arxiv.org/abs/1409.6614\">The Jones polynomials of 3-bridge \
+knots via Chebyshev knots and billiard table diagrams</a>, arXiv preprint \
+arXiv:1409.6614 [math.GT], 2014.", "Mahadi Ddamulira, <a \
+href=\"https://arxiv.org/abs/1905.11322\">On the x-coordinates of Pell \
+equations which are sums of two Padovan numbers</a>, arXiv:1905.11322 \
+[math.NT], 2019.", "Mahadi Ddamulira, <a \
+href=\"https://hal.archives-ouvertes.fr/hal-02471858\">On the x-coordinates \
+of Pell equations that are products of two Padovan numbers</a>, Integers: \
+Electronic Journal of Combinatorial Number Theory, State University of West \
+Georgia, Charles University, and DIMATIA (2020), hal-02471858.", "Mahadi \
+Ddamulira, <a href=\"https://arxiv.org/abs/2003.10705\">Padovan numbers that \
+are concatenations of two distinct repdigits</a>, arXiv:2003.10705 [math.NT], \
+2020.", "Mahadi Ddamulira, <a \
+href=\"https://doi.org/10.33774/coe-2020-smm9j-v2\">Padovan numbers that are \
+concatenations of two distinct repdigits</a>, Cambridge Open Engage (2020), \
+preprint.", "Mahadi Ddamulira, <a \
+href=\"http://math.colgate.edu/~integers/u70/u70.pdf\">On the x-coordinates \
+of Pell Equations that are Products of Two Padovan Numbers</a>, Integers \
+(2020) Vol. 20, #A70.", "Tomislav Doslic and I. Zubac, <a \
+href=\"http://amc-journal.eu/index.php/amc/article/view/851\">Counting \
+maximal matchings in linear polymers</a>, Ars Mathematica Contemporanea, Vol. \
+11 (2016), pp. 255-276.", "James East, Jitender Kumar, James D. Mitchell and \
+Wilf A. Wilson, <a href=\"https://arxiv.org/abs/1706.04967\">Maximal \
+subsemigroups of finite transformation and partition monoids</a>, \
+arXiv:1706.04967 [math.GR], 2017. [From _James Mitchell_ and _Wilf A. \
+Wilson_, Jul 21 2017]", "Aysel Erey, Zachary Gershkoff, Amanda Lohss and \
+Ranjan Rohatgi, <a href=\"https://arxiv.org/abs/1709.06979\">Characterization \
+and enumeration of 3-regular permutation graphs</a>, arXiv:1709.06979 \
+[math.CO], 2017.", "Reinhardt Euler, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL8/Euler/euler1.html\">The \
+Fibonacci Number of a Grid Graph and a New Class of Integer Sequences</a>, \
+Journal of Integer Sequences, Vol. 8 (2005), Article 05.2.6.", "Reinhardt \
+Euler, Pawe\[LSlash] Oleksik and Zdzis\[LSlash]aw Skupien, <a \
+href=\"http://dx.doi.org/10.7151/dmgt.1707\">Counting Maximal \
+Distance-Independent Sets in Grid Graphs</a>, Discussiones Mathematicae Graph \
+Theory, Vol. 33, No. 3 (2013), pp. 531-557, ISSN (Print) 2083-5892.", "Sergio \
+Falc\[OAcute]n, <a href=\"http://doi.org/10.26713/cma.v10i3.1221\">Binomial \
+Transform of the Generalized k-Fibonacci Numbers</a>, Communications in \
+Mathematics and Applications, Vol. 10, No. 3 (2019), pp. 643-651.", "Steven \
+Finch, <a href=\"https://arxiv.org/abs/2003.09458\">Cantor-solus and \
+Cantor-multus distributions</a>, arXiv:2003.09458 [math.CO], 2020.", "Philipp\
+e Flajolet and Bruno Salvy, <a \
+href=\"http://projecteuclid.org/euclid.em/1047674270\">Euler Sums and Contour \
+Integral Representations</a>, Experimental Mathematics, Vol. 7, No. 1 (1998), \
+pp. 15-35.", "Ana Cecilia Garc\[IAcute]a Lomel\[IAcute] and Santos \
+Hern\[AAcute]ndez Hern\[AAcute]ndez, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL22/Lomeli/lomeli3.html\">Repdi\
+gits as Sums of Two Padovan Numbers</a>, J. Int. Seq., Vol. 22 (2019), \
+Article 19.2.3.", "Dale Gerdemann, <a \
+href=\"http://www.youtube.com/watch?v=Q43AqMY90AI\">Sums of Padovan numbers \
+equal to sums of powers of plastic number</a>, YouTube video.", "Dale \
+Gerdemann, <a href=\"http://www.youtube.com/watch?v=H7BkwoYLVSM\">Tuba \
+Fantasy (music generated from Padovan numbers)</a>, YouTube video.", "Juan B. \
+Gil, Michael D. Weiner and Catalin Zara, <a \
+href=\"http://arXiv.org/abs/math/0605348\">Complete Padovan sequences in \
+finite fields</a>, arXiv:math/0605348 [math.NT], 2006.", "Juan B. Gil, \
+Michael D. Weiner and Catalin Zara, <a \
+href=\"https://www.fq.math.ca/Papers1/45-1/quartgil01_2007.pdf\">Complete \
+Padovan sequences in finite fields</a>, The Fibonacci Quarterly, Vol. 45, No. \
+1 (Feb 2007), pp. 64-75.", "N. Gogin and A. Myll\[ADoubleDot]ri, <a \
+href=\"http://www.aca2013.uma.es/Proceedings.pdf#page=184\">Padovan-like \
+sequences and Bell polynomials</a>, Proceedings of Applications of Computer \
+Algebra ACA, 2013.", "Taras Goy, <a \
+href=\"http://jangjeonopen.or.kr/public/upload/1533007792-pjms21-3-%20(9).pdf\
+\">Some families of identities for Padovan numbers</a>, Proc. Jangjeon Math. \
+Soc., Vol. 21, No. 3 (2018), pp. 413-419.", "Taras Goy and Mark Shattuck, <a \
+href=\"https://arxiv.org/abs/2003.10660\">Determinant Identities for \
+Toeplitz-Hessenberg Matrices with Tribonacci Number Entries</a>, \
+arXiv:2003.10660 [math.CO], 2020.", "T. M. Green, <a \
+href=\"https://www.jstor.org/stable/2687953\">Recurrent sequences and \
+Pascal's triangle</a>, Math. Mag., Vol. 41, No. 1 (1968), pp. 13-21.", "Tony \
+Grubman and Ian M. Wanless, <a \
+href=\"http://dx.doi.org/10.1016/j.jcta.2013.11.006\">Growth rate of \
+canonical and minimal group embeddings of spherical latin trades</a>, Journal \
+of Combinatorial Theory, Series A, 2014, 57-72.", "Richard K. Guy, <a \
+href=\"/A005251/a005251_1.pdf\">Anyone for Twopins?</a>, in D. A. Klarner, \
+editor, The Mathematical Gardner. Prindle, Weber and Schmidt, Boston, 1981, \
+pp. 2-15. [Annotated scanned copy, with permission]", "Rachel Wells Hall, <a \
+href=\"https://doi.org/10.1080/10724117.2008.11974752\">Math for Poets and \
+Drummers</a>, Math Horizons, Vol. 15, No. 3 (2008), pp. 10-24; <a \
+href=\"https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.1087.8996&am\
+p;rep=rep1&amp;type=pdf\">preprint</a>; <a \
+href=\"https://web.archive.org/web/20070418080523/http://www.sju.edu/~rhall/R\
+hythms/poets.pdf\">Wayback Machine link</a>.", "Michael E. Hoffman, <a \
+href=\"http://doi.org/10.2206/kyushujm.69.345\">Quasi-symmetric functions and \
+mod p multiple harmonic sums</a>, Kyushu Journal of Mathematics, Vol. 69, No. \
+2 (2015), pp. 345-366.", "Svenja Huntemann and Neil A. McKay, <a \
+href=\"https://arxiv.org/abs/1909.12419\">Counting Domineering Positions</a>, \
+arXiv:1909.12419 [math.CO], 2019.", "Aleksandar Ili\[CAcute], Sandi \
+Klav\[ZHacek]ar, and Yoomi Rho, <a \
+href=\"http://www.fmf.uni-lj.si/~klavzar/preprints/BalancedFibo-submit.pdf\">\
+Parity index of binary words and powers of prime words</a>, The electronic \
+journal of combinatorics, Vol. 19, No. 3 (2012), #P44. - _N. J. A. Sloane_, \
+Sep 27 2012", "INRIA Algorithms Project, <a \
+href=\"http://ecs.inria.fr/services/structure?nbr=393\">Encyclopedia of \
+Combinatorial Structures 393</a>.", "Milan Janjic, <a \
+href=\"https://arxiv.org/abs/1112.2466\">Recurrence Relations and \
+Determinants</a>, arXiv preprint arXiv:1112.2466 [math.CO], 2011.", "Milan \
+Janjic, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL15/Janjic/janjic42.html\">Dete\
+rminants and Recurrence Sequences</a>, Journal of Integer Sequences, Vol. 15 \
+(2012), Article 12.3.5.", "Milan Janji\[CAcute], <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL21/Janjic/janjic93.html\">Word\
+s and Linear Recurrences</a>, J. Int. Seq., Vol. 21 (2018), Article 18.1.4.", 
+   "Dov Jarden, <a href=\"/A001602/a001602.pdf\">Recurring Sequences</a>, \
+Riveon Lematematika, Jerusalem, 1966. [Annotated scanned copy] See p. 90.", "\
+Paul Johnson, <a href=\"https://arxiv.org/abs/1802.09621\">Simultaneous cores \
+with restrictions and a question of Zaleski and Zeilberger</a>, \
+arXiv:1802.09621 [math.CO], 2018.", "Virginia Johnson and C. K. Cook, <a \
+href=\"https://arxiv.org/abs/1608.02420\">Areas of Triangles and other \
+Polygons with Vertices from Various Sequences</a>, arXiv preprint \
+arXiv:1608.02420 [math.CO], 2016.", "Vedran Krcadinac, <a \
+href=\"https://www.fq.math.ca/Papers1/44-4/quartkrcadinac04_2006.pdf\">A new \
+generalization of the golden ratio</a>, Fibonacci Quart., Vol. 44, No. 4 \
+(2006), pp. 335-340.", "Wolfdieter Lang, <a \
+href=\"/A000931/a000931.pdf\">Padovan combinatorics, explicit formula, and \
+sequences with various inputs</a>. - _Wolfdieter Lang_, Jun 15 2010", "J. M. \
+Luck and A. Mehta, <a href=\"https://arxiv.org/abs/1511.04340\">Universality \
+in survivor distributions: Characterising the winners of competitive \
+dynamics</a>, arXiv preprint arXiv:1511.04340 [q-bio.QM], 2015.", "R. J. \
+Mathar, <a href=\"https://arxiv.org/abs/1311.6135\">Paving Rectangular \
+Regions with Rectangular Tiles: Tatami and Non-Tatami Tilings</a>, \
+arXiv:1311.6135 [math.CO], 2013, see Table 49.", "Steven J. Miller and \
+Alexandra Newlon, <a href=\"https://arxiv.org/abs/1909.01938\">The Fibonacci \
+Quilt Game</a>, arXiv preprint arXiv:1909.01938 [math.NT], 2019. Also Fib. \
+Q., Vol. 58, No. 2 (2020), pp. 157-168. (See Fig. 2, The \"Fibonacci Quilt\" \
+sequence.)", "Ryan Mullen, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL12/Mullen/mullen2.html\">On \
+Determining Paint by Numbers Puzzles with Nonunique Solutions</a>, JIS, Vol. \
+12 (2009), Article 09.6.5.", "Mohammed L. Nadji, Moussa Ahmia, Daniel F. \
+Checa, and Jos\[EAcute] L. Ram\[IAcute]rez, <a \
+href=\"https://lrecits.usthb.dz/wp-content/uploads/2024/11/Abstracts-Book-JSL\
+24-VF.pdf#page=77\">Arndt compositions with restricted parts</a>, J. Sci. \
+Lab. RECITS (2024), 71-74.", "Mariana Nagy, Simon R. Cowell and Valeriu Beiu, \
+<a href=\"https://arxiv.org/abs/1902.05944\">Survey of Cubic Fibonacci \
+Identities - When Cuboids Carry Weight</a>, arXiv:1902.05944 [math.HO], \
+2019.", "Wilbert Osmond, <a \
+href=\"http://cys.or.id/docs/icys2014_abstract_wilbert_osmond.pdf\">Growing \
+Trees in Padovan Sequence For The Enhancement of L-System Algorithm</a>, \
+2014.", "Richard Padovan, <a \
+href=\"https://www.nexusjournal.com/the-nexus-conferences/nexus-2002/148-n200\
+2-padovan.html\">Dom Hans Van Der Laan And The Plastic Number</a>, pp. \
+181-193 in Nexus IV: Architecture and Mathematics, eds. Kim Williams and Jose \
+Francisco Rodrigues, Fucecchio (Florence): Kim Williams Books, 2002.", "Richa\
+rd Padovan, <a \
+href=\"https://link.springer.com/chapter/10.1007/978-3-319-00143-2_27\">Dom \
+Hans van der Laan and the Plastic Number</a>, Chapter 74, pp. 407-419, Volume \
+II of K. Williams and M. J. Ostwald (eds.), Architecture and Mathematics from \
+Antiquity to the Future, DOI 10.1007/978-3-319-00143-2_27, Springer \
+International Publishing Switzerland, 2015.", "Simon Plouffe, <a \
+href=\"https://arxiv.org/abs/0911.4975\">Approximations de s\[EAcute]ries \
+g\[EAcute]n\[EAcute]ratrices et quelques conjectures</a>, Dissertation, \
+Universit\[EAcute] du Qu\[EAcute]bec \[AGrave] Montr\[EAcute]al, 1992; \
+arXiv:0911.4975 [math.NT], 2009.", "Simon Plouffe, <a \
+href=\"/A000051/a000051_2.pdf\">1031 Generating Functions</a>, Appendix to \
+Thesis, Montreal, 1992.", "Narad Rampersad and Max Wiebe, <a \
+href=\"https://math.colgate.edu/~integers/y73/y73.pdf\">Sums of products of \
+binomial coefficients mod 2 and 2-regular sequences</a>, Integers (2024) Vol. \
+24, Art. No. A73. See p. 11.", "Salah Eddine Rihane, Ch\[EGrave]fiath Awero \
+Adegbindin and Alain Togb\[EAcute], <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL23/Togbe/togbe16.html\">Fermat \
+Padovan And Perrin Numbers</a>, J. Int. Seq., Vol. 23 (2020), Article \
+20.6.2.", "Shingo Saito, Tatsushi Tanaka and Noriko Wakabayashi, <a \
+href=\"https://cs.uwaterloo.ca/journals/JIS/VOL14/Saito/saito22.html\">Combin\
+atorial Remarks on the Cyclic Sum Formula for Multiple Zeta Values</a>, J. \
+Int. Seq., Vol. 14 (2011), Article 11.2.4, Conjecture 2.", "Diana Savin and \
+Elif Tan, <a href=\"https://arxiv.org/abs/2602.07894\">On bi-periodic Padovan \
+and Perrin quaternions over finite fields</a>, arXiv:2602.07894 [math.NT], \
+2026.", "Yuksel Soykan, Vedat Irge, and Erkan Tasdemir, <a \
+href=\"https://doi.org/10.9734/ajpas/2024/v26i12691\">A Comprehensive Study \
+of K-Circulant Matrices Derived from Generalized Padovan Numbers</a>, Asian \
+Journal of Probability and Statistics 26 (12):152-70, (2024). See p. 154.", "\
+Ian Stewart, <a href=\"https://www.jstor.org/stable/24989576\">Tales of a \
+Neglected Number</a>, Mathematical Recreations, Scientific American, Vol. \
+274, No. 6 (1996), pp. 102-103.", "Steven J. Tedford, <a \
+href=\"https://www.fq.math.ca/Papers/57-4/tedford06222019.pdf\">Combinatorial \
+identities for the Padovan numbers</a>, Fib. Q., 57:4 (2019), 291-298.", "Mic\
+hel Waldschmidt, <a \
+href=\"http://www.math.jussieu.fr/~miw/articles/pdf/MZV2011IMSc.pdf\">Lecture\
+s on Multiple Zeta Values</a> (IMSC 2011).", "Eric Weisstein's World of \
+Mathematics, <a \
+href=\"https://mathworld.wolfram.com/MaximalClique.html\">Maximal \
+Clique</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/MaximalIndependentVertexSet.html\">Maxim\
+al Independent Vertex Set</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/MinimalEdgeCover.html\">Minimal Edge \
+Cover</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/MinimalVertexCover.html\">Minimal Vertex \
+Cover</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/PadovanSequence.html\">Padovan \
+Sequence</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/PanGraph.html\">Pan Graph</a>.", "Eric \
+Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/PathComplementGraph.html\">Path \
+Complement Graph</a>.", "Eric Weisstein's World of Mathematics, <a \
+href=\"https://mathworld.wolfram.com/PathGraph.html\">Path Graph</a>.", "Erv \
+Wilson, <a href=\"http://www.anaphoria.com/meruone.pdf\">The Scales of Mt. \
+Meru</a>.", "Iwona W\[LSlash]och, Urszula Bednarz, Dorota Br\[OAcute]d, \
+Andrzej W\[LSlash]och and Ma\[LSlash]gorzata Wo\[LSlash]owiec-Musia\[LSlash], \
+<a href=\"http://dx.doi.org/10.1016/j.dam.2013.05.029\">On a new type of \
+distance Fibonacci numbers</a>, Discrete Applied Math., Vol. 161, No. 16-17 \
+(November 2013) pp. 2695-2701.", "Richard Yanco, <a \
+href=\"/A007380/a007380.pdf\">Letter and Email to N. J. A. Sloane, 1994</a>."\
+, "Richard Yanco and Ansuman Bagchi, <a href=\"/A007380/a007380_1.pdf\">K-th \
+order maximal independent sets in path and cycle graphs</a>, Unpublished \
+manuscript, 1994. (Annotated scanned copy)", "Diyar O. Mustafa Zangana and \
+Ahmet \[CapitalODoubleDot]tele\:015f, <a \
+href=\"https://doi.org/10.24271/garmian.346\">Padovan Numbers by the \
+Permanents of a Certain Complex Pentadiagonal Matrix</a>, J. of Garmian \
+Univ., Vol. 5, No. 2 (2018), pp. 330-338.", "Sergey Zlobin, <a \
+href=\"http://arXiv.org/abs/math/0601151\">A note on arithmetic properties of \
+multiple zeta values</a>, arXiv:math/0601151 [math.NT], 2006.", "<a \
+href=\"/index/Rec#order_03\">Index entries for linear recurrences with \
+constant coefficients</a>, signature (0,1,1)."}, 
+ "Formulae" -> {"G.f.: (1-x^2)/(1-x^2-x^3).", "a(n) is asymptotic to r^n / \
+(2*r+3) where r = 1.3247179572447... = A060006, the real root of x^3 = x + 1. \
+- _Philippe Del\[EAcute]ham_, Jan 13 2004", "a(n)^2 + a(n+2)^2 + a(n+6)^2 = \
+a(n+1)^2 + a(n+3)^2 + a(n+4)^2 + a(n+5)^2 (Barniville, Question 16884, Ed. \
+Times 1911).", "a(n+5) = a(0) + a(1) + ... + a(n).", "a(n) = central and \
+lower right terms in the (n-3)-th power of the 3 X 3 matrix M = [0 1 0 / 0 0 \
+1 / 1 1 0]. E.g., a(13) = 7. M^10 = [3 5 4 / 4 7 5 / 5 9 7]. - _Gary W. \
+Adamson_, Feb 01 2004", 
+   "G.f.: 1/(1 - x^3 - x^5 - x^7 - x^9 - ...). - _Jon Perry_, Jul 04 2004", "\
+a(n+4) = Sum_{k=0..floor((n-1)/2)} binomial(floor((n+k-2)/3), k). - _Paul \
+Barry_, Jul 06 2004", "a(n+3) = Sum_{k=0..floor(n/2)} binomial(k, n-2k). - \
+_Paul Barry_, Sep 17 2004, corrected by _Greg Dresden_ and _Zi Ye_, Jul 06 \
+2021", "a(n+3) is diagonal sum of A026729 (as a number triangle), with \
+formula a(n+3) = Sum_{k=0..floor(n/2)} Sum_{i=0..n-k} \
+(-1)^(n-k+i)*binomial(n-k, i)*binomial(i+k, i-k). - _Paul Barry_, Sep 23 \
+2004", "a(n) = a(n-1) + a(n-5) = A003520(n-4) + A003520(n-13) = A003520(n-3) \
+- A003520(n-9). - _Henry Bottomley_, Jan 30 2005", "a(n+3) = \
+Sum_{k=0..floor(n/2)} binomial((n-k)/2, k)(1+(-1)^(n-k))/2. - _Paul Barry_, \
+Sep 09 2005", "The sequence 1/(1-x^2-x^3) (a(n+3)) is given by the diagonal \
+sums of the Riordan array (1/(1-x^3), x/(1-x^3)). The row sums are A000930. - \
+_Paul Barry_, Feb 25 2005", 
+   "a(n) = A023434(n-7) + 1 for n >= 7. - _David Callan_, Jul 14 2006", "a(n+\
+5) corresponds to the diagonal sums of A030528. The binomial transform of \
+a(n+5) is A052921. a(n+5) = Sum_{k=0..floor(n/2)} Sum_{k=0..n} \
+(-1)^(n-k+i)*binomial(n-k, i)binomial(i+k+1, 2k+1). - _Paul Barry_, Jun 21 \
+2004", "r^(n-1) = (1/r)*a(n) + r*a(n+1) + a(n+2), where r = 1.32471... is the \
+real root of x^3 - x - 1 = 0. Example: r^8 = (1/r)*a(9) + r*a(10) + a(11) = \
+(1/r)*2 + r*3 + 4 = 9.483909... - _Gary W. Adamson_, Oct 22 2006", "a(n) = \
+(r^n)/(2r+3) + (s^n)/(2s+3) + (t^n)/(2t+3) where r, s, t are the three roots \
+of x^3-x-1. - Keith Schneider (schneidk(AT)email.unc.edu), Sep 07 2007", "a(n\
+) = -k*a(n-1) + a(n-2) + (k+1)a(n-2) + k*a(n-4), n > 3, for any value of k. - \
+_Gary Detlefs_, Sep 13 2010", "From _Francesco Daddi_, Aug 04 2011: (Start)", 
+   "a(0) + a(2) + a(4) + a(6) + ... + a(2*n) = a(2*n+3).", 
+   "a(0) + a(3) + a(6) + a(9) + ... + a(3*n) = a(3*n+2)+1.", 
+   "a(0) + a(5) + a(10) + a(15) + ... + a(5*n) = a(5*n+1)+1.", "a(0) + a(7) + \
+a(14) + a(21) + ... + a(7*n) = (a(7*n) + a(7*n+1) + 1)/2.  (End)", "a(n+3) = \
+Sum_{k=0..floor((n+1)/2)} binomial((n+k)/3,k), where binomial((n+k)/3,k)=0 \
+for noninteger (n+k)/3. - _Nikita Gogin_, Dec 07 2012", 
+   "a(n) = A182097(n-3) for n > 2. - _Jonathan Sondow_, Mar 14 2014", "a(n) = \
+the k-th difference of a(n+5k) - a(n+5k-1), k>=1. For example, a(10)=3 => \
+a(15)-a(14) => 2nd difference of a(20)-a(19) => 3rd difference of \
+a(25)-a(24)... - _Bob Selcoe_, Mar 18 2014", "Construct the power matrix \
+T(n,j) = [A^*j]*[S^*(j-1)] where A=(0,0,1,0,1,0,1,...) and S=(0,1,0,0,...) or \
+A063524. [* is convolution operation] Define S^*0=I with I=(1,0,0,...). Then \
+a(n) = Sum_{j=1...n} T(n,j). - _David Neil McGrath_, Dec 19 2014", "If \
+x=a(n), y=a(n+1), z=a(n+2), then x^3 + 2*y*x^2 - z^2*x - 3*y*z*x + y^2*x + \
+y^3 - y^2*z + z^3 = 1. - _Alexander Samokrutov_, Jul 20 2015", "For the \
+sequence shifted by 6 terms, a(n) = Sum_{k=ceiling(n/3)..ceiling(n/2)} \
+binomial(k+1,3*k-n) [Doslic-Zubac]. - _N. J. A. Sloane_, Apr 23 2017", 
+   "From _Joseph M. Shunia_, Jan 21 2020: (Start)", 
+   "a(2n) = 2*a(n-1)*a(n) + a(n)^2 + a(n+1)^2, for n > 8.", 
+   "a(2n-1) = 2*a(n)*a(n+1) + a(n-1)^2, for n > 8.", 
+   "a(2n+1) = 2*a(n+1)*a(n+2) + a(n)^2, for n > 7. (End)", "0*a(0) + 1*a(1) + \
+2*a(2) + ... + n*a(n) = n*a(n+5) - a(n+9) + 2. - _Greg Dresden_ and _Zi Ye_, \
+Jul 02 2021", "From _Greg Dresden_ and _Zi Ye_, Jul 06 2021: (Start)", 
+   "2*a(n) = a(n+2) + a(n-5) for n >= 5.", 
+   "3*a(n) = a(n+4) - a(n-9) for n >= 9.", 
+   "4*a(n) = a(n+5) - a(n-9) for n >= 9. (End)", 
+   "From _Greg Dresden_ and Xiaoya Gao, Oct 25 2025: (Start)", 
+   "Sum_{k=0..n} a(k) = a(n+5).", 
+   "Sum_{k=0..n} a(k)*(-1)^k = a(n-2)*(-1)^n for n >= 2. (End)", 
+   "From _Victor Petrescu_, Nov 03 2025: (Start)", 
+   "For n>=0, use r==n (mod 3).", 
+   "r=0: a(n) = hypergeom([(3-n)/6, 1 - n/6, n/3], [1/3, 2/3], 4/27).", "r=1: \
+a(n) = ((n-4)*(n-1)/18)*hypergeom([(7-n)/6, (10-n)/6, (n+2)/3], [4/3, 5/3], \
+4/27).", "r=2: a(n) = ((n-2)/3)*hypergeom([(5-n)/6, (8-n)/6, (n+1)/3], [2/3, \
+4/3], 4/27). (End)"}, "Examples" -> 
+  {
+   "G.f. = 1 + x^3 + x^5 + x^6 + x^7 + 2*x^8 + 2*x^9 + 3*x^10 + 4*x^11 + ..."}\
+, "CrossReferences" -> {"The following are basically all variants of the same \
+sequence: A000931, A078027, A096231, A124745, A133034, A134816, A164001, \
+A182097, A228361 and probably A020720. However, each one has its own special \
+features and deserves its own entry.", "Closely related to A001608.", "Cf. \
+A000073, A005682-A005691, A103372-A103380, A106510, A145462, A146973, \
+A153462.", "Doubling every term gives A291289."}, 
+ "Keywords" -> {"nonn", "easy", "nice", "changed"}, "Offset" -> {0, 9}, 
+ "Author" -> "_N. J. A. Sloane_", "Extensions" -> 
+  {"Edited by _Charles R Greathouse IV_, Mar 17 2010", "Deleted certain \
+dangerous or potentially dangerous links. - _N. J. A. Sloane_, Jan 30 2021"}, 
+ "MathematicaCode" -> 
+  {"CoefficientList[Series[(1-x^2)/(1-x^2-x^3), {x, 0, 50}], x]", "a[0]=1; \
+a[1]=a[2]=0; a[n_]:= a[n]= a[n-2] + a[n-3]; Table[a[n], {n, 0, 50}] (* \
+_Robert G. Wilson v_, May 04 2006 *)", 
+   "LinearRecurrence[{0,1,1}, {1,0,0}, 50] (* _Harvey P. Dale_, Jan 10 2012 \
+*)", "Table[RootSum[-1 -# +#^3 &, 5#^n -6#^(n+1) +4#^(n+2) &]/23, {n,0,50}] \
+(* _Eric W. Weisstein_, Nov 09 2017 *)"}, 
+ "MapleCode" -> {"A000931 := proc(n) option remember; if n = 0 then 1 elif n \
+<= 2 then 0 else procname(n-2)+procname(n-3); fi; end;", "A000931:=-(1+z)/(-1\
++z^2+z^3); # _Simon Plouffe_ in his 1992 dissertation; gives sequence without \
+five leading terms", "a[0]:=1; a[1]:=0; a[2]:=0; for n from 3 to 50 do \
+a[n]:=a[n-2]+a[n-3]; end do; # _Francesco Daddi_, Aug 04 2011", "#", 
+   "a:= n-> (<<0|1|0>, <0|0|1>, <1|1|0>>^n)[1,1]:", 
+   "seq(a(n), n=0..51);  # _Alois P. Heinz_, Mar 02 2026"}, 
+ "OtherCode" -> <|"Haskell" -> {"a000931 n = a000931_list !! n\na000931_list \
+= 1 : 0 : 0 : zipWith (+) a000931_list (tail a000931_list)\n-- _Reinhard \
+Zumkeller_, Feb 10 2011"}, "PARI" -> {"Vec((1-x^2)/(1-x^2-x^3) + O(x^50)) \
+\\\\ _Charles R Greathouse IV_, Feb 11 2011", "{a(n) = if( n<0, \
+polcoeff(1/(1+x-x^3) + x * O(x^-n), -n), polcoeff( (1 - x^2)/(1-x^2-x^3) + x \
+* O(x^n), n))}; /* _Michael Somos_, Sep 18 2012 */"}, 
+   "Magma" -> {"I:=[1,0,0]; [n le 3 select I[n] else Self(n-2) + Self(n-3): n \
+in [1..60]]; // _Vincenzo Librandi_, Jul 21 2015"}, 
+   "SageMath" -> {"def A000931_list(prec):\nP.<x> = PowerSeriesRing(ZZ, \
+prec)\nreturn P( (1-x^2)/(1-x^2-x^3) ).list()\nA000931_list(50) # _G. C. \
+Greubel_, Dec 30 2019"}, "GAP" -> {"a:=[1,0,0];; for n in [4..50] do \
+a[n]:=a[n-2]+a[n-3]; od; a; # _G. C. Greubel_, Dec 30 2019"}, 
+   "Python" -> {"def aupton(nn):\nalst = [1, 0, 0]\nfor n in range(3, nn+1): \
+alst.append(alst[n-2]+alst[n-3])\nreturn alst\nprint(aupton(49)) # _Michael \
+S. Branicky_, Mar 28 2022"}|>, "FormerIDs" -> {"M0284", "N0102", "#720", 
+   "Mar", "02", "2026", "15:10:15"}, "CrossReferenceIDs" -> 
+  {"A000073", "A000931", "A001608", "A005682", "A005691", "A020720", 
+   "A078027", "A096231", "A103372", "A103380", "A106510", "A124745", 
+   "A133034", "A134816", "A145462", "A146973", "A153462", "A164001", 
+   "A182097", "A228361", "A291289"}|>

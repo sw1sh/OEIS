@@ -1,0 +1,21 @@
+<|"ID" -> "A000890", "Sequence" -> {2, 8, 502, 547849868, 
+   15351457458188948591044, 
+   101355525189553716762153010939347719113626111895054, 454442102184505900483\
+52761382977278474163061892945988503535816179384800906003492121663432508203634\
+748567436}, "Name" -> "Number of switching networks with S(n) and C(2,2) \
+acting on the domain and AG(2,3) acting on the range.", "Comments" -> {}, 
+ "References" -> {"M. A. Harrison, On the number of classes of switching \
+networks, J. Franklin Instit., 276 (1963), 313-327.", "N. J. A. Sloane, A \
+Handbook of Integer Sequences, Academic Press, 1973 (includes this \
+sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer \
+Sequences, Academic Press, 1995 (includes this sequence)."}, 
+ "Links" -> {"<a href=\"/index/Sw#switching\">Index entries for sequences \
+related to switching networks</a>", "M. A. Harrison, <a \
+href=\"http://hdl.handle.net/2027.42/5406\"> On the number of classes of \
+(n,k) switching networks</a>, University of Michigan (1962)."}, 
+ "Formulae" -> {}, "Examples" -> {}, "CrossReferences" -> {}, 
+ "Keywords" -> {"nonn"}, "Offset" -> {1, 1}, "Author" -> "_N. J. A. Sloane_", 
+ "Extensions" -> {"More terms from _Sean A. Irvine_, Jan 26 2012"}, 
+ "MathematicaCode" -> {}, "MapleCode" -> {}, "OtherCode" -> <||>, 
+ "FormerIDs" -> {"M1908", "N0753", "#20", "Apr", "01", "2017", "00:20:09"}, 
+ "CrossReferenceIDs" -> {}|>
