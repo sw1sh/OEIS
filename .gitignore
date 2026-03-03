@@ -1,0 +1,12 @@
+# Vendor data (cloned separately)
+vendor/
+
+# Build artifacts
+build/
+
+# OS files
+.DS_Store
+
+# Wolfram temp files
+*.wl~
+*.nb~
