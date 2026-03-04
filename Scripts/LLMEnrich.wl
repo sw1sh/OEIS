@@ -63,7 +63,7 @@ Print["  Token obtained (", StringLength[$token], " chars)"];
 (* ===== Cloud Code API ===== *)
 
 $cloudCodeEndpoint = "https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent";
-$model = "gemini-3-flash";
+$model = "claude-sonnet-4-6";
 $defaultProjectId = "rising-fact-p41fc";
 
 (* Discover real project ID via loadCodeAssist *)

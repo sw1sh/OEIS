@@ -1,67 +1,27 @@
-<|"ID" -> "A000141", "Sequence" -> {1, 12, 60, 160, 252, 312, 544, 960, 1020, 
-   876, 1560, 2400, 2080, 2040, 3264, 4160, 4092, 3480, 4380, 7200, 6552, 
-   4608, 8160, 10560, 8224, 7812, 10200, 13120, 12480, 10104, 14144, 19200, 
-   16380, 11520, 17400, 24960, 18396, 16440, 24480, 27200}, 
- "Name" -> "Number of ways of writing n as a sum of 6 squares.", 
- "Comments" -> {"The relevant identity for the o.g.f. is theta_3(x)^6 = 1 + \
-16*Sum_{j>=1} j^2*x^j/(1 + x^(2*j)) - 4*Sum_{j >=0} (-1)^j*(2*j+1)^2 \
-*x^(2*j+1)/(1 - x^(2*j+1)), See the Hardy-Wright reference, p. 315, first \
-equation. - _Wolfdieter Lang_, Dec 08 2016"}, 
- "References" -> {"E. Grosswald, Representations of Integers as Sums of \
-Squares. Springer-Verlag, NY, 1985, p. 121.", "G. H. Hardy and E. M. Wright, \
-An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, \
-p. 314."}, "Links" -> {"T. D. Noe, <a href=\"/A000141/b000141.txt\">Table of \
-n, a(n) for n = 0..10000</a>", "Leonard Carlitz, <a \
-href=\"http://dx.doi.org/10.1090/S0002-9939-1957-0084520-2\">Note on sums of \
-four and six squares</a>, Proc. Amer. Math. Soc. 8 (1957), 120-124", "Song \
-Heng Chan, <a href=\"https://www.jstor.org/stable/4145192\">An elementary \
-proof of Jacobi's six squares theorem</a>, Amer. Math. Monthly, 111 (2004), \
-806-811.", "Heng Huat Chan and Christian Krattenthaler, <a \
-href=\"https://arxiv.org/abs/math/0407061\">Recent progress in the study of \
-representations of integers as sums of squares</a>, arXiv:math/0407061 \
-[math.NT], 2004.", "Shi-Chao Chen, <a \
-href=\"http://dx.doi.org/10.1016/j.jnt.2010.01.011\">Congruences for \
-rs(n)</a>, Journal of Number Theory, Volume 130, Issue 9, September 2010, \
-Pages 2028-2032.", "Philippe A. J. G. Chevalier, <a \
-href=\"https://www.researchgate.net/publication/236594822_On_the_discrete_geo\
-metry_of_physical_quantities\">On the discrete geometry of physical \
-quantities</a>, 2013, Preprint submitted to Journal of Geometry and Physics."\
-, "Stephen C. Milne, <a \
-href=\"http://dx.doi.org/10.1023/A:1014865816981\">Infinite families of exact \
-sums of squares formulas, Jacobi elliptic functions, continued fractions and \
-Schur functions</a>, Ramanujan J., 6 (2002), 7-149.", "Simon Plouffe, <a \
-href=\"https://arxiv.org/abs/2509.15609\">Numbers in the base e^Pi</a>, \
-arXiv:2509.15609 [math.NT], 2025. See p. 9/24, marked 6.", "<a \
-href=\"/index/Su#ssq\">Index entries for sequences related to sums of \
-squares</a>"}, "Formulae" -> {"Expansion of theta_3(z)^6.", "a(n) = 4( Sum_{ \
-d|n, d ==3 mod 4} d^2 - Sum_{ d|n, d ==1 mod 4} d^2 ) + 16( Sum_{ d|n, n/d \
-==1 mod 4} d^2 - Sum_{ d|n, n/d ==3 mod 4} d^2 ) [Jacobi]. [corrected by \
-_Sean A. Irvine_, Oct 01 2009]", 
-   "a(n) = 16*A050470(n) - 4*A002173(n). - _Michel Marcus_, Dec 15 2012", "a(\
-n) = (12/n)*Sum_{k=1..n} A186690(k)*a(n-k), a(0) = 1. - _Seiichi Manyama_, \
-May 27 2017", "Empirical: Sum_{n>=0} a(n) / exp(n*Pi) = Pi^(3/2) / \
-Gamma(3/4)^6 = A388075. - _Simon Plouffe_, Sep 14 2025"}, "Examples" -> {}, 
- "CrossReferences" -> 
-  {"Row d=6 of A122141 and of A319574, 6th column of A286815.", 
-   "Cf. A050470, A002173."}, "Keywords" -> {"nonn", "easy", "nice"}, 
- "Offset" -> {0, 2}, "Author" -> "_N. J. A. Sloane_", 
- "Extensions" -> {"Extended by _Ray Chandler_, Nov 28 2006"}, 
- "MathematicaCode" -> 
-  {"Table[SquaresR[6, n], {n, 0, 40}] (* _Ray Chandler_, Dec 06 2006 *)", 
-   "SquaresR[6,Range[0,50]] (* _Harvey P. Dale_, Aug 26 2011 *)", "EllipticTh\
-eta[3, 0, z]^6 + O[z]^40 // CoefficientList[#, z]& (* \
-_Jean-Fran\[CCedilla]ois Alcover_, Dec 05 2019 *)"}, 
- "MapleCode" -> {"(sum(x^(m^2),m=-10..10))^6;", "# Alternative:", 
-   "A000141list := proc(len) series(JacobiTheta3(0, x)^6, x, len+1);", "seq(c\
-oeff(%, x, j), j=0..len-1) end: A000141list(40); # _Peter Luschny_, Oct 02 \
-2018"}, "OtherCode" -> <|"Haskell" -> {"a000141 0 = 1\na000141 n = 16 * \
-a050470 n - 4 * a002173 n\n-- _Reinhard Zumkeller_, Jun 17 2013"}, 
-   "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, \
-[1]*6)\nQ.representation_number_list(40) # _Peter Luschny_, Jun 20 2014"}, 
-   "Python" -> {"from math import prod\nfrom sympy import factorint\ndef \
-A000141(n):\nif n == 0: return 1\nf = [(p,e,(0,1,0,-1)[p&3]) for p,e in \
-factorint(n).items()]\nreturn (prod((p**(e+1<<1)-c)//(p**2-c) for p, e, c in \
-f)<<2)-prod(((k:=p**2*c)**(e+1)-1)//(k-1) for p, e, c in f)<<2 # _Chai Wah \
-Wu_, Jun 21 2024"}|>, "FormerIDs" -> {"#88", "Nov", "05", "2025", 
-   "15:35:22"}, "CrossReferenceIDs" -> {"A002173", "A050470", "A122141", 
-   "A286815", "A319574"}|>
+<|
+ "ID" -> "A000141",
+ "Sequence" -> {1, 12, 60, 160, 252, 312, 544, 960, 1020, 876, 1560, 2400, 2080, 2040, 3264, 4160, 4092, 3480, 4380, 7200, 6552, 4608, 8160, 10560, 8224, 7812, 10200, 13120, 12480, 10104, 14144, 19200, 16380, 11520, 17400, 24960, 18396, 16440, 24480, 27200},
+ "Name" -> "Number of ways of writing n as a sum of 6 squares.",
+ "Comments" -> {"The relevant identity for the o.g.f. is theta_3(x)^6 = 1 + 16*Sum_{j>=1} j^2*x^j/(1 + x^(2*j)) - 4*Sum_{j >=0} (-1)^j*(2*j+1)^2 *x^(2*j+1)/(1 - x^(2*j+1)), See the Hardy-Wright reference, p. 315, first equation. - _Wolfdieter Lang_, Dec 08 2016"},
+ "References" -> {"E. Grosswald, Representations of Integers as Sums of Squares. Springer-Verlag, NY, 1985, p. 121.", "G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers. 3rd ed., Oxford Univ. Press, 1954, p. 314."},
+ "Links" -> {"T. D. Noe, <a href=\"/A000141/b000141.txt\">Table of n, a(n) for n = 0..10000</a>", "Leonard Carlitz, <a href=\"http://dx.doi.org/10.1090/S0002-9939-1957-0084520-2\">Note on sums of four and six squares</a>, Proc. Amer. Math. Soc. 8 (1957), 120-124", "Song Heng Chan, <a href=\"https://www.jstor.org/stable/4145192\">An elementary proof of Jacobi's six squares theorem</a>, Amer. Math. Monthly, 111 (2004), 806-811.", "Heng Huat Chan and Christian Krattenthaler, <a href=\"https://arxiv.org/abs/math/0407061\">Recent progress in the study of representations of integers as sums of squares</a>, arXiv:math/0407061 [math.NT], 2004.", "Shi-Chao Chen, <a href=\"http://dx.doi.org/10.1016/j.jnt.2010.01.011\">Congruences for rs(n)</a>, Journal of Number Theory, Volume 130, Issue 9, September 2010, Pages 2028-2032.", "Philippe A. J. G. Chevalier, <a href=\"https://www.researchgate.net/publication/236594822_On_the_discrete_geometry_of_physical_quantities\">On the discrete geometry of physical quantities</a>, 2013, Preprint submitted to Journal of Geometry and Physics.", "Stephen C. Milne, <a href=\"http://dx.doi.org/10.1023/A:1014865816981\">Infinite families of exact sums of squares formulas, Jacobi elliptic functions, continued fractions and Schur functions</a>, Ramanujan J., 6 (2002), 7-149.", "Simon Plouffe, <a href=\"https://arxiv.org/abs/2509.15609\">Numbers in the base e^Pi</a>, arXiv:2509.15609 [math.NT], 2025. See p. 9/24, marked 6.", "<a href=\"/index/Su#ssq\">Index entries for sequences related to sums of squares</a>"},
+ "Formulae" -> {"Expansion of theta_3(z)^6.", "a(n) = 4( Sum_{ d|n, d ==3 mod 4} d^2 - Sum_{ d|n, d ==1 mod 4} d^2 ) + 16( Sum_{ d|n, n/d ==1 mod 4} d^2 - Sum_{ d|n, n/d ==3 mod 4} d^2 ) [Jacobi]. [corrected by _Sean A. Irvine_, Oct 01 2009]", "a(n) = 16*A050470(n) - 4*A002173(n). - _Michel Marcus_, Dec 15 2012", "a(n) = (12/n)*Sum_{k=1..n} A186690(k)*a(n-k), a(0) = 1. - _Seiichi Manyama_, May 27 2017", "Empirical: Sum_{n>=0} a(n) / exp(n*Pi) = Pi^(3/2) / Gamma(3/4)^6 = A388075. - _Simon Plouffe_, Sep 14 2025"},
+ "Examples" -> {},
+ "CrossReferences" -> {"Row d=6 of A122141 and of A319574, 6th column of A286815.", "Cf. A050470, A002173."},
+ "Keywords" -> {"nonn", "easy", "nice"},
+ "Offset" -> {0, 2},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"Extended by _Ray Chandler_, Nov 28 2006"},
+ "MathematicaCode" -> {"Table[SquaresR[6, n], {n, 0, 40}] (* _Ray Chandler_, Dec 06 2006 *)", "SquaresR[6,Range[0,50]] (* _Harvey P. Dale_, Aug 26 2011 *)", "EllipticTheta[3, 0, z]^6 + O[z]^40 // CoefficientList[#, z]& (* _Jean-François Alcover_, Dec 05 2019 *)"},
+ "MapleCode" -> {"(sum(x^(m^2),m=-10..10))^6;", "# Alternative:", "A000141list := proc(len) series(JacobiTheta3(0, x)^6, x, len+1);", "seq(coeff(%, x, j), j=0..len-1) end: A000141list(40); # _Peter Luschny_, Oct 02 2018"},
+ "OtherCode" -> <|
+ "Haskell" -> {"a000141 0 = 1\na000141 n = 16 * a050470 n - 4 * a002173 n\n-- _Reinhard Zumkeller_, Jun 17 2013"},
+ "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, [1]*6)\nQ.representation_number_list(40) # _Peter Luschny_, Jun 20 2014"},
+ "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000141(n):\nif n == 0: return 1\nf = [(p,e,(0,1,0,-1)[p&3]) for p,e in factorint(n).items()]\nreturn (prod((p**(e+1<<1)-c)//(p**2-c) for p, e, c in f)<<2)-prod(((k:=p**2*c)**(e+1)-1)//(k-1) for p, e, c in f)<<2 # _Chai Wah Wu_, Jun 21 2024"}
+|>,
+ "FormerIDs" -> {"#88", "Nov", "05", "2025", "15:35:22"},
+ "CrossReferenceIDs" -> {"A002173", "A050470", "A122141", "A286815", "A319574"},
+ "PureFunction" -> Function[n, SquaresR[6, n]],
+ "LLMComment" -> "Counts the number of ways to write n as a sum of 6 squares, computed directly using Mathematica's built-in SquaresR function.",
+ "SequenceClassification" -> "NumberTheoretic"
+|>
