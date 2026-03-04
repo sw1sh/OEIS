@@ -315,10 +315,10 @@ Do[
       If[KeyExistsQ[parsed, "PureFunction"] && parsed["PureFunction"] =!= Missing["NotAvailable"],
         Module[{pfExpr},
           pfExpr = If[StringQ[parsed["PureFunction"]],
-            Quiet[ToExpression[parsed["PureFunction"], InputForm, HoldForm]],
+            Quiet[ToExpression[parsed["PureFunction"], InputForm]],
             parsed["PureFunction"]
           ];
-          If[MatchQ[pfExpr, _HoldForm],
+          If[MatchQ[pfExpr, _Function],
             data["PureFunction"] = pfExpr,
             data["PureFunction"] = Missing["ParseFailed"]
           ];
