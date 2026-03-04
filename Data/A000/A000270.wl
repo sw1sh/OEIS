@@ -44,6 +44,6 @@
  "CrossReferenceIDs" -> {"A000179",
  "A335391"},
  "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "b(n+1)+b(n)+b(n-1) where b = ménage numbers (A000179). Requires ménage computation.",
+ "LLMComment" -> "b(n+1)+b(n)+b(n-1) where b = ménage numbers. Requires ménage number computation.",
  "SequenceClassification" -> "Combinatorial"
 |>
