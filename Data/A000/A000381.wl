@@ -29,6 +29,6 @@
  "01:12:01"},
  "CrossReferenceIDs" -> {"A001611"},
  "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "UTF-8 encoding issue in API response.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Essentially same as A001611. No independent formula.",
+ "SequenceClassification" -> "Other"
 |>
