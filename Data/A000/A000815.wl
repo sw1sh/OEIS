@@ -1,18 +1,24 @@
-<|"ID" -> "A000815", "Sequence" -> {36, 666, 384112, 735192450952, 
-   20632358601785638477436416, 
-   136221825854760195018034839832322234167109566010687488}, 
- "Name" -> "Number of switching networks (see Harrison reference for precise \
-definition).", "Comments" -> {}, "References" -> 
-  {"M. A. Harrison, On the number of classes of switching networks, J. \
-Franklin Instit., 276 (1963), 313-327.", "N. J. A. Sloane, A Handbook of \
-Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. \
-Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic \
-Press, 1995 (includes this sequence)."}, 
- "Links" -> {"<a href=\"/index/Sw#switching\">Index entries for sequences \
-related to switching networks</a>"}, "Formulae" -> {}, "Examples" -> {}, 
- "CrossReferences" -> {}, "Keywords" -> {"nonn"}, "Offset" -> {1, 1}, 
- "Author" -> "_N. J. A. Sloane_", "Extensions" -> 
-  {"More terms from _Sean A. Irvine_, Jul 05 2011"}, "MathematicaCode" -> {}, 
- "MapleCode" -> {}, "OtherCode" -> <||>, 
- "FormerIDs" -> {"M5254", "N2286", "#19", "Feb", "01", "2022", "01:19:09"}, 
- "CrossReferenceIDs" -> {}|>
+<|
+ "ID" -> "A000815",
+ "Sequence" -> {36, 666, 384112, 735192450952, 20632358601785638477436416, 136221825854760195018034839832322234167109566010687488},
+ "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
+ "Comments" -> {},
+ "References" -> {"M. A. Harrison, On the number of classes of switching networks, J. Franklin Instit., 276 (1963), 313-327.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"<a href=\"/index/Sw#switching\">Index entries for sequences related to switching networks</a>"},
+ "Formulae" -> {},
+ "Examples" -> {},
+ "CrossReferences" -> {},
+ "Keywords" -> {"nonn"},
+ "Offset" -> {1, 1},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"More terms from _Sean A. Irvine_, Jul 05 2011"},
+ "MathematicaCode" -> {},
+ "MapleCode" -> {},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"M5254", "N2286", "#19", "Feb", "01", "2022", "01:19:09"},
+ "CrossReferenceIDs" -> {},
+ "LLMComment" -> "Counts switching networks as defined by Harrison; no known closed-form formula is available for direct computation.",
+ "SequenceClassification" -> "Combinatorial"
+|>

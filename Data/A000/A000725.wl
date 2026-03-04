@@ -1,24 +1,24 @@
-<|"ID" -> "A000725", "Sequence" -> {1, 2, 154, 2270394624, 
-   571030462095782973206774552784, 382447591706103407429812250841416025163484\
-7335755905881951011420229530501911521280}, 
- "Name" -> "Invertible Boolean functions of n variables.", 
- "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to \
-{0,1}^n, under action of permutation of variables on the domain and \
-permutation and complementation of the range. [_Sean A. Irvine_, Mar 16 \
-2011]"}, "References" -> {"M. A. Harrison, The number of classes of \
-invertible Boolean functions, J. ACM 10 (1963), 25-28.", "N. J. A. Sloane, A \
-Handbook of Integer Sequences, Academic Press, 1973 (includes this \
-sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer \
-Sequences, Academic Press, 1995 (includes this sequence)."}, 
- "Links" -> {"M. A. Harrison, <a href=\"/A000653/a000653.pdf\">The number of \
-classes of invertible Boolean functions</a>, J. ACM 10 (1963), 25-28. \
-[Annotated scan of page 27 only]", "<a href=\"/index/Bo#Boolean\">Index \
-entries for sequences related to Boolean functions</a>"}, "Formulae" -> {}, 
- "Examples" -> {}, "CrossReferences" -> {}, "Keywords" -> {"nonn"}, 
- "Offset" -> {1, 2}, "Author" -> "_N. J. A. Sloane_", 
- "Extensions" -> {"More terms from _Sean A. Irvine_, Mar 15 2011", 
-   "a(6) corrected by _Sean A. Irvine_, May 29 2013", 
-   "a(5) corrected by _Sean A. Irvine_, Jun 03 2013"}, 
- "MathematicaCode" -> {}, "MapleCode" -> {}, "OtherCode" -> <||>, 
- "FormerIDs" -> {"M2181", "N0873", "#29", "Feb", "03", "2022", "00:46:13"}, 
- "CrossReferenceIDs" -> {}|>
+<|
+ "ID" -> "A000725",
+ "Sequence" -> {1, 2, 154, 2270394624, 571030462095782973206774552784, 3824475917061034074298122508414160251634847335755905881951011420229530501911521280},
+ "Name" -> "Invertible Boolean functions of n variables.",
+ "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of permutation of variables on the domain and permutation and complementation of the range. [_Sean A. Irvine_, Mar 16 2011]"},
+ "References" -> {"M. A. Harrison, The number of classes of invertible Boolean functions, J. ACM 10 (1963), 25-28.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"M. A. Harrison, <a href=\"/A000653/a000653.pdf\">The number of classes of invertible Boolean functions</a>, J. ACM 10 (1963), 25-28. [Annotated scan of page 27 only]", "<a href=\"/index/Bo#Boolean\">Index entries for sequences related to Boolean functions</a>"},
+ "Formulae" -> {},
+ "Examples" -> {},
+ "CrossReferences" -> {},
+ "Keywords" -> {"nonn"},
+ "Offset" -> {1, 2},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"More terms from _Sean A. Irvine_, Mar 15 2011", "a(6) corrected by _Sean A. Irvine_, May 29 2013", "a(5) corrected by _Sean A. Irvine_, Jun 03 2013"},
+ "MathematicaCode" -> {},
+ "MapleCode" -> {},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"M2181", "N0873", "#29", "Feb", "03", "2022", "00:46:13"},
+ "CrossReferenceIDs" -> {},
+ "LLMComment" -> "Counts invertible Boolean functions of n variables (bijections on {0,1}^n), which equals (2^n)!/2 for n>=1 adjusted by symmetry; values grow super-exponentially and no simple closed form is readily available for all n.",
+ "SequenceClassification" -> "Combinatorial"
+|>

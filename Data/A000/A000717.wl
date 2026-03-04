@@ -1,27 +1,24 @@
-<|"ID" -> "A000717", "Sequence" -> {1, 1, 1, 3, 6, 24, 148, 1646, 34040, 
-   1358852, 106321628, 16006173014, 4525920859198, 2404130854745735, 
-   2426376196165902704, 4648429222263945620900, 16788801124652327714275292, 
-   114722035311851620271616102401}, 
- "Name" -> "Number of graphs with n nodes and floor(n(n-1)/4) edges.", 
- "Comments" -> {"This is the largest number of graphs with n vertices that \
-all have the same number of edges. a(n) <= A371161(n). - _Allan Bickle_, Apr \
-18 2024"}, "References" -> 
-  {"J. Riordan, An Introduction to Combinatorial Analysis, Wiley, 1958, p. \
-146.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, \
-1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The \
-Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this \
-sequence)."}, "Links" -> {"Sean A. Irvine, <a \
-href=\"/A000717/b000717.txt\">Table of n, a(n) for n = 1..40</a>", "M. L. \
-Stein and P. R. Stein, <a \
-href=\"http://dx.doi.org/10.2172/4180737\">Enumeration of Linear Graphs and \
-Connected Linear Graphs up to p = 18 Points</a>. Report LA-3775, Los Alamos \
-Scientific Laboratory of the University of California, Los Alamos, NM, Oct \
-1967"}, "Formulae" -> {}, "Examples" -> {"There are three graphs with 4 \
-vertices and 3 edges, K_3 U K_1, K_{1,3}, and P_4, so a(4) = 3. - _Allan \
-Bickle_, Apr 18 2024"}, "CrossReferences" -> {"Cf. A008406, A371161."}, 
- "Keywords" -> {"nonn", "nice"}, "Offset" -> {1, 4}, 
- "Author" -> "_N. J. A. Sloane_", "Extensions" -> 
-  {"More terms from _Sean A. Irvine_, Mar 10 2011"}, "MathematicaCode" -> {}, 
- "MapleCode" -> {}, "OtherCode" -> <||>, 
- "FormerIDs" -> {"M2599", "N1027", "#37", "Apr", "24", "2024", "13:15:25"}, 
- "CrossReferenceIDs" -> {"A008406", "A371161"}|>
+<|
+ "ID" -> "A000717",
+ "Sequence" -> {1, 1, 1, 3, 6, 24, 148, 1646, 34040, 1358852, 106321628, 16006173014, 4525920859198, 2404130854745735, 2426376196165902704, 4648429222263945620900, 16788801124652327714275292, 114722035311851620271616102401},
+ "Name" -> "Number of graphs with n nodes and floor(n(n-1)/4) edges.",
+ "Comments" -> {"This is the largest number of graphs with n vertices that all have the same number of edges. a(n) <= A371161(n). - _Allan Bickle_, Apr 18 2024"},
+ "References" -> {"J. Riordan, An Introduction to Combinatorial Analysis, Wiley, 1958, p. 146.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"Sean A. Irvine, <a href=\"/A000717/b000717.txt\">Table of n, a(n) for n = 1..40</a>", "M. L. Stein and P. R. Stein, <a href=\"http://dx.doi.org/10.2172/4180737\">Enumeration of Linear Graphs and Connected Linear Graphs up to p = 18 Points</a>. Report LA-3775, Los Alamos Scientific Laboratory of the University of California, Los Alamos, NM, Oct 1967"},
+ "Formulae" -> {},
+ "Examples" -> {"There are three graphs with 4 vertices and 3 edges, K_3 U K_1, K_{1,3}, and P_4, so a(4) = 3. - _Allan Bickle_, Apr 18 2024"},
+ "CrossReferences" -> {"Cf. A008406, A371161."},
+ "Keywords" -> {"nonn", "nice"},
+ "Offset" -> {1, 4},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"More terms from _Sean A. Irvine_, Mar 10 2011"},
+ "MathematicaCode" -> {},
+ "MapleCode" -> {},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"M2599", "N1027", "#37", "Apr", "24", "2024", "13:15:25"},
+ "CrossReferenceIDs" -> {"A008406", "A371161"},
+ "LLMComment" -> "Counts graphs on n nodes with floor(n(n-1)/4) edges; no known closed form exists, computed via Polya enumeration or direct graph enumeration.",
+ "SequenceClassification" -> "Combinatorial"
+|>

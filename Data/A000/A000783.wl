@@ -1,11 +1,24 @@
-<|"ID" -> "A000783", "Sequence" -> {4, 341, 91, 15, 124, 35, 25, 9, 28, 33, 
-   15, 65, 21, 15, 341, 51, 45, 25, 45, 21, 55, 69, 33, 25, 28, 27, 65, 87, 
-   35, 49, 49, 33, 85, 35, 51, 91, 45, 39, 95, 91, 105, 205, 77, 45, 76, 133, 
-   65, 49, 66, 51, 65, 85, 65}, "Name" -> "Erroneous version of A007535.", 
- "Comments" -> {}, "References" -> {"A. H. Beiler, Recreations in the Theory \
-of Numbers, Dover, NY, 1964, p. 42."}, "Links" -> {}, "Formulae" -> {}, 
- "Examples" -> {}, "CrossReferences" -> {}, "Keywords" -> {"dead"}, 
- "Offset" -> {1, 1}, "Author" -> Missing["NotAvailable"], "Extensions" -> {}, 
- "MathematicaCode" -> {}, "MapleCode" -> {}, "OtherCode" -> <||>, 
- "FormerIDs" -> {"#4", "May", "16", "2003", "03:00:00"}, 
- "CrossReferenceIDs" -> {}|>
+<|
+ "ID" -> "A000783",
+ "Sequence" -> {4, 341, 91, 15, 124, 35, 25, 9, 28, 33, 15, 65, 21, 15, 341, 51, 45, 25, 45, 21, 55, 69, 33, 25, 28, 27, 65, 87, 35, 49, 49, 33, 85, 35, 51, 91, 45, 39, 95, 91, 105, 205, 77, 45, 76, 133, 65, 49, 66, 51, 65, 85, 65},
+ "Name" -> "Erroneous version of A007535.",
+ "Comments" -> {},
+ "References" -> {"A. H. Beiler, Recreations in the Theory of Numbers, Dover, NY, 1964, p. 42."},
+ "Links" -> {},
+ "Formulae" -> {},
+ "Examples" -> {},
+ "CrossReferences" -> {},
+ "Keywords" -> {"dead"},
+ "Offset" -> {1, 1},
+ "Author" -> Missing["NotAvailable"],
+ "Extensions" -> {},
+ "MathematicaCode" -> {},
+ "MapleCode" -> {},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"#4", "May", "16", "2003", "03:00:00"},
+ "CrossReferenceIDs" -> {},
+ "LLMComment" -> "This is an erroneous/deprecated version of A007535 with no consistent closed form; no formula is available.",
+ "SequenceClassification" -> "Other"
+|>

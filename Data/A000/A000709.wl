@@ -1,28 +1,25 @@
-<|"ID" -> "A000709", "Sequence" -> {1, 2, 4, 7, 12, 21, 38, 68, 124, 229, 
-   428, 806, 1530, 2919, 5591, 10750, 20730, 40077, 77653, 150752, 293161, 
-   570963, 1113524, 2174315, 4250367, 8317036, 16289636, 31931697, 62642861, 
-   122980015, 241595101, 474910732, 934088141, 1838227618, 3619356631}, 
- "Name" -> "Related to population of numbers of form x^2 + y^2.", 
- "Comments" -> {}, "References" -> {"N. J. A. Sloane, A Handbook of Integer \
-Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane \
-and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, \
-1995 (includes this sequence)."}, 
- "Links" -> {"Alois P. Heinz, <a href=\"/A000709/b000709.txt\">Table of n, \
-a(n) for n = 1..1000</a>", "Daniel Shanks, <a \
-href=\"http://dx.doi.org/10.1090/S0025-5718-1964-0159174-9\">The second-order \
-term in the asymptotic expansion of B(x)</a>, Mathematics of Computation 18 \
-(1964), pp. 75-86.", "<a href=\"/index/Qua#quadpop\">Index entries for \
-sequences related to populations of quadratic forms</a>"}, 
- "Formulae" -> {"a(n) = Integral_{u=1..2^(n-1)} 1/sqrt(log(u)) du. - Based on \
-_Alois P. Heinz_'s Maple program, _Alonso del Arte_, Oct 24 2014"}, 
- "Examples" -> {}, "CrossReferences" -> {}, "Keywords" -> {"nonn"}, 
- "Offset" -> {1, 2}, "Author" -> "_N. J. A. Sloane_", 
- "Extensions" -> 
-  {"a(17) corrected and more terms from _Alois P. Heinz_, Dec 26 2010"}, 
- "MathematicaCode" -> {"Table[Floor[Integrate[1/Sqrt[Log[u]], {u, 1, 2^(n - \
-1)}]], {n, 2, 40}] (* Based on _Alois P. Heinz_'s Maple program, _Alonso del \
-Arte_, Oct 24 2014 *)"}, "MapleCode" -> {"Digits := 500:", 
-   "a:= n-> `if`(n=1, 1, round(evalf(int(1/sqrt(ln(u)), u=1..2^(n-1))))):", 
-   "seq(a(n), n=1..35); # _Alois P. Heinz_, Dec 26 2010"}, 
- "OtherCode" -> <||>, "FormerIDs" -> {"M1060", "N0398", "#39", "Jul", "29", 
-   "2024", "08:45:54"}, "CrossReferenceIDs" -> {}|>
+<|
+ "ID" -> "A000709",
+ "Sequence" -> {1, 2, 4, 7, 12, 21, 38, 68, 124, 229, 428, 806, 1530, 2919, 5591, 10750, 20730, 40077, 77653, 150752, 293161, 570963, 1113524, 2174315, 4250367, 8317036, 16289636, 31931697, 62642861, 122980015, 241595101, 474910732, 934088141, 1838227618, 3619356631},
+ "Name" -> "Related to population of numbers of form x^2 + y^2.",
+ "Comments" -> {},
+ "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"Alois P. Heinz, <a href=\"/A000709/b000709.txt\">Table of n, a(n) for n = 1..1000</a>", "Daniel Shanks, <a href=\"http://dx.doi.org/10.1090/S0025-5718-1964-0159174-9\">The second-order term in the asymptotic expansion of B(x)</a>, Mathematics of Computation 18 (1964), pp. 75-86.", "<a href=\"/index/Qua#quadpop\">Index entries for sequences related to populations of quadratic forms</a>"},
+ "Formulae" -> {"a(n) = Integral_{u=1..2^(n-1)} 1/sqrt(log(u)) du. - Based on _Alois P. Heinz_'s Maple program, _Alonso del Arte_, Oct 24 2014"},
+ "Examples" -> {},
+ "CrossReferences" -> {},
+ "Keywords" -> {"nonn"},
+ "Offset" -> {1, 2},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"a(17) corrected and more terms from _Alois P. Heinz_, Dec 26 2010"},
+ "MathematicaCode" -> {"Table[Floor[Integrate[1/Sqrt[Log[u]], {u, 1, 2^(n - 1)}]], {n, 2, 40}] (* Based on _Alois P. Heinz_'s Maple program, _Alonso del Arte_, Oct 24 2014 *)"},
+ "MapleCode" -> {"Digits := 500:", "a:= n-> `if`(n=1, 1, round(evalf(int(1/sqrt(ln(u)), u=1..2^(n-1))))):", "seq(a(n), n=1..35); # _Alois P. Heinz_, Dec 26 2010"},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"M1060", "N0398", "#39", "Jul", "29", "2024", "08:45:54"},
+ "CrossReferenceIDs" -> {},
+ "PureFunction" -> Function[n, Floor[Integrate[1/Sqrt[Log[u]], {u, 1, 2^(n - 1)}, Assumptions -> n > 1]]],
+ "LLMComment" -> "Computes the floor of the integral of 1/sqrt(log(u)) from 1 to 2^(n-1), related to the count of numbers expressible as x^2+y^2; uses direct numerical integration.",
+ "SequenceClassification" -> "Analytic"
+|>

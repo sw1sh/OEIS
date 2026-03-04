@@ -1,31 +1,25 @@
-<|"ID" -> "A000807", "Sequence" -> {1, 2, 14, 182, 3614, 99302, 3554894, 
-   159175382, 8654995454, 558786468422, 42086200603694, 3645412584724022, 
-   358877175474325214, 39758874175808713382, 4915216680878167372814, 
-   673139563824188490513302, 101475126400695241802946494, 
-   16744618803625299734467026182}, "Name" -> "Quadratic invariants.", 
- "Comments" -> {}, "References" -> {"N. J. A. Sloane, A Handbook of Integer \
-Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane \
-and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, \
-1995 (includes this sequence)."}, 
- "Links" -> {"T. D. Noe, <a href=\"/A000807/b000807.txt\">Table of n, a(n) \
-for n = 0..100</a>", "J. Touchard, <a \
-href=\"http://dx.doi.org/10.4153/CJM-1956-034-1\">Nombres exponentiels et \
-nombres de Bernoulli</a>, Canad. J. Math., 8 (1956), 305-320."}, 
- "Formulae" -> {"From _Vladeta Jovovic_, Sep 08 2002: (Start)", 
-   "E.g.f.: exp(exp(x)+exp(-x)-2).", "a(n) = Sum_{k=0..2*n} \
-(-1)^k*binomial(2*n, k)*A000110(k)*A000110(2*n - k). (End)", "a(0) = 1; a(n) \
-= 2 * Sum_{k=1..n} binomial(2*n-1,2*k-1) * a(n-k). - _Ilya Gutkovskiy_, Jan \
-27 2020"}, "Examples" -> {}, "CrossReferences" -> {"Cf. A000110."}, 
- "Keywords" -> {"nonn"}, "Offset" -> {0, 2}, "Author" -> "_N. J. A. Sloane_", 
- "Extensions" -> {"More terms from _Vladeta Jovovic_, Sep 08 2002"}, 
- "MathematicaCode" -> {"nn = 40; t = Range[0, nn]! \
-CoefficientList[Series[Exp[Exp[x] + Exp[-x] - 2], {x, 0, nn}], x]; Take[t, \
-{1, nn, 2}] (* _T. D. Noe_, Jun 20 2012 *)"}, 
- "MapleCode" -> {"Bell := combinat:-bell:", "A000807 := n -> \
-add(binomial(2*n, k)*(-1)^k*Bell(k)*Bell(2*n-k), k = 0..2*n):", 
-   "seq(A000807(n), n=0..17); # _Peter Luschny_, Sep 10 2017"}, 
- "OtherCode" -> <|"Python" -> {"from sympy import binomial, bell\ndef a(n): \
-return sum(binomial(2*n, k)*(-1)**k*bell(k)*bell(2*n - k) for k in range(2*n  \
-+ 1))\nprint([a(n) for n in range(21)]) # _Indranil Ghosh_, Sep 11 2017"}|>, 
- "FormerIDs" -> {"M2071", "N0819", "#34", "May", "02", "2020", "07:18:44"}, 
- "CrossReferenceIDs" -> {"A000110"}|>
+<|
+ "ID" -> "A000807",
+ "Sequence" -> {1, 2, 14, 182, 3614, 99302, 3554894, 159175382, 8654995454, 558786468422, 42086200603694, 3645412584724022, 358877175474325214, 39758874175808713382, 4915216680878167372814, 673139563824188490513302, 101475126400695241802946494, 16744618803625299734467026182},
+ "Name" -> "Quadratic invariants.",
+ "Comments" -> {},
+ "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"T. D. Noe, <a href=\"/A000807/b000807.txt\">Table of n, a(n) for n = 0..100</a>", "J. Touchard, <a href=\"http://dx.doi.org/10.4153/CJM-1956-034-1\">Nombres exponentiels et nombres de Bernoulli</a>, Canad. J. Math., 8 (1956), 305-320."},
+ "Formulae" -> {"From _Vladeta Jovovic_, Sep 08 2002: (Start)", "E.g.f.: exp(exp(x)+exp(-x)-2).", "a(n) = Sum_{k=0..2*n} (-1)^k*binomial(2*n, k)*A000110(k)*A000110(2*n - k). (End)", "a(0) = 1; a(n) = 2 * Sum_{k=1..n} binomial(2*n-1,2*k-1) * a(n-k). - _Ilya Gutkovskiy_, Jan 27 2020"},
+ "Examples" -> {},
+ "CrossReferences" -> {"Cf. A000110."},
+ "Keywords" -> {"nonn"},
+ "Offset" -> {0, 2},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"More terms from _Vladeta Jovovic_, Sep 08 2002"},
+ "MathematicaCode" -> {"nn = 40; t = Range[0, nn]! CoefficientList[Series[Exp[Exp[x] + Exp[-x] - 2], {x, 0, nn}], x]; Take[t, {1, nn, 2}] (* _T. D. Noe_, Jun 20 2012 *)"},
+ "MapleCode" -> {"Bell := combinat:-bell:", "A000807 := n -> add(binomial(2*n, k)*(-1)^k*Bell(k)*Bell(2*n-k), k = 0..2*n):", "seq(A000807(n), n=0..17); # _Peter Luschny_, Sep 10 2017"},
+ "OtherCode" -> <|
+ "Python" -> {"from sympy import binomial, bell\ndef a(n): return sum(binomial(2*n, k)*(-1)**k*bell(k)*bell(2*n - k) for k in range(2*n  + 1))\nprint([a(n) for n in range(21)]) # _Indranil Ghosh_, Sep 11 2017"}
+|>,
+ "FormerIDs" -> {"M2071", "N0819", "#34", "May", "02", "2020", "07:18:44"},
+ "CrossReferenceIDs" -> {"A000110"},
+ "PureFunction" -> Function[n, Sum[(-1)^k*Binomial[2*n, k]*BellB[k]*BellB[2*n - k], {k, 0, 2*n}]],
+ "LLMComment" -> "Quadratic invariants computed via a sum involving Bell numbers (A000110) with alternating signs, derived from the e.g.f. exp(exp(x)+exp(-x)-2), where offset 0 corresponds to index n=0 giving a(0)=1.",
+ "SequenceClassification" -> "Combinatorial"
+|>
