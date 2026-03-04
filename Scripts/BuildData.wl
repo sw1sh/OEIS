@@ -99,6 +99,19 @@ Do[
     If[!DirectoryQ[outSubDir], CreateDirectory[outSubDir]];
     outFile = FileNameJoin[{outSubDir, id <> ".wl"}];
     
+    (* Preserve existing enrichment fields if file already exists *)
+    If[FileExistsQ[outFile],
+      Module[{existing},
+        existing = Quiet[Get[outFile]];
+        If[AssociationQ[existing],
+          Scan[
+            If[KeyExistsQ[existing, #], data[#] = existing[#]]&,
+            {"PureFunction", "LLMComment", "SequenceClassification"}
+          ];
+        ];
+      ];
+    ];
+    
     writeFormattedData[outFile, data];
     
     (* Progress *)

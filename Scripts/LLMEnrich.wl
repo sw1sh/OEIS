@@ -1,21 +1,22 @@
 (* ::Script:: *)
 (* LLMEnrich.wl — Batch enrichment via Gemini (AG Cloud Code API) *)
-(* Usage: wolframscript -f Scripts/LLMEnrich.wl [dataDir] [batchSize] [startIndex] [--strict] *)
-(* --strict: exit on first parse failure for incremental fix-and-resume workflow *)
+(* Usage: wolframscript -f Scripts/LLMEnrich.wl [dataDir] [startIndex] [--lenient] *)
+(* Default: strict mode (exit on first failure). Use --lenient to skip failures. *)
 
 $rootDir = DirectoryName[DirectoryName[$InputFileName]];
 
 $dataDir = If[Length[$ScriptCommandLine] >= 2, $ScriptCommandLine[[2]],
   FileNameJoin[{$rootDir, "Data"}]];
-$batchSize = If[Length[$ScriptCommandLine] >= 3, ToExpression[$ScriptCommandLine[[3]]], 50];
-$startIndex = If[Length[$ScriptCommandLine] >= 4, ToExpression[$ScriptCommandLine[[4]]], 1];
-$strictMode = MemberQ[$ScriptCommandLine, "--strict"];
+$startIndex = If[Length[$ScriptCommandLine] >= 3 && StringMatchQ[$ScriptCommandLine[[3]], DigitCharacter..],
+  ToExpression[$ScriptCommandLine[[3]]], 1];
+$strictMode = !MemberQ[$ScriptCommandLine, "--lenient"];
+$maxRetries = 3;
 $rateLimit = 0.2; (* seconds between requests *)
 
 Print["OEIS LLM Enrichment"];
-Print["  Data dir: ", $dataDir];
-Print["  Batch:    ", $batchSize, " (starting at index ", $startIndex, ")"];
-If[$strictMode, Print["  Mode:     STRICT (exit on first failure)"]];
+Print["  Data dir:  ", $dataDir];
+Print["  Start at:  ", $startIndex];
+Print["  Mode:      ", If[$strictMode, "STRICT (exit on first failure)", "LENIENT (skip failures)"]];
 
 (* ===== Auth: Extract token from AG SQLite DB ===== *)
 
@@ -107,7 +108,7 @@ callGemini[prompt_String] := Module[{payload, headers, response, body, candidate
       |>},
       "systemInstruction" -> <|
         "role" -> "user",
-        "parts" -> {<|"text" -> "You are a Wolfram Language expert. Return only valid Wolfram Language code as requested. No markdown, no explanation."|>}
+        "parts" -> {<|"text" -> "You are a Wolfram Language expert. Output ONLY a single raw Wolfram Language Association expression. No markdown, no code fences, no bullets, no explanation, no thinking. Just output: <|\"PureFunction\" -> \"...\", \"LLMComment\" -> \"...\", \"Classification\" -> \"...\"|>"|>}
       |>,
       "generationConfig" -> <|
         "maxOutputTokens" -> 2048
@@ -221,8 +222,8 @@ Do[
   {dir, $allDirs}
 ];
 
-(* Apply start index and batch size *)
-$allFiles = Take[Drop[$allFiles, $startIndex - 1], UpTo[$batchSize]];
+(* Apply start index *)
+$allFiles = Drop[$allFiles, $startIndex - 1];
 Print["  Files to process: ", Length[$allFiles]];
 
 $firstError = True;
@@ -239,53 +240,79 @@ Do[
     ];
     
     (* Skip if already has LLM enrichment *)
-    If[KeyExistsQ[data, "LLMComment"] && !MissingQ[data["PureFunction"]],
+    If[KeyExistsQ[data, "LLMComment"] && data["LLMComment"] =!= "" &&
+       KeyExistsQ[data, "PureFunction"] && !MissingQ[data["PureFunction"]],
       $stats["Skipped"]++;
       Continue[];
     ];
     
-    (* Build and send prompt *)
-    prompt = buildPrompt[data];
-    response = callGemini[prompt];
-    
-    If[KeyExistsQ[response, "Error"],
-      Print["  ERROR on ", data["ID"], ": ", response["Error"]];
+    (* Check for Unparseable code — halt to improve parser *)
+    If[KeyExistsQ[data, "FormattedWLCode"] && KeyExistsQ[data["FormattedWLCode"], "Unparseable"],
+      Print["  ", data["ID"], ": HAS UNPARSEABLE CODE - improve parser first"];
+      Print["    Raw: ", StringTake[ToString[data["FormattedWLCode"]["Unparseable"]], UpTo[150]]];
       $stats["Errors"]++;
-      (* If rate limited, wait and retry *)
-      If[response["Error"] === 429,
-        Print["  Rate limited, waiting 30s..."];
-        Pause[30];
+      If[$strictMode,
+        Print["\n  Stopping. Fix parser for ", data["ID"], ", then resume with startIndex=", $stats["Processed"] + $stats["Skipped"] + $stats["Errors"] + $startIndex];
+        Break[];
       ];
       Continue[];
     ];
     
-    (* Track tokens *)
-    $stats["TotalInputTokens"] += response["InputTokens"] /. _Missing -> 0;
-    $stats["TotalOutputTokens"] += response["OutputTokens"] /. _Missing -> 0;
+    (* Build and send prompt with up to $maxRetries attempts *)
+    prompt = buildPrompt[data];
+    parsed = None;
     
-    (* Parse LLM response as WL Association *)
-    (* Strip markdown code fences if present *)
-    With[{rawText = response["Text"]},
-      Module[{cleanText = rawText},
-        (* Remove ```wolfram ... ``` or ```wl ... ``` fences *)
+    Do[
+      response = callGemini[prompt];
+      
+      If[KeyExistsQ[response, "Error"],
+        Print["  ", data["ID"], " attempt ", attempt, ": API error ", response["Error"]];
+        If[response["Error"] === 429, Pause[30], Pause[2]];
+        Continue[];
+      ];
+      
+      (* Track tokens *)
+      $stats["TotalInputTokens"] += response["InputTokens"] /. _Missing -> 0;
+      $stats["TotalOutputTokens"] += response["OutputTokens"] /. _Missing -> 0;
+      
+      (* Parse LLM response *)
+      Module[{cleanText = response["Text"]},
+        (* Strip markdown code fences *)
         cleanText = StringReplace[cleanText, 
           RegularExpression["(?s)```(?:wolfram|wl|mathematica)?\\s*\\n?(.*?)\\n?```"] :> "$1"];
-        (* Try to extract <|...|> pattern from the text *)
+        (* Strip markdown bullets and leading whitespace *)
+        cleanText = StringReplace[cleanText,
+          RegularExpression["(?m)^[\\s*\\-•]+"] :> ""];
+        (* Strip backtick-wrapped inline code *)
+        cleanText = StringReplace[cleanText, "`" -> ""];
+        (* Try to extract <|...|> pattern *)
         With[{assocMatch = StringCases[cleanText, 
           RegularExpression["(?s)(<\\|.*\\|>)"] :> "$1"]},
           If[assocMatch =!= {},
-            parsed = Quiet[ToExpression[First[assocMatch]]];
-          ,
-            parsed = Quiet[ToExpression[StringTrim[cleanText]]];
+            parsed = Quiet[ToExpression[First[assocMatch]]],
+            (* Last resort: try wrapping key-value pairs in <|...|> *)
+            Module[{kvMatch},
+              kvMatch = StringCases[cleanText,
+                RegularExpression["(?s)(\"PureFunction\"\\s*->.*\"Classification\"\\s*->\\s*\"\\w+\")"] :> "$1"];
+              If[kvMatch =!= {},
+                parsed = Quiet[ToExpression["<|" <> First[kvMatch] <> "|>"]],
+                parsed = Quiet[ToExpression[StringTrim[cleanText]]]
+              ];
+            ];
           ];
         ];
       ];
-    ];
+      
+      If[AssociationQ[parsed], Break[]];
+      
+      Print["  ", data["ID"], " attempt ", attempt, "/", $maxRetries, ": parse failed, retrying..."];
+      parsed = None;
+      Pause[1];
+    , {attempt, $maxRetries}];
     
     If[AssociationQ[parsed],
       (* Merge enrichment into data *)
       If[KeyExistsQ[parsed, "PureFunction"] && parsed["PureFunction"] =!= Missing["NotAvailable"],
-        (* Convert PureFunction string to HoldForm expr *)
         Module[{pfExpr},
           pfExpr = If[StringQ[parsed["PureFunction"]],
             Quiet[ToExpression[parsed["PureFunction"], InputForm, HoldForm]],
@@ -311,10 +338,13 @@ Do[
           "PF ✓", "PF ✗"], ", ",
         Lookup[parsed, "Classification", "?"], ")"];
     ,
-      Print["  ", data["ID"], ": PARSE FAILED - ", StringTake[response["Text"], UpTo[100]]];
+      Print["  ", data["ID"], ": FAILED after ", $maxRetries, " attempts"];
+      If[response =!= None && KeyExistsQ[response, "Text"],
+        Print["    Last response: ", StringTake[response["Text"], UpTo[150]]];
+      ];
       $stats["Errors"]++;
       If[$strictMode,
-        Print["\n  STRICT MODE: Stopping at ", data["ID"], ". Fix manually, then resume with startIndex=", $stats["Processed"] + $stats["Skipped"] + $stats["Errors"] + $startIndex];
+        Print["\n  Stopping at ", data["ID"], ". Fix manually or improve parser, then resume with startIndex=", $stats["Processed"] + $stats["Skipped"] + $stats["Errors"] + $startIndex];
         Break[];
       ];
     ];
