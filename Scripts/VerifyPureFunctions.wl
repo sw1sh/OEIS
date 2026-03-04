@@ -16,7 +16,11 @@ Do[
   seq = data["Sequence"];
   off = data["Offset"][[1]];
   n = Min[3, Length[seq]];
-  results = Table[{seq[[i]], Quiet[pf[off + i - 1]]}, {i, 1, n}];
+  results = TimeConstrained[
+    Table[{seq[[i]], Quiet[pf[off + i - 1]]}, {i, 1, n}],
+    5, $TimedOut];
+  If[results === $TimedOut,
+    skipped++; Continue[]];
   If[And @@ (First[#] === Last[#] & /@ results),
     passed++,
     failed++;

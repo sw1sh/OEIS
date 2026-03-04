@@ -1,38 +1,24 @@
-<|"ID" -> "A000390", "Sequence" -> {1, 6, 21, 71, 216, 657, 1907, 5507, 
-   15522, 43352, 119140, 323946, 869476, 2308071, 6056581, 15724170, 
-   40393693, 102736274, 258790004, 645968054, 1598460229, 3923114261, 
-   9554122089, 23098084695, 55458417125, 132293945737, 313657570114}, 
- "Name" -> "Number of 5-dimensional partitions of n.", "Comments" -> {}, 
- "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic \
-Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, \
-The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this \
-sequence)."}, "Links" -> {"Suresh Govindarajan, <a \
-href=\"/A000390/b000390.txt\">Table of n, a(n) for n = 1..30</a>", "A. O. L. \
-Atkin, P. Bratley, I. G. McDonald and J. K. S. McKay, <a \
-href=\"/A000219/a000219.pdf\">Some computations for m-dimensional \
-partitions</a>, Proc. Camb. Phil. Soc., 63 (1967), 1097-1100. [Annotated \
-scanned copy]<a href=\"http://dx.doi.org/10.1017/S0305004100042171\">DOI</a>"\
-, "S. Balakrishnan, S. Govindarajan and N. S. Prabhakar, <a \
-href=\"https://arxiv.org/abs/1105.6231\">On the asymptotics of \
-higher-dimensional partitions</a>, arXiv:1105.6231 [cond-mat.stat-mech], \
-2011.", "S. P. Naveen, <a \
-href=\"https://web.archive.org/web/20180820084734/http://www.physics.iitm.ac.\
-in/~suresh/theses/NaveenThesis.pdf\">On The Asymptotics of Some Counting \
-Problems in Physics</a>, Thesis, Bachelor of Technology, Department of \
-Physics, Indian Institute of Technology, Madras, May 2011."}, 
- "Formulae" -> {}, "Examples" -> {}, "CrossReferences" -> 
-  {"Cf. A000012 (0-dim), A000041 (1-dim), A000219 (2-dim), A000293 (3-dim), \
-A000334 (4-dim), A000416 (6-dim).", "Cf. A096751 (See row 5)."}, 
- "Keywords" -> {"nonn"}, "Offset" -> {1, 2}, "Author" -> "_N. J. A. Sloane_", 
- "Extensions" -> {"More terms from _Sean A. Irvine_, Nov 14 2010", 
-   "More terms found by _Suresh Govindarajan_, May 30 2011"}, 
- "MathematicaCode" -> {"trans[x_] := If[x == {}, {}, Transpose[x]];", 
-   "levptns[n_, k_] :=", "If[k == 1, IntegerPartitions[n],", 
-   "Join @@ Table[", "Select[Tuples[levptns[#, k - 1] & /@ y],", 
-   "And @@ (GreaterEqual @@@", "trans[Flatten /@ (PadRight[#,", 
-   "ConstantArray[n, k - 1]] & /@ #)]) &], {y,", "IntegerPartitions[n]}]];", 
-   "Table[levptns[n, 5] // Length, {n, 1, 7}] (* _Robert P. P. McKone_, Dec \
-18 2020 *)"}, "MapleCode" -> {}, "OtherCode" -> <||>, 
- "FormerIDs" -> {"M4143", "N1720", "#51", "Nov", "05", "2025", "15:21:39"}, 
- "CrossReferenceIDs" -> {"A000012", "A000041", "A000219", "A000293", 
-   "A000334", "A000416", "A096751"}|>
+<|
+ "ID" -> "A000390",
+ "Sequence" -> {1, 6, 21, 71, 216, 657, 1907, 5507, 15522, 43352, 119140, 323946, 869476, 2308071, 6056581, 15724170, 40393693, 102736274, 258790004, 645968054, 1598460229, 3923114261, 9554122089, 23098084695, 55458417125, 132293945737, 313657570114},
+ "Name" -> "Number of 5-dimensional partitions of n.",
+ "Comments" -> {},
+ "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"Suresh Govindarajan, <a href=\"/A000390/b000390.txt\">Table of n, a(n) for n = 1..30</a>", "A. O. L. Atkin, P. Bratley, I. G. McDonald and J. K. S. McKay, <a href=\"/A000219/a000219.pdf\">Some computations for m-dimensional partitions</a>, Proc. Camb. Phil. Soc., 63 (1967), 1097-1100. [Annotated scanned copy]<a href=\"http://dx.doi.org/10.1017/S0305004100042171\">DOI</a>", "S. Balakrishnan, S. Govindarajan and N. S. Prabhakar, <a href=\"https://arxiv.org/abs/1105.6231\">On the asymptotics of higher-dimensional partitions</a>, arXiv:1105.6231 [cond-mat.stat-mech], 2011.", "S. P. Naveen, <a href=\"https://web.archive.org/web/20180820084734/http://www.physics.iitm.ac.in/~suresh/theses/NaveenThesis.pdf\">On The Asymptotics of Some Counting Problems in Physics</a>, Thesis, Bachelor of Technology, Department of Physics, Indian Institute of Technology, Madras, May 2011."},
+ "Formulae" -> {},
+ "Examples" -> {},
+ "CrossReferences" -> {"Cf. A000012 (0-dim), A000041 (1-dim), A000219 (2-dim), A000293 (3-dim), A000334 (4-dim), A000416 (6-dim).", "Cf. A096751 (See row 5)."},
+ "Keywords" -> {"nonn"},
+ "Offset" -> {1, 2},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {"More terms from _Sean A. Irvine_, Nov 14 2010", "More terms found by _Suresh Govindarajan_, May 30 2011"},
+ "MathematicaCode" -> {"trans[x_] := If[x == {}, {}, Transpose[x]];", "levptns[n_, k_] :=", "If[k == 1, IntegerPartitions[n],", "Join @@ Table[", "Select[Tuples[levptns[#, k - 1] & /@ y],", "And @@ (GreaterEqual @@@", "trans[Flatten /@ (PadRight[#,", "ConstantArray[n, k - 1]] & /@ #)]) &], {y,", "IntegerPartitions[n]}]];", "Table[levptns[n, 5] // Length, {n, 1, 7}] (* _Robert P. P. McKone_, Dec 18 2020 *)"},
+ "MapleCode" -> {},
+ "OtherCode" -> <|
+ 
+|>,
+ "FormerIDs" -> {"M4143", "N1720", "#51", "Nov", "05", "2025", "15:21:39"},
+ "CrossReferenceIDs" -> {"A000012", "A000041", "A000219", "A000293", "A000334", "A000416", "A096751"},
+ "LLMComment" -> "Counts 5-dimensional partitions of n; no simple closed form exists, computed via recursive plane partition methods.",
+ "SequenceClassification" -> "Combinatorial"
+|>
