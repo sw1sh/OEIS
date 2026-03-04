@@ -6,6 +6,8 @@ BeginPackage["OEIS`OEISParser`"];
 ParseOEISSeqFile::usage = "ParseOEISSeqFile[file] parses an OEIS .seq file and returns a structured Association.";
 ParseOEISSeqLine::usage = "ParseOEISSeqLine[line] parses a single OEIS internal format line into {tag, id, content}.";
 ClassifyWolframCode::usage = "ClassifyWolframCode[codeString] classifies a Wolfram Language code string by its format type.";
+ParseFormattedWLCode::usage = "ParseFormattedWLCode[codeStrings] takes a list of raw MathematicaCode strings and returns <|class -> {HoldForm[...], ...}, ...|>.";
+CleanCodeString::usage = "CleanCodeString[code] strips author comments and trailing semicolons from an OEIS Mathematica code string.";
 
 Begin["`Private`"];
 
@@ -129,17 +131,83 @@ parseOtherCode[lines_List] :=
 extractANumbers[lines_List] :=
   Union[Flatten[StringCases[#, RegularExpression["A\\d{6,7}"] :> "$0"] & /@ lines]];
 
+(* ===== Code string cleaning ===== *)
+
+CleanCodeString[code_String] :=
+  Module[{c = code},
+    (* Remove author/date comments like (* _Name_, Date *) *)
+    c = StringReplace[c, RegularExpression["\\(\\*\\s*_[^*]*\\*\\)"] -> ""];
+    (* Remove generic trailing comments *)
+    c = StringReplace[c, RegularExpression["\\(\\*[^)]*\\*\\)\\s*$"] -> ""];
+    c = StringTrim[c];
+    (* Remove trailing semicolon *)
+    c = StringReplace[c, RegularExpression[";\\s*$"] -> ""];
+    StringTrim[c]
+  ];
+
 (* ===== Wolfram Language code classification ===== *)
 
+(* String-based classification (legacy, still useful for quick stats) *)
 ClassifyWolframCode[code_String] :=
   Which[
     StringContainsQ[code, "LinearRecurrence"], "LinearRecurrence",
     StringContainsQ[code, "RecurrenceTable"], "RecurrenceTable",
     StringContainsQ[code, "Table[" | "Table @"], "Table",
     StringContainsQ[code, "CoefficientList" | "Series[" | "SeriesCoefficient"], "GeneratingFunction",
-    StringContainsQ[code, "a[n_]" | "a[n_]:=" | "a[0]" | "a[1]"], "Memoized",
+    StringContainsQ[code, "a[n_]" | "a[n_]:=" | "a[0]" | "a[1]"], "DownValues",
     StringContainsQ[code, "Function[" | "#" ~~ ___ ~~ "&"], "PureFunction",
     True, "Other"
+  ];
+
+(* Held-expression classification: pattern match on the head of a parsed expression *)
+classifyHeld[HoldForm[Table[__]]] := "Table";
+classifyHeld[HoldForm[LinearRecurrence[__]]] := "LinearRecurrence";
+classifyHeld[HoldForm[RecurrenceTable[__]]] := "RecurrenceTable";
+classifyHeld[HoldForm[CoefficientList[__]]] := "GeneratingFunction";
+classifyHeld[HoldForm[SeriesCoefficient[__]]] := "GeneratingFunction";
+classifyHeld[HoldForm[Function[__]]] := "PureFunction";
+classifyHeld[HoldForm[CompoundExpression[___, Table[__]]]] := "Table";
+classifyHeld[HoldForm[CompoundExpression[___, LinearRecurrence[__]]]] := "LinearRecurrence";
+classifyHeld[HoldForm[Set[_, _]]] := "DownValues";
+classifyHeld[HoldForm[SetDelayed[_, _]]] := "DownValues";
+classifyHeld[HoldForm[CompoundExpression[___, Set[_, _] | SetDelayed[_, _], ___]]] := "DownValues";
+(* Fallback: use string-based classification on the original code *)
+classifyHeld[_] := None;
+
+(* ===== ParseFormattedWLCode ===== *)
+
+ParseFormattedWLCode[codeStrings_List] :=
+  Module[{entries, grouped},
+    entries = parseOneCodeBlock /@ codeStrings;
+    (* Group by class *)
+    grouped = GroupBy[entries, First -> Last];
+    (* Convert to Association with sorted keys *)
+    KeySort[grouped]
+  ];
+
+ParseFormattedWLCode[{}] := <||>;
+ParseFormattedWLCode[_] := <||>;
+
+(* Parse a single raw code string into {class, HoldForm[expr] | raw string} *)
+parseOneCodeBlock[raw_String] :=
+  Module[{clean, held, class},
+    clean = CleanCodeString[raw];
+    If[clean === "", Return[{"Unparseable", raw}]];
+    
+    (* Try to parse as HoldForm *)
+    held = Quiet[ToExpression[clean, InputForm, HoldForm]];
+    
+    If[MatchQ[held, _HoldForm],
+      (* Successfully parsed — classify by pattern *)
+      class = classifyHeld[held];
+      If[class === None,
+        (* Pattern match failed, fall back to string classification *)
+        class = ClassifyWolframCode[clean];
+      ];
+      {class, held},
+      (* Parse failed — store as raw string *)
+      {"Unparseable", raw}
+    ]
   ];
 
 End[];

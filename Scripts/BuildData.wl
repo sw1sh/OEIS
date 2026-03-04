@@ -14,6 +14,17 @@ $outDir = If[Length[$ScriptCommandLine] >= 3, $ScriptCommandLine[[3]],
   FileNameJoin[{$rootDir, "Data"}]];
 $batchSize = If[Length[$ScriptCommandLine] >= 4, ToExpression[$ScriptCommandLine[[4]]], All];
 
+(* Formatted file writer: ToString[InputForm] + regex newlines *)
+writeFormattedData[file_String, data_Association] :=
+  Module[{str},
+    str = ToString[data, InputForm];
+    str = StringReplace[str, "<|" -> "<|\n "];
+    str = StringReplace[str, "|>" -> "\n|>"];
+    str = StringReplace[str, 
+      RegularExpression[",\\s*(\"\\w+\"\\s*->)"] :> ",\n $1"];
+    Export[file, str, "Text"];
+  ];
+
 Print["OEIS BuildData"];
 Print["  Source: ", $seqDir];
 Print["  Output: ", $outDir];
@@ -72,10 +83,15 @@ Do[
       $stats["Languages"][#] = Lookup[$stats["Languages"], #, 0] + 1;
     )&, Keys[data["OtherCode"]]];
     
-    (* Classify WL code *)
+    (* Classify WL code using new structured parser *)
     If[data["MathematicaCode"] =!= {},
-      classif = OEIS`OEISParser`ClassifyWolframCode[StringJoin[data["MathematicaCode"]]];
-      $stats["CodeClassifications"][classif] = Lookup[$stats["CodeClassifications"], classif, 0] + 1;
+      data["FormattedWLCode"] = OEIS`OEISParser`ParseFormattedWLCode[data["MathematicaCode"]];
+      (* Track per-class counts *)
+      Scan[(
+        $stats["CodeClassifications"][#] = Lookup[$stats["CodeClassifications"], #, 0] + 1;
+      )&, Keys[data["FormattedWLCode"]]];
+      ,
+      data["FormattedWLCode"] = <||>;
     ];
     
     (* Write output file *)
@@ -83,7 +99,7 @@ Do[
     If[!DirectoryQ[outSubDir], CreateDirectory[outSubDir]];
     outFile = FileNameJoin[{outSubDir, id <> ".wl"}];
     
-    Put[data, outFile];
+    writeFormattedData[outFile, data];
     
     (* Progress *)
     If[Mod[$stats["Parsed"] + $stats["Failed"], 10000] === 0,

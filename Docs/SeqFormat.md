@@ -85,3 +85,29 @@ Our parser groups these into `<|"PARI" -> {...}, "Python" -> {...}|>`.
 | `more` | More terms are desired |
 | `dead` | Sequence is dead (error or duplicate) |
 | `changed` | Recently changed |
+
+## Enriched Data Format (`.wl` files)
+
+After build and enrichment, each sequence is stored as a Wolfram Association in `Data/A000/A000nnn.wl`.
+
+### FormattedWLCode
+
+Classified WL code blocks stored as `HoldForm` expressions:
+
+```wl
+"FormattedWLCode" -> <|
+  "Table" -> {HoldForm[Table[DivisorSigma[0, n], {n, 100}]]},
+  "GeneratingFunction" -> {HoldForm[CoefficientList[Series[...], q]]},
+  "Memoized" -> {HoldForm[a[n_] := ...]}
+|>
+```
+
+Classification keys: `Table`, `LinearRecurrence`, `RecurrenceTable`, `GeneratingFunction`, `PureFunction`, `Memoized`, `Other`, `Unparseable`.
+
+### Enrichment Fields (LLM-generated)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `PureFunction` | String | `Function[n, ...]` computing `a(n)` |
+| `LLMComment` | String | One-line explanation of what the sequence computes |
+| `SequenceClassification` | String | `Arithmetic`, `Combinatorial`, `NumberTheoretic`, `Algebraic`, `Analytic`, `Recursive`, `Other` |
