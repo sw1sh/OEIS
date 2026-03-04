@@ -25,5 +25,8 @@
  "FormattedWLCode" -> <|
  "LinearRecurrence" -> {HoldForm[LinearRecurrence[{3, -3, 1}, {0, 2, 5}, 60]]},
  "Table" -> {HoldForm[Table[n*((n + 3)/2), {n, 0, 100}]]}
-|>
+|>,
+ "PureFunction" -> Function[n, n*((n + 3)/2)],
+ "LLMComment" -> "The sequence computes n*(n+3)/2, which is the sum of integers from 2 to n+1 or one less than the (n+1)-th triangular number.",
+ "SequenceClassification" -> "Arithmetic"
 |>

@@ -21,5 +21,7 @@
  "CrossReferenceIDs" -> {"A000036", "A000092", "A000223", "A000323", "A000413"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[nmax = 3*10^4; A[n_] := 1 + 4*Floor[Sqrt[n]] + 4*Floor[Sqrt[n/2]]^2 + 8*Sum[Floor[Sqrt[n - j^2]], {j, Floor[Sqrt[n/2]] + 1, Floor[Sqrt[n]]}]; V[n_] := Pi*n; P[n_] := A[n] - V[n]; record = 0; A000099 = Reap[For[k = 0; n = 1, n <= nmax, n++, p = Abs[P[n]]; If[p > record, record = p; k++; Sow[n]; Print["a(", k, ") = ", n]; ]]][[2,1]]]}
-|>
+|>,
+ "LLMComment" -> "Indices n where the absolute error |A(n) - Pi*n| between the number of lattice points in a circle and its area reaches a new record.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

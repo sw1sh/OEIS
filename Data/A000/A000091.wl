@@ -8,7 +8,9 @@
  "Formulae" -> {},
  "Examples" -> {},
  "CrossReferences" -> {},
- "Keywords" -> {"nonn", "easy", "mult"},
+ "Keywords" -> {"nonn",
+ "easy",
+ "mult"},
  "Offset" -> {1, 2},
  "Author" -> "_N. J. A. Sloane_",
  "Extensions" -> {"Description corrected Mar 02 2004. (The old description defined A000086, not this sequence.)"},
@@ -17,9 +19,16 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#21", "Sep", "18", "2018", "02:14:44"},
+ "FormerIDs" -> {"#21",
+ "Sep",
+ "18",
+ "2018",
+ "02:14:44"},
  "CrossReferenceIDs" -> {},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a[1] = 1; a[n_] := Block[{b, d, nt, c = 1}, If[Mod[n, 2] == 0, c = c*2]; If[Mod[n, 3] == 0, c = c*2]; nt = n; While[Mod[nt, 2] == 0, nt = nt/2]; While[Mod[nt, 3] == 0, nt = nt/3]; If[Mod[n, 9] == 0, Return[0]]; b = 1; For[d = 3, d <= nt, d++, If[Mod[nt, d] == 0 && PrimeQ[d], b = b*(1 + JacobiSymbol[-3, d])]]; Return[b*c]]; Table[a[n], {n, 1, 105}]]}
-|>
+|>,
+ "PureFunction" -> Missing["NotAvailable"],
+ "LLMComment" -> "Multiplicative function: a(2^e) = 2, a(3) = 2, a(3^e>=2) = 0, a(p^e) = 2 if p=1(mod 3), a(p^e) = 0 if p=2(mod 3).",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

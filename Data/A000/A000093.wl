@@ -23,5 +23,8 @@
  "CrossReferenceIDs" -> {"A000196", "A002821", "A155013", "A155014", "A155015", "A155016", "A155018", "A155019", "A185549"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[Floor[Sqrt[n^3]], {n, 0, 60}]]}
-|>
+|>,
+ "PureFunction" -> Function[n, Floor[n^(3/2)]],
+ "LLMComment" -> "Computes the floor of n raised to the 3/2 power.",
+ "SequenceClassification" -> "Arithmetic"
 |>

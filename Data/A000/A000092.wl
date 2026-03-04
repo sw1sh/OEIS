@@ -21,5 +21,7 @@
  "CrossReferenceIDs" -> {"A000036", "A000099", "A000223", "A000323", "A000413"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[P[n_] := Sum[SquaresR[3, k], {k, 0, n}] - Round[(4/3)*Pi*n^(3/2)]; record = 0; A000092 = Reap[For[n = 1, n <= 2*10^4, n++, If[(p = Abs[P[n]]) > record, record = p; Print[n]; Sow[n]]]][[2,1]]]}
-|>
+|>,
+ "LLMComment" -> "Indices n where the absolute difference between the number of lattice points in a sphere of radius sqrt(n) and its volume reaches a new record.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>
