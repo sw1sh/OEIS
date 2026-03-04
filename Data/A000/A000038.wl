@@ -20,7 +20,11 @@
 |>,
  "FormerIDs" -> {"M0004", "#60", "Oct", "23", "2024", "14:34:58"},
  "CrossReferenceIDs" -> {"A000007", "A007395"},
- "FormattedWLCode" -> {"{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}", "{2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}"},
- "PureFunction" -> "Function[n, Boole[n == 0]*2]",
- "LLMComment" -> "2 if n=0, else 0."
+ "FormattedWLCode" -> <|
+ "Other" -> {HoldForm[PadRight[{2}, 104]]},
+ "PureFunction" -> {HoldForm[Array[(-1)^Prime[#1] + 1 & , 105]]}
+|>,
+ "PureFunction" -> Function[n, 2*KroneckerDelta[n, 0]],
+ "LLMComment" -> "This sequence is twice the characteristic function of n=0, returning 2 if n is 0 and 0 otherwise.",
+ "SequenceClassification" -> "Arithmetic"
 |>

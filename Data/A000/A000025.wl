@@ -19,7 +19,12 @@
 |>,
  "FormerIDs" -> {"M0433", "N0164", "#90", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000039", "A000199", "A013953", "A053250", "A053251", "A053252", "A053253", "A053254", "A053255", "A340601", "A340692"},
- "FormattedWLCode" -> {"{1, 1, -2, 3, -3, 3, -5, 7, -6, 6, -10, 12, -11, 13, -17, 20, -21, 21, -27, 34, -33, 36, -46, 51, -53, 58, -68, 78, -82, 89, -104, 118, -123, 131, -154, 171, -179, 197, -221, 245, -262, 279, -314, 349, -369, 398, -446, 486, -515, 557, -614, 671, -715, 767, -845, 920, -977, 1046, -1148, 1244, -1321, 1421, -1544, 1667, -1778, 1898, -2060, 2225, -2361, 2525, -2736, 2937, -3121, 3333, -3592, 3856, -4097, 4367, -4696, 5034, -5340, 5683, -6105, 6521, -6916, 7365, -7882, 8409, -8919, 9473, -10123, 10795, -11429, 12133, -12952, 13775, -14580, 15466, -16468, 17503, -18520}", "sgn[P_ ] :=", "Signature[", "PermutationList[", "Cycles[Flatten[", "SplitBy[Range[Total[P]], (Function[{x}, x > #1] &) /@", "Accumulate[P]], Length[P] - 1]]]]", "conjugate[P_List] :=", "Module[{s = Select[P, #1 > 0 &], i, row, r}, row = Length[s]", "Table[r = row; While[s[[row]] <= i, row--]; r, {i, First[s]}]]", "Total[Function[{x}, sgn[x] sgn[conjugate[x]]] /@", "IntegerPartitions[#]] & /@ Range[20]", "Null", "{1, 1, -2, 3, -3, 3, -5, 7, -6, 6, -10, 12, -11, 13, -17, 20, -21, 21, -27, 34, -33, 36, -46, 51, -53, 58, -68, 78, -82, 89, -104, 118, -123, 131, -154, 171, -179, 197, -221, 245, -262, 279, -314, 349, -369, 398, -446, 486, -515, 557, -614, 671, -715, 767, -845, 920, -977, 1046, -1148, 1244, -1321}"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "3rd-order mock theta function coefficients. No simple closed form."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := If[n < 0, 0, SeriesCoefficient[Sum[x^k^2/Product[1 + x^j, {j, k}]^2, {k, 0, Sqrt[n]}], {x, 0, n}]]], HoldForm[rnk[prts_] := Max[prts] - Length[prts]; mtf[n_] := Module[{pn = IntegerPartitions[n]}, Total[(If[EvenQ[rnk[#1]], 1, -1] & ) /@ pn]]; Join[{1}, Array[mtf, 60]]]},
+ "GeneratingFunction" -> {HoldForm[CoefficientList[Series[(1 + 4*Sum[(-1)^n*(q^(n*((3*n + 1)/2))/(1 + q^n)), {n, 1, 10}])/Sum[(-1)^n*q^(n*((3*n + 1)/2)), {n, -8, 8}], {q, 0, 100}], q]]},
+ "Unparseable" -> {"sgn[P_ (* a partition *)] :=", "Signature[", "PermutationList[", "Cycles[Flatten[", "SplitBy[Range[Total[P]], (Function[{x}, x > #1] &) /@", "Accumulate[P]], Length[P] - 1]]]]", "conjugate[P_List(* a partition *)] :=", "Module[{s = Select[P, #1 > 0 &], i, row, r}, row = Length[s];", "Table[r = row; While[s[[row]] <= i, row--]; r, {i, First[s]}]]", "Total[Function[{x}, sgn[x] sgn[conjugate[x]]] /@", "IntegerPartitions[#]] & /@ Range[20]", "(* _George Beck_, Oct 25 2014 *)"}
+|>,
+ "PureFunction" -> Function[n, SeriesCoefficient[Sum[q^k^2/Product[1 + q^j, {j, 1, k}]^2, {k, 0, Floor[Sqrt[n]]}], {q, 0, n}]],
+ "LLMComment" -> "Coefficients of Ramanujan's 3rd-order mock theta function f(q). Equal to number of partitions of n with even rank minus those with odd rank.",
+ "SequenceClassification" -> "Combinatorial"
 |>

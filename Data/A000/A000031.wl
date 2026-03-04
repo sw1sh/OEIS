@@ -21,7 +21,11 @@
 |>,
  "FormerIDs" -> {"M0564", "N0203", "#227", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000010", "A000011", "A000013", "A000016", "A000029", "A001037", "A001371", "A008965", "A014580", "A047996", "A052823", "A053634", "A053635", "A058766", "A075195", "A100447"},
- "FormattedWLCode" -> {"Null", "Null", "{CycleIndex[CyclicGroup[0], t], CycleIndex[CyclicGroup[1], t], CycleIndex[CyclicGroup[2], t], CycleIndex[CyclicGroup[3], t], CycleIndex[CyclicGroup[4], t], CycleIndex[CyclicGroup[5], t], CycleIndex[CyclicGroup[6], t], CycleIndex[CyclicGroup[7], t], CycleIndex[CyclicGroup[8], t], CycleIndex[CyclicGroup[9], t], CycleIndex[CyclicGroup[10], t], CycleIndex[CyclicGroup[11], t], CycleIndex[CyclicGroup[12], t], CycleIndex[CyclicGroup[13], t], CycleIndex[CyclicGroup[14], t], CycleIndex[CyclicGroup[15], t], CycleIndex[CyclicGroup[16], t], CycleIndex[CyclicGroup[17], t], CycleIndex[CyclicGroup[18], t], CycleIndex[CyclicGroup[19], t], CycleIndex[CyclicGroup[20], t], CycleIndex[CyclicGroup[21], t], CycleIndex[CyclicGroup[22], t], CycleIndex[CyclicGroup[23], t], CycleIndex[CyclicGroup[24], t], CycleIndex[CyclicGroup[25], t], CycleIndex[CyclicGroup[26], t], CycleIndex[CyclicGroup[27], t], CycleIndex[CyclicGroup[28], t], CycleIndex[CyclicGroup[29], t], CycleIndex[CyclicGroup[30], t]}", "{1, 1, 3, 4, 6, 8, 14, 20, 36, 60, 108, 188, 352, 632, 1182, 2192, 4116, 7712, 14602, 27596, 52488, 99880, 190746, 364724, 699252, 1342184, 2581428, 4971068, 9587580, 18512792, 35792568, 69273668, 134219796, 260301176, 505294128, 981706832, 1908881900, 3714566312, 7233642930, 14096303344, 27487816992}", "{1, 2, 3, 4, 6, 8, 14, 20, 36, 60, 108, 188, 352, 632, 1182, 2192, 4116, 7712, 14602, 27596, 52488, 99880, 190746, 364724, 699252, 1342184, 2581428, 4971068, 9587580, 18512792, 35792568, 69273668, 134219796, 260301176, 505294128, 981706832, 1908881900, 3714566312, 7233642930, 14096303344, 27487816992}"},
- "PureFunction" -> "Function[n, If[n == 0, 1, DivisorSum[n, EulerPhi[n/#]*2^#&]/n]]",
- "LLMComment" -> "Necklaces without turning: a(n) = (1/n)*Sum[phi(n/d)*2^d, d|n]. a(0)=1 by convention."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := Sum[If[Mod[n, d] == 0, EulerPhi[d]*2^(n/d), 0], {d, 1, n}]/n], HoldForm[a[n_] := Fold[#1 + 2^(n/#2)*EulerPhi[#2] & , 0, Divisors[n]]/n], HoldForm[mx = 40; CoefficientList[Series[1 - Sum[EulerPhi[i]*(Log[1 - 2*x^i]/i), {i, 1, mx}], {x, 0, mx}], x]]},
+ "Table" -> {HoldForm[Table[Expand[CycleIndex[CyclicGroup[n], t] /. Table[t[i] -> 2, {i, 1, n}]], {n, 0, 30}]], HoldForm[a[0] = 1; a[n_] := DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/n; Table[a[n], {n, 0, 40}]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/n]],
+ "LLMComment" -> "Computes the number of n-bead 2-color necklaces (cyclic necklaces) using Polya Enumeration Theorem/Burnside's Lemma for the cyclic group.",
+ "SequenceClassification" -> "Combinatorial"
 |>

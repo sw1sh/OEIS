@@ -20,7 +20,10 @@
 |>,
  "FormerIDs" -> {"M0563", "N0202", "#172", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000011", "A000013", "A000031", "A001371", "A051137", "A052307", "A059076", "A081720", "A164090"},
- "FormattedWLCode" -> {"Null", "{1, 2, 3, 4, 6, 8, 13, 18, 30, 46, 78, 126, 224, 380, 687, 1224, 2250, 4112, 7685, 14310, 27012, 50964, 96909, 184410, 352698, 675188, 1296858, 2493726, 4806078, 9272780, 17920860, 34669602, 67159050, 130216124, 252745368, 490984488, 954637558, 1857545300, 3617214681, 7048675960, 13744694928}", "{1, 1, 3, 4, 6, 8, 13, 18, 30, 46, 78, 126, 224, 380, 687, 1224, 2250, 4112, 7685, 14310, 27012, 50964, 96909, 184410, 352698, 675188, 1296858, 2493726, 4806078, 9272780, 17920860, 34669602, 67159050, 130216124, 252745368, 490984488}"},
- "PureFunction" -> "Function[n, If[n == 0, 1, (1/4)*(Mod[n, 2] + 3)*2^Quotient[n, 2] + DivisorSum[n, EulerPhi[#]*2^(n/#)&]/(2*n)]]",
- "LLMComment" -> "Necklaces with 2 colors allowing turning. Alcover formula from OEIS."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[0] := 1; a[n_] := Fold[#1 + EulerPhi[#2]*(2^(n/#2)/(2*n)) & , If[OddQ[n], 2^((n - 1)/2), 2^(n/2 - 1) + 2^(n/2 - 2)], Divisors[n]]], HoldForm[mx = 40; CoefficientList[Series[(1 - Sum[EulerPhi[n]*(Log[1 - 2*x^n]/n), {n, mx}] + (1 + x)^2/(1 - 2*x^2))/2, {x, 0, mx}], x]], HoldForm[a[0] = 1; a[n_] := (1/4)*(Mod[n, 2] + 3)*2^Quotient[n, 2] + DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/(2*n); Array[a, 36, 0]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/(2*n) + If[OddQ[n], 2^((n - 1)/2), 2^(n/2 - 2) + 2^(n/2 - 1)]]],
+ "LLMComment" -> "Number of bracelets (necklaces with turning over) with n beads of 2 colors. Uses Burnside's lemma counting orbits under dihedral group.",
+ "SequenceClassification" -> "Combinatorial"
 |>

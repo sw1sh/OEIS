@@ -12,14 +12,17 @@
  "Offset" -> {1, 4},
  "Author" -> Missing["NotAvailable"],
  "Extensions" -> {},
- "MathematicaCode" -> {"(* This is an erroneous version of A032522. *)"},
+ "MathematicaCode" -> {},
  "MapleCode" -> {},
  "OtherCode" -> <|
  
 |>,
  "FormerIDs" -> {"#7", "Dec", "11", "1999", "03:00:00"},
  "CrossReferenceIDs" -> {},
- "FormattedWLCode" -> {"(* Erroneous version of A032522 *)"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "A000017 is documented as an erroneous version of A032522. No valid computation."
+ "FormattedWLCode" -> <|
+ 
+|>,
+ "PureFunction" -> Missing["ParseFailed"],
+ "LLMComment" -> "A000017 is a deprecated and erroneous sequence from the OEIS, representing incorrect values for partitions into primes.",
+ "SequenceClassification" -> "Other"
 |>

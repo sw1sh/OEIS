@@ -23,7 +23,12 @@
 |>,
  "FormerIDs" -> {"M0613", "N0223", "#188", "Feb", "15", "2026", "23:26:55"},
  "CrossReferenceIDs" -> {"A000005", "A000196", "A000290", "A007412", "A048395", "A049068", "A059269", "A086849", "A087153", "A134986", "A172151", "A183299", "A242401"},
- "FormattedWLCode" -> {"{1, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 370248451, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79}", "{2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99}", "Null"},
- "PureFunction" -> "Function[n, n + Floor[1/2 + Sqrt[n]]]",
- "LLMComment" -> "n-th nonsquare. Formula: n + Floor[1/2 + Sqrt[n]]."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := If[n < 0, 0, n + Round[Sqrt[n]]]]},
+ "Other" -> {HoldForm[With[{upto = 100}, Complement[Range[upto], Range[Floor[Sqrt[upto]]]^2]]]},
+ "Table" -> {HoldForm[a[n_] := n + Floor[Sqrt[n + Floor[Sqrt[n]]]]; Table[a[n], {n, 71}]]}
+|>,
+ "PureFunction" -> Function[n, n + Round[Sqrt[n]]],
+ "LLMComment" -> "Computes the n-th non-square number using the explicit formula based on the nearest integer to the square root.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

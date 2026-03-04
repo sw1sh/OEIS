@@ -22,6 +22,11 @@
 |>,
  "FormerIDs" -> {"M0470", "#91", "Aug", "28", "2025", "06:57:51"},
  "CrossReferenceIDs" -> {"A002993", "A002994", "A010879", "A037904", "A052038", "A061681", "A072543", "A072544", "A073600", "A073601", "A089951", "A098174", "A098175", "A109453", "A130571", "A134010", "A143464"},
- "FormattedWLCode" -> {"{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9}", "{1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5}", "{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 1}"},
- "PureFunction" -> "Function[n, NumberDigit[n, IntegerLength[n] - 1]]"
+ "FormattedWLCode" -> <|
+ "PureFunction" -> {HoldForm[Join[{0}, (First[IntegerDigits[#1]] & ) /@ Range[90]]]},
+ "Table" -> {HoldForm[Table[Floor[n/10^Floor[Log10[n]]], {n, 1, 50}]], HoldForm[Table[NumberDigit[n, IntegerLength[n] - 1], {n, 0, 100}]]}
+|>,
+ "PureFunction" -> Function[n, First[IntegerDigits[n]]],
+ "LLMComment" -> "Computes the most significant digit of n by extracting the first element from its decimal representation.",
+ "SequenceClassification" -> "Arithmetic"
 |>

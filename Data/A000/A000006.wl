@@ -21,7 +21,11 @@
 |>,
  "FormerIDs" -> {"M0259", "N0092", "#54", "Jan", "09", "2026", "23:26:10"},
  "CrossReferenceIDs" -> {"A000196", "A014085", "A048766", "A263846"},
- "FormattedWLCode" -> {"Null", "{1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 20, 20}"},
- "PureFunction" -> "Function[n, Floor[Sqrt[Prime[n]]]]",
- "LLMComment" -> "Direct from definition."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := IntegerPart[Sqrt[Prime[n]]]]},
+ "PureFunction" -> {HoldForm[(IntegerPart[Sqrt[#1]] & ) /@ Prime[Range[80]]]}
+|>,
+ "PureFunction" -> Function[n, Floor[Sqrt[Prime[n]]]],
+ "LLMComment" -> "Computes the floor of the square root of the n-th prime number.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

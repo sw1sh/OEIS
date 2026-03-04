@@ -27,7 +27,10 @@
 |>,
  "FormerIDs" -> {"M0472", "N0173", "#697", "Dec", "07", "2025", "08:52:12"},
  "CrossReferenceIDs" -> {"A000010", "A000012", "A000027", "A000110", "A000203", "A000737", "A001477", "A001478", "A001906", "A005589", "A007931", "A007932", "A008683", "A026081", "A027641", "A038722", "A048993", "A048994", "A049310", "A056011", "A074909", "A089353", "A107322", "A119796", "A178568", "A185787", "A194807", "A231179", "A289187"},
- "FormattedWLCode" -> {"{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77}"},
- "PureFunction" -> "Function[n, n]",
- "LLMComment" -> "The identity function (natural numbers)."
+ "FormattedWLCode" -> <|
+ "Other" -> {HoldForm[Range[77]]}
+|>,
+ "PureFunction" -> Function[n, n],
+ "LLMComment" -> "The sequence of positive integers where each term is simply its index n.",
+ "SequenceClassification" -> "Arithmetic"
 |>

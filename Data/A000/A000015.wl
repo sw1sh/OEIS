@@ -22,7 +22,11 @@
 |>,
  "FormerIDs" -> {"#84", "Jan", "04", "2026", "19:22:37"},
  "CrossReferenceIDs" -> {"A000961", "A031218"},
- "FormattedWLCode" -> {"{1, 2, 3, 4, 5, 7, 7, 8, 9, 11, 11, 13, 13, 16, 16, 16, 17, 19, 19, 23, 23, 23, 23, 25, 25, 27, 27, 29, 29, 31, 31, 32, 37, 37, 37, 37, 37, 41, 41, 41, 41, 43, 43, 47, 47, 47, 47, 49, 49, 53, 53, 53, 53, 59, 59, 59, 59, 59, 59, 61, 61, 64, 64, 64, 67, 67, 67, 71, 71, 71, 71, 73, 73, 79, 79, 79, 79, 79, 79, 81, 81, 83, 83, 89, 89, 89, 89, 89, 89, 97, 97, 97, 97, 97, 97, 97, 97, 101, 101, 101}", "Null", "Null", "Null"},
- "PureFunction" -> "Function[n, If[n == 1, 1, Module[{k = n}, While[!PrimePowerQ[k], k++]; k]]]",
- "LLMComment" -> "Next prime power >= n by iterative search. Special case: a(1)=1 since 1 is sometimes considered a prime power in this context."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := NestWhile[#1 + 1 & , n, Not @* PrimePowerQ]], HoldForm[a[n_] := If[n < 2, Boole[n == 1], Module[{m = n}, While[ !PrimePowerQ[m], m++]; m]]], HoldForm[a[n_] := If[n < 1, 0, Module[{m = n}, While[Length[FactorInteger[m]] != 1, m++]; m]]]},
+ "Table" -> {HoldForm[Insert[Table[m := n; While[ !Length[FactorInteger[m]] == 1, m++]; m, {n, 2, 100}], 1, 1]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 1, 1, NestWhile[#1 + 1 & , n, Not @* PrimePowerQ]]],
+ "LLMComment" -> "Smallest prime power greater than or equal to n, including 1 as the zeroth power of any prime.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

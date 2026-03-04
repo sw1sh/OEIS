@@ -19,7 +19,10 @@
 |>,
  "FormerIDs" -> {"M0312", "N0114", "#107", "May", "28", "2025", "09:15:50"},
  "CrossReferenceIDs" -> {"A000011", "A000013", "A000117", "A053656", "A092668", "A123045", "A256216", "A256217", "A283846", "A283847", "A283848", "A320748"},
- "FormattedWLCode" -> {"Null", "Null"},
- "PureFunction" -> "Function[n, If[n < 1, Boole[n == 0], Fold[#1 + EulerPhi[2 #2]*2^(n/#2)/(2 n)&, 2^Floor[n/2], Divisors[n]]/2]]",
- "LLMComment" -> "Burnside counting for binary necklaces with turning. Fold-based formula from OEIS."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := Fold[#1 + EulerPhi[2*#2]*(2^(n/#2)/(2*n)) & , 2^Floor[n/2], Divisors[n]]/2], HoldForm[a[n_] := If[n < 1, Boole[n == 0], 2^Quotient[n, 2]/2 + DivisorSum[n, EulerPhi[2*#1]*2^(n/#1) & ]/(4*n)]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 1, 2^(Quotient[n, 2] - 1) + DivisorSum[n, EulerPhi[2*#1]*2^(n/#1) & ]/(4*n)]],
+ "LLMComment" -> "Number of necklaces with n beads of 2 colors, no turning over allowed, up to rotation. Uses Burnside's lemma with Euler's phi function.",
+ "SequenceClassification" -> "Combinatorial"
 |>

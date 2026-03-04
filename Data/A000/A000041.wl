@@ -25,12 +25,17 @@
  "Perl" -> {"use ntheory \":all\"; my @p = map { partitions($_) } 0..100; say \"[@p]\"; # _Dana Jacobsen_, Sep 06 2015"},
  "Scheme" -> {";; SUM(k,-inf,+inf) (-1)^k p(n-k(3k-1)/2)\n;; For k outside the range (1-(sqrt(1-24n))/6 to (1+sqrt(1-24n))/6) argument n-k(3k-1)/2 < 0.\n;; Therefore the loops below are finite. The hash avoids repeated identical computations.\n(define (p n) ; Nr of partitions of n.\n(hash-ref h n\n(λ ()\n(define r\n(+\n(let loop ((k 1) (n (sub1 n)) (s 0))\n(if (< n 0) s\n(loop (add1 k) (- n (* 3 k) 1) (if (odd? k) (+ s (p n)) (- s (p n))))))\n(let loop ((k -1) (n (- n 2)) (s 0))\n(if (< n 0) s\n(loop (sub1 k) (+ n (* 3 k) -2) (if (odd? k) (+ s (p n)) (- s (p n))))))))\n(hash-set! h n r)\nr)))\n(define h (make-hash '((0 . 1))))\n;; (for ((k (in-range 0 50))) (printf \"~s, \" (p k))) runs in a moment.\n;; _Jos Koot_, Jun 01 2016"},
  "Python" -> {"from sympy.functions.combinatorial.numbers import partition\nprint([partition(i) for i in range(101)]) # _Joan Ludevid_, May 25 2025"},
- "Julia" -> {"# DedekindEta is defined in A000594\nA000041List(len) = DedekindEta(len, -1)\nA000041List(50) \n
+ "Julia" -> {"# DedekindEta is defined in A000594\nA000041List(len) = DedekindEta(len, -1)\nA000041List(50) 
 |> println # _Peter Luschny_, Mar 09 2018"}
 |>,
  "FormerIDs" -> {"M0663", "N0244", "#1202", "Feb", "23", "2026", "08:48:49"},
  "CrossReferenceIDs" -> {"A000009", "A000070", "A000079", "A000110", "A000203", "A000248", "A000700", "A000733", "A000751", "A001318", "A002865", "A008284", "A026820", "A053445", "A054225", "A061260", "A065446", "A072380", "A078506", "A081094", "A081095", "A092905", "A113685", "A132311", "A167376", "A330644", "A387545"},
- "FormattedWLCode" -> {"{1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135, 176, 231, 297, 385, 490, 627, 792, 1002, 1255, 1575, 1958, 2436, 3010, 3718, 4565, 5604, 6842, 8349, 10143, 12310, 14883, 17977, 21637, 26015, 31185, 37338, 44583, 53174, 63261, 75175, 89134}", "Null", "Null", "{1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135, 176, 231, 297, 385, 490, 627, 792, 1002, 1255, 1575, 1958, 2436, 3010, 3718, 4565, 5604, 6842, 8349, 10143, 12310, 14883, 17977, 21637, 26015, 31185, 37338, 44583, 53174, 63261, 75175, 89134, 105558, 124754, 147273, 173525, 204226, 239943, 281589, 329931, 386155, 451276, 526823, 614154, 715220, 831820, 966467, 1121505, 1300156, 1505499, 1741630, 2012558, 2323520, 2679689, 3087735, 3554345, 4087968, 4697205, 5392783, 6185689, 7089500, 8118264, 9289091, 10619863, 12132164, 13848650, 15796476, 18004327, 20506255, 23338469, 26543660, 30167357, 34262962, 38887673, 44108109, 49995925, 56634173, 64112359, 72533807, 82010177, 92669720, 104651419, 118114304, 133230930, 150198136, 169229875}", "{1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135, 176, 231, 297, 385, 490, 627, 792, 1002, 1255, 1575, 1958, 2436, 3010, 3718, 4565, 5604, 6842, 8349, 10143, 12310, 14883, 17977, 21637, 26015, 31185, 37338, 44583, 53174, 63261, 75175, 89134, 105558, 124754, 147273, 173525}"},
- "PureFunction" -> "Function[n, PartitionsP[n]]",
- "LLMComment" -> "Integer partition function (built-in)."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := SeriesCoefficient[q^(1/24)/DedekindEta[Log[q]/(2*Pi*I)], {q, 0, n}]], HoldForm[a[n_] := SeriesCoefficient[1/Product[1 - x^k, {k, n}], {x, 0, n}]], HoldForm[a[0] := 1; a[n_] := a[n] = Block[{k = 1, s = 0, i = n - 1}, While[i >= 0, s = s - (-1)^k*(a[i] + a[i - k]); k = k + 1; i = i - (3*k - 2)]; s]; a /@ Range[0, 49]]},
+ "GeneratingFunction" -> {HoldForm[CoefficientList[1/QPochhammer[q] + O[q]^100, q]]},
+ "Table" -> {HoldForm[Table[PartitionsP[n], {n, 0, 45}]]}
+|>,
+ "PureFunction" -> Function[n, PartitionsP[n]],
+ "LLMComment" -> "Computes the number of partitions of n using the built-in PartitionsP function.",
+ "SequenceClassification" -> "Combinatorial"
 |>

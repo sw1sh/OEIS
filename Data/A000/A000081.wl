@@ -1,300 +1,35 @@
-<|"ID" -> "A000081", "Sequence" -> {0, 1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 
-   1842, 4766, 12486, 32973, 87811, 235381, 634847, 1721159, 4688676, 
-   12826228, 35221832, 97055181, 268282855, 743724984, 2067174645, 
-   5759636510, 16083734329, 45007066269, 126186554308, 354426847597, 
-   997171512998}, "Name" -> "Number of unlabeled rooted trees with n nodes \
-(or connected functions with a fixed point).", 
- "Comments" -> {"Also, number of ways of arranging n-1 nonoverlapping \
-circles: e.g., there are 4 ways to arrange 3 circles, as represented by \
-((O)), (OO), (O)O, OOO, also see example. (Of course the rules here are \
-different from the usual counting parentheses problems - compare A000108, \
-A001190, A001699.) See Sloane's link for a proof and Vogeler's link for \
-illustration of a(7) as arrangement of 6 circles.", "Take a string of n x's \
-and insert n-1 ^'s and n-1 pairs of parentheses in all possible legal ways \
-(cf. A003018). Sequence gives number of distinct functions. The single node \
-tree is \"x\". Making a node f2 a child of f1 represents f1^f2. Since \
-(f1^f2)^f3 is just f1^(f2*f3) we can think of it as f1 raised to both f2 and \
-f3, that is, f1 with f2 and f3 as children. E.g., for n=4 the distinct \
-functions are ((x^x)^x)^x; (x^(x^x))^x; x^((x^x)^x); x^(x^(x^x)). - _W. Edwin \
-Clark_ and _Russ Cox_, Apr 29 2003; corrected by _Keith Briggs_, Nov 14 2005"\
-, "Also, number of connected multigraphs of order n without cycles except for \
-one loop. - _Washington Bomfim_, Sep 04 2010", 
-   "Also, number of planted trees with n+1 nodes.", "Also called \"Polya \
-trees\" by Genitrini (2016). - _N. J. A. Sloane_, Mar 24 2017"}, 
- "References" -> {"F. Bergeron, G. Labelle and P. Leroux, Combinatorial \
-Species and Tree-Like Structures, Camb. 1998, p. 279.", 
-   "N. L. Biggs et al., Graph Theory 1736-1936, Oxford, 1976, pp. 42, 49.", "\
-Miklos Bona, editor, Handbook of Enumerative Combinatorics, CRC Press, 2015, \
-pages 305, 998.", "A. Cayley, On the analytical forms called trees, with \
-application to the theory of chemical combinations, Reports British Assoc. \
-Advance. Sci. 45 (1875), 257-305 = Math. Papers, Vol. 9, 427-460 (see p. \
-451).", "J. L. Gross and J. Yellen, eds., Handbook of Graph Theory, CRC \
-Press, 2004; p. 526.", 
-   "F. Harary, Graph Theory. Addison-Wesley, Reading, MA, 1969, p. 232.", "F. \
-Harary and E. M. Palmer, Graphical Enumeration, Academic Press, NY, 1973, pp. \
-54 and 244.", "Alexander S. Karpenko, \[CapitalLSlash]ukasiewicz Logics and \
-Prime Numbers, Luniver Press, Beckington, 2006, p. 82.", "D. E. Knuth, The \
-Art of Computer Programming, Vol. 1: Fundamental Algorithms, 3d Ed. 1997, pp. \
-386-388.", "D. E. Knuth, The Art of Computer Programming, vol. 1, 3rd ed., \
-Fundamental Algorithms, p. 395, ex. 2.", 
-   "D. E. Knuth, TAOCP, Vol. 4, Section 7.2.1.6.", "G. Polya and R. C. Read, \
-Combinatorial Enumeration of Groups, Graphs and Chemical Compounds, \
-Springer-Verlag, 1987, p. 63.", "R. C. Read and R. J. Wilson, An Atlas of \
-Graphs, Oxford, 1998. [Comment from Neven Juric: Page 64 incorrectly gives \
-a(21)=35224832.]", 
-   "J. Riordan, An Introduction to Combinatorial Analysis, Wiley, 1958, p. \
-138.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, \
-1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The \
-Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this \
-sequence)."}, "Links" -> {"Robert G. Wilson v, <a \
-href=\"/A000081/b000081.txt\">Table of n, a(n) for n = 0..1000</a> (first 201 \
-terms from N. J. A. Sloane)", "Mahdi J. Hasan Al-Kaabi, Dominique Manchon, \
-and Fr\[EAcute]d\[EAcute]ric Patras, <a \
-href=\"https://arxiv.org/abs/1708.08312\">Monomial bases and pre-Lie \
-structure for free Lie algebras</a>, arXiv:1708.08312 [math.RA], 2017, See p. \
-5.", "Llu\[IAcute]s Alemany-Puig and Ramon Ferrer-i-Cancho, <a \
-href=\"https://arxiv.org/abs/2107.03277\">Linear-time calculation of the \
-expected sum of edge lengths in random projective linearizations of \
-trees</a>, arXiv:2107.03277 [cs.CL], 2021.", "Winfried Auzinger, H. \
-Hofstaetter and O. Koch, <a \
-href=\"https://arxiv.org/abs/1605.00453\">Symbolic Manipulation of Flows of \
-Nonlinear Evolution Equations, with Application in the Analysis of Split-Step \
-Time Integrators</a>, arXiv preprint arXiv:1605.00453 [math.NA], 2016.", "Rol\
-and Bacher, <a href=\"https://hal.science/hal-01025881\">Counting invertible \
-Schrodinger Operators over Finite Fields for Trees Cycles and Complete \
-Graphs</a>, preprint, 2015.", "David Broadhurst, <a \
-href=\"https://vimeo.com/1054325156?share=copy\">Resurgent Integer \
-Sequences</a>, Rutgers Experimental Math Seminar, Feb 06 2025; <a \
-href=\"https://sites.math.rutgers.edu/~zeilberg/expmath/broadhurst2025.pdf\">\
-Slides</a>.", "Arthur Cayley, <a \
-href=\"https://www.jstor.org/stable/2369158\">On the analytical forms called \
-trees</a>, Amer. J. Math., 4 (1881), 266-268.", "Bartomeu Fiol, Jairo \
-Mart\[IAcute]nez-Montoya and Alan Rios Fukelman, <a \
-href=\"https://arxiv.org/abs/2003.02879\">The planar limit of N=2 \
-superconformal field theories</a>, arXiv:2003.02879 [hep-th], 2020.", "Philip\
-pe Flajolet, Stefan Gerhold, and Bruno Salvy, <a \
-href=\"https://arxiv.org/abs/math/0501379\">On the non-holonomic character of \
-logarithms, powers and the n-th prime function</a>, arXiv:math/0501379 \
-[math.CO], 2005.", "Philippe Flajolet and Robert Sedgewick, <a \
-href=\"http://algo.inria.fr/flajolet/Publications/books.html\">Analytic \
-Combinatorics</a>, 2009; see page 71.", "Lo\[IDoubleDot]c Foissy, <a \
-href=\"https://arxiv.org/abs/1811.07572\">Algebraic structures on typed \
-decorated rooted trees</a>, arXiv:1811.07572 [math.RA], 2018.", "Antoine \
-Genitrini, <a href=\"https://arxiv.org/abs/1605.00837\">Full asymptotic \
-expansion for Polya structures</a>, arXiv:1605.00837 [math.CO], May 03 2016, \
-p. 6.", "Ira M. Gessel, <a href=\"https://arxiv.org/abs/2305.03157\">Good \
-Will Hunting's Problem: Counting Homeomorphically Irreducible Trees</a>, \
-arXiv:2305.03157 [math.CO], 2023.", "Bernhard Gittenberger, Emma Yu Jin, and \
-Michael Wallner, <a href=\"https://arxiv.org/abs/1707.02144\">On the shape of \
-random P\[OAcute]lya structures</a>, arXiv|1707.02144 [math.CO], 2017-2018; \
-Discrete Math., 341 (2018), 896-911.", "Frits G\[ODoubleDot]bel, <a \
-href=\"https://doi.org/10.1016/0095-8956(80)90049-0\">On a 1-1-correspondence \
-between rooted trees and natural numbers</a>, J. Combin. Theory, B 29 (1980), \
-141-143.", "Frits G\[ODoubleDot]bel and Rob P. Nederpelt, <a \
-href=\"https://www.jstor.org/stable/2316312\">The number of numerical \
-outcomes of iterated powers</a>, Amer. Math. Monthly, 80 (1971), 1097-1103.", 
-   "Mika G\[ODoubleDot]\[ODoubleDot]s and Jukka Suomela, <a \
-href=\"https://doi.org/10.4086/toc.2016.v012a019\">Locally checkable proofs \
-in distributed computing</a> Theory Comput. 12, Paper No. 19, 33 p. (2016).", 
-   "Tal Gottesman, Vikt\[OAcute]ria Kl\[AAcute]sz, Markus Kleinau, and Rene \
-Marczinzik, <a href=\"https://arxiv.org/abs/2511.03385\">Pure minimal \
-injective resolutions and perfect modules for lattices</a>, arXiv:2511.03385 \
-[math.RT], 2025. See pp. 2, 9.", "Vsevolod Gubarev, <a \
-href=\"https://arxiv.org/abs/1811.08219\">Rota-Baxter operators on a sum of \
-fields</a>, arXiv:1811.08219 [math.RA], 2018.", "Ivan Gutman and Yeong-Nan \
-Yeh, <a href=\"https://eudml.org/doc/257915\">Deducing properties of trees \
-from their Matula numbers</a>, Publications de l'Institut \
-Math\[EAcute]matique (Beograd) (N.S.), Vol. 53(67), pp. 17--22 (1993).", "Ric\
-hard K. Guy, <a href=\"/A000081/a000081.pdf\">Letter to N. J. A. Sloane, \
-1988-04-12</a> (annotated scanned copy)", "Richard K. Guy and John L. \
-Selfridge, <a href=\"/A003018/a003018.pdf\">The nesting and roosting habits \
-of the laddered parenthesis</a> (annotated cached copy)", "Richard K. Guy and \
-John L. Selfridge, <a href=\"https://www.jstor.org/stable/2319392\">The \
-nesting and roosting habits of the laddered parenthesis</a>, Amer. Math. \
-Monthly 80 (8) (1973), 868-876.", "Frank Harary and Geert Prins, <a \
-href=\"https://doi.org/10.1007/BF02559543\">The number of homeomorphically \
-irreducible trees, and other species</a>, Acta Math. 101 (1-2) (1959) \
-141-161, see page 146.", "Frank Harary and Robert W. Robinson, <a \
-href=\"/A000108/a000108_18.pdf\">The number of achiral trees</a>, Jnl. Reine \
-Angewandte Mathematik 278 (1975), 322-335. (Annotated scanned copy)", "Frank \
-Harary and Robert W. Robinson, <a \
-href=\"https://doi.org/10.1007/BF02579217\">Isomorphic factorizations VIII: \
-bisectable trees</a>, Combinatorica 4 (2) (1984) 169-179, eq. (4.3)", "INRIA \
-Algorithms Project, <a \
-href=\"http://ecs.inria.fr/services/structure?nbr=57\">Encyclopedia of \
-Combinatorial Structures 57</a>", "Eva Kalinowski and \
-W\[LSlash]adys\[LSlash]aw Gluza, <a \
-href=\"https://arxiv.org/abs/1106.4938\">Evaluation of High Order Terms for \
-the Hubbard Model in the Strong-Coupling Limit</a>, arXiv:1106.4938 \
-[cond-mat.str-el], 2011 (Physical Review B 85, 045105, Jan 2012).", "Pierre \
-Leroux and Brahim Miloudi, <a \
-href=\"/A000081/a000081_2.pdf\">G\[EAcute]n\[EAcute]ralisations de la formule \
-d'Otter</a>, Ann. Sci. Math. Qu\[EAcute]bec, Vol. 16, No. 1, pp. 53-80, 1992. \
-(Annotated scanned copy)", "Dominique Manchon, <a \
-href=\"https://www.puremath.no/wp-content/uploads/2019/09/Manchon-BFS2019-fin\
-al.pdf\">On the mathematics of rooted trees</a>, Universit\[EAcute] \
-Clermont-Auvergne (France, 2019).", "Math Overflow, <a \
-href=\"https://mathoverflow.net/questions/79442/number-of-distinct-values-tak\
-en-by-xx-x-with-parentheses-inserted-in-all-po\">Discussion</a>.", "Richard \
-J. Mathar, <a href=\"https://arxiv.org/abs/1603.00077\">Topologically \
-Distinct Sets of Non-intersecting Circles in the Plane</a>, arXiv:1603.00077 \
-[math.CO], 2016.", "David Matula, <a \
-href=\"https://www.jstor.org/stable/2027327?seq=30\">A natural rooted tree \
-enumeration by prime factorization</a>, SIAM Rev. 10 (1968) 273.", "Robert I. \
-McLachlan, Klas Modin, Hans Munthe-Kaas, and Olivier Verdier, <a \
-href=\"https://arxiv.org/abs/1512.00906\">What are Butcher series, really? \
-The story of rooted trees and numerical methods for evolution equations</a>, \
-arXiv preprint arXiv:1512.00906 [math.NA], 2015.", "Igor Pak, <a \
-href=\"https://arxiv.org/abs/1803.06636\">Complexity problems in enumerative \
-combinatorics</a>, arXiv:1803.06636 [math.CO], 2018.", "Edgar M. Palmer and \
-Allen J. Schwenk, <a href=\"https://doi.org/10.1016/0095-8956(79)90073-X\">On \
-the number of trees in a random forest</a>, J. Combin. Theory, B 27 (1979), \
-109-121.", "Nicholas Pippenger, <a \
-href=\"https://doi.org/10.1137/S0895480100368463\">Enumeration of \
-equicolorable trees</a>, SIAM J. Discrete Math., 14 (2001), 93-115.", "George \
-P\[OAcute]lya, <a href=\"https://doi.org/10.1007/BF02546665\">Kombinatorische \
-Anzahlbestimmungen f\[UDoubleDot]r Gruppen, Graphen und chemische \
-Verbindungen</a>, Acta Mathematica, vol. 68, no. 1, pp. 145-254, (1937).", "R\
-obert W. Robinson, <a href=\"/A000055/a000055.png\">Letter to N. J. A. \
-Sloane, Jul 29 1980</a>", "Frank Ruskey, <a \
-href=\"https://web.archive.org/web/20140409160642/https://www.theory.cs.uvic.\
-ca/~cos/inf/tree/RootedTree.html\">Information on Rooted Trees</a>", "Allen \
-J. Schwenk, <a href=\"/A002988/a002988.pdf\">Letter to N. J. A. Sloane, Aug \
-1972</a>", "N. J. A. Sloane, <a href=\"/A000081/a000081.html\">Illustration \
-of initial terms</a>", "N. J. A. Sloane, <a \
-href=\"/A000081/a000081b.txt\">Bijection between rooted trees and \
-arrangements of circles</a>", "N. J. A. Sloane, <a \
-href=\"https://arxiv.org/abs/2301.03149\">\"A Handbook of Integer Sequences\" \
-Fifty Years Later</a>, arXiv:2301.03149 [math.NT], 2023, p. 1.", "Peter \
-Steinbach, <a href=\"/A000088/a000088_17.pdf\">Field Guide to Simple Graphs, \
-Volume 1</a>, Part 17 (For Volumes 1, 2, 3, 4 of this book see A000088, \
-A008406, A000055, A000664, respectively.)", "Peter Steinbach, <a \
-href=\"/A000055/a000055_10.pdf\">Field Guide to Simple Graphs, Volume 3</a>, \
-Part 10 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, \
-A000664, respectively.)", "Peter Steinbach, <a \
-href=\"/A000055/a000055_12.pdf\">Field Guide to Simple Graphs, Volume 3</a>, \
-Part 12 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, \
-A000664, respectively.)", "Roger Vogeler, <a \
-href=\"/A000081/a000081.jpg\">Six Circles</a>, 2015 (illustration for a(7) as \
-the number of arrangements of six circles).", "Eric Weisstein's World of \
-Mathematics, <a href=\"https://mathworld.wolfram.com/RootedTree.html\">Rooted \
-Tree</a>", "Eric Weisstein's World of Mathematics, <a \
-href=\"https://mathworld.wolfram.com/PlantedTree.html\">Planted Tree</a>", "G\
-ang Xiao, <a \
-href=\"https://wims.univ-cotedazur.fr/~wims/en_tool~number~contfrac.en.html\"\
->Contfrac</a>", 
-   "<a href=\"/index/Cor#core\">Index entries for \"core\" sequences</a>", "<\
-a href=\"/index/Ro#rooted\">Index entries for sequences related to rooted \
-trees</a>", "<a href=\"/index/Tra#trees\">Index entries for sequences related \
-to trees</a>", "<a href=\"/index/Par#parens\">Index entries for sequences \
-related to parenthesizing</a>", "<a href=\"/index/Con#confC\">Index entries \
-for continued fractions for constants</a>"}, 
- "Formulae" -> {"G.f. A(x) satisfies A(x) = \
-x*exp(A(x)+A(x^2)/2+A(x^3)/3+A(x^4)/4+...) [Polya]", 
-   "Also A(x) = Sum_{n>=1} a(n)*x^n = x / Product_{n>=1} (1-x^n)^a(n).", "Rec\
-urrence: a(n+1) = (1/n) * Sum_{k=1..n} ( Sum_{d|k} d*a(d) ) * a(n-k+1).", "As\
-ymptotically c * d^n * n^(-3/2), where c = A187770 = 0.439924... and d = \
-A051491 = 2.955765... [Polya; Knuth, section 7.2.1.6].", "Euler transform is \
-sequence itself with offset -1. - _Michael Somos_, Dec 16 2001", "For n > 1, \
-a(n) = A087803(n) - A087803(n-1). - _Vladimir Reshetnikov_, Nov 06 2015", 
-   "For n > 1, a(n) = A123467(n-1). - _Falk H\[UDoubleDot]ffner_, Nov 26 \
-2015"}, "Examples" -> 
-  {
-   "G.f. = x + x^2 + 2*x^3 + 4*x^4 + 9*x^5 + 20*x^6 + 48*x^7 + 115*x^8 + ..."\
-, "From _Joerg Arndt_, Jun 29 2014: (Start)", "The a(6) = 20 trees with 6 \
-nodes have the following level sequences (with level of root = 0) and \
-parenthesis words:", "01:  [ 0 1 2 3 4 5 ]    (((((())))))", 
-   "02:  [ 0 1 2 3 4 4 ]    ((((()()))))", 
-   "03:  [ 0 1 2 3 4 3 ]    ((((())())))", 
-   "04:  [ 0 1 2 3 4 2 ]    ((((()))()))", 
-   "05:  [ 0 1 2 3 4 1 ]    ((((())))())", 
-   "06:  [ 0 1 2 3 3 3 ]    (((()()())))", 
-   "07:  [ 0 1 2 3 3 2 ]    (((()())()))", 
-   "08:  [ 0 1 2 3 3 1 ]    (((()()))())", 
-   "09:  [ 0 1 2 3 2 3 ]    (((())(())))", 
-   "10:  [ 0 1 2 3 2 2 ]    (((())()()))", 
-   "11:  [ 0 1 2 3 2 1 ]    (((())())())", 
-   "12:  [ 0 1 2 3 1 2 ]    (((()))(()))", 
-   "13:  [ 0 1 2 3 1 1 ]    (((()))()())", 
-   "14:  [ 0 1 2 2 2 2 ]    ((()()()()))", 
-   "15:  [ 0 1 2 2 2 1 ]    ((()()())())", 
-   "16:  [ 0 1 2 2 1 2 ]    ((()())(()))", 
-   "17:  [ 0 1 2 2 1 1 ]    ((()())()())", 
-   "18:  [ 0 1 2 1 2 1 ]    ((())(())())", 
-   "19:  [ 0 1 2 1 1 1 ]    ((())()()())", 
-   "20:  [ 0 1 1 1 1 1 ]    (()()()()())", "(End)"}, 
- "CrossReferences" -> {"Cf. A000041 (partitions), A000055 (unrooted trees), \
-A000169, A001858, A005200, A027750, A051491, A051492, A093637, A187770, \
-A199812, A255170, A087803 (partial sums).", 
-   "Row sums of A144963. - _Gary W. Adamson_, Sep 27 2008", 
-   "Cf. A209397 (log(A(x)/x)).", 
-   "Cf. A000106 (self-convolution), A002861 (rings of these).", 
-   "Column k=1 of A033185 and A034799; column k=0 of A008295."}, 
- "Keywords" -> {"nonn", "easy", "core", "nice", "eigen"}, "Offset" -> {0, 4}, 
- "Author" -> "_N. J. A. Sloane_", "Extensions" -> {}, 
- "MathematicaCode" -> {"s[ n_, k_ ] := s[ n, k ]=a[ n+1-k ]+If[ n<2k, 0, s[ \
-n-k, k ] ]; a[ 1 ]=1; a[ n_ ] := a[ n ]=Sum[ a[ i ]s[ n-1, i ]i, {i, 1, n-1} \
-]/(n-1); Table[ a[ i ], {i, 1, 30} ] (* _Robert A. Russell_ *)", "a[n_] := \
-a[n] = If[n <= 1, n, Sum[Sum[d*a[d], {d, Divisors[j]}]*a[n-j], {j, 1, \
-n-1}]/(n-1)]; Table[a[n], {n, 0, 30}] (* _Jean-Fran\[CCedilla]ois Alcover_, \
-Feb 17 2014, after _Alois P. Heinz_ *)", "a[n_] := a[n] = If[n <= 1, n, \
-Sum[a[n - j] DivisorSum[j, # a[#] &], {j, n - 1}]/(n - 1)]; Table[a[n], {n, \
-0, 30}] (* _Jan Mangaldan_, May 07 2014, after _Alois P. Heinz_ *)", 
-   "(* first do *) << NumericalDifferentialEquationAnalysis`; (* then *)", 
-   "ButcherTreeCount[30] (* v8 onward _Robert G. Wilson v_, Sep 16 2014 *)", 
-   "a[n:0|1] := n; a[n_] := a[n] = Sum[m a[m] a[n-k*m], {m, n-1}, {k, \
-(n-1)/m}]/(n-1); Table[a[n], {n, 0, 30}] (* _Vladimir Reshetnikov_, Nov 06 \
-2015 *)", "terms = 31; A[_] = 0; Do[A[x_] = x*Exp[Sum[A[x^k]/k, {k, 1, j}]] + \
-O[x]^j // Normal, {j, 1, terms}]; CoefficientList[A[x], x] (* \
-_Jean-Fran\[CCedilla]ois Alcover_, Jan 11 2018 *)"}, 
- "MapleCode" -> {"N := 30: a := [1,1]; for n from 3 to N do x*mul( \
-(1-x^i)^(-a[i]), i=1..n-1); series(%,x,n+1); b := coeff(%,x,n); a := \
-[op(a),b]; od: a; A000081 := proc(n) if n=0 then 1 else a[n]; fi; end; \
-G000081 := series(add(a[i]*x^i,i=1..N),x,N+2); # also used in A000055", "spec \
-:= [ T, {T=Prod(Z,Set(T))} ]; A000081 := n-> combstruct[count](spec,size=n); \
-[seq(combstruct[count](spec,size=n), n=0..40)];", "# a much more efficient \
-method for computing the result with Maple. It uses two procedures:", "a := \
-proc(n) local k; a(n) := add(k*a(k)*s(n-1,k), k=1..n-1)/(n-1) end proc:", "a(\
-0) := 0: a(1) := 1: s := proc(n,k) local j; s(n,k) := add(a(n+1-j*k), \
-j=1..iquo(n,k)); # Joe Riel (joer(AT)san.rr.com), Jun 23 2008", 
-   "# even more efficient, uses the Euler transform:", "with(numtheory): a:= \
-proc(n) option remember; local d, j; `if`(n<=1, n, (add(add(d*a(d), \
-d=divisors(j)) *a(n-j), j=1..n-1))/ (n-1)) end:", 
-   "seq(a(n), n=0..50); # _Alois P. Heinz_, Sep 06 2008"}, 
- "OtherCode" -> <|"PARI" -> {"{a(n) = local(A = x); if( n<1, 0, for( k=1, \
-n-1, A /= (1 - x^k + x * O(x^n))^polcoeff(A, k)); polcoeff(A, n))}; /* \
-_Michael Somos_, Dec 16 2002 */", "{a(n) = local(A, A1, an, i); if( n<1, 0, \
-an = Vec(A = A1 = 1 + O(x^n)); for( m=2, n, i=m\\2; an[m] = sum( k=1, i, \
-an[k] * an[m-k]) + polcoeff( if( m%2, A *= (A1 - x^i)^-an[i], A), m-1)); \
-an[n])}; /* _Michael Somos_, Sep 05 2003 */", "N=66;  A=vector(N+1, j, \
-1);\nfor (n=1, N, A[n+1] = 1/n * sum(k=1,n, sumdiv(k,d, d*A[d]) * A[n-k+1] ) \
-);\nconcat([0], A) \\\\ _Joerg Arndt_, Apr 17 2014"}, 
-   "Magma" -> {"N := 30; P<x> := PowerSeriesRing(Rationals(),N+1); f := func< \
-A | x*&*[Exp(Evaluate(A,x^k)/k) : k in [1..N]]>; G := x; for i in [1..N] do G \
-:= f(G); end for; G000081 := G; A000081 := [0] cat Eltseq(G); // Geoff Bailey \
-(geoff(AT)maths.usyd.edu.au), Nov 30 2009"}, 
-   "Maxima" -> {"g(m):= block([si,v],s:0,v:divisors(m), for si in v do \
-(s:s+r(m/si)/si),s);\nr(n):=if n=1 then 1 else \
-sum(Co(n-1,k)/k!,k,1,n-1);\nCo(n,k):=if k=1  then g(n)  else \
-sum(g(i+1)*Co(n-i-1,k-1),i,0,n-k);\nmakelist(r(n),n,1,12); /*_Vladimir \
-Kruchinin_, Jun 15 2012 */"}, "Haskell" -> {"import Data.List \
-(genericIndex)\na000081 = genericIndex a000081_list\na000081_list = 0 : 1 : f \
-1 [1,0] where\nf x ys = y : f (x + 1) (y : ys) where\ny = sum (zipWith (*) \
-(map h [1..x]) ys) `div` x\nh = sum . map (\\d -> d * a000081 d) . \
-a027750_row\n-- _Reinhard Zumkeller_, Jun 17 2013"}, 
-   "SageMath" -> {"@CachedFunction\ndef a(n):\nif n < 2: return n\nreturn \
-add(add(d*a(d) for d in divisors(j))*a(n-j) for j in (1..n-1))/(n-1)\n[a(n) \
-for n in range(31)] # _Peter Luschny_, Jul 18 2014 after _Alois P. Heinz_", "\
-[0]+[RootedTrees(n).cardinality() for n in range(1,31)] # _Freddy Barrera_, \
-Apr 07 2019"}, "Python" -> {"from functools import lru_cache\nfrom sympy \
-import divisors\n@lru_cache(maxsize=None)\ndef divisor_tuple(n): # cached \
-unordered tuple of divisors\nreturn \
-tuple(divisors(n,generator=True))\n@lru_cache(maxsize=None)\ndef A000081(n): \
-return n if n <= 1 else sum(sum(d*A000081(d) for d in \
-divisor_tuple(k))*A000081(n-k) for k in range(1,n))//(n-1) # _Chai Wah Wu_, \
-Jan 14 2022"}|>, "FormerIDs" -> {"M1180", "N0454", "#381", "Feb", "02", 
-   "2026", "15:17:32"}, "CrossReferenceIDs" -> 
-  {"A000041", "A000055", "A000106", "A000169", "A001858", "A002861", 
-   "A005200", "A008295", "A027750", "A033185", "A034799", "A051491", 
-   "A051492", "A087803", "A093637", "A144963", "A187770", "A199812", 
-   "A209397", "A255170"}|>
+<|
+ "ID" -> "A000081",
+ "Sequence" -> {0, 1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842, 4766, 12486, 32973, 87811, 235381, 634847, 1721159, 4688676, 12826228, 35221832, 97055181, 268282855, 743724984, 2067174645, 5759636510, 16083734329, 45007066269, 126186554308, 354426847597, 997171512998},
+ "Name" -> "Number of unlabeled rooted trees with n nodes (or connected functions with a fixed point).",
+ "Comments" -> {"Also, number of ways of arranging n-1 nonoverlapping circles: e.g., there are 4 ways to arrange 3 circles, as represented by ((O)), (OO), (O)O, OOO, also see example. (Of course the rules here are different from the usual counting parentheses problems - compare A000108, A001190, A001699.) See Sloane's link for a proof and Vogeler's link for illustration of a(7) as arrangement of 6 circles.", "Take a string of n x's and insert n-1 ^'s and n-1 pairs of parentheses in all possible legal ways (cf. A003018). Sequence gives number of distinct functions. The single node tree is \"x\". Making a node f2 a child of f1 represents f1^f2. Since (f1^f2)^f3 is just f1^(f2*f3) we can think of it as f1 raised to both f2 and f3, that is, f1 with f2 and f3 as children. E.g., for n=4 the distinct functions are ((x^x)^x)^x; (x^(x^x))^x; x^((x^x)^x); x^(x^(x^x)). - _W. Edwin Clark_ and _Russ Cox_, Apr 29 2003; corrected by _Keith Briggs_, Nov 14 2005", "Also, number of connected multigraphs of order n without cycles except for one loop. - _Washington Bomfim_, Sep 04 2010", "Also, number of planted trees with n+1 nodes.", "Also called \"Polya trees\" by Genitrini (2016). - _N. J. A. Sloane_, Mar 24 2017"},
+ "References" -> {"F. Bergeron, G. Labelle and P. Leroux, Combinatorial Species and Tree-Like Structures, Camb. 1998, p. 279.", "N. L. Biggs et al., Graph Theory 1736-1936, Oxford, 1976, pp. 42, 49.", "Miklos Bona, editor, Handbook of Enumerative Combinatorics, CRC Press, 2015, pages 305, 998.", "A. Cayley, On the analytical forms called trees, with application to the theory of chemical combinations, Reports British Assoc. Advance. Sci. 45 (1875), 257-305 = Math. Papers, Vol. 9, 427-460 (see p. 451).", "J. L. Gross and J. Yellen, eds., Handbook of Graph Theory, CRC Press, 2004; p. 526.", "F. Harary, Graph Theory. Addison-Wesley, Reading, MA, 1969, p. 232.", "F. Harary and E. M. Palmer, Graphical Enumeration, Academic Press, NY, 1973, pp. 54 and 244.", "Alexander S. Karpenko, Łukasiewicz Logics and Prime Numbers, Luniver Press, Beckington, 2006, p. 82.", "D. E. Knuth, The Art of Computer Programming, Vol. 1: Fundamental Algorithms, 3d Ed. 1997, pp. 386-388.", "D. E. Knuth, The Art of Computer Programming, vol. 1, 3rd ed., Fundamental Algorithms, p. 395, ex. 2.", "D. E. Knuth, TAOCP, Vol. 4, Section 7.2.1.6.", "G. Polya and R. C. Read, Combinatorial Enumeration of Groups, Graphs and Chemical Compounds, Springer-Verlag, 1987, p. 63.", "R. C. Read and R. J. Wilson, An Atlas of Graphs, Oxford, 1998. [Comment from Neven Juric: Page 64 incorrectly gives a(21)=35224832.]", "J. Riordan, An Introduction to Combinatorial Analysis, Wiley, 1958, p. 138.", "N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"Robert G. Wilson v, <a href=\"/A000081/b000081.txt\">Table of n, a(n) for n = 0..1000</a> (first 201 terms from N. J. A. Sloane)", "Mahdi J. Hasan Al-Kaabi, Dominique Manchon, and Frédéric Patras, <a href=\"https://arxiv.org/abs/1708.08312\">Monomial bases and pre-Lie structure for free Lie algebras</a>, arXiv:1708.08312 [math.RA], 2017, See p. 5.", "Lluís Alemany-Puig and Ramon Ferrer-i-Cancho, <a href=\"https://arxiv.org/abs/2107.03277\">Linear-time calculation of the expected sum of edge lengths in random projective linearizations of trees</a>, arXiv:2107.03277 [cs.CL], 2021.", "Winfried Auzinger, H. Hofstaetter and O. Koch, <a href=\"https://arxiv.org/abs/1605.00453\">Symbolic Manipulation of Flows of Nonlinear Evolution Equations, with Application in the Analysis of Split-Step Time Integrators</a>, arXiv preprint arXiv:1605.00453 [math.NA], 2016.", "Roland Bacher, <a href=\"https://hal.science/hal-01025881\">Counting invertible Schrodinger Operators over Finite Fields for Trees Cycles and Complete Graphs</a>, preprint, 2015.", "David Broadhurst, <a href=\"https://vimeo.com/1054325156?share=copy\">Resurgent Integer Sequences</a>, Rutgers Experimental Math Seminar, Feb 06 2025; <a href=\"https://sites.math.rutgers.edu/~zeilberg/expmath/broadhurst2025.pdf\">Slides</a>.", "Arthur Cayley, <a href=\"https://www.jstor.org/stable/2369158\">On the analytical forms called trees</a>, Amer. J. Math., 4 (1881), 266-268.", "Bartomeu Fiol, Jairo Martínez-Montoya and Alan Rios Fukelman, <a href=\"https://arxiv.org/abs/2003.02879\">The planar limit of N=2 superconformal field theories</a>, arXiv:2003.02879 [hep-th], 2020.", "Philippe Flajolet, Stefan Gerhold, and Bruno Salvy, <a href=\"https://arxiv.org/abs/math/0501379\">On the non-holonomic character of logarithms, powers and the n-th prime function</a>, arXiv:math/0501379 [math.CO], 2005.", "Philippe Flajolet and Robert Sedgewick, <a href=\"http://algo.inria.fr/flajolet/Publications/books.html\">Analytic Combinatorics</a>, 2009; see page 71.", "Loïc Foissy, <a href=\"https://arxiv.org/abs/1811.07572\">Algebraic structures on typed decorated rooted trees</a>, arXiv:1811.07572 [math.RA], 2018.", "Antoine Genitrini, <a href=\"https://arxiv.org/abs/1605.00837\">Full asymptotic expansion for Polya structures</a>, arXiv:1605.00837 [math.CO], May 03 2016, p. 6.", "Ira M. Gessel, <a href=\"https://arxiv.org/abs/2305.03157\">Good Will Hunting's Problem: Counting Homeomorphically Irreducible Trees</a>, arXiv:2305.03157 [math.CO], 2023.", "Bernhard Gittenberger, Emma Yu Jin, and Michael Wallner, <a href=\"https://arxiv.org/abs/1707.02144\">On the shape of random Pólya structures</a>, arXiv|1707.02144 [math.CO], 2017-2018; Discrete Math., 341 (2018), 896-911.", "Frits Göbel, <a href=\"https://doi.org/10.1016/0095-8956(80)90049-0\">On a 1-1-correspondence between rooted trees and natural numbers</a>, J. Combin. Theory, B 29 (1980), 141-143.", "Frits Göbel and Rob P. Nederpelt, <a href=\"https://www.jstor.org/stable/2316312\">The number of numerical outcomes of iterated powers</a>, Amer. Math. Monthly, 80 (1971), 1097-1103.", "Mika Göös and Jukka Suomela, <a href=\"https://doi.org/10.4086/toc.2016.v012a019\">Locally checkable proofs in distributed computing</a> Theory Comput. 12, Paper No. 19, 33 p. (2016).", "Tal Gottesman, Viktória Klász, Markus Kleinau, and Rene Marczinzik, <a href=\"https://arxiv.org/abs/2511.03385\">Pure minimal injective resolutions and perfect modules for lattices</a>, arXiv:2511.03385 [math.RT], 2025. See pp. 2, 9.", "Vsevolod Gubarev, <a href=\"https://arxiv.org/abs/1811.08219\">Rota-Baxter operators on a sum of fields</a>, arXiv:1811.08219 [math.RA], 2018.", "Ivan Gutman and Yeong-Nan Yeh, <a href=\"https://eudml.org/doc/257915\">Deducing properties of trees from their Matula numbers</a>, Publications de l'Institut Mathématique (Beograd) (N.S.), Vol. 53(67), pp. 17--22 (1993).", "Richard K. Guy, <a href=\"/A000081/a000081.pdf\">Letter to N. J. A. Sloane, 1988-04-12</a> (annotated scanned copy)", "Richard K. Guy and John L. Selfridge, <a href=\"/A003018/a003018.pdf\">The nesting and roosting habits of the laddered parenthesis</a> (annotated cached copy)", "Richard K. Guy and John L. Selfridge, <a href=\"https://www.jstor.org/stable/2319392\">The nesting and roosting habits of the laddered parenthesis</a>, Amer. Math. Monthly 80 (8) (1973), 868-876.", "Frank Harary and Geert Prins, <a href=\"https://doi.org/10.1007/BF02559543\">The number of homeomorphically irreducible trees, and other species</a>, Acta Math. 101 (1-2) (1959) 141-161, see page 146.", "Frank Harary and Robert W. Robinson, <a href=\"/A000108/a000108_18.pdf\">The number of achiral trees</a>, Jnl. Reine Angewandte Mathematik 278 (1975), 322-335. (Annotated scanned copy)", "Frank Harary and Robert W. Robinson, <a href=\"https://doi.org/10.1007/BF02579217\">Isomorphic factorizations VIII: bisectable trees</a>, Combinatorica 4 (2) (1984) 169-179, eq. (4.3)", "INRIA Algorithms Project, <a href=\"http://ecs.inria.fr/services/structure?nbr=57\">Encyclopedia of Combinatorial Structures 57</a>", "Eva Kalinowski and Władysław Gluza, <a href=\"https://arxiv.org/abs/1106.4938\">Evaluation of High Order Terms for the Hubbard Model in the Strong-Coupling Limit</a>, arXiv:1106.4938 [cond-mat.str-el], 2011 (Physical Review B 85, 045105, Jan 2012).", "Pierre Leroux and Brahim Miloudi, <a href=\"/A000081/a000081_2.pdf\">Généralisations de la formule d'Otter</a>, Ann. Sci. Math. Québec, Vol. 16, No. 1, pp. 53-80, 1992. (Annotated scanned copy)", "Dominique Manchon, <a href=\"https://www.puremath.no/wp-content/uploads/2019/09/Manchon-BFS2019-final.pdf\">On the mathematics of rooted trees</a>, Université Clermont-Auvergne (France, 2019).", "Math Overflow, <a href=\"https://mathoverflow.net/questions/79442/number-of-distinct-values-taken-by-xx-x-with-parentheses-inserted-in-all-po\">Discussion</a>.", "Richard J. Mathar, <a href=\"https://arxiv.org/abs/1603.00077\">Topologically Distinct Sets of Non-intersecting Circles in the Plane</a>, arXiv:1603.00077 [math.CO], 2016.", "David Matula, <a href=\"https://www.jstor.org/stable/2027327?seq=30\">A natural rooted tree enumeration by prime factorization</a>, SIAM Rev. 10 (1968) 273.", "Robert I. McLachlan, Klas Modin, Hans Munthe-Kaas, and Olivier Verdier, <a href=\"https://arxiv.org/abs/1512.00906\">What are Butcher series, really? The story of rooted trees and numerical methods for evolution equations</a>, arXiv preprint arXiv:1512.00906 [math.NA], 2015.", "Igor Pak, <a href=\"https://arxiv.org/abs/1803.06636\">Complexity problems in enumerative combinatorics</a>, arXiv:1803.06636 [math.CO], 2018.", "Edgar M. Palmer and Allen J. Schwenk, <a href=\"https://doi.org/10.1016/0095-8956(79)90073-X\">On the number of trees in a random forest</a>, J. Combin. Theory, B 27 (1979), 109-121.", "Nicholas Pippenger, <a href=\"https://doi.org/10.1137/S0895480100368463\">Enumeration of equicolorable trees</a>, SIAM J. Discrete Math., 14 (2001), 93-115.", "George Pólya, <a href=\"https://doi.org/10.1007/BF02546665\">Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen</a>, Acta Mathematica, vol. 68, no. 1, pp. 145-254, (1937).", "Robert W. Robinson, <a href=\"/A000055/a000055.png\">Letter to N. J. A. Sloane, Jul 29 1980</a>", "Frank Ruskey, <a href=\"https://web.archive.org/web/20140409160642/https://www.theory.cs.uvic.ca/~cos/inf/tree/RootedTree.html\">Information on Rooted Trees</a>", "Allen J. Schwenk, <a href=\"/A002988/a002988.pdf\">Letter to N. J. A. Sloane, Aug 1972</a>", "N. J. A. Sloane, <a href=\"/A000081/a000081.html\">Illustration of initial terms</a>", "N. J. A. Sloane, <a href=\"/A000081/a000081b.txt\">Bijection between rooted trees and arrangements of circles</a>", "N. J. A. Sloane, <a href=\"https://arxiv.org/abs/2301.03149\">\"A Handbook of Integer Sequences\" Fifty Years Later</a>, arXiv:2301.03149 [math.NT], 2023, p. 1.", "Peter Steinbach, <a href=\"/A000088/a000088_17.pdf\">Field Guide to Simple Graphs, Volume 1</a>, Part 17 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, A000664, respectively.)", "Peter Steinbach, <a href=\"/A000055/a000055_10.pdf\">Field Guide to Simple Graphs, Volume 3</a>, Part 10 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, A000664, respectively.)", "Peter Steinbach, <a href=\"/A000055/a000055_12.pdf\">Field Guide to Simple Graphs, Volume 3</a>, Part 12 (For Volumes 1, 2, 3, 4 of this book see A000088, A008406, A000055, A000664, respectively.)", "Roger Vogeler, <a href=\"/A000081/a000081.jpg\">Six Circles</a>, 2015 (illustration for a(7) as the number of arrangements of six circles).", "Eric Weisstein's World of Mathematics, <a href=\"https://mathworld.wolfram.com/RootedTree.html\">Rooted Tree</a>", "Eric Weisstein's World of Mathematics, <a href=\"https://mathworld.wolfram.com/PlantedTree.html\">Planted Tree</a>", "Gang Xiao, <a href=\"https://wims.univ-cotedazur.fr/~wims/en_tool~number~contfrac.en.html\">Contfrac</a>", "<a href=\"/index/Cor#core\">Index entries for \"core\" sequences</a>", "<a href=\"/index/Ro#rooted\">Index entries for sequences related to rooted trees</a>", "<a href=\"/index/Tra#trees\">Index entries for sequences related to trees</a>", "<a href=\"/index/Par#parens\">Index entries for sequences related to parenthesizing</a>", "<a href=\"/index/Con#confC\">Index entries for continued fractions for constants</a>"},
+ "Formulae" -> {"G.f. A(x) satisfies A(x) = x*exp(A(x)+A(x^2)/2+A(x^3)/3+A(x^4)/4+...) [Polya]", "Also A(x) = Sum_{n>=1} a(n)*x^n = x / Product_{n>=1} (1-x^n)^a(n).", "Recurrence: a(n+1) = (1/n) * Sum_{k=1..n} ( Sum_{d|k} d*a(d) ) * a(n-k+1).", "Asymptotically c * d^n * n^(-3/2), where c = A187770 = 0.439924... and d = A051491 = 2.955765... [Polya; Knuth, section 7.2.1.6].", "Euler transform is sequence itself with offset -1. - _Michael Somos_, Dec 16 2001", "For n > 1, a(n) = A087803(n) - A087803(n-1). - _Vladimir Reshetnikov_, Nov 06 2015", "For n > 1, a(n) = A123467(n-1). - _Falk Hüffner_, Nov 26 2015"},
+ "Examples" -> {"G.f. = x + x^2 + 2*x^3 + 4*x^4 + 9*x^5 + 20*x^6 + 48*x^7 + 115*x^8 + ...", "From _Joerg Arndt_, Jun 29 2014: (Start)", "The a(6) = 20 trees with 6 nodes have the following level sequences (with level of root = 0) and parenthesis words:", "01:  [ 0 1 2 3 4 5 ]    (((((())))))", "02:  [ 0 1 2 3 4 4 ]    ((((()()))))", "03:  [ 0 1 2 3 4 3 ]    ((((())())))", "04:  [ 0 1 2 3 4 2 ]    ((((()))()))", "05:  [ 0 1 2 3 4 1 ]    ((((())))())", "06:  [ 0 1 2 3 3 3 ]    (((()()())))", "07:  [ 0 1 2 3 3 2 ]    (((()())()))", "08:  [ 0 1 2 3 3 1 ]    (((()()))())", "09:  [ 0 1 2 3 2 3 ]    (((())(())))", "10:  [ 0 1 2 3 2 2 ]    (((())()()))", "11:  [ 0 1 2 3 2 1 ]    (((())())())", "12:  [ 0 1 2 3 1 2 ]    (((()))(()))", "13:  [ 0 1 2 3 1 1 ]    (((()))()())", "14:  [ 0 1 2 2 2 2 ]    ((()()()()))", "15:  [ 0 1 2 2 2 1 ]    ((()()())())", "16:  [ 0 1 2 2 1 2 ]    ((()())(()))", "17:  [ 0 1 2 2 1 1 ]    ((()())()())", "18:  [ 0 1 2 1 2 1 ]    ((())(())())", "19:  [ 0 1 2 1 1 1 ]    ((())()()())", "20:  [ 0 1 1 1 1 1 ]    (()()()()())", "(End)"},
+ "CrossReferences" -> {"Cf. A000041 (partitions), A000055 (unrooted trees), A000169, A001858, A005200, A027750, A051491, A051492, A093637, A187770, A199812, A255170, A087803 (partial sums).", "Row sums of A144963. - _Gary W. Adamson_, Sep 27 2008", "Cf. A209397 (log(A(x)/x)).", "Cf. A000106 (self-convolution), A002861 (rings of these).", "Column k=1 of A033185 and A034799; column k=0 of A008295."},
+ "Keywords" -> {"nonn", "easy", "core", "nice", "eigen"},
+ "Offset" -> {0, 4},
+ "Author" -> "_N. J. A. Sloane_",
+ "Extensions" -> {},
+ "MathematicaCode" -> {"s[ n_, k_ ] := s[ n, k ]=a[ n+1-k ]+If[ n<2k, 0, s[ n-k, k ] ]; a[ 1 ]=1; a[ n_ ] := a[ n ]=Sum[ a[ i ]s[ n-1, i ]i, {i, 1, n-1} ]/(n-1); Table[ a[ i ], {i, 1, 30} ] (* _Robert A. Russell_ *)", "a[n_] := a[n] = If[n <= 1, n, Sum[Sum[d*a[d], {d, Divisors[j]}]*a[n-j], {j, 1, n-1}]/(n-1)]; Table[a[n], {n, 0, 30}] (* _Jean-François Alcover_, Feb 17 2014, after _Alois P. Heinz_ *)", "a[n_] := a[n] = If[n <= 1, n, Sum[a[n - j] DivisorSum[j, # a[#] &], {j, n - 1}]/(n - 1)]; Table[a[n], {n, 0, 30}] (* _Jan Mangaldan_, May 07 2014, after _Alois P. Heinz_ *)", "(* first do *) << NumericalDifferentialEquationAnalysis`; (* then *)", "ButcherTreeCount[30] (* v8 onward _Robert G. Wilson v_, Sep 16 2014 *)", "a[n:0|1] := n; a[n_] := a[n] = Sum[m a[m] a[n-k*m], {m, n-1}, {k, (n-1)/m}]/(n-1); Table[a[n], {n, 0, 30}] (* _Vladimir Reshetnikov_, Nov 06 2015 *)", "terms = 31; A[_] = 0; Do[A[x_] = x*Exp[Sum[A[x^k]/k, {k, 1, j}]] + O[x]^j // Normal, {j, 1, terms}]; CoefficientList[A[x], x] (* _Jean-François Alcover_, Jan 11 2018 *)"},
+ "MapleCode" -> {"N := 30: a := [1,1]; for n from 3 to N do x*mul( (1-x^i)^(-a[i]), i=1..n-1); series(%,x,n+1); b := coeff(%,x,n); a := [op(a),b]; od: a; A000081 := proc(n) if n=0 then 1 else a[n]; fi; end; G000081 := series(add(a[i]*x^i,i=1..N),x,N+2); # also used in A000055", "spec := [ T, {T=Prod(Z,Set(T))} ]; A000081 := n-> combstruct[count](spec,size=n); [seq(combstruct[count](spec,size=n), n=0..40)];", "# a much more efficient method for computing the result with Maple. It uses two procedures:", "a := proc(n) local k; a(n) := add(k*a(k)*s(n-1,k), k=1..n-1)/(n-1) end proc:", "a(0) := 0: a(1) := 1: s := proc(n,k) local j; s(n,k) := add(a(n+1-j*k), j=1..iquo(n,k)); # Joe Riel (joer(AT)san.rr.com), Jun 23 2008", "# even more efficient, uses the Euler transform:", "with(numtheory): a:= proc(n) option remember; local d, j; `if`(n<=1, n, (add(add(d*a(d), d=divisors(j)) *a(n-j), j=1..n-1))/ (n-1)) end:", "seq(a(n), n=0..50); # _Alois P. Heinz_, Sep 06 2008"},
+ "OtherCode" -> <|
+ "PARI" -> {"{a(n) = local(A = x); if( n<1, 0, for( k=1, n-1, A /= (1 - x^k + x * O(x^n))^polcoeff(A, k)); polcoeff(A, n))}; /* _Michael Somos_, Dec 16 2002 */", "{a(n) = local(A, A1, an, i); if( n<1, 0, an = Vec(A = A1 = 1 + O(x^n)); for( m=2, n, i=m\\2; an[m] = sum( k=1, i, an[k] * an[m-k]) + polcoeff( if( m%2, A *= (A1 - x^i)^-an[i], A), m-1)); an[n])}; /* _Michael Somos_, Sep 05 2003 */", "N=66;  A=vector(N+1, j, 1);\nfor (n=1, N, A[n+1] = 1/n * sum(k=1,n, sumdiv(k,d, d*A[d]) * A[n-k+1] ) );\nconcat([0], A) \\\\ _Joerg Arndt_, Apr 17 2014"},
+ "Magma" -> {"N := 30; P<x> := PowerSeriesRing(Rationals(),N+1); f := func< A | x*&*[Exp(Evaluate(A,x^k)/k) : k in [1..N]]>; G := x; for i in [1..N] do G := f(G); end for; G000081 := G; A000081 := [0] cat Eltseq(G); // Geoff Bailey (geoff(AT)maths.usyd.edu.au), Nov 30 2009"},
+ "Maxima" -> {"g(m):= block([si,v],s:0,v:divisors(m), for si in v do (s:s+r(m/si)/si),s);\nr(n):=if n=1 then 1 else sum(Co(n-1,k)/k!,k,1,n-1);\nCo(n,k):=if k=1  then g(n)  else sum(g(i+1)*Co(n-i-1,k-1),i,0,n-k);\nmakelist(r(n),n,1,12); /*_Vladimir Kruchinin_, Jun 15 2012 */"},
+ "Haskell" -> {"import Data.List (genericIndex)\na000081 = genericIndex a000081_list\na000081_list = 0 : 1 : f 1 [1,0] where\nf x ys = y : f (x + 1) (y : ys) where\ny = sum (zipWith (*) (map h [1..x]) ys) `div` x\nh = sum . map (\\d -> d * a000081 d) . a027750_row\n-- _Reinhard Zumkeller_, Jun 17 2013"},
+ "SageMath" -> {"@CachedFunction\ndef a(n):\nif n < 2: return n\nreturn add(add(d*a(d) for d in divisors(j))*a(n-j) for j in (1..n-1))/(n-1)\n[a(n) for n in range(31)] # _Peter Luschny_, Jul 18 2014 after _Alois P. Heinz_", "[0]+[RootedTrees(n).cardinality() for n in range(1,31)] # _Freddy Barrera_, Apr 07 2019"},
+ "Python" -> {"from functools import lru_cache\nfrom sympy import divisors\n@lru_cache(maxsize=None)\ndef divisor_tuple(n): # cached unordered tuple of divisors\nreturn tuple(divisors(n,generator=True))\n@lru_cache(maxsize=None)\ndef A000081(n): return n if n <= 1 else sum(sum(d*A000081(d) for d in divisor_tuple(k))*A000081(n-k) for k in range(1,n))//(n-1) # _Chai Wah Wu_, Jan 14 2022"}
+|>,
+ "FormerIDs" -> {"M1180", "N0454", "#381", "Feb", "02", "2026", "15:17:32"},
+ "CrossReferenceIDs" -> {"A000041", "A000055", "A000106", "A000169", "A001858", "A002861", "A005200", "A008295", "A027750", "A033185", "A034799", "A051491", "A051492", "A087803", "A093637", "A144963", "A187770", "A199812", "A209397", "A255170"},
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[terms = 31; A[_] = 0; Do[A[x_] = Normal[x*Exp[Sum[A[x^k]/k, {k, 1, j}]] + O[x]^j], {j, 1, terms}]; CoefficientList[A[x], x]]},
+ "Other" -> {HoldForm[Get["NumericalDifferentialEquationAnalysis`"]], HoldForm[ButcherTreeCount[30]]},
+ "Table" -> {HoldForm[s[n_, k_] := s[n, k] = a[n + 1 - k] + If[n < 2*k, 0, s[n - k, k]]; a[1] = 1; a[n_] := a[n] = Sum[a[i]*s[n - 1, i]*i, {i, 1, n - 1}]/(n - 1); Table[a[i], {i, 1, 30}]], HoldForm[a[n_] := a[n] = If[n <= 1, n, Sum[Sum[d*a[d], {d, Divisors[j]}]*a[n - j], {j, 1, n - 1}]/(n - 1)]; Table[a[n], {n, 0, 30}]], HoldForm[a[n_] := a[n] = If[n <= 1, n, Sum[a[n - j]*DivisorSum[j, #1*a[#1] & ], {j, n - 1}]/(n - 1)]; Table[a[n], {n, 0, 30}]], HoldForm[a[n:0 | 1] := n; a[n_] := a[n] = Sum[m*a[m]*a[n - k*m], {m, n - 1}, {k, (n - 1)/m}]/(n - 1); Table[a[n], {n, 0, 30}]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 0, If[n == 1, 1, Block[{a}, a[1] = 1; a[m_] := a[m] = Sum[a[m - j]*DivisorSum[j, Function[d, d*a[d]]], {j, m - 1}]/(m - 1); a[n]]]]],
+ "LLMComment" -> "Computes the number of unlabeled rooted trees using a recurrence relation derived from the Polya enumeration theorem and its generating function.",
+ "SequenceClassification" -> "Combinatorial"
+|>

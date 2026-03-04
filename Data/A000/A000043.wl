@@ -20,7 +20,10 @@
 |>,
  "FormerIDs" -> {"M0672", "N0248", "#570", "Dec", "07", "2025", "10:17:59"},
  "CrossReferenceIDs" -> {"A000225", "A000396", "A000668", "A000978", "A000979", "A001348", "A006516", "A016027", "A019279", "A028335", "A046051", "A050475", "A057429", "A057951", "A057958", "A061652", "A066408", "A090748", "A117293", "A124400", "A124401", "A127936", "A127955", "A127956", "A127957", "A127958", "A127961", "A127962", "A127963", "A127964", "A127965", "A133033", "A134458", "A135650", "A135652", "A135653", "A135654", "A135655", "A260073", "A379590"},
- "FormattedWLCode" -> {"{2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217, 4253, 4423, 9689, 9941, 11213, 19937, 21701, 23209, 44497, 86243, 110503, 132049, 216091, 756839, 859433, 1257787, 1398269, 2976221, 3021377, 6972593, 13466917, 20996011, 24036583, 25964951, 30402457, 32582657, 37156667, 42643801, 43112609, 57885161}"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Mersenne exponents. No formula; primality testing of 2^p-1 required."
+ "FormattedWLCode" -> <|
+ "Other" -> {HoldForm[MersennePrimeExponent[Range[48]]]}
+|>,
+ "PureFunction" -> Function[n, MersennePrimeExponent[n]],
+ "LLMComment" -> "Computes the n-th Mersenne exponent p such that 2^p - 1 is prime using the built-in MersennePrimeExponent function.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

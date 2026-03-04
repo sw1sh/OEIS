@@ -23,7 +23,10 @@
 |>,
  "FormerIDs" -> {"M0003", "#458", "Dec", "14", "2025", "08:26:51"},
  "CrossReferenceIDs" -> {"A000004", "A000027", "A007318", "A007395", "A008284", "A008287", "A010701", "A014410", "A027641", "A027907", "A035343", "A051801", "A060544", "A063260", "A063265", "A097805", "A104684", "A118800", "A130595", "A167374", "A171890", "A211216", "A212393"},
- "FormattedWLCode" -> {"{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}"},
- "PureFunction" -> "Function[n, 1]",
- "LLMComment" -> "Trivially constant 1."
+ "FormattedWLCode" -> <|
+ "Other" -> {HoldForm[Array[1 & , 50]]}
+|>,
+ "PureFunction" -> Function[n, 1],
+ "LLMComment" -> "This is the constant sequence where every term is 1, representing the simplest possible sequence of positive numbers.",
+ "SequenceClassification" -> "Arithmetic"
 |>

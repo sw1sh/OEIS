@@ -12,14 +12,17 @@
  "Offset" -> {0, 3},
  "Author" -> "_N. J. A. Sloane_",
  "Extensions" -> {},
- "MathematicaCode" -> {"Table[Length[Select[Range[2^n], Function[m, Reduce[x^2 + 10 y^2 == m, {x, y}, Integers] =!= False]]], {n, 1, 10}]"},
+ "MathematicaCode" -> {},
  "MapleCode" -> {},
  "OtherCode" -> <|
  "PARI" -> {"a(n)=local(A);if(n<0,0,A=qfrep([1,0;0,10],2^n);sum(k=1,2^n,A[k]!=0))"}
 |>,
  "FormerIDs" -> {"M0368", "N0139", "#19", "Oct", "17", "2017", "03:58:56"},
  "CrossReferenceIDs" -> {},
- "FormattedWLCode" -> {"Table[Length[Select[Range[2^n], Function[m, Reduce[x^2 + 10*y^2 == m, {x, y}, Integers] =!= False]]], {n, 1, 10}]"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Brute-force counting of positive integers <= 2^n representable as x^2 + 10*y^2. Slow for large n."
+ "FormattedWLCode" -> <|
+ 
+|>,
+ "PureFunction" -> Function[n, Length[Union[Select[Flatten[Table[x^2 + 10*y^2, {x, 0, Floor[Sqrt[2^n]]}, {y, 0, Floor[Sqrt[2^n/10]]}]], Inequality[0, Less, #1, LessEqual, 2^n] & ]]]],
+ "LLMComment" -> "Number of positive integers <= 2^n of the form x^2 + 10y^2. Counts representable integers via direct enumeration.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

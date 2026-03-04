@@ -12,14 +12,17 @@
  "Offset" -> {0, 3},
  "Author" -> "_N. J. A. Sloane_",
  "Extensions" -> {},
- "MathematicaCode" -> {"Table[Length[Select[Range[2^n], Function[m, Reduce[3 x^2 + 4 y^2 == m, {x, y}, Integers] =!= False]]], {n, 1, 10}]"},
+ "MathematicaCode" -> {},
  "MapleCode" -> {},
  "OtherCode" -> <|
  
 |>,
  "FormerIDs" -> {"M0714", "N0264", "#40", "May", "13", "2022", "07:58:11"},
  "CrossReferenceIDs" -> {"A020677"},
- "FormattedWLCode" -> {"Table[Length[Select[Range[2^n], Function[m, Reduce[3*x^2 + 4*y^2 == m, {x, y}, Integers] =!= False]]], {n, 1, 10}]"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Brute-force counting of positive integers <= 2^n representable as 3*x^2 + 4*y^2. Slow for large n."
+ "FormattedWLCode" -> <|
+ 
+|>,
+ "PureFunction" -> Function[n, Length[Union[Select[Flatten[Table[3*x^2 + 4*y^2, {x, 0, Floor[Sqrt[2^n/3]]}, {y, 0, Floor[Sqrt[2^n/4]]}]], Inequality[0, Less, #1, LessEqual, 2^n] & ]]]],
+ "LLMComment" -> "Number of positive integers <= 2^n of the form 3x^2 + 4y^2. Counts representable integers via direct enumeration.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

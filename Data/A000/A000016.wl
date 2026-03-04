@@ -21,7 +21,10 @@
 |>,
  "FormerIDs" -> {"M0324", "N0121", "#145", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000013", "A000031", "A000048", "A051293", "A053633", "A053634", "A065795", "A068009", "A082550", "A135342", "A182469", "A237984", "A240850", "A327471", "A327477", "A327478"},
- "FormattedWLCode" -> {"{1, 1, 1, 2, 2, 4, 6, 10, 16, 30, 52, 94, 172, 316, 586, 1096, 2048, 3856, 7286, 13798, 26216, 49940, 95326, 182362, 349536, 671092, 1290556, 2485534, 4793492, 9256396, 17895736, 34636834, 67108864, 130150588, 252645136, 490853416}"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Distinct output sequences from n-stage shift register. Complex formula."
+ "FormattedWLCode" -> <|
+ "Table" -> {HoldForm[a[0] = 1; a[n_] := Sum[Mod[k, 2]*EulerPhi[k]*(2^(n/k)/(2*n)), {k, Divisors[n]}]; Table[a[n], {n, 0, 35}]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 1, Sum[If[OddQ[d], EulerPhi[d]*2^(n/d), 0], {d, Divisors[n]}]/(2*n)]],
+ "LLMComment" -> "Computes the number of distinct output sequences from an n-stage shift register with complement feedback using a divisor sum formula involving the Euler totient function.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

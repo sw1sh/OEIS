@@ -20,7 +20,11 @@
 |>,
  "FormerIDs" -> {"M0711", "N0262", "#208", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000013", "A000016", "A001037", "A002075", "A002076", "A002823", "A006788", "A008683", "A042981", "A042982", "A051841", "A053633", "A056303", "A064355", "A131203"},
- "FormattedWLCode" -> {"{1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56, 77, 101, 135, 176, 231, 297, 385, 490, 627, 792, 1002, 1255, 1575, 1958, 2436, 3010, 3718, 4565, 5604, 6842, 8349, 10143, 12310, 14883}", "Null"},
- "PureFunction" -> "Function[n, If[n == 0, 1, Total[MoebiusMu[#]*2^(n/#)& /@ Select[Divisors[n], OddQ]]/(2 n)]]",
- "LLMComment" -> "Primitive binary necklaces. MoebiusMu over odd divisors formula from OEIS."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := If[n < 1, Boole[n == 0], DivisorSum[n, MoebiusMu[#1]*2^(n/#1) & , OddQ]/(2*n)]]},
+ "Table" -> {HoldForm[a[n_] := Total[(MoebiusMu[#1]*2^(n/#1) & ) /@ Select[Divisors[n], OddQ]]/(2*n); a[0] = 1; Table[a[n], {n, 0, 35}]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, MoebiusMu[#1]*2^(n/#1) & , OddQ]/(2*n)]],
+ "LLMComment" -> "Computes the number of n-bead necklaces with two interchangeable colors and primitive period n using a Mobius transform over odd divisors.",
+ "SequenceClassification" -> "Combinatorial"
 |>

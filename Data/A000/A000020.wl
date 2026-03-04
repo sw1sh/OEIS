@@ -19,6 +19,10 @@
 |>,
  "FormerIDs" -> {"#37", "Feb", "02", "2026", "05:35:02"},
  "CrossReferenceIDs" -> {"A011260", "A058947"},
- "FormattedWLCode" -> {"{2, 1, 2, 2, 6, 6, 18, 16, 48, 60, 176, 144, 630, 756, 1800, 2048, 7710, 7776, 27594, 24000, 84672, 120032, 356960, 276480, 1296000, 1719900, 4202496, 4741632, 18407808, 17820000, 69273666, 67108864, 211016256, 336849900, 929275200, 725594112, 3697909056, 4822382628, 11928047040, 11842560000, 53630700752, 57802864896, 204064589160, 200778006528, 634404960000, 998132265920, 2992477516800, 2283043553280, 11398311767808, 13122000000000}"},
- "PureFunction" -> "Function[n, If[n == 1, 2, EulerPhi[2^n - 1]/n]]"
+ "FormattedWLCode" -> <|
+ "Table" -> {HoldForm[Table[If[n == 1, 2, EulerPhi[2^n - 1]/n], {n, 1, 50}]]}
+|>,
+ "PureFunction" -> Function[n, If[n == 1, 2, EulerPhi[2^n - 1]/n]],
+ "LLMComment" -> "Computes the number of degree n primitive polynomials over GF(2) using Euler's totient function, with a(1)=2 as specified.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

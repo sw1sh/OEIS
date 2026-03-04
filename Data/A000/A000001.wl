@@ -22,7 +22,11 @@
 |>,
  "FormerIDs" -> {"M0098", "N0035", "#326", "Jan", "28", "2026", "13:29:57"},
  "CrossReferenceIDs" -> {"A000001", "A000019", "A000637", "A000638", "A000679", "A000688", "A001034", "A001228", "A002106", "A003277", "A005180", "A005432", "A023675", "A023676", "A027623", "A046057", "A046058", "A046059", "A051532", "A060689", "A063756"},
- "FormattedWLCode" -> {"{1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1, 14, 1, 5, 1, 5, 2, 2, 1, 15, 2, 2, 5, 4, 1, 4, 1, 51, 1, 2, 1, 14, 1, 2, 2, 14, 1, 6, 1, 4, 2, 2, 1, 52, 2, 5, 1, 5, 1, 15, 2, 13, 2, 2, 1, 13, 1, 2, 4, 267, 1, 4, 1, 5, 1, 4, 1, 50, 1, 2, 3, 4, 1, 6, 1, 52, 15, 2, 1, 15, 1, 2, 1, 12, 1, 10, 1, 4, 2, 2, 1, 231, 1, 5, 2, 16}", "Null"},
- "PureFunction" -> "Function[n, If[n == 0, 0, FiniteGroupCount[n]]]",
- "LLMComment" -> "FiniteGroupCount is built-in since M12. a(0)=0 by convention (no group of order 0). For older versions use GroupCount from FiniteGroups paclet."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := If[n < 1, 0, FiniteGroupCount[n]]]},
+ "Other" -> {HoldForm[FiniteGroupCount[Range[100]]]}
+|>,
+ "PureFunction" -> Function[n, If[n < 1, 0, FiniteGroupCount[n]]],
+ "LLMComment" -> "Computes the number of non-isomorphic groups of order n using the built-in FiniteGroupCount function.",
+ "SequenceClassification" -> "Algebraic"
 |>

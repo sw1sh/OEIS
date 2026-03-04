@@ -19,7 +19,10 @@
 |>,
  "FormerIDs" -> {"M0610", "N0221", "#26", "Feb", "03", "2016", "16:02:30"},
  "CrossReferenceIDs" -> {"A000092", "A000099", "A000223", "A000323", "A000413"},
- "FormattedWLCode" -> {"{Null, {}}[[2,1]]"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Lattice point excess P(n). No simple closed form."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[nmax = 6*10^4; A[n_] := 1 + 4*Floor[Sqrt[n]] + 4*Floor[Sqrt[n/2]]^2 + 8*Sum[Floor[Sqrt[n - j^2]], {j, Floor[Sqrt[n/2]] + 1, Floor[Sqrt[n]]}]; V[n_] := Pi*n; P[n_] := A[n] - V[n]; record = 0; A000036 = Reap[For[k = 0; n = 1, n <= nmax, n++, p = Abs[pn = P[n]]; If[p > record, record = p; k++; Sow[Round[pn]]; Print["a(", k, ") = ", Round[pn]]]]][[2,1]]]}
+|>,
+ "PureFunction" -> Missing["ParseFailed"],
+ "LLMComment" -> "Rounded values of the lattice point error P(n) = A(n) - Pi*n at indices n where the absolute value of P(n) reaches a new record maximum.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

@@ -21,6 +21,10 @@
 |>,
  "FormerIDs" -> {"M0602", "N0216", "#56", "Jul", "14", "2025", "06:17:52"},
  "CrossReferenceIDs" -> {"A000159", "A000179", "A000425", "A058087"},
- "FormattedWLCode" -> {"{0, 2, 3, 4, 40, 210, 1477, 11672, 104256, 1036050, 11338855, 135494844, 1755206648, 24498813794, 366526605705, 5851140525680, 99271367764480, 1783734385752162, 33837677493828171, 675799125332580020}"},
- "PureFunction" -> "Function[n, n*Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}]]"
+ "FormattedWLCode" -> <|
+ "Table" -> {HoldForm[Table[n*Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}], {n, 1, 20}]]}
+|>,
+ "PureFunction" -> Function[n, n*Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}]],
+ "LLMComment" -> "Coefficients of menage hit polynomials. Related to probleme des menages (married couples seating).",
+ "SequenceClassification" -> "Combinatorial"
 |>

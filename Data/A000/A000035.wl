@@ -23,7 +23,10 @@
 |>,
  "FormerIDs" -> {"M0001", "#264", "Feb", "02", "2026", "04:52:06"},
  "CrossReferenceIDs" -> {"A005811", "A007877", "A053644", "A059841", "A111003", "A131577", "A135416", "A154955", "A158289", "A233091", "A260686", "A266313", "A271751", "A271832", "A279313", "A279319", "A300707"},
- "FormattedWLCode" -> {"{0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1}"},
- "PureFunction" -> "Function[n, Mod[n, 2]]",
- "LLMComment" -> "Parity function."
+ "FormattedWLCode" -> <|
+ "Other" -> {HoldForm[PadLeft[{}, 110, {0, 1}]]}
+|>,
+ "PureFunction" -> Function[n, Mod[n, 2]],
+ "LLMComment" -> "Computes the parity of n by taking n modulo 2, resulting in an alternating sequence of 0 and 1.",
+ "SequenceClassification" -> "Arithmetic"
 |>

@@ -22,7 +22,13 @@
 |>,
  "FormerIDs" -> {"M0373", "N0140", "#130", "Sep", "22", "2025", "16:00:12"},
  "CrossReferenceIDs" -> {"A000142", "A000166", "A000522", "A008290", "A010842", "A010843", "A053486", "A053487", "A087891", "A089258"},
- "FormattedWLCode" -> {"{1, -1, 2, -2, 8, 8, 112, 656, 5504, 49024, 491264, 5401856, 64826368, 842734592, 11798300672, 176974477312, 2831591702528, 48137058811904, 866467058876416, 16462874118127616, 329257482363600896, 6914407129633521664, 152116956851941670912}", "110422125955435310559462275159049985371580399616", "Null", "{1, 1, 2, -2, 8, 8, 112, 656, 5504, 49024, 491264, 5401856, 64826368, 842734592, 11798300672, 176974477312, 2831591702528, 48137058811904, 866467058876416, 16462874118127616, 329257482363600896, 6914407129633521664, 152116956851941670912}"},
- "PureFunction" -> "Function[n, Sum[(-2)^k/k!, {k, 0, n}] * n!]",
- "LLMComment" -> "From e.g.f. exp(-2x)/(1-x). Subfactorial-like formula: a(n) = n! * Sum[(-2)^k/k!, {k,0,n}]."
+ "FormattedWLCode" -> <|
+ "DownValues" -> {HoldForm[a[n_] := (-1)^n*x*D[(1/x)*Exp[x], {x, n}]*x^n*Exp[-x]]},
+ "Other" -> {HoldForm[With[{r = Round[n!/E^2 - (-2)^(n + 1)/(n + 1)]}, r - (-1)^n*Mod[(-1)^n*r, 2^(n + Ceiling[-(2/n) - Log[2, n]])]]]},
+ "PureFunction" -> {HoldForm[FoldList[#1*#2 + (-2)^#2 & , 1, Range[22]]]},
+ "Table" -> {HoldForm[Table[a[n] /. x -> 2, {n, 0, 22}]]}
+|>,
+ "PureFunction" -> Function[n, n!*Sum[(-2)^k/k!, {k, 0, n}]],
+ "LLMComment" -> "Expansion of e.g.f. exp(-2*x)/(1-x), computed using the closed-form summation formula for generalized subfactorials.",
+ "SequenceClassification" -> "Combinatorial"
 |>
