@@ -8,8 +8,8 @@ description: Research and derive PureFunctions for OEIS sequences that lack simp
 Fill in Missing PureFunctions for sequences that require deeper mathematical research beyond what LLM enrichment can provide.
 
 ## Quick Start
+Run all scripts from the OEIS project root:
 ```bash
-cd /path/to/OEIS
 wolframscript -f Scripts/FindGaps.wl          # List all Missing PFs
 wolframscript -f Scripts/TriageGaps.wl        # Categorize by difficulty
 wolframscript -f Scripts/VerifyPureFunctions.wl  # Verify all PFs
