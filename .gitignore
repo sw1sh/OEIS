@@ -1,4 +1,4 @@
-# Vendor data (cloned separately)
+# Vendor data (cloned via Setup.sh)
 vendor/
 
 # Build artifacts
@@ -20,6 +20,3 @@ __pycache__/
 .gemini/
 .agent/
 .agents/
-
-# Large reference repos
-joeis/

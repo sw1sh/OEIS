@@ -1,0 +1,3 @@
+[submodule "joeis"]
+	path = joeis
+	url = https://github.com/archmageirvine/joeis.git
