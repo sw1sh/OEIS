@@ -15,7 +15,7 @@ Wolfram Language paclet that parses all 393k OEIS sequences from raw `.seq` file
 - `Scripts/FindGaps.wl` / `TriageGaps.wl` — find and categorize missing PFs
 - `Diff/A000/AXXXXXX.wl` — enrichment fields as plain Associations (committed)
 - `Data/A000/AXXXXXX.wl` — per-sequence data files (git-ignored, rebuilt from raw + diffs)
-- `vendor/oeisdata/seq/` — raw `.seq` source files (git-ignored)
+- `oeisdata/seq/` — raw `.seq` source files (git submodule)
 - `Docs/SeqFormat.md` — OEIS format reference + enriched data format
 - `skills/ENRICH.md` — enrichment & research workflow guide
 

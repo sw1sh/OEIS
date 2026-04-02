@@ -44,9 +44,8 @@ OEIS/
 │   ├── A000057/ A000121/ ...
 ├── Docs/
 │   └── SeqFormat.md             # OEIS internal format + enriched format reference
-├── joeis/                       # jOEIS: 150k+ Java OEIS implementations (reference)
-└── vendor/
-    └── oeisdata/                # Raw .seq files from github.com/oeis/oeisdata
+├── joeis/                       # jOEIS: 150k+ Java OEIS implementations (submodule)
+└── oeisdata/                    # Raw .seq files from github.com/oeis/oeisdata (submodule)
 ```
 
 ## Quick Start
@@ -57,7 +56,7 @@ bash Scripts/Setup.sh    # clones oeisdata, builds Data/, applies enrichment dif
 ```
 
 `Setup.sh` does three things:
-1. Shallow-clones [oeisdata](https://github.com/oeis/oeisdata) into `vendor/` (sparse, `seq/` only)
+1. Initializes submodules — shallow-clones [oeisdata](https://github.com/oeis/oeisdata) (sparse, `seq/` only) and [joeis](https://github.com/archmageirvine/joeis)
 2. Runs `BuildData.wl` to parse all 393k `.seq` files into `Data/`
 3. Merges stored enrichment fields from `Diff/` into the built data
 

@@ -1,6 +1,3 @@
-# Vendor data (cloned via Setup.sh)
-vendor/
-
 # Build artifacts
 build/
 Data/

@@ -1,3 +1,6 @@
 [submodule "joeis"]
 	path = joeis
 	url = https://github.com/archmageirvine/joeis.git
+[submodule "oeisdata"]
+	path = oeisdata
+	url = https://github.com/oeis/oeisdata.git
