@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000146",
+ "FormerIDs" -> {"M1717", "N0680"},
+ "Revision" -> 71,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 1, 1, 1, 1, 1, 2, -6, 56, -528, 6193, -86579, 1425518, -27298230, 601580875, -15116315766, 429614643062, -13711655205087, 488332318973594, -19296579341940067, 841693047573682616, -40338071854059455412, 2115074863808199160561, -120866265222965259346026},
  "Name" -> "From von Staudt-Clausen representation of Bernoulli numbers: a(n) = Bernoulli(2n) + Sum_{(p-1)|2n} 1/p.",
  "Comments" -> {"The von Staudt-Clausen theorem states that this number is always an integer."},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=if(n<1,0,sumdiv(2*n,d, isprime(d+1)/(d+1))+bernfrac(2*n))"},
  "Python" -> {"from fractions import Fraction\nfrom sympy import bernoulli, divisors, isprime\ndef A000146(n): return int(bernoulli(m:=n<<1)+sum(Fraction(1,d+1) for d in divisors(m,generator=True) if isprime(d+1))) # _Chai Wah Wu_, Apr 14 2023"}
 |>,
- "FormerIDs" -> {"M1717", "N0680", "#71", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A002882", "A003245", "A127187", "A127188"},
  "PureFunction" -> Function[n, BernoulliB[2*n] + Total[1/Select[Prime /@ Range[n + 1], Divisible[2*n, #1 - 1] & ]]],
  "LLMComment" -> "Computes the integer part of the von Staudt-Clausen representation of Bernoulli numbers B(2n) by adding back the sum of reciprocals of primes p where (p-1)|2n, yielding an integer.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

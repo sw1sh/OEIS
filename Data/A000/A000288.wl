@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000288",
+ "FormerIDs" -> {"M3307", "N1332"},
+ "Revision" -> 111,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 1, 1, 4, 7, 13, 25, 49, 94, 181, 349, 673, 1297, 2500, 4819, 9289, 17905, 34513, 66526, 128233, 247177, 476449, 918385, 1770244, 3412255, 6577333, 12678217, 24438049, 47105854, 90799453, 175021573, 337364929, 650291809, 1253477764},
  "Name" -> "Tetranacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) + a(n-4) with a(0) = a(1) = a(2) = a(3) = 1.",
  "Comments" -> {"The \"standard\" Tetranacci numbers with initial terms (0,0,0,1) are listed in A000078. - _M. F. Hasler_, Apr 20 2018", "For n>=0: a(n+2) is the number of length-n words with letters {0,1,2,3} where the letter x is followed by at least x zeros, see Fxtbook link. [_Joerg Arndt_, Apr 08 2011]", "Satisfies Benford's law [see A186191]. - _N. J. A. Sloane_, Feb 09 2017"},
@@ -18,9 +21,11 @@
  "Maxima" -> {"A000288[0]:1$ A000288[1]:1$ A000288[2]:1$ A000288[3]:1$ A000288[n]:=A000288[n-1] + A000288[n-2]+ A000288[n-3] + A000288[n-4]$ makelist(A000288[n],n,0,30); /* _Martin Ettl_, Oct 25 2012 */"},
  "PARI" -> {"{a(n) = if( n<0, n = -n; polcoeff( x*(-2 - x + x^3) / (1 + x + x^2 + x^3 - x^4) + x*O(x^n), n), polcoeff( (1 - x^2 - 2*x^3) / (1 - x - x^2 - x^3 - x^4) + x*O(x^n), n))}; /* _Michael Somos_, Jan 04 2013 */"}
 |>,
- "FormerIDs" -> {"M3307", "N1332", "#111", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000078", "A060455"},
  "PureFunction" -> Function[n, LinearRecurrence[{1, 1, 1, 1}, {1, 1, 1, 1}, n + 1][[-1]]],
  "LLMComment" -> "Tetranacci numbers where each term is the sum of the previous four terms starting with four 1s; computed via LinearRecurrence.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 35
+|>]
 |>

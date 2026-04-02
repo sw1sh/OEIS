@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000442",
+ "FormerIDs" -> {},
+ "Revision" -> 73,
+ "LastModified" -> "Nov 11 2025 05:39:20",
  "Sequence" -> {1, 1, 8, 216, 13824, 1728000, 373248000, 128024064000, 65548320768000, 47784725839872000, 47784725839872000000, 63601470092869632000000, 109903340320478724096000000, 241457638684091756838912000000, 662559760549147780765974528000000, 2236139191853373760085164032000000000},
  "Name" -> "a(n) = (n!)^3.",
  "Comments" -> {"Permanent of upper right n X n corner of multiplication table (A003991). - _Marc LeBrun_, Dec 11 2003", "a(n) is the number of set partitions of {1, 2, ..., 4n - 1, 4n} into blocks of size 4 in which the entries of each block mod 4 are distinct. For example, a(2) = 8 counts 1234-5678, 1678-2345, 1278-3456, 1346-2578, 1238-4567, 1467-2358, 1247-3568, 1368-2457. - _David Callan_, Mar 30 2007", "a(n) is also the determinant of the symmetric n X n matrix M defined by M(i, j) = sigma_3(gcd(i, j)) for 1 <= i,j <= n, and n > 0, where sigma_3 is A001158. - _Enrique Pérez Herrero_, Aug 13 2011"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=n!^3 \\\\ _Charles R Greathouse IV_, Jan 12 2012"},
  "Magma" -> {"[Factorial(n)^3: n in [0..15]]; // _Vincenzo Librandi_, Jan 13 2012"}
 |>,
- "FormerIDs" -> {"#73", "Nov", "11", "2025", "05:39:20"},
  "CrossReferenceIDs" -> {"A000142", "A003991", "A225816", "A271574"},
  "PureFunction" -> Function[n, n!^3],
  "LLMComment" -> "Computes (n!)^3 directly using the closed-form formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 16
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000048",
+ "FormerIDs" -> {"M0711", "N0262"},
+ "Revision" -> 208,
+ "LastModified" -> "Nov 05 2025 15:35:21",
  "Sequence" -> {1, 1, 1, 1, 2, 3, 5, 9, 16, 28, 51, 93, 170, 315, 585, 1091, 2048, 3855, 7280, 13797, 26214, 49929, 95325, 182361, 349520, 671088, 1290555, 2485504, 4793490, 9256395, 17895679, 34636833, 67108864, 130150493, 252645135, 490853403, 954437120, 1857283155},
  "Name" -> "Number of n-bead necklaces with beads of 2 colors and primitive period n, when turning over is not allowed but the two colors can be interchanged.",
  "Comments" -> {"Also, for any m which is a multiple of n, the number of 2m-bead balanced binary necklaces of fundamental period 2n that are equivalent to their complements. [Clarified by _Aaron Meyerowitz_, Jun 01 2024]", "Also binary Lyndon words of length n with an odd number of 1's (for n>=1).", "Also number of binary irreducible polynomials of degree n having trace 1.", "Also number of binary irreducible polynomials of degree n having linear coefficient 1 (this is the same as the trace-1 condition, as the reciprocal of an irreducible polynomial is again irreducible).", "Also number of binary irreducible self-reciprocal polynomials of degree 2*n; there is no such polynomial for odd degree except for x+1.", "Also number of binary vectors (x_1,...x_n) satisfying Sum_{i=1..n} i*x_i = 1 (mod n+1) = size of Varshamov-Tenengolts code VT_1(n).", "Also the number of dynamical cycles of period 2n of a threshold Boolean automata network which is a quasi-minimal negative circuit of size nq where q is odd and which is updated in parallel. - Mathilde Noual (mathilde.noual(AT)ens-lyon.fr), Mar 03 2009", "Also the number of 3-elements orbits of the symmetric group S3 action on irreducible polynomials of degree 2n, n>1, over GF(2). - _Jean Francis Michon_, Philippe Ravache (philippe.ravache(AT)univ-rouen.fr), Oct 04 2009", "Conjecture: Also the number of caliber-n cycles of Zagier-reduced indefinite binary quadratic forms with sum invariant equal to s, where (s-1)/n is an odd integer. - _Barry R. Smith_, Dec 14 2014", "The Metropolis, Stein, Stein (1973) reference on page 31 Table II lists a(k) for k = 2 to 15 and is actually for sequence A056303 since there a(k) = 0 for k<2. - _Michael Somos_, Dec 20 2014"},
@@ -18,7 +21,6 @@
  "PARI" -> {"A000048(n) = sumdiv(n,d,(d%2)*(moebius(d)*2^(n/d)))/(2*n) \\\\ _Michael B. Porter_, Nov 09 2009", "L(n, k) = sumdiv(gcd(n,k), d, moebius(d) * binomial(n/d, k/d) );\na(n) = sum(k=0, n, if( (n+k)%2==1, L(n, k), 0 ) ) / n;\nvector(55,n,a(n)) \\\\ _Joerg Arndt_, Jun 28 2012"},
  "Python" -> {"from sympy import divisors, mobius\ndef a(n): return 1 if n<1 else sum(mobius(d)*2**(n//d) for d in divisors(n) if d%2)//(2*n) # _Indranil Ghosh_, Apr 28 2017"}
 |>,
- "FormerIDs" -> {"M0711", "N0262", "#208", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000013", "A000016", "A001037", "A002075", "A002076", "A002823", "A006788", "A008683", "A042981", "A042982", "A051841", "A053633", "A056303", "A064355", "A131203"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := If[n < 1, Boole[n == 0], DivisorSum[n, MoebiusMu[#1]*2^(n/#1) & , OddQ]/(2*n)]]},
@@ -26,5 +28,8 @@
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, MoebiusMu[#1]*2^(n/#1) & , OddQ]/(2*n)]],
  "LLMComment" -> "Computes the number of n-bead necklaces with two interchangeable colors and primitive period n using a Mobius transform over odd divisors.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

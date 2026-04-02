@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000383",
+ "FormerIDs" -> {"M4088", "N1697"},
+ "Revision" -> 67,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 1, 1, 1, 1, 6, 11, 21, 41, 81, 161, 321, 636, 1261, 2501, 4961, 9841, 19521, 38721, 76806, 152351, 302201, 599441, 1189041, 2358561, 4678401, 9279996, 18407641, 36513081, 72426721, 143664401, 284970241, 565262081, 1121244166, 2224080691, 4411648301},
  "Name" -> "Hexanacci numbers with a(0) = ... = a(5) = 1.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=([0,1,0,0,0,0; 0,0,1,0,0,0; 0,0,0,1,0,0; 0,0,0,0,1,0; 0,0,0,0,0,1; 1,1,1,1,1,1]^n*[1;1;1;1;1;1])[1,1] \\\\ _Charles R Greathouse IV_, Sep 24 2015"}
 |>,
- "FormerIDs" -> {"M4088", "N1697", "#67", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A001592", "A060455", "A247192", "A249413"},
  "PureFunction" -> Function[n, LinearRecurrence[{1, 1, 1, 1, 1, 1}, {1, 1, 1, 1, 1, 1}, n + 1][[n + 1]]],
  "LLMComment" -> "Hexanacci sequence where each term is the sum of the previous 6 terms, with all initial values equal to 1; computed via LinearRecurrence.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

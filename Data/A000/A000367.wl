@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000367",
+ "FormerIDs" -> {"M4039", "N1677"},
+ "Revision" -> 206,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, -1, 1, -1, 5, -691, 7, -3617, 43867, -174611, 854513, -236364091, 8553103, -23749461029, 8615841276005, -7709321041217, 2577687858367, -26315271553053477373, 2929993913841559, -261082718496449122051, 1520097643918070802691, -27833269579301024235023, 596451111593912163277961},
  "Name" -> "Numerators of Bernoulli numbers B_2n.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "Python" -> {"# The objective of this implementation is efficiency.\n# n -> [a(0), a(1), ..., a(n)] for n > 0.\nfrom fractions import Fraction\ndef A000367_list(n):  # Bernoulli numerators\nT = [0 for i in range(1, n+2)]\nT[0] = 1; T[1] = 1\nfor k in range(2, n+1):\nT[k] = (k-1)*T[k-1]\nfor k in range(2, n+1):\nfor j in range(k, n+1):\nT[j] = (j-k)*T[j-1]+(j-k+2)*T[j]\na = 0; b = 6; s = 1\nfor k in range(1, n+1):\nT[k] = s*Fraction(T[k]*k, b).numerator\nh = b; b = 20*b - 64*a; a = h; s = -s\nreturn T\nprint(A000367_list(100)) # _Peter Luschny_, Aug 09 2011"},
  "Maxima" -> {"B(n):=if n=0 then 1 else 2*n*sum((2*n+k-2)!*sum(((-1)^(j+1)*stirling1(2*n+j,j))/ ((k-j)!*(2*n+j)!),j,1,k),k,0,2*n);\nmakelist(num(B(n)),n,0,10); /* _Vladimir Kruchinin_, Mar 15 2013, fixed by _Vaclav Kotesovec_, Oct 22 2014 */"}
 |>,
- "FormerIDs" -> {"M4039", "N1677", "#206", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A002445", "A002882", "A003245", "A027641", "A027642", "A127187", "A127188"},
  "PureFunction" -> Function[n, Numerator[BernoulliB[2*n]]],
  "LLMComment" -> "Returns the numerator of the Bernoulli number B_{2n} using Mathematica's built-in BernoulliB function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

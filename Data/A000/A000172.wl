@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000172",
+ "FormerIDs" -> {"M1971", "N0781"},
+ "Revision" -> 387,
+ "LastModified" -> "Oct 23 2025 08:27:02",
  "Sequence" -> {1, 2, 10, 56, 346, 2252, 15184, 104960, 739162, 5280932, 38165260, 278415920, 2046924400, 15148345760, 112738423360, 843126957056, 6332299624282, 47737325577620, 361077477684436, 2739270870994736, 20836827035351596, 158883473753259752, 1214171997616258240},
  "Name" -> "The Franel number a(n) = Sum_{k = 0..n} binomial(n,k)^3.",
  "Comments" -> {"Cusick gives a general method of deriving recurrences for the r-th order Franel numbers (this is the sequence of third-order Franel numbers), with floor((r+3)/2) terms.", "This is the Taylor expansion of a special point on a curve described by Beauville. - _Matthijs Coster_, Apr 28 2004", "An identity of V. Strehl states that a(n) = Sum_{k = 0..n} C(n,k)^2 * binomial(2*k,n). Zhi-Wei Sun conjectured that for every n = 2,3,... the polynomial f_n(x) = Sum_{k = 0..n} binomial(n,k)^2 * binomial(2*k,n) * x^(n-k) is irreducible over the field of rational numbers. - _Zhi-Wei Sun_, Mar 21 2013", "Conjecture: a(n) == 2 (mod n^3) iff n is prime. - _Gary Detlefs_, Mar 22 2013", "a(p) == 2 (mod p^3) for any prime p since p | C(p,k) for all k = 1,...,p-1. - _Zhi-Wei Sun_, Aug 14 2013", "a(n) is the maximal number of totally mixed Nash equilibria in games of 3 players, each with n+1 pure options. - _Raimundas Vidunas_, Jan 22 2014", "This is one of the Apéry-like sequences - see Cross-references. - _Hugo Pfoertner_, Aug 06 2017", "Diagonal of rational functions 1/(1 - x*y - y*z - x*z - 2*x*y*z), 1/(1 - x - y - z + 4*x*y*z), 1/(1 + y + z + x*y + y*z + x*z + 2*x*y*z), 1/(1 + x + y + z + 2*(x*y + y*z + x*z) + 4*x*y*z). - _Gheorghe Coserea_, Jul 04 2018", "a(n) is the constant term in the expansion of ((1 + x) * (1 + y) + (1 + 1/x) * (1 + 1/y))^n. - _Seiichi Manyama_, Oct 27 2019", "Diagonal of rational function 1 / ((1-x)*(1-y)*(1-z) - x*y*z). - _Seiichi Manyama_, Jul 11 2020", "Named after the Swiss mathematician Jérôme Franel (1859-1939). - _Amiram Eldar_, Jun 15 2021", "It appears that a(n) is equal to the coefficient of (x*y*z)^n in the expansion of (1 + x + y - z)^n * (1 + x - y + z)^n * (1 - x + y + z)^n. Cf. A036917. - _Peter Bala_, Sep 20 2021", "Bala's conjecture is true - up to a missing factor (-1)^n. See Fried link. - _Sela Fried_, Oct 23 2025"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000172 = sum . map a000578 . a007318_row\n-- _Reinhard Zumkeller_, Jan 06 2013"},
  "SageMath" -> {"def A000172():\nx, y, n = 1, 2, 1\nwhile True:\nyield x\nn += 1\nx, y = y, (8*(n-1)^2*x + (7*n^2-7*n + 2)*y) // n^2\na = A000172()\n[next(a) for i in range(21)]   # _Peter Luschny_, Oct 12 2013"}
 |>,
- "FormerIDs" -> {"M1971", "N0781", "#387", "Oct", "23", "2025", "08:27:02"},
  "CrossReferenceIDs" -> {"A000079", "A000172", "A000578", "A000984", "A002893", "A002895", "A005258", "A005259", "A005260", "A005261", "A006077", "A006480", "A007318", "A033581", "A036917", "A052144", "A063007", "A069865", "A081085", "A093388", "A094424", "A096191", "A125143", "A133370", "A141057", "A143003", "A143007", "A143413", "A143414", "A143415", "A143583", "A181543", "A182421", "A182422", "A182446", "A182447", "A183204", "A189791", "A214262", "A219692", "A226535", "A227216", "A227454", "A229111", "A260667", "A260793", "A260832", "A262177", "A264541", "A264542", "A279619", "A290575", "A290576", "A291275", "A291284", "A342294", "A342295", "A372307"},
  "PureFunction" -> Function[n, HypergeometricPFQ[{-n, -n, -n}, {1, 1}, -1]],
  "LLMComment" -> "Franel numbers: sum of cubes of binomial coefficients C(n,k) for k=0..n, computed via a 3F2 hypergeometric function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

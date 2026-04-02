@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000550",
+ "FormerIDs" -> {"M2969", "N1201"},
+ "Revision" -> 34,
+ "LastModified" -> "Apr 03 2017 03:36:54",
  "Sequence" -> {1, 3, 14, 42, 128, 334, 850, 2010, 4625, 10201, 21990, 46108, 94912, 191562, 380933, 746338, 1444676, 2763931, 5235309, 9822686, 18275648, 33734658, 61826344, 112550305, 203627610, 366267931, 655261559, 1166312530, 2066048261, 3643352362, 6397485909, 11188129665, 19491131627, 33831897511, 58519577756, 100885389220, 173368983090, 297021470421, 507378371670, 864277569606, 1468245046383, 2487774321958, 4204663810414, 7089200255686, 11924621337321, 20012746962064, 33513139512868, 56001473574091, 93387290773141, 155419866337746},
  "Name" -> "Number of trees of diameter 7.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2969", "N1201", "#34", "Apr", "03", "2017", "03:36:54"},
  "CrossReferenceIDs" -> {"A000306", "A034853"},
- "LLMComment" -> "Counts trees of diameter exactly 7; computed via generating functions involving A000235 (trees with center edge of diameter 6), no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of trees of diameter 7; translated from Mathematica generating-function code using r(x)^2+r(x^2) over 2.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[(r[z]^2 + r[z^2])/2, {z, 0, n}]]
 |>

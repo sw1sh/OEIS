@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000334",
+ "FormerIDs" -> {"M3858", "N1580"},
+ "Revision" -> 53,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 5, 15, 45, 120, 326, 835, 2145, 5345, 13220, 32068, 76965, 181975, 425490, 982615, 2245444, 5077090, 11371250, 25235790, 55536870, 121250185, 262769080, 565502405, 1209096875, 2569270050, 5427963902, 11404408525, 23836421895, 49573316740, 102610460240},
  "Name" -> "Number of 4-dimensional partitions of n.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3858", "N1580", "#53", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000219", "A000293", "A000390", "A002974", "A007714", "A050340", "A096751"},
- "LLMComment" -> "Counts 4-dimensional partitions of n; no known closed-form exists and the sequence requires recursive or combinatorial enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 4-dimensional partitions of n; translated directly from the provided Mathematica code using levptns[n,4].",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Length[levptns[n, 4]]]
 |>

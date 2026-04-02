@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000739",
+ "FormerIDs" -> {"M5006", "N2155"},
+ "Revision" -> 33,
+ "LastModified" -> "Oct 02 2025 11:51:13",
  "Sequence" -> {1, -16, 104, -320, 260, 1248, -3712, 1664, 6890, -7280, -5568, -4160, 33176, 4640, -74240, 29824, 14035, 54288, 27040, -142720, 1508, -110240, 289536, 222720, -380770, -83200, -123904, 142912, 7640, 408000, 386048},
  "Name" -> "Expansion of Product_{k>=1} (1 - x^k)^16.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5006", "N2155", "#33", "Oct", "02", "2025", "11:51:13"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[Product[(1 - x^k)^16, {k, 1, n}], {x, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of Product_{k>=1}(1-x^k)^16; computed via series expansion of the truncated product up to order n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

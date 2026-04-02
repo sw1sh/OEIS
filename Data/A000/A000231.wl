@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000231",
+ "FormerIDs" -> {"M2702", "N1083"},
+ "Revision" -> 48,
+ "LastModified" -> "Nov 03 2025 02:46:18",
  "Sequence" -> {2, 3, 7, 46, 4336, 134281216, 288230380379570176, 2658455991569831764110243006194384896, 452312848583266388373324160190187140390789016525312000869601987902398529536},
  "Name" -> "Number of inequivalent Boolean functions of n variables under action of complementing group.",
  "Comments" -> {"The next term has 152 digits. - _Harvey P. Dale_, Jun 21 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=(2^(2^n-n)+(2^n-1)*2^(2^(n-1)-n)) \\\\ _Charles R Greathouse IV_, Jul 29 2016"}
 |>,
- "FormerIDs" -> {"M2702", "N1083", "#48", "Nov", "03", "2025", "02:46:18"},
  "CrossReferenceIDs" -> {"A051502", "A054724"},
  "PureFunction" -> Function[n, (2^2^n + (2^n - 1)*2^2^(n - 1))/2^n],
  "LLMComment" -> "Counts inequivalent Boolean functions of n variables under the complementing group, using the closed-form formula (2^(2^n) + (2^n-1)*2^(2^(n-1)))/2^n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 9
+|>]
 |>

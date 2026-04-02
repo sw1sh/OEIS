@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000151",
+ "FormerIDs" -> {"M1770", "N0701"},
+ "Revision" -> 93,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 2, 7, 26, 107, 458, 2058, 9498, 44947, 216598, 1059952, 5251806, 26297238, 132856766, 676398395, 3466799104, 17873508798, 92630098886, 482292684506, 2521610175006, 13233573019372, 69687684810980, 368114512431638, 1950037285256658, 10357028326495097, 55140508518522726, 294219119815868952, 1573132563600386854, 8427354035116949486, 45226421721391554194},
  "Name" -> "Number of oriented rooted trees with n nodes. Also rooted trees with n nodes and 2-colored non-root nodes.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(N) = {my(A=vector(N, j, 1)); for (n=1, N-1, A[n+1] = 2/n * sum(i=1, n, sumdiv(i, d, d*A[d]) * A[n-i+1] ) ); A} \\\\ _Andrew Howroyd_, May 13 2018"}
 |>,
- "FormerIDs" -> {"M1770", "N0701", "#93", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000238", "A005750", "A005751", "A038055", "A242249", "A245870"},
  "LLMComment" -> "Counts oriented rooted trees with n nodes (rooted trees with 2-colored non-root nodes); defined by a functional equation on its generating function with no simple closed form, requiring iterative computation.",
  "SequenceClassification" -> "Combinatorial"

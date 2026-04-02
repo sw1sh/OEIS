@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000459",
+ "FormerIDs" -> {"M4750", "N2032"},
+ "Revision" -> 118,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 0, 1, 10, 297, 13756, 925705, 85394646, 10351036465, 1596005408152, 305104214112561, 70830194649795010, 19629681235869138841, 6401745422388206166420, 2427004973632598297444857, 1058435896607583305978409166, 526149167104704966948064477665},
  "Name" -> "Number of multiset permutations of {1, 1, 2, 2, ..., n, n} with no fixed points.",
  "Comments" -> {"Original definition: Number of permutations with no hits on 2 main diagonals. (Identical to definition of A000316.) - _M. F. Hasler_, Sep 27 2015", "Card-matching numbers (Dinner-Diner matching numbers): A deck has n kinds of cards, 2 of each kind. The deck is shuffled and dealt in to n hands with 2 cards each. A match occurs for every card in the j-th hand of kind j. A(n) is the number of ways of achieving no matches. The probability of no matches is A(n)/((2n)!/2!^n).", "Also, Penrice's Christmas gift numbers (see Penrice 1991).", "a(n) is the maximal number of totally mixed Nash equilibria in games of n players, each with 3 pure options. - _Raimundas Vidunas_, Jan 22 2014"},
@@ -18,9 +21,11 @@
  "Magma" -> {"I:=[0,1]; [n le 2 select I[n] else n*(2*n-1)*Self(n-1)+2*n*(n-1)*Self(n-2)-(2*n-1): n in [1..30]]; // _Vincenzo Librandi_, Sep 28 2015"},
  "PARI" -> {"a(n) = (2^n*round(2^(n/2+3/4)*Pi^(-1/2)*exp(-2)*n!*besselk(1/2+n,2^(1/2))))/2^n;\nvector(15, n, a(n))\\\\ _Altug Alkan_, Sep 28 2015", "{ A000459(n) = sum(m=0,n, sum(k=0,n-m, (-1)^k * binomial(n,k) * binomial(n-k,m) * 2^(2*k+m-n) * (2*n-2*m-k)! )); } \\\\ _Max Alekseyev_, Oct 06 2016"}
 |>,
- "FormerIDs" -> {"M4750", "N2032", "#118", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000166", "A008290", "A033581", "A059056", "A059071", "A059073", "A372307"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[1] = 0; a[2] = 1; a[k_] := a[k] = k*(2*k - 1)*a[k - 1] + 2*k*(k - 1)*a[k - 2] - (2*k - 1); a[n]]],
  "LLMComment" -> "Counts multiset permutations of {1,1,2,2,...,n,n} with no fixed points, computed via the recurrence a(n) = n*(2n-1)*a(n-1) + 2n*(n-1)*a(n-2) - (2n-1) with a(0)=1, a(1)=0, a(2)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

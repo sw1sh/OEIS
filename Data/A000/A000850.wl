@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000850",
+ "FormerIDs" -> {"M3427", "N1390"},
+ "Revision" -> 19,
+ "LastModified" -> "Dec 19 2021 09:49:03",
  "Sequence" -> {4, 11, 79, 7621, 14640634220, 65938208500258353412694720, 1380265084230096592847532200594565116571730065652126434152304},
  "Name" -> "Number of n-input 2-output switching networks under action of AG(n,2) on the inputs and complementing group C(2,2) on the outputs.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3427", "N1390", "#19", "Dec", "19", "2021", "09:49:03"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts n-input 2-output switching networks under the affine group AG(n,2) acting on inputs and complementing group C(2,2) on outputs; no simple closed form is known, computed via Burnside's lemma with complex group actions.",
  "SequenceClassification" -> "Combinatorial"

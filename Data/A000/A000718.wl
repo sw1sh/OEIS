@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000718",
+ "FormerIDs" -> {},
+ "Revision" -> 43,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 2, 6, 20, 65, 226, 883, 3947, 20089, 115036, 732171, 5126901, 39165917, 324138010, 2888934623, 27587288507, 281001801969, 3041152133848, 34849036364659, 421526126267265, 5367037330561365, 71752003756908550},
  "Name" -> "Boustrophedon transform of triangular numbers 1,1,3,6,10,...",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000718 n = sum $ zipWith (*) (a109449_row n) (1 : tail a000217_list)\n-- _Reinhard Zumkeller_, Nov 04 2013"},
  "Python" -> {"from itertools import accumulate, count, islice\ndef A000718_gen(): # generator of terms\nyield 1\nblist, c = (1,), 1\nfor i in count(2):\nyield (blist := tuple(accumulate(reversed(blist),initial=c)))[-1]\nc += i\nA000718_list = list(islice(A000718_gen(),30)) # _Chai Wah Wu_, Jun 11 2022"}
 |>,
- "FormerIDs" -> {"#43", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000217", "A000746", "A109449"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := If[m == 0, 1, m*((m + 1)/2)]; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of triangular numbers, computed via the T(n,k) triangle recurrence where T(n,0) = n*(n+1)/2 (or 1 for n=0) and T(n,k) = T(n,k-1) + T(n-1,n-k), returning the diagonal T(n,n).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

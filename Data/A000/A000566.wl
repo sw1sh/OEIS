@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000566",
+ "FormerIDs" -> {"M4358", "N1826"},
+ "Revision" -> 253,
+ "LastModified" -> "Jan 08 2026 03:05:53",
  "Sequence" -> {0, 1, 7, 18, 34, 55, 81, 112, 148, 189, 235, 286, 342, 403, 469, 540, 616, 697, 783, 874, 970, 1071, 1177, 1288, 1404, 1525, 1651, 1782, 1918, 2059, 2205, 2356, 2512, 2673, 2839, 3010, 3186, 3367, 3553, 3744, 3940, 4141, 4347, 4558, 4774, 4995, 5221, 5452, 5688},
  "Name" -> "Heptagonal numbers (or 7-gonal numbers): n*(5*n-3)/2.",
  "Comments" -> {"Binomial transform of (0, 1, 5, 0, 0, 0, ...). Binomial transform is A084899. - _Paul Barry_, Jun 10 2003", "Row sums of triangle A131413. - _Gary W. Adamson_, Jul 08 2007", "Sequence starting (1, 7, 18, 34, ...) = binomial transform of (1, 6, 5, 0, 0, 0, ...). Also row sums of triangle A131896. - _Gary W. Adamson_, Jul 24 2007", "Also the partial sums of A016861, a zero added in front; therefore a(n) = n (mod 5). - _R. J. Mathar_, Mar 19 2008", "Also sequence found by reading the line from 0, in the direction 0, 7, ..., and the line from 1, in the direction 1, 18, ..., in the square spiral whose edges have length A195013 and whose vertices are the numbers A195014. These parallel lines are the semi-axes perpendicular to the main axis A195015 in the same spiral. - _Omar E. Pol_, Oct 14 2011", "Also sequence found by reading the line from 0, in the direction 0, 7, ... and the parallel line from 1, in the direction 1, 18, ..., in the square spiral whose vertices are the generalized heptagonal numbers A085787. - _Omar E. Pol_, Jul 18 2012", "Partial sums give A002413. - _Omar E. Pol_, Jan 12 2013", "The n-th heptagonal number equals the sum of the n consecutive integers starting at 2*n-1; for example, 1, 3+4, 5+6+7, 7+8+9+10, etc. In general, the n-th (2k+1)-gonal number is the sum of the n consecutive integers starting at (k-1)*n - (k-2). When k = 1 and 2, this result generates the triangular numbers, A000217, and the pentagonal numbers, A000326, respectively. - _Charlie Marion_, Mar 02 2022"},
@@ -21,9 +24,11 @@
  "Haskell" -> {"a000566 n = n * (5 * (n - 1) + 2) `div` 2\na000566_list = scanl (+) 0 a016861_list  -- _Reinhard Zumkeller_, Jun 16 2013"},
  "Python" -> {"# Intended to compute the initial segment of the sequence, not isolated terms.\ndef aList():\nx, y = 1, 1\nyield 0\nwhile True:\nyield x\nx, y = x + y + 5, y + 5\nA000566 = aList()\nprint([next(A000566) for i in range(49)]) # _Peter Luschny_, Aug 04 2019", "[n*(5*n-3)//2 for n in range(50)] # _Gennady Eremin_, Mar 24 2022"}
 |>,
- "FormerIDs" -> {"M4358", "N1826", "#253", "Jan", "08", "2026", "03:05:53"},
  "CrossReferenceIDs" -> {"A000217", "A000326", "A000384", "A001622", "A002413", "A005563", "A006564", "A014637", "A014640", "A014773", "A014792", "A069099", "A093562", "A130520", "A131413", "A131896", "A134483", "A147875", "A153126", "A153127", "A244639", "A254963"},
  "PureFunction" -> Function[n, n*((5*n - 3)/2)],
  "LLMComment" -> "Computes heptagonal (7-gonal) numbers using the closed-form formula n*(5*n-3)/2.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 49
+|>]
 |>

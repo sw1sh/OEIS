@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000034",
+ "FormerIDs" -> {"M0089"},
+ "Revision" -> 214,
+ "LastModified" -> "Feb 02 2026 04:55:19",
  "Sequence" -> {1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2},
  "Name" -> "Period 2: repeat [1, 2]; a(n) = 1 + (n mod 2).",
  "Comments" -> {"Also continued fraction for (sqrt(3)+1)/2 (cf. A040001) and base-3 digital root of n+1 (cf. A007089, A010888). - _Henry Bottomley_, Jul 05 2001", "The sequence 1,-2,-1,2,1,-2,-1,2,... with g.f. (1-2x)/(1+x^2) has a(n) = cos(Pi*n/2)-2*sin(Pi*n/2). - _Paul Barry_, Oct 18 2004", "Hankel transform is [1,-3,0,0,0,0,0,0,0,...]. - _Philippe Deléham_, Mar 29 2007", "4/33 = 0.121212... - _Eric Desbiaux_, Nov 03 2008", "Let A be the Hessenberg matrix of order n, defined by: A[1,j]=A[i,i]:=1, A[i,i-1]=-1, and A[i,j]=0 otherwise. Then, for n>=1, a(n-1) = charpoly(A,2). - _Milan Janjic_, Jan 24 2010", "First differences of A032766. - _Tom Edgar_, Jul 17 2014", "Denominator of the harmonic mean of the first n triangular numbers. - _Colin Barker_, Nov 13 2014", "This is the lexicographically earliest sequence of positive integers such that no polynomial of degree d can be fitted to d+2 consecutive terms (equivalently, such that no iterated difference is zero). - _Pontus von Brömssen_, Dec 26 2021 [See A300002 for the case where not only consecutive terms are considered. - _Pontus von Brömssen_, Jan 03 2023]", "Number of maximum antichains in the power set of {1,2,...,n} partially ordered by set inclusion. For even n, there is a unique maximum antichain formed by all subsets of size n/2; for odd n, there are two maximum antichains, one formed by all subsets of size (n-1)/2 and the other formed by all subsets of size (n+1)/2. See the David Guichard link below for a proof. - _Jianing Song_, Jun 19 2022"},
@@ -21,7 +24,6 @@
  "GAP" -> {"List([0..120],n->1+(n mod 2)); # _Muniru A Asiru_, Feb 01 2019"},
  "Python" -> {"def A000034(n): return 1 + (n & 1) # _Chai Wah Wu_, May 25 2022"}
 |>,
- "FormerIDs" -> {"M0089", "#214", "Feb", "02", "2026", "04:55:19"},
  "CrossReferenceIDs" -> {"A000035", "A003945", "A007089", "A010693", "A010704", "A010888", "A032766", "A040001", "A123344", "A134451", "A283393", "A300002"},
  "FormattedWLCode" -> <|
  "PureFunction" -> {HoldForm[Nest[Flatten[#1 /. {0 -> {1}, 1 -> {2}, 2 -> {1, 2, 1}}] & , {1}, 8]]},
@@ -29,5 +31,8 @@
 |>,
  "PureFunction" -> Function[n, 1 + Mod[n, 2]],
  "LLMComment" -> "This is a period-2 sequence alternating between 1 and 2, computed using a modular arithmetic formula.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 102
+|>]
 |>

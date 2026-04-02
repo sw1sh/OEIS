@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000152",
+ "FormerIDs" -> {},
+ "Revision" -> 48,
+ "LastModified" -> "Oct 04 2025 11:35:48",
  "Sequence" -> {1, 32, 480, 4480, 29152, 140736, 525952, 1580800, 3994080, 8945824, 18626112, 36714624, 67978880, 118156480, 197120256, 321692928, 509145568, 772845120, 1143441760, 1681379200, 2428524096, 3392205824, 4658843520, 6411152640},
  "Name" -> "Number of ways of writing n as a sum of 16 squares.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"first(n)=my(x='x); x+=O(x^(n+1)); Vec((2*sum(k=1,sqrtint(n),x^k^2) + 1)^16) \\\\ _Charles R Greathouse IV_, Jul 29 2016"}
 |>,
- "FormerIDs" -> {"#48", "Oct", "04", "2025", "11:35:48"},
  "CrossReferenceIDs" -> {"A000152", "A022047", "A122141", "A286815", "A319574"},
  "PureFunction" -> Function[n, SquaresR[16, n]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 16 squares using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

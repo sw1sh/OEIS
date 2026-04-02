@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000723",
+ "FormerIDs" -> {"M3180", "N1289"},
+ "Revision" -> 42,
+ "LastModified" -> "Jun 01 2025 00:53:23",
  "Sequence" -> {1, 3, 840, 54486432000, 68523655451482690147713024000000, 2753622660283944533494648206058191857701074569760095316814277221684346880000000000000},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of (C_2)^n on domain and permutation of variables on range. - _Sean A. Irvine_, Mar 15 2011", "Also the number of distinct adjacency matrices of the n-hypercube graph Q_n. - _Eric W. Weisstein_, Mar 31 2017"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[Factorial(2^n - 1)/Factorial(n): n in [1..10]]; // _Vincenzo Librandi_, Mar 28 2012"}
 |>,
- "FormerIDs" -> {"M3180", "N1289", "#42", "Jun", "01", "2025", "00:53:23"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (2^n - 1)!/n!],
  "LLMComment" -> "Counts invertible Boolean functions of n variables using the closed form (2^n - 1)!/n!, computed directly via factorials.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 6
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000618",
+ "FormerIDs" -> {"M0160", "N0063"},
+ "Revision" -> 51,
+ "LastModified" -> "Nov 06 2025 03:33:30",
  "Sequence" -> {2, 1, 3, 16, 380, 1227756, 400507805615570, 527471432057653003616766223882064, 11218076601767519586965281984173341005397671421797828020453197626398048},
  "Name" -> "Number of nondegenerate Boolean functions of n variables: For n > 0, a(n) = A000616(n) - A000616(n-1).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0160", "N0063", "#51", "Nov", "06", "2025", "03:33:30"},
  "CrossReferenceIDs" -> {"A000371", "A000616", "A211705", "A211706"},
- "LLMComment" -> "Counts nondegenerate Boolean functions of n variables, defined as the difference of consecutive terms of A000616 (which itself has no simple closed form); no tractable closed-form formula exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of nondegenerate Boolean functions of n variables; implemented from the Java code as first differences of A000616, using the standard inclusion-exclusion formula for A000616.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 2, Sum[(-1)^(n - k)*Binomial[n, k]*2^2^k, {k, 0, n}]]]
 |>

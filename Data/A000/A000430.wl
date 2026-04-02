@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000430",
+ "FormerIDs" -> {},
+ "Revision" -> 68,
+ "LastModified" -> "Aug 09 2024 15:14:23",
  "Sequence" -> {2, 3, 4, 5, 7, 9, 11, 13, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 49, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 121, 127, 131, 137, 139, 149, 151, 157, 163, 167, 169, 173, 179, 181, 191, 193, 197, 199, 211, 223},
  "Name" -> "Primes and squares of primes.",
  "Comments" -> {"Also numbers n such that the product of proper divisors is < n.", "See A050216 for lengths of blocks of consecutive primes. - _Reinhard Zumkeller_, Sep 23 2011", "Numbers q > 1 such that d(q) < 4. Numbers k such that the number of ways of writing k = m + t is equal to the number of ways of writing k = r*s, where m|t and r|s. - _Juri-Stepan Gerasimov_, Oct 14 2017", "Called multiplicatively deficient numbers by Chau (2004). - _Amiram Eldar_, Jun 29 2022"},
@@ -19,9 +22,11 @@
  "PARI" -> {"is(n)=isprime(n) || (issquare(n,&n) && isprime(n)) \\\\ _Charles R Greathouse IV_, Sep 04 2013"},
  "Python" -> {"from math import isqrt\nfrom sympy import primepi\ndef A000430(n):\ndef f(x): return n+x-primepi(x)-primepi(isqrt(x))\nm, k = n, f(n)\nwhile m != k:\nm, k = k, f(k)\nreturn int(m) # _Chai Wah Wu_, Aug 09 2024"}
 |>,
- "FormerIDs" -> {"#68", "Aug", "09", "2024", "15:14:23"},
  "CrossReferenceIDs" -> {"A000040", "A001248", "A007422", "A010051", "A010055", "A032741", "A046951", "A050216", "A056595", "A058080", "A064911", "A084110", "A084114", "A293575"},
  "PureFunction" -> Function[n, Sort[Join[Prime[Range[PrimePi[Prime[n]^2]]], Prime[Range[PrimePi[Prime[n]]]]^2]][[n]]],
  "LLMComment" -> "Returns the n-th element of the sorted union of primes and squares of primes, computed by merging both sets up to a sufficient bound and sorting.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 54
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000857",
+ "FormerIDs" -> {"M3696", "N1511"},
+ "Revision" -> 24,
+ "LastModified" -> "Jan 13 2020 13:54:57",
  "Sequence" -> {4, 74, 63440, 244728561176, 13754897546985740953546112, 181629101139670580935062344094172140654053010592464896},
  "Name" -> "Number of n-input 3-output switching networks under the action of S(n) on the inputs and S(3) and complementing group C(2,3) on the outputs.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3696", "N1511", "#24", "Jan", "13", "2020", "13:54:57"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts n-input 3-output switching networks under symmetry groups acting on inputs and outputs; no simple closed form is available for this Burnside/Polya enumeration.",
  "SequenceClassification" -> "Combinatorial"

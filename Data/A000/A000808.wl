@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000808",
+ "FormerIDs" -> {"M4726", "N2020"},
+ "Revision" -> 38,
+ "LastModified" -> "Dec 07 2023 14:52:53",
  "Sequence" -> {10, 76, 8416, 268496896, 576460756464173056, 5316911983139663509773741938679218176, 904625697166532776746648320380374280441295666129685538275829368373028847616},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"The next term a(8) is too large to be displayed here."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(2^(2^(n+1))+(2^n-1)*2^(2^n))/2^n: n in [1..8]]; // _Vincenzo Librandi_, Jul 04 2011"}
 |>,
- "FormerIDs" -> {"M4726", "N2020", "#38", "Dec", "07", "2023", "14:52:53"},
  "CrossReferenceIDs" -> {"A000079", "A001146"},
  "PureFunction" -> Function[n, (2^2^(n + 1) + (2^n - 1)*2^2^n)/2^n],
  "LLMComment" -> "Counts switching networks using the closed form a(n) = (2^(2^(n+1)) + (2^n-1)*2^(2^n))/2^n, which grows doubly exponentially.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000651",
+ "FormerIDs" -> {},
+ "Revision" -> 42,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {0, 1, 4, 14, 53, 223, 1034, 5221, 28437, 165859, 1029803, 6772850, 46983238, 342509396, 2615606677, 20865444825, 173446634597, 1499111445237, 13445550920288, 124919896067530, 1200320663197275, 11910845573790488},
  "Name" -> "Running time of Takeuchi function.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<1,0,sum(k=1,n,(2*k)!/k!/(k+1)!)+sum(k=0,n-2,(2*binomial(n+k-1,k)-binomial(n+k,k))*a(n-1-k)))"}
 |>,
- "FormerIDs" -> {"#42", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A143307"},
  "PureFunction" -> Function[n, Module[{a}, a[m_] := a[m] = If[m < 1, 0, Sum[(2*k)!/k!/(k + 1)!, {k, 1, m}] + Sum[(2*Binomial[m + k - 1, k] - Binomial[m + k, k])*a[m - 1 - k], {k, 0, m - 2}]]; a[n]]],
  "LLMComment" -> "Computes the running time of the Takeuchi function using a recurrence involving Catalan-number-like sums and binomial coefficients.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000044",
+ "FormerIDs" -> {"M0691", "N0255"},
+ "Revision" -> 84,
+ "LastModified" -> "Nov 26 2025 15:59:30",
  "Sequence" -> {1, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 232, 375, 606, 979, 1582, 2556, 4130, 6673, 10782, 17421, 28148, 45480, 73484, 118732, 191841, 309967, 500829, 809214, 1307487, 2112571, 3413385, 5515174, 8911138, 14398164, 23263822, 37588502, 60733592, 98130253, 158553878, 256183302, 413927966, 668803781, 1080619176, 1746009572, 2821113574, 4558212008},
  "Name" -> "Dying rabbits: a(0) = 1; for 1 <= n <= 12, a(n) = Fibonacci(n); for n >= 13, a(n) = a(n-1) + a(n-2) - a(n-13).",
  "Comments" -> {"A107358 is a more satisfactory version, but I have left the present sequence unchanged (except for making the definition clearer) since it has been in the OEIS so long.", "Number of compositions of n into parts 1, 3, 5, 7, 9, and 11. - _Joerg Arndt_, Sep 05 2014", "If a(0) = 1 then it is not clear why a(2) = 1, it should be equal to a(1) + a(0) = 2. Does the first comment mean that a(0) is erroneous and should read a(0) = 0? In contrast to A107358, the term a(13) = 232 = 144 + 89 - 1 seems correct, since in this month the first and oldest pair of rabbits die. But a(14) should be equal to a(13) + a(12) = 232 + 144 because the first pair (which was also the only one present in month 2) has already died and there is no other pair aged 12 months. In general, the number of pairs which die in month n because they are aged exactly 12 months, equals a(n-14): this is the number of newborn pairs in month n - 12, viz. a(n-12) = a(n-13) [those from preceding month] + a(n-14) [the newborn ones] - #(those which die). - _M. F. Hasler_, Oct 06 2017"},
@@ -18,7 +21,6 @@
  "Magma" -> {"[ n eq 1 select 1 else n le 13 select Fibonacci(n-1) else Self(n-1)+Self(n-2)-Self(n-13): n in [1..50] ]; // _Klaus Brockhaus_, Dec 21 2010"},
  "PARI" -> {"Vec(1/(1-z-z^3-z^5-z^7-z^9-z^11)+O(z^50)) \\\\ _Charles R Greathouse IV_, Jun 10 2011"}
 |>,
- "FormerIDs" -> {"M0691", "N0255", "#84", "Nov", "26", "2025", "15:59:30"},
  "CrossReferenceIDs" -> {"A000045", "A107358"},
  "FormattedWLCode" -> <|
  "GeneratingFunction" -> {HoldForm[CoefficientList[Series[1/(1 - z - z^3 - z^5 - z^7 - z^9 - z^11), {z, 0, 200}], z]]},
@@ -26,5 +28,8 @@
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[1/(1 - x - x^3 - x^5 - x^7 - x^9 - x^11), {x, 0, n}]],
  "LLMComment" -> "The sequence represents a rabbit population model with limited lifespan, calculated using its generating function.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 49
+|>]
 |>

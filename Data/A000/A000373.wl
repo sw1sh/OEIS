@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000373",
+ "FormerIDs" -> {},
+ "Revision" -> 32,
+ "LastModified" -> "Sep 23 2024 10:21:31",
  "Sequence" -> {0, 0, 1, 8, 44, 214, 1000, 4592, 20888, 94846, 434973, 2042836, 9979086, 51460622, 283839957, 1688139424, 10859199656, 75338888918, 560740210491, 4445766353604, 37329808482989, 330143634313064, 3064464030121369},
  "Name" -> "Conjectured dimension of a module associated with the free commutative Moufang loop with n generators.",
  "Comments" -> {"There is an explicit formula for the n-th term of this sequence (see Eq. (8.4) of Smith (1982)). It is conjectured that this gives the answer to a question of Manin about the dimension of a certain module associated with the free commutative Moufang loop with n generators. - _N. J. A. Sloane_, May 21 2014", "The underlying hypothesis has been disproven, see Grishkov & Shestakov (2008-2011). - _Matthew House_, Sep 03 2024"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = local(A); if( n<3, 0, A = Vec(-1 + serlaplace( serlaplace( subst( 1 / besselj(0, x + O(x^n)), x^2, 4*x)))); A[1] = 0; sum(k=1, (n-1)\\2, sum(p=0, n - 2*k - 1, n! / p! / (2*k+1)! / (n - p - 2*k -1 )! * (A[k] + binomial( p+k-1, k-1)))))}; /* _Michael Somos_, May 17 2004 */"}
 |>,
- "FormerIDs" -> {"#32", "Sep", "23", "2024", "10:21:31"},
  "CrossReferenceIDs" -> {"A152123"},
  "LLMComment" -> "Conjectured dimensions of a module associated with free commutative Moufang loops; no known closed form, values are tabulated.",
  "SequenceClassification" -> "Combinatorial"

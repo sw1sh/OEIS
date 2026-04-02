@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000832",
+ "FormerIDs" -> {"M4706", "N2011"},
+ "Revision" -> 20,
+ "LastModified" -> "Feb 12 2015 08:18:02",
  "Sequence" -> {10, 46, 556, 160948, 929312039044, 8440086837679170219118159556, 353347861562904574509572357738975845669311200577543225891351084},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Next term has 136 digits. - _Sean A. Irvine_, Jan 20 2012", "Number of equivalence classes with GL_n(Z_2) operating on the domain and symmetric group of 2 variables operating on the range. - _Sean A. Irvine_, Jan 20 2012"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4706", "N2011", "#20", "Feb", "12", "2015", "08:18:02"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks as defined by Harrison; no known closed-form formula, values grow extremely rapidly and are computed via specialized combinatorial methods.",
  "SequenceClassification" -> "Combinatorial"

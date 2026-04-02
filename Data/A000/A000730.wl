@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000730",
+ "FormerIDs" -> {"M4347", "N1821"},
+ "Revision" -> 44,
+ "LastModified" -> "Oct 02 2025 11:51:04",
  "Sequence" -> {1, -7, 14, 7, -49, 21, 35, 41, -49, -133, 98, -21, 126, 112, -176, -105, -126, 140, -35, 147, 259, 98, -420, -224, 238, -455, 273, -14, 322, 406, -35, -7, -637, -196, 245, -181, -574, 462, 147, 924, 217, -329, -140, -7, -371, -777},
  "Name" -> "Expansion of Product_{n>=1} (1 - x^n)^7.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4347", "N1821", "#44", "Oct", "02", "2025", "11:51:04"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[QPochhammer[x]^7, {x, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of Product_{n>=1}(1-x^n)^7, computed via QPochhammer raised to the 7th power and extracting the n-th series coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 46
+|>]
 |>

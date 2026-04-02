@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000678",
+ "FormerIDs" -> {"M1171", "N0448"},
+ "Revision" -> 37,
+ "LastModified" -> "Feb 09 2018 21:45:32",
  "Sequence" -> {0, 1, 1, 2, 4, 9, 18, 42, 96, 229, 549, 1347, 3326, 8330, 21000, 53407, 136639, 351757, 909962, 2365146, 6172068, 16166991, 42488077, 112004630, 296080425, 784688263, 2084521232, 5549613097, 14804572332, 39568107511, 105938822149},
  "Name" -> "Number of carbon (rooted) trees with n carbon atoms = unordered 4-tuples of ternary trees.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1171", "N0448", "#37", "Feb", "09", "2018", "21:45:32"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts rooted carbon trees (unordered 4-tuples of ternary trees) with n atoms; computed via iterated power series using the cycle index of S4 applied to the ternary tree g.f., with no simple closed form.",
  "SequenceClassification" -> "Combinatorial"

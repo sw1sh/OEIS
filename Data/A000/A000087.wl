@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000087",
+ "FormerIDs" -> {"M1240", "N0474"},
+ "Revision" -> 55,
+ "LastModified" -> "Apr 22 2022 18:07:44",
  "Sequence" -> {2, 1, 2, 4, 10, 37, 138, 628, 2972, 14903, 76994, 409594, 2222628, 12281570, 68864086, 391120036, 2246122574, 13025721601, 76194378042, 449155863868, 2666126033850, 15925105028685, 95664343622234, 577651490729530},
  "Name" -> "Number of unrooted nonseparable planar maps with n edges and a distinguished face.",
  "Comments" -> {"The number of unrooted non-separable n-edge maps in the plane (planar with a distinguished outside face). - _Valery A. Liskovets_, Mar 17 2005"},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"q(n) = if(n%2, 2*(n + 1)*binomial(3*(n + 1)/2, (n + 1)/2) / (3*(3*n - 1)*(3*n + 1)), 0);\na(n) = (1/(3*n)) * ((n + 2) * binomial(3*n, n)/((3*n - 2) * (3*n - 1)) + sum(k=1, n - 1, if(Mod(n, k)==0, eulerphi(n/k) * binomial(3*k, k)))) + q(n); \\\\ _Indranil Ghosh_, Apr 04 2017"}
 |>,
- "FormerIDs" -> {"M1240", "N0474", "#55", "Apr", "22", "2022", "18:07:44"},
  "CrossReferenceIDs" -> {"A006402", "A046653", "A103938"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[q[n_] := If[EvenQ[n], 0, 2*(n + 1)*(Binomial[3*((n + 1)/2), (n + 1)/2]/(3*(3*n - 1)*(3*n + 1)))]; a[n_] := (1/(3*n))*((n + 2)*(Binomial[3*n, n]/((3*n - 2)*(3*n - 1))) + Sum[EulerPhi[n/k]*Binomial[3*k, k], {k, Most[Divisors[n]]}]) + q[n]; Array[a, 30]]}
 |>,
  "PureFunction" -> Function[n, (1/(3*n))*((n + 2)*(Binomial[3*n, n]/((3*n - 2)*(3*n - 1))) + Total[(EulerPhi[n/#1]*Binomial[3*#1, #1] & ) /@ Most[Divisors[n]]]) + If[EvenQ[n], 0, 2*(n + 1)*(Binomial[3*((n + 1)/2), (n + 1)/2]/(3*(3*n - 1)*(3*n + 1)))]],
  "LLMComment" -> "Computes the number of unrooted nonseparable planar maps with n edges and a distinguished face using a formula by Valery Liskovets.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

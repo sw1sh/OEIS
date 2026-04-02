@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000538",
+ "FormerIDs" -> {"M5043", "N2179"},
+ "Revision" -> 176,
+ "LastModified" -> "Feb 17 2026 22:45:51",
  "Sequence" -> {0, 1, 17, 98, 354, 979, 2275, 4676, 8772, 15333, 25333, 39974, 60710, 89271, 127687, 178312, 243848, 327369, 432345, 562666, 722666, 917147, 1151403, 1431244, 1763020, 2153645, 2610621, 3142062, 3756718, 4463999, 5273999, 6197520, 7246096, 8432017, 9768353},
  "Name" -> "Sum of fourth powers: 0^4 + 1^4 + ... + n^4.",
  "Comments" -> {"This sequence is related to A000537 by the transform a(n) = n*A000537(n) - Sum_{i=0..n-1} A000537(i). - _Bruno Berselli_, Apr 26 2010", "A formula for the r-th successive summation of k^4, for k = 1 to n, is ((12*n^2+(12*n-5)*r+r^2)*(2*n+r)*(n+r)!)/((r+4)!*(n-1)!), (H. W. Gould). - _Gary Detlefs_, Jan 02 2014", "The number of four dimensional hypercubes in a 4D grid with side lengths n. This applies in general to k dimensions. That is, the number of k-dimensional hypercubes in a k-dimensional grid with side lengths n is equal to the sum of 1^k + 2^k + ... + n^k. - _Alejandro Rodriguez_, Oct 20 2020"},
@@ -22,9 +25,11 @@
  "Python" -> {"A000538_list, m = [0], [24, -36, 14, -1, 0, 0]\nfor _ in range(10**2):\nfor i in range(5):\nm[i+1] += m[i]\nA000538_list.append(m[-1]) # _Chai Wah Wu_, Nov 05 2014", "def A000538(n): return n*(n**2*(n*(6*n+15)+10)-1)//30 # _Chai Wah Wu_, Oct 03 2024"},
  "Magma" -> {"[n*(1+n)*(1+2*n)*(-1+3*n+3*n^2)/30: n in [0..35]]; // _Vincenzo Librandi_, Apr 04 2015"}
 |>,
- "FormerIDs" -> {"M5043", "N2179", "#176", "Feb", "17", "2026", "22:45:51"},
  "CrossReferenceIDs" -> {"A000217", "A000330", "A000537", "A000539", "A000540", "A000541", "A000542", "A000583", "A007487", "A023002", "A064538", "A101089", "A103438", "A254640"},
  "PureFunction" -> Function[n, n*(1 + n)*(1 + 2*n)*((-1 + 3*n + 3*n^2)/30)],
  "LLMComment" -> "Sum of fourth powers from 0 to n, computed via the closed-form polynomial formula due to al-Kachi: n(n+1)(2n+1)(3n^2+3n-1)/30.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 35
+|>]
 |>

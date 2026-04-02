@@ -3,10 +3,23 @@ vendor/
 
 # Build artifacts
 build/
+Data/
 
 # OS files
 .DS_Store
 
 # Wolfram temp files
-*.wl~
-*.nb~
+*.wxf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# AG / Antigravity artifacts
+.gemini/
+.agent/
+.agents/
+
+# Large reference repos
+joeis/

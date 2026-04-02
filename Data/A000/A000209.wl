@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000209",
+ "FormerIDs" -> {},
+ "Revision" -> 26,
+ "LastModified" -> "Oct 28 2023 12:03:11",
  "Sequence" -> {0, 2, -2, 0, 1, -3, 0, 1, -7, 0, 1, -226, -1, 0, 7, -1, 0, 3, -1, 0, 2, -2, 0, 2, -2, 0, 1, -3, 0, 1, -6, 0, 1, -75, -1, 0, 8, -1, 0, 4, -1, 0, 2, -1, 0, 2, -2, 0, 1, -3, 0, 1, -6, 0, 1, -45, -1, 0, 8, -1, 0, 4, -1, 0, 2, -1, 0, 2, -2, 0, 1, -3, 0, 1, -6, 0, 1, -32, -1, 0, 9, -1},
  "Name" -> "Nearest integer to tan n.",
  "Comments" -> {"\"At lunch one day, feeling even more ebullient than usual, he [Richard Feynman] challenged the table to a competition. He bet that he could solve any problem within sixty seconds, to within ten percent accuracy, that could be stated within ten seconds. ... Under pressure, his friends found themselves unable to stump him. ... Then Paul Olum spoke up. ... He demanded the tangent of ten to the hundredth. The competition was over. ... Even Feynman could not produce that on short notice.\" [James Gleick, Genius, Pantheon, NY, 1992, p. 178.] - _N. J. A. Sloane_, Jun 25 2018"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#26", "Oct", "28", "2023", "12:03:11"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Round[Tan[n]]],
  "LLMComment" -> "Nearest integer to tan(n) where n is in radians; directly applies Round to Tan.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 82
+|>]
 |>

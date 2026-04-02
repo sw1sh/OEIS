@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000424",
+ "FormerIDs" -> {"M4448", "N1883"},
+ "Revision" -> 28,
+ "LastModified" -> "Apr 28 2020 11:50:32",
  "Sequence" -> {7, 85, 1660, 48076, 1942416, 104587344, 7245893376, 628308907776, 66687811660800, 8506654697548800, 1284292319599411200, 226530955276874956800, 46165213716463676620800, 10765453901922078105600000, 2848453606917036402278400000, 848800150518516674081587200000},
  "Name" -> "Differences of reciprocals of unity.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4448", "N1883", "#28", "Apr", "28", "2020", "11:50:32"},
  "CrossReferenceIDs" -> {"A008969", "A060237"},
  "PureFunction" -> Function[n, (n + 1)!^2*Sum[(-1)^(j + 1)*(Binomial[n + 1, j]/j^2), {j, 1, n + 1}]],
  "LLMComment" -> "Computes differences of reciprocals of unity using a finite alternating sum formula derived from T[n+1,2] in the A008969 triangle, where T[n,k] = (n-k+2)!^k * Sum[(-1)^(j+1)*Binomial[n-k+2,j]/j^k, j=1..n-k+2].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 16
+|>]
 |>

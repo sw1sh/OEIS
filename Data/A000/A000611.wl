@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000611",
+ "FormerIDs" -> {},
+ "Revision" -> 16,
+ "LastModified" -> "May 19 2024 09:42:14",
  "Sequence" -> {1, 0, 1, 0, 6, 40, 17760, 2096640, 29659631400},
  "Name" -> "Number of normalized Latin squares of order n containing no 2 X 2 Latin subsquare.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#16", "May", "19", "2024", "09:42:14"},
  "CrossReferenceIDs" -> {"A097548", "A097549"},
- "LLMComment" -> "Counts normalized Latin squares of order n with no 2x2 Latin subsquare; no closed form is known and values are only available for small n via exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No Mathematica, PARI, or Java source code provided for A000611; unable to translate existing code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

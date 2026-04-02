@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000167",
+ "FormerIDs" -> {"M1938", "N0767"},
+ "Revision" -> 35,
+ "LastModified" -> "Feb 09 2026 06:25:55",
  "Sequence" -> {0, 0, 0, 1, 2, 9, 49, 306, 2188, 17810, 162482, 1642635, 18231462, 220420179, 2883693795, 40592133316, 611765693528, 9828843229764, 167702100599524, 3028466654021205, 57708568527002410, 1157199837194069405},
  "Name" -> "Nearest integer to modified Bessel function K_n(2).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=round(besselk(n,2)) \\\\ _Charles R Greathouse IV_, Jul 29 2016"}
 |>,
- "FormerIDs" -> {"M1938", "N0767", "#35", "Feb", "09", "2026", "06:25:55"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Round[BesselK[n, 2]]],
  "LLMComment" -> "Nearest integer to the modified Bessel function K_n(2), computed directly using Mathematica's BesselK function rounded to the nearest integer.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

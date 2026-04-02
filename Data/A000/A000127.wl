@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000127",
+ "FormerIDs" -> {"M1119", "N0427"},
+ "Revision" -> 244,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 2, 4, 8, 16, 31, 57, 99, 163, 256, 386, 562, 794, 1093, 1471, 1941, 2517, 3214, 4048, 5036, 6196, 7547, 9109, 10903, 12951, 15276, 17902, 20854, 24158, 27841, 31931, 36457, 41449, 46938, 52956, 59536, 66712, 74519, 82993, 92171, 102091, 112792, 124314, 136698},
  "Name" -> "Maximal number of regions obtained by joining n points around a circle by straight lines. Also number of regions in 4-space formed by n-1 hyperplanes.",
  "Comments" -> {"a(n) is the sum of the first five terms in the n-th row of Pascal's triangle. - _Geoffrey Critzer_, Jan 18 2009", "{a(k): 1 <= k <= 5} = divisors of 16. - _Reinhard Zumkeller_, Jun 17 2009", "Equals binomial transform of [1, 1, 1, 1, 1, 0, 0, 0, ...]. - _Gary W. Adamson_, Mar 02 2010", "From _Bernard Schott_, Apr 05 2021: (Start)", "As a(n) = 2^(n-1) for n = 1..5, it is misleading to believe that a(n) = 2^(n-1) for n > 5 (see Patrick Popescu-Pampu link); other curiosities: a(6) = 2^5 - 1 and a(10) = 2^8.", "The sequence of the first differences is A000125, the sequence of the second differences is A000124, the sequence of the third differences is A000027 and the sequence of the fourth differences is the all 1's sequence A000012 (see J. H. Conway and R. K. Guy reference, p. 80). (End)", "a(n) is the number of binary words of length n matching the regular expression 0*1*0*1*0*. A000124 and A000125 count binary words of the form 0*1*0* and 1*0*1*0*, respectively. - _Manfred Scheucher_, Jun 22 2023", "a(n+1) is the number of subsets of an n-element set with at most 4 elements. Equivalently, number of binary strings of length n with at most four 0's. - _Enrique Navarrete_, Nov 17 2025"},
@@ -20,9 +23,11 @@
  "PARI" -> {"a(n)=(n^4-6*n^3+23*n^2-18*n+24)/24 \\\\ _Charles R Greathouse IV_, Mar 22 2016", "{a(n) = binomial(n, 4) + binomial(n, 2) + 1}; /* _Michael Somos_, Dec 23 2017 */"},
  "Python" -> {"def A000127(n): return n*(n*(n*(n - 6) + 23) - 18)//24 + 1 # _Chai Wah Wu_, Sep 18 2021"}
 |>,
- "FormerIDs" -> {"M1119", "N0427", "#244", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000012", "A000027", "A000124", "A000125", "A002522", "A002664", "A005408", "A006261", "A007318", "A008859", "A008863", "A016813", "A058331", "A080856", "A086514", "A161701", "A161702", "A161703", "A161704", "A161706", "A161707", "A161708", "A161710", "A161711", "A161712", "A161713", "A161715", "A219531", "A223718"},
  "PureFunction" -> Function[n, (n^4 - 6*n^3 + 23*n^2 - 18*n + 24)/24],
  "LLMComment" -> "Maximal regions formed by joining n points on a circle; computed via the closed-form polynomial (n^4 - 6n^3 + 23n^2 - 18n + 24)/24.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 44
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000744",
+ "FormerIDs" -> {},
+ "Revision" -> 53,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 2, 5, 14, 42, 144, 563, 2526, 12877, 73778, 469616, 3288428, 25121097, 207902202, 1852961189, 17694468210, 180234349762, 1950592724756, 22352145975707, 270366543452702, 3442413745494957, 46021681757269830},
  "Name" -> "Boustrophedon transform (second version) of Fibonacci numbers 1,1,2,3,...",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000744 n = sum $ zipWith (*) (a109449_row n) $ tail a000045_list\n-- _Reinhard Zumkeller_, Nov 03 2013"},
  "Python" -> {"from itertools import accumulate, islice\ndef A000744_gen(): # generator of terms\nblist, a, b = tuple(), 1, 1\nwhile True:\nyield (blist := tuple(accumulate(reversed(blist),initial=a)))[-1]\na, b = b, a+b\nA000744_list = list(islice(A000744_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#53", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000045", "A000687", "A000738", "A092073"},
  "PureFunction" -> Function[n, Module[{s, b}, s[k_] := SeriesCoefficient[(1 + Sin[x])/Cos[x], {x, 0, k}]*k!; b[nn_, k_] := Binomial[nn, k]*s[nn - k]; Sum[b[n, k]*Fibonacci[k + 1], {k, 0, n}]]],
  "LLMComment" -> "Boustrophedon transform of Fibonacci numbers, computed by convolving tangent/secant numbers with Fibonacci values via the explicit double-sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

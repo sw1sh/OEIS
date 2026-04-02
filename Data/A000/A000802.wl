@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000802",
+ "FormerIDs" -> {},
+ "Revision" -> 40,
+ "LastModified" -> "Nov 19 2024 11:46:23",
  "Sequence" -> {1, 2, 4, 7, 11, 19, 34, 50, 82, 146, 274, 529, 785, 1297, 2321, 4369, 8465, 16657, 33041, 65809, 131344, 196880, 327952, 590096, 1114384, 2162960, 4260112, 8454416, 16843024, 33620240, 67174672, 134283536, 268501264, 536936720, 1073807632, 2147549456, 4295033104},
  "Name" -> "Maximal number of states in the minimal deterministic finite automaton accepting a language over a binary alphabet consisting of some words of length n.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = sum(k=0, n, min(2^k,2^(2^(n-k))-1)) \\\\ (works while n<29) _Michel Marcus_, May 25 2013"}
 |>,
- "FormerIDs" -> {"#40", "Nov", "19", "2024", "11:46:23"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Sum[Min[2^k, 2^2^(n - k) - 1], {k, 0, n}]],
  "LLMComment" -> "Maximal DFA states for binary alphabet words of length n; computed via the closed-form sum Min[2^k, 2^(2^(n-k))-1] over k from 0 to n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

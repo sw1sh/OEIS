@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000673",
+ "FormerIDs" -> {"M0355", "N0133"},
+ "Revision" -> 32,
+ "LastModified" -> "Dec 19 2020 03:13:00",
  "Sequence" -> {0, 0, 1, 0, 1, 1, 2, 2, 6, 8, 18, 30, 67, 127, 275, 551, 1192, 2507, 5475, 11820, 26007, 57077, 126686, 281625, 630660, 1416116, 3195784, 7232624, 16430563, 37429146, 85528079, 195940960, 450074270, 1036226173, 2391193488, 5529420585},
  "Name" -> "Number of bicentered 3-valent (or boron, or binary) trees with n nodes.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0355", "N0133", "#32", "Dec", "19", "2020", "03:13:00"},
  "CrossReferenceIDs" -> {"A000022", "A000200", "A000602", "A000672", "A000673", "A000675"},
  "LLMComment" -> "Number of bicentered 3-valent (boron/binary) trees with n nodes; computed via Rains-Sloane recursive algorithm involving symmetrized tree generating functions, no simple closed form exists.",
  "SequenceClassification" -> "Combinatorial"

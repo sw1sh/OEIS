@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000562",
+ "FormerIDs" -> {"M4657", "N1994"},
+ "Revision" -> 38,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {9, 95, 420, 1225, 2834, 5652, 10165, 16940, 26625, 39949, 57722, 80835, 110260, 147050, 192339, 247342, 313355, 391755, 484000, 591629, 716262, 859600, 1023425, 1209600, 1420069, 1656857, 1922070, 2217895, 2546600, 2910534, 3312127, 3753890, 4238415, 4768375, 5346524, 5975697},
  "Name" -> "Number of discordant permutations.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[9] cat [27/8*n^4-135/4*n^3+921/8*n^2-539/4*n: n in [5..45]]; // _Vincenzo Librandi_, Feb 10 2016"}
 |>,
- "FormerIDs" -> {"M4657", "N1994", "#38", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, If[n == 4, 9, (27/8)*n^4 - (135/4)*n^3 + (921/8)*n^2 - (539/4)*n]],
  "LLMComment" -> "Number of discordant permutations; uses the closed-form polynomial formula valid for n>4, with a special case for n=4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

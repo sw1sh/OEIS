@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000778",
+ "FormerIDs" -> {},
+ "Revision" -> 15,
+ "LastModified" -> "Feb 01 2022 01:14:40",
  "Sequence" -> {1, 2, 6, 18, 55, 173, 560, 1858, 6291, 21657, 75581, 266797, 950911, 3417339, 12369284, 45052514, 165002459, 607283489, 2244901889, 8331383609, 31030387439, 115948830659, 434542177289, 1632963760973, 6151850548775, 23229299473603, 87900903988155},
  "Name" -> "a(n) = Catalan(n) + Catalan(n+1) - 1.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#15", "Feb", "01", "2022", "01:14:40"},
  "CrossReferenceIDs" -> {"A000108", "A005807", "A071716"},
  "PureFunction" -> Function[n, CatalanNumber[n] + CatalanNumber[n + 1] - 1],
  "LLMComment" -> "Computes a(n) = Catalan(n) + Catalan(n+1) - 1 directly using Wolfram's built-in CatalanNumber function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

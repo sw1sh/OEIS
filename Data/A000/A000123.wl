@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000123",
+ "FormerIDs" -> {"M1011", "N0378"},
+ "Revision" -> 312,
+ "LastModified" -> "Jan 26 2026 12:31:53",
  "Sequence" -> {1, 2, 4, 6, 10, 14, 20, 26, 36, 46, 60, 74, 94, 114, 140, 166, 202, 238, 284, 330, 390, 450, 524, 598, 692, 786, 900, 1014, 1154, 1294, 1460, 1626, 1828, 2030, 2268, 2506, 2790, 3074, 3404, 3734, 4124, 4514, 4964, 5414, 5938, 6462, 7060, 7658, 8350, 9042, 9828},
  "Name" -> "Number of binary partitions: number of partitions of 2n into powers of 2.",
  "Comments" -> {"Also, a(n) = number of \"non-squashing\" partitions of 2n (or 2n+1), that is, partitions 2n = p_1 + p_2 + ... + p_k with 1 <= p_1 <= p_2 <= ... <= p_k and p_1 + p_2 + ... + p_i <= p_{i+1} for all 1 <= i < k [Hirschhorn and Sellers].", "Row sums of A101566. - _Paul Barry_, Jan 03 2005", "Equals infinite convolution product of [1,2,2,2,2,2,2,2,2] aerated A000079 - 1 times, i.e., [1,2,2,2,2,2,2,2,2] * [1,0,2,0,2,0,2,0,2] * [1,0,0,0,2,0,0,0,2]. - _Mats Granvik_ and _Gary W. Adamson_, Aug 04 2009", "Which can be further decomposed to the infinite convolution product of finally supported sequences, namely [1,1] aerated A000079 - 1 times with multiplicity A000027 + 1 times, i.e., [1,1] * [1,1] * [1,0,1] * [1,0,1] * [1,0,1] * ... (next terms are [1,0,0,0,1] 4 times, etc.). - _Eitan Y. Levine_, Jun 18 2023", "Given A018819 = A000123 with repeats, polcoeff (1, 1, 2, 2, 4, 4, ...) * (1, 1, 1, ...) = (1, 2, 4, 6, 10, ...) = (1, 0, 2, 0, 4, 0, 6, ...) * (1, 2, 2, 2, ...). - _Gary W. Adamson_, Dec 16 2009", "Let M = an infinite lower triangular matrix with (1, 2, 2, 2, ...) in every column shifted down twice. A000123 = lim_{n->infinity} M^n, the left-shifted vector considered as a sequence. Replacing (1, 2, 2, 2, ...) with (1, 3, 3, 3, ...) and following the same procedure, we obtain A171370: (1, 3, 6, 12, 18, 30, 42, 66, 84, 120, ...). - _Gary W. Adamson_, Dec 06 2009", "First differences of the sequence are (1, 2, 2, 4, 4, 6, 6, 10, ...), A018819, i.e., the sequence itself with each term duplicated except for the first one (unless a 0 is prefixed before taking the first differences), as shown by the formula a(n) - a(n-1) = a(floor(n/2)), valid for all n including n = 0 if we let a(-1) = 0. - _M. F. Hasler_, Feb 19 2019", "Sum over k <= n of number of partitions of k into powers of 2, A018819. - _Peter Munn_, Feb 21 2020"},
@@ -20,9 +23,11 @@
  "Magma" -> {"[1] cat [n eq 1 select n+1 else Self(n-1) + Self(n div 2): n in [1..70]]; // _Vincenzo Librandi_, Dec 17 2016"},
  "Python" -> {"from functools import lru_cache\n@lru_cache(maxsize=None)\ndef A000123(n): return 1 if n == 0 else A000123(n-1) + A000123(n//2) # _Chai Wah Wu_, Jan 18 2022"}
 |>,
- "FormerIDs" -> {"M1011", "N0378", "#312", "Jan", "26", "2026", "12:31:53"},
  "CrossReferenceIDs" -> {"A000041", "A002033", "A002487", "A002577", "A005704", "A005706", "A018819", "A023359", "A033485", "A040039", "A072170", "A089177", "A100529", "A145515", "A171370"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[k_] := a[k] = a[Floor[k/2]] + a[k - 1]; a[n]]],
  "LLMComment" -> "Counts binary partitions (partitions of 2n into powers of 2) using the recurrence a(n) = a(n-1) + a(floor(n/2)) with memoization.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 51
+|>]
 |>

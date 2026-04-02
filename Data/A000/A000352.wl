@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000352",
+ "FormerIDs" -> {"M3954", "N1629"},
+ "Revision" -> 65,
+ "LastModified" -> "Feb 08 2023 16:40:07",
  "Sequence" -> {5, 29, 118, 418, 1383, 4407, 13736, 42236, 128761, 390385, 1179354, 3554454, 10696139, 32153963, 96592972, 290041072, 870647517, 2612991141, 7841070590, 23527406090, 70590606895, 211788597919, 635399348208, 1906265153508, 5718929678273, 17157057470297},
  "Name" -> "One half of the number of permutations of [n] such that the differences have three runs with the same signs.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = (3^n-4*2^n-2*n+11)/4;"}
 |>,
- "FormerIDs" -> {"M3954", "N1629", "#65", "Feb", "08", "2023", "16:40:07"},
  "CrossReferenceIDs" -> {"A000486", "A000506", "A008970"},
  "PureFunction" -> Function[n, (3^n - 4*2^n - 2*n + 11)/4],
  "LLMComment" -> "Computes half the number of permutations of [n] where differences have three runs with the same signs, using the closed form (3^n - 4*2^n - 2*n + 11)/4 valid for n >= 4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

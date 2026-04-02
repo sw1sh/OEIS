@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000716",
+ "FormerIDs" -> {"M2788", "N1123"},
+ "Revision" -> 128,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 3, 9, 22, 51, 108, 221, 429, 810, 1479, 2640, 4599, 7868, 13209, 21843, 35581, 57222, 90882, 142769, 221910, 341649, 521196, 788460, 1183221, 1762462, 2606604, 3829437, 5590110, 8111346, 11701998, 16790136, 23964594, 34034391, 48104069, 67679109, 94800537, 132230021, 183686994, 254170332},
  "Name" -> "Number of partitions of n into parts of 3 kinds.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"Vec(1/eta('x+O('x^66))^3) \\\\ _Joerg Arndt_, Apr 28 2013"},
  "Python" -> {"from functools import lru_cache\nfrom sympy import divisor_sigma\n@lru_cache(maxsize=None)\ndef A000716(n): return sum(A000716(k)*divisor_sigma(n-k) for k in range(n))*3//n if n else 1 # _Chai Wah Wu_, Sep 25 2023"}
 |>,
- "FormerIDs" -> {"M2788", "N1123", "#128", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000712", "A144064"},
  "PureFunction" -> Function[n, SeriesCoefficient[Product[1/(1 - x^m)^3, {m, 1, n + 1}], {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n into parts of 3 kinds (triple the usual partition count); computed via series coefficient of the generating function Product 1/(1-x^m)^3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 39
+|>]
 |>

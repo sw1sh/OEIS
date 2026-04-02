@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000576",
+ "FormerIDs" -> {},
+ "Revision" -> 16,
+ "LastModified" -> "Nov 29 2018 16:00:46",
  "Sequence" -> {1, 3, 46, 6552, 11270400, 335390189568, 224382967916691456, 4292039421591854273003520, 2905990310033882693113989027594240},
  "Name" -> "a(n) is the number of (n-2) X n normalized Latin rectangles.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#16", "Nov", "29", "2018", "16:00:46"},
  "CrossReferenceIDs" -> {"A001009"},
- "LLMComment" -> "Counts normalized (n-2) x n Latin rectangles; no known closed-form formula exists, values are computed combinatorially or via exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of (n-2) X n normalized Latin rectangles; no Mathematica/PARI code given, Java calls external ReducedLatinRectangles library not directly translatable here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

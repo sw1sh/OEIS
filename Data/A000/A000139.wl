@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000139",
+ "FormerIDs" -> {"M1660", "N0651"},
+ "Revision" -> 289,
+ "LastModified" -> "Dec 07 2025 03:17:21",
  "Sequence" -> {2, 1, 2, 6, 22, 91, 408, 1938, 9614, 49335, 260130, 1402440, 7702632, 42975796, 243035536, 1390594458, 8038677054, 46892282815, 275750636070, 1633292229030, 9737153323590, 58392041019795, 352044769046880, 2132866978427640, 12980019040145352, 79319075627675556},
  "Name" -> "a(n) = 2*(3*n)! / ((2*n+1)!*(n+1)!).",
  "Comments" -> {"This sequence arises in many different contexts, and over the years it has had several different definitions. I have now changed the definition back to one of the earlier ones, a self-contained formula. - _N. J. A. Sloane_, Apr 24 2012", "The number of 2-stack sortable permutations on n letters (n >= 1).", "The number of rooted non-separable planar maps with n+1 edges. - _Valery A. Liskovets_, Mar 17 2005", "The shifted sequence starting with a(1): Number of quadrangular dissections of a square, counted by the number of vertices. Rooted, non-separable planar maps with no multiple edges, in which each non-root face has degree 4.", "Number of left ternary trees having n nodes (n>=1). - _Emeric Deutsch_, Jul 23 2006", "A combinatorial interpretation for this sequence in terms of a family of plane trees is given in [Schaeffer, Corollary 2 with k = 3]. - _Peter Bala_, Oct 12 2011", "Number of canopy intervals in the Tamari lattices, see [Préville-Ratelle and Viennot, section 6]. - _F. Chapoton_, Apr 19 2015", "The number of fighting fish (branching polyominoes). - _David Bevan_, Jan 10 2018", "The number of 1324-avoiding dominoes (gridded permutations). - _David Bevan_, Jan 10 2018", "For n > 0, a(n) is the number of simple strong triangulations of a fixed quadrilateral with n interior nodes. See A210664. - _Andrew Howroyd_, Feb 24 2021", "Conjecture: a(n) is odd iff n is a term of A022341. - _Peter Bala_, Jul 24 2025"},
@@ -21,9 +24,11 @@
  "PARI" -> {"a(n)=binomial(3*n,n)*2/((n+1)*(2*n+1)); \\\\ _Joerg Arndt_, Jul 21 2014"},
  "Magma" -> {"[2*Factorial(3*n)/(Factorial(2*n+1)*Factorial(n+1)): n in [0..25]]; // _Vincenzo Librandi_, Apr 20 2015"}
 |>,
- "FormerIDs" -> {"M1660", "N0651", "#289", "Dec", "07", "2025", "03:17:21"},
  "CrossReferenceIDs" -> {"A000142", "A000309", "A001764", "A004677", "A005802", "A006335", "A006629", "A121545", "A210664", "A218473", "A233389"},
  "PureFunction" -> Function[n, 2*((3*n)!/((2*n + 1)!*(n + 1)!))],
  "LLMComment" -> "Computes a(n) = 2*(3n)!/((2n+1)!*(n+1)!) using the direct closed-form factorial formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000444",
+ "FormerIDs" -> {"M4641", "N1984"},
+ "Revision" -> 40,
+ "LastModified" -> "Mar 24 2023 09:04:33",
  "Sequence" -> {9, 64, 326, 1433, 5799, 22224, 81987, 293987, 1031298, 3555085, 12081775, 40576240, 134919788, 444805274, 1455645411, 4733022100, 15302145060, 49223709597, 157629612076, 502736717207, 1597541346522, 5059625685739, 15975936032821, 50304490599602},
  "Name" -> "Number of partially labeled rooted trees with n nodes (3 of which are labeled).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4641", "N1984", "#40", "Mar", "24", "2023", "09:04:33"},
  "CrossReferenceIDs" -> {"A008295", "A042977"},
- "LLMComment" -> "Counts partially labeled rooted trees with n nodes where exactly 3 are labeled; computed via the generating function B(x)^3*(9-8*B(x)+2*B(x)^2)/(1-B(x))^5 where B(x) is the g.f. for A000081 (rooted trees), requiring recursive computation with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partially labeled rooted trees with n nodes (3 labeled); translated directly from the provided Mathematica code using rooted-tree series B(x).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Series[B[n - 2]^3*((9 - 8*B[n - 2] + 2*B[n - 2]^2)/(1 - B[n - 2])^5), {x, 0, n + 1}], x, n]]
 |>

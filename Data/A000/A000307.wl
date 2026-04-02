@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000307",
+ "FormerIDs" -> {"M3590", "N1455"},
+ "Revision" -> 73,
+ "LastModified" -> "Jan 03 2026 02:49:50",
  "Sequence" -> {1, 1, 4, 22, 154, 1304, 12915, 146115, 1855570, 26097835, 402215465, 6734414075, 121629173423, 2355470737637, 48664218965021, 1067895971109199, 24795678053493443, 607144847919796830, 15630954703539323090, 421990078975569031642, 11918095123121138408128},
  "Name" -> "Number of 4-level labeled rooted trees with n leaves.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3590", "N1455", "#73", "Jan", "03", "2026", "02:49:50"},
  "CrossReferenceIDs" -> {"A000110", "A000258", "A000357", "A000405", "A001669", "A039810", "A039811", "A039812", "A144150"},
  "PureFunction" -> Function[n, If[n == 0, 1, Sum[StirlingS2[n, k]*StirlingS2[k, m]*StirlingS2[m, r], {r, 1, n}, {m, r, n}, {k, m, n}]]],
  "LLMComment" -> "Counts 4-level labeled rooted trees with n leaves; computed via triple sum of Stirling numbers of the second kind based on Kruchinin's formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

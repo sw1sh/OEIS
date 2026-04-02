@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000269",
+ "FormerIDs" -> {"M3014", "N1220"},
+ "Revision" -> 32,
+ "LastModified" -> "Mar 23 2023 23:09:23",
  "Sequence" -> {3, 16, 67, 251, 888, 3023, 10038, 32722, 105228, 334836, 1056611, 3311784, 10322791, 32026810, 98974177, 304835956, 936147219, 2867586542, 8764280567, 26733395986, 81399821915, 247459136331, 751211286356, 2277496842016},
  "Name" -> "Number of trees with n nodes, 3 of which are labeled.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3014", "N1220", "#32", "Mar", "23", "2023", "23:09:23"},
  "CrossReferenceIDs" -> {"A034799"},
- "LLMComment" -> "Counts trees with n nodes where 3 are labeled; computed via generating function involving rooted tree g.f. B(x), no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of trees with n nodes, 3 of which are labeled; translated from the given Mathematica code using the rooted-tree series B(x).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[With[{B = Sum[RootedTreeCount[k]*x^k, {k, 1, n - 1}]}, B^3*((2*B - 3)/(B - 1)^3)], {x, 0, n}]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000235",
+ "FormerIDs" -> {"M2732", "N1097"},
+ "Revision" -> 41,
+ "LastModified" -> "Feb 09 2018 21:43:13",
  "Sequence" -> {0, 0, 0, 1, 3, 8, 18, 38, 76, 147, 277, 509, 924, 1648, 2912, 5088, 8823, 15170, 25935, 44042, 74427, 125112, 209411, 348960, 579326, 958077, 1579098, 2593903, 4247768, 6935070, 11290627, 18330973, 29684082, 47946852, 77258764, 124198083},
  "Name" -> "Number of n-node rooted trees of height 3.",
  "Comments" -> {"(1, 1, 2, 3, 5, 8, ...) convolved with (0, 0, 1, 2, 4, 7, ...) = (0, 0, 1, 3, 8, ...). - _Gary W. Adamson_, Aug 14 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2732", "N1097", "#41", "Feb", "09", "2018", "21:43:13"},
  "CrossReferenceIDs" -> {"A034781"},
  "PureFunction" -> Function[n, Module[{m = n + 5}, Coefficient[x*Product[(1 - x^k)^(-PartitionsP[k - 1]), {k, 1, m}] + O[x]^(n + 1), x, n] - PartitionsP[n - 1]]],
  "LLMComment" -> "Counts n-node rooted trees of height exactly 3, computed via generating function using partition numbers, subtracting PartitionsP[n-1] (height <= 2 trees) from A001383 (height <= 3 trees).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

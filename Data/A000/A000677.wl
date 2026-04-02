@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000677",
+ "FormerIDs" -> {"M2366", "N0936"},
+ "Revision" -> 50,
+ "LastModified" -> "Nov 05 2025 15:35:23",
  "Sequence" -> {0, 0, 1, 0, 1, 1, 3, 4, 11, 20, 51, 108, 267, 619, 1541, 3762, 9497, 23907, 61216, 157211, 407919, 1063398, 2792026, 7365532, 19535887, 52037837, 139213244, 373820978, 1007420841, 2723783122, 7387129661, 20091790330, 54793762295, 149808274055, 410553630946},
  "Name" -> "Number of bicentered trees with n nodes.",
  "Comments" -> {"See A000676 for more information.", "On the bottom of first page 266 of article Cayley (1881) is a table of A000676 and A000677 for n = 1..13. - _Michael Somos_, Aug 20 2018"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2366", "N0936", "#50", "Nov", "05", "2025", "15:35:23"},
  "CrossReferenceIDs" -> {"A000055", "A000676"},
  "LLMComment" -> "Number of bicentered trees with n nodes; computed as the difference between total unlabeled trees (A000055) and centroid-rooted trees (A000676), no simple closed form available.",
  "SequenceClassification" -> "Combinatorial"

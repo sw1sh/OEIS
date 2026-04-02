@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000615",
+ "FormerIDs" -> {"M0379", "N0142", "N0747"},
+ "Revision" -> 33,
+ "LastModified" -> "Jun 27 2025 21:46:34",
  "Sequence" -> {2, 2, 8, 72, 1536, 86080, 14487040, 8274797440, 17494930604032},
  "Name" -> "Threshold functions of exactly n variables.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0379", "N0142", "N0747", "#33", "Jun", "27", "2025", "21:46:34"},
  "CrossReferenceIDs" -> {"A000609"},
- "LLMComment" -> "Counts threshold functions of exactly n variables; no closed-form formula is known, only a Mobius-type inversion from A000609 via binomial transform.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Threshold functions of exactly n variables; no Mathematica, PARI, or Java code provided to translate.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

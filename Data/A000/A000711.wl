@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000711",
+ "FormerIDs" -> {"M2787", "N1122"},
+ "Revision" -> 41,
+ "LastModified" -> "Feb 04 2022 02:01:44",
  "Sequence" -> {1, 3, 9, 22, 51, 107, 217, 416, 775, 1393, 2446, 4185, 7028, 11569, 18749, 29908, 47083, 73157, 112396, 170783, 256972, 383003, 565961, 829410, 1206282, 1741592, 2497425, 3557957, 5037936, 7091711, 9927583, 13823626, 19151731, 26404879, 36236988, 49509149},
  "Name" -> "Number of partitions of n, with three kinds of 1,2,3 and 4 and two kinds of 5,6,7,...",
  "Comments" -> {"Convolution of A000712 and A001400. - _Vaclav Kotesovec_, Aug 18 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2787", "N1122", "#41", "Feb", "04", "2022", "02:01:44"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[(1/((1 - x)*(1 - x^2)*(1 - x^3)*(1 - x^4)))*(1/Product[(1 - x^i)^2, {i, 1, n + 10}]), {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n with three kinds of parts 1-4 and two kinds of parts 5+, computed via generating function coefficient extraction.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

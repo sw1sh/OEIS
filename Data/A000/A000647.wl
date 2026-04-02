@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000647",
+ "FormerIDs" -> {"M2018", "N0798"},
+ "Revision" -> 17,
+ "LastModified" -> "Feb 01 2022 01:07:41",
  "Sequence" -> {1, 2, 12, 32, 110, 310, 920, 2558, 7177, 19660, 53864, 146180, 396296, 1070296, 2888662, 7785856, 20982905, 56536762, 152378548, 410825678, 1108224556, 2991244712, 8079252116, 21837144430, 59066580606, 159886668880, 433122375508},
  "Name" -> "Alkyl naphthalenes C_{n+10} H_{2n+8} with n+10 carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2018", "N0798", "#17", "Feb", "01", "2022", "01:07:41"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts alkyl naphthalenes with n+10 carbon atoms; defined via a generating function involving A000598 (rooted ternary trees) with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Alkyl naphthalenes; translated from Java/g.f. using A(x) = (A000598(x)^8 + 3*A000598(x^2)^4)/4 with A000598 as alkyl benzenes generating function.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[(Series[Sum[A000598PF[k]*x^k, {k, 0, n}], {x, 0, n}]^8 + 3*Series[Sum[A000598PF[k]*x^(2*k), {k, 0, Floor[n/2]}], {x, 0, n}]^4)/4, {x, 0, n}]]
 |>

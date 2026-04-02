@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000563",
+ "FormerIDs" -> {"M4916", "N2109"},
+ "Revision" -> 38,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {13, 192, 1085, 3880, 10656, 24626, 50380, 94128, 163943, 270004, 424839, 643568, 944146, 1347606, 1878302, 2564152, 3436881, 4532264, 5890369, 7555800, 9577940, 12011194, 14915232, 18355232, 22402123, 27132828, 32630507, 38984800, 46292070},
  "Name" -> "Number of discordant permutations.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[81/40*n^5-135/4*n^4+1719/8*n^3-2487/4*n^2+3463/5*n: n in [5..45]]; // _Vincenzo Librandi_, Feb 10 2016"}
 |>,
- "FormerIDs" -> {"M4916", "N2109", "#38", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (81/40)*n^5 - (135/4)*n^4 + (1719/8)*n^3 - (2487/4)*n^2 + (3463/5)*n],
  "LLMComment" -> "Counts discordant permutations using the closed-form degree-5 polynomial in n (valid for n >= 5, offset 1 means n here is the actual index starting at 5).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 29
+|>]
 |>

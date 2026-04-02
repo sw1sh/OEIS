@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000587",
+ "FormerIDs" -> {"M1913", "N0755"},
+ "Revision" -> 281,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, -1, 0, 1, 1, -2, -9, -9, 50, 267, 413, -2180, -17731, -50533, 110176, 1966797, 9938669, 8638718, -278475061, -2540956509, -9816860358, 27172288399, 725503033401, 5592543175252, 15823587507881, -168392610536153, -2848115497132448, -20819319685262839},
  "Name" -> "Rao Uppuluri-Carpenter numbers (or complementary Bell numbers): e.g.f. = exp(1 - exp(x)).",
  "Comments" -> {"Alternating row sums of Stirling2 triangle A048993.", "Related to the matrix-exponential of the Pascal-matrix, see A000110 and A011971. - _Gottfried Helms_, Apr 08 2007", "Closely linked to A000110 and especially the contribution there of Jonathan R. Love (japanada11(AT)yahoo.ca), Feb 22 2007, by offering what is a complementary finding.", "Number of set partitions of 1..n with an even number of parts, minus the number of such partitions with an odd number of parts. - _Franklin T. Adams-Watters_, May 04 2010", "After -2, the smallest prime is a(36) = -1454252568471818731501051, no others through a(100).  What is the first prime >0 in the sequence? - _Jonathan Vos Post_, Feb 02 2011", "a(723) ~ 1.9*10^1265 is almost certainly prime. - _D. S. McNeil_, Feb 02 2011", "Stirling transform of a(n) = [1, -1, 0, 1, 1, ...] is A033999(n) = [1, -1, 1, -1, 1, ...]. - _Michael Somos_, Mar 28 2012", "Negated coefficients in the asymptotic expansion: A005165(n)/n! ~ 1 - 1/n + 1/n^2 + 0/n^3 - 1/n^4 - 1/n^5 + 2/n^6 + 9/n^7 + 9/n^8 - 50/n^9 - 267/n^10 - 413/n^11 + O(1/n^12), starting from the O(1/n) term. - _Vladimir Reshetnikov_, Nov 09 2016", "Named after Venkata Ramamohana Rao Uppuluri and John A. Carpenter of the Mathematics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee. They are called \"Rényi numbers\" by Fekete (1999), after the Hungarian mathematician Alfréd Rényi (1921-1970). - _Amiram Eldar_, Mar 11 2022"},
@@ -20,9 +23,11 @@
  "Python" -> {"# The objective of this implementation is efficiency.\n# n -> [a(0), a(1), ..., a(n)] for n > 0.\ndef A000587_list(n):\nA = [0 for i in range(n)]\nA[n-1] = 1\nR = [1]\nfor j in range(0, n):\nA[n-1-j] = -A[n-1]\nfor k in range(n-j, n):\nA[k] += A[k-1]\nR.append(A[n-1])\nreturn R\n# _Peter Luschny_, Apr 18 2011", "# Python 3.2 or higher required\nfrom itertools import accumulate\nA000587, blist, b = [1,-1], [1], -1\nfor _ in range(30):\nblist = list(accumulate([b]+blist))\nb = -blist[-1]\nA000587.append(b) # _Chai Wah Wu_, Sep 19 2014"},
  "Haskell" -> {"a000587 n = a000587_list !! n\na000587_list = 1 : f a007318_tabl [1] where\nf (bs:bss) xs = y : f bss (y : xs) where y = - sum (zipWith (*) xs bs)\n-- _Reinhard Zumkeller_, Mar 04 2014"}
 |>,
- "FormerIDs" -> {"M1913", "N0755", "#281", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000110", "A007318", "A011971", "A078937", "A153229", "A213170"},
  "PureFunction" -> Function[n, Sum[(-1)^k*StirlingS2[n, k], {k, 0, n}]],
  "LLMComment" -> "Computes the complementary Bell numbers (Rao Uppuluri-Carpenter numbers) as the alternating sum of Stirling numbers of the second kind: a(n) = Sum_{k=0..n} (-1)^k * S2(n,k).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000175",
+ "FormerIDs" -> {"M2000", "N0790"},
+ "Revision" -> 29,
+ "LastModified" -> "Aug 23 2016 04:09:31",
  "Sequence" -> {1, 1, 2, 11, 38, 946, 4580, 202738, 3786092, 261868876, 1992367192, 2381255244240, 21411255538848, 2902625722978656, 451716954504285504, 319933105641374465472, 3761845343198709705600},
  "Name" -> "Related to zeros of Bessel function.",
  "Comments" -> {"Constant term of the Rayleigh polynomials. [From Herman Jamke (hermanjamke(AT)fastmail.fm), Aug 20 2010]"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"alpha(k,n)=if(k<floor(n/2),2,if(n%2==1,2,1))\ne(r,k,n)=floor(n/r)-floor(k/r)-floor((n-k)/r)\nphi2(n)=if(n<3,return(1),return(sum(k=1,floor(n/2),alpha(k,n)*phi2(k)*phi2(n-k)*prod(r=1,n-1,(v+r)^e(r,k,n)))))\nfor(m=1,30,print1(polcoeff(phi2(m),0)\",\")) \\\\ Herman Jamke (hermanjamke(AT)fastmail.fm), Aug 20 2010", "pi0(n)=prod(k=1,n,k^floor(n/k))\nJ(v,m)=sum(n=0,m,(-1)^n*(x/2)^(2*n+v)/(n!*(n+v)!))+O(x^(2*m+v))\np=J(1,101)/(2*J(0,101));forstep(n=1,200,2,print((n+1)/2\" \"polcoeff(p,n)*pi0((n+1)/2)*2^(n+1))) \\\\ Herman Jamke (hermanjamke(AT)fastmail.fm), Sep 03 2010"}
 |>,
- "FormerIDs" -> {"M2000", "N0790", "#29", "Aug", "23", "2016", "04:09:31"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Coefficients related to zeros of Bessel functions, computed via series expansion of J1/(2*J0); no simple closed form exists.",
- "SequenceClassification" -> "Analytic"
+ "LLMComment" -> "Constant term of the Rayleigh polynomials; translated from the Mathematica code using truncated Bessel-series ratio.",
+ "SequenceClassification" -> "Analytic",
+ "PureFunction" -> Function[n, Module[{m = 2*n - 1, x, pi0, j, p}, pi0[t_] := Product[k^Floor[t/k], {k, 1, t}]; j[v_, mm_] := Sum[(-1)^k*((x/2)^(2*k + v)/(k!*(k + v)!)), {k, 0, mm}]; p = Normal[Series[j[1, m]/(2*j[0, m]), {x, 0, m}]]; SeriesCoefficient[p, {x, 0, m}]*pi0[n]*2^(m + 1)]]
 |>

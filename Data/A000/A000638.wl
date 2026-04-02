@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000638",
+ "FormerIDs" -> {"M1244", "N0477"},
+ "Revision" -> 86,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 2, 4, 11, 19, 56, 96, 296, 554, 1593, 3094, 10723, 20832, 75154, 159129, 686165, 1466358, 7274651},
  "Name" -> "Number of permutation groups of degree n; also number of conjugacy classes of subgroups of symmetric group S_n; also number of molecular species of degree n.",
  "Comments" -> {},
@@ -18,8 +21,8 @@
  "Magma" -> {"n := 5; #SubgroupLattice(Sym(n));"},
  "GAP" -> {"# GAP 4.2\nLength(ConjugacyClassesSubgroups(SymmetricGroup(n)));"}
 |>,
- "FormerIDs" -> {"M1244", "N0477", "#86", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000001", "A000019", "A000637", "A005432"},
- "LLMComment" -> "Counts permutation groups (conjugacy classes of subgroups of S_n) of degree n; no closed-form formula exists and the values are only known for small n via exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of permutation groups of degree n / conjugacy classes of subgroups of S_n; no executable Mathematica definition given, and listed GAP/Magma code relies on external subgroup-lattice enumeration.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

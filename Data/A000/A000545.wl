@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000545",
+ "FormerIDs" -> {},
+ "Revision" -> 47,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 96, 9099, 280832, 4073375, 36292320, 230719293, 1145393152, 4707296613, 16666924000, 52307593239, 148602435840, 388302646355, 944900450144, 2162441849625, 4691253854208, 9710376716137, 19280531603808, 36888593841475, 68266682784000, 122597146773927},
  "Name" -> "Number of ways of n-coloring a dodecahedron.",
  "Comments" -> {"More explicitly, a(n) is the number of colorings with at most n colors of the faces of a regular dodecahedron, inequivalent under the action of the rotation group of the dodecahedron. It is also the number of inequivalent colorings of the vertices of a regular icosahedron using at most n colors. - _José H. Nieto S._, Jan 19 2012", "From _Robert A. Russell_, Oct 03 2020: (Start)", "Each chiral pair is counted as two when enumerating oriented arrangements. The Schläfli symbols for the regular icosahedron and regular dodecahedron are {3,5} and {5,3} respectively. They are mutually dual. There are 60 elements in the rotation group of the regular dodecahedron/icosahedron. They divide into five conjugacy classes. The first formula is obtained by averaging the dodecahedron face (icosahedron vertex) cycle indices after replacing x_i^j with n^j according to the Pólya enumeration theorem.", "Conjugacy Class    Count    Even Cycle Indices", "Identity              1     x_1^12", "Edge rotation        15     x_2^6", "Vertex rotation      20     x_3^4", "Small face rotation  12     x_1^2x_5^2", "Large face rotation  12     x_1^2x_5^2  (End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#47", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000543", "A006008", "A047780", "A054472", "A252705", "A282670", "A337961", "A337962"},
  "PureFunction" -> Function[n, (n^12 + 15*n^6 + 44*n^4)/60],
  "LLMComment" -> "Counts the number of ways to n-color a dodecahedron using Burnside's lemma (Polya enumeration), with closed form (n^12 + 15*n^6 + 44*n^4)/60 derived from the rotation group of the dodecahedron.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

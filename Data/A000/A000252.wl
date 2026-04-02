@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000252",
+ "FormerIDs" -> {},
+ "Revision" -> 78,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 6, 48, 96, 480, 288, 2016, 1536, 3888, 2880, 13200, 4608, 26208, 12096, 23040, 24576, 78336, 23328, 123120, 46080, 96768, 79200, 267168, 73728, 300000, 157248, 314928, 193536, 682080, 138240, 892800, 393216, 633600, 470016, 967680, 373248, 1822176, 738720},
  "Name" -> "Number of invertible 2 X 2 matrices mod n.",
  "Comments" -> {"For a prime p, a(p) = (p^2 - 1)*(p^2 - p) (this is the order of GL(2,p)). More generally a(n) is multiplicative: if the canonical factorization of n is the Product_{i=1..k} (p_i)^(e_i), then a(n) = Product_{i=1..k} (((p_i)^(2*e_i) - (p_i)^(2*e_i - 2)) * ((p_i)^(2*e_i) - (p_i)^(2*e_i - 1))). - Brian Wallace (wallacebrianedward(AT)yahoo.co.uk), Apr 05 2001, Dan Fux (dan.fux(AT)OpenGaia.com or danfux(AT)OpenGaia.com), Apr 18 2001", "a(n) is the order of the automorphism group of the group C_n X C_n, where C_n is the cyclic group of order n. - _Laszlo Toth_, Dec 06 2011", "Order of the group GL(2,Z_n). For n > 2, a(n) is divisible by 48. - _Jianing Song_, Jul 08 2018"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=my(f=factor(n)[,1]); n^4*prod(i=1,#f, (1-1/f[i]^2)*(1-1/f[i])) \\\\ _Charles R Greathouse IV_, Feb 06 2017"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000252(n): return prod(p**((e<<2)-3)*(p*(p*(p-1)-1)+1) for p,e in factorint(n).items()) # _Chai Wah Wu_, Mar 04 2025"}
 |>,
- "FormerIDs" -> {"#78", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000056", "A011785", "A011786", "A059238", "A064767", "A227499", "A305186", "A316566", "A316622"},
  "PureFunction" -> Function[n, n^4*Times @@ ((1 - 1/#1^2)*(1 - 1/#1) & ) /@ Select[Prime /@ Range[PrimePi[n]], Mod[n, #1] == 0 & ]],
  "LLMComment" -> "Counts invertible 2x2 matrices mod n using the formula n^4 times a product over primes p dividing n of (1-1/p^2)(1-1/p).",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

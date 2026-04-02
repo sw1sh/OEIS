@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000592",
+ "FormerIDs" -> {"M2324", "N0919"},
+ "Revision" -> 34,
+ "LastModified" -> "Sep 02 2023 04:37:22",
  "Sequence" -> {1, 3, 4, 6, 8, 9, 11, 13, 15, 17, 19, 20, 22, 26, 28, 30, 31, 33, 35, 37, 39, 41, 43, 45, 48, 50, 52, 54, 56, 58, 62, 64, 65, 67, 69, 71, 73, 75, 79, 81, 83, 85, 86, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 112, 113, 117, 119, 121, 123, 127, 129, 131, 133, 135, 137},
  "Name" -> "Number of nonnegative solutions of x^2 + y^2 = z in first n shells.",
  "Comments" -> {"Cumulative totals of nonzero values in (or distinct values in cumulative totals of) A000925. - _Franklin T. Adams-Watters_, Jun 21 2006"},
@@ -17,9 +20,12 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2324", "N0919", "#34", "Sep", "02", "2023", "04:37:22"},
  "CrossReferenceIDs" -> {"A000925"},
  "PureFunction" -> Function[n, Module[{nn = n, t}, t = CoefficientList[Series[Sum[x^k^2, {k, 0, Sqrt[nn]}]^2, {x, 0, nn}], x]; Union[Accumulate[t]][[n + 1]]]],
  "LLMComment" -> "Counts cumulative number of nonneg solutions (x,y) to x^2+y^2=z over first n shells, computed via generating functions and prefix sums of square-sum representation counts.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 65,
+ "Errors" -> {"a(3) expected 6 got {'__type': 'Part', 'value': '{1, 3, 4}[[4]]'}", "a(4) expected 8 got {'__type': 'Part', 'value': '{1, 3, 4, 6}[[5]]'}", "a(5) expected 9 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8}[[6]]'}", "a(6) expected 11 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8}[[7]]'}", "a(7) expected 13 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8}[[8]]'}", "a(8) expected 15 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8, 9}[[9]]'}", "a(9) expected 17 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8, 9, 11}[[10]]'}", "a(10) expected 19 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8, 9, 11, 13}[[11]]'}", "a(11) expected 20 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8, 9, 11, 13}[[12]]'}", "a(12) expected 22 got {'__type': 'Part', 'value': '{1, 3, 4, 6, 8, 9, 11, 13}[[13]]'}"}
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000065",
+ "FormerIDs" -> {"M1012", "N0379"},
+ "Revision" -> 74,
+ "LastModified" -> "Jun 23 2025 15:10:25",
  "Sequence" -> {0, 0, 1, 2, 4, 6, 10, 14, 21, 29, 41, 55, 76, 100, 134, 175, 230, 296, 384, 489, 626, 791, 1001, 1254, 1574, 1957, 2435, 3009, 3717, 4564, 5603, 6841, 8348, 10142, 12309, 14882, 17976, 21636, 26014, 31184, 37337, 44582, 53173, 63260, 75174, 89133, 105557, 124753},
  "Name" -> "-1 + number of partitions of n.",
  "Comments" -> {"a(n+1) is the number of noncongruent n-dimensional integer-sided simplices with diameter n. - _Sascha Kurz_, Jul 26 2004", "Also, the number of partitions of n into parts each less than n.", "Also, the number of distinct types of equation which can be derived from the equation [n,0,0] not including itself. (Ince)", "Also, the number of rooted trees on n+1 nodes with height exactly 2.", "Also, the number of partitions (of any positive integer) whose sum + length is <= n. Example: a(5) = 6 counts 4, 3, 21, 2, 11, 1. Proof: Given a partition of n other than the all 1s partition, subtract 1 from each part and then drop the zeros. This is a bijection to the partitions with sum + length <= n. - _David Callan_, Nov 29 2007", "Number of graphs with n vertices of treewidth n-2. Reason: The complement of a graph with n vertices and treewidth >= n-2 cannot have P3 or K3 as a subgraph (Chlebı́ková 2002, Theorem 10), so every component of it is a star. - _Martín Muñoz_, Dec 31 2023"},
@@ -18,7 +21,6 @@
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( 1 / eta(x + x*O(x^n)), n) - 1)};", "{a(n) = if( n<0, 0, numbpart(n) - 1)};"},
  "Magma" -> {"[NumberOfPartitions(n)-1: n in [0..50]]; // _Vincenzo Librandi_, Aug 25 2013"}
 |>,
- "FormerIDs" -> {"M1012", "N0379", "#74", "Jun", "23", "2025", "15:10:25"},
  "CrossReferenceIDs" -> {"A000041", "A034781", "A058716", "A263294"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[nn = 40; CoefficientList[Series[Product[1/(1 - x^i), {i, 1, nn}] - 1/(1 - x), {x, 0, nn}], x]]},
@@ -26,5 +28,8 @@
 |>,
  "PureFunction" -> Function[n, PartitionsP[n] - 1],
  "LLMComment" -> "The sequence calculates the number of partitions of n minus 1, utilizing the built-in PartitionsP function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 48
+|>]
 |>

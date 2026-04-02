@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000664",
+ "FormerIDs" -> {"M1400", "N0545"},
+ "Revision" -> 69,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 2, 5, 11, 26, 68, 177, 497, 1476, 4613, 15216, 52944, 193367, 740226, 2960520, 12334829, 53394755, 239544624, 1111261697, 5320103252, 26237509076, 133087001869, 693339241737, 3705135967663, 20286965943329, 113694201046379, 651571521170323, 3815204365835840, 22806847476040913, 139088381010541237, 864777487052916454},
  "Name" -> "Number of graphs with n edges.",
  "Comments" -> {"These are simple graphs, unlabeled, with no isolated nodes, but are not necessarily connected."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1400", "N0545", "#69", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000055", "A000088", "A002905", "A008406", "A053418", "A275421"},
- "LLMComment" -> "Counts graphs with n edges (where the graph has 2n vertices); no simple closed form exists, computed via Polya enumeration or Combinatorica's NumberOfGraphs.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of unlabeled simple graphs with n edges; implemented via the stated Euler transform of A002905 (ignoring A002905(0)).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, SeriesCoefficient[Product[(1 - x^k)^(-Binomial[k, 2]), {k, 1, n}], {x, 0, n}]]]
 |>

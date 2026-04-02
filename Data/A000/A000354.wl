@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000354",
+ "FormerIDs" -> {"M3957", "N1631"},
+ "Revision" -> 171,
+ "LastModified" -> "Feb 08 2026 09:59:00",
  "Sequence" -> {1, 1, 5, 29, 233, 2329, 27949, 391285, 6260561, 112690097, 2253801941, 49583642701, 1190007424825, 30940193045449, 866325405272573, 25989762158177189, 831672389061670049, 28276861228096781665, 1017967004211484139941, 38682746160036397317757},
  "Name" -> "Expansion of e.g.f. exp(-x)/(1-2*x).",
  "Comments" -> {"a(n) is the permanent of the n X n matrix with 1's on the diagonal and 2's elsewhere. - Yuval Dekel, Nov 01 2003. Compare A157142.", "Starting with offset 1 = lim_{k->infinity} M^k, where M = a tridiagonal matrix with (1,0,0,0,...) in the main diagonal, (1,3,5,7,...) in the subdiagonal and (2,4,6,8,...) in the subsubdiagonal. - _Gary W. Adamson_, Jan 13 2009", "a(n) is also the number of (n-1)-dimensional facet derangements for the n-dimensional hypercube. - Elizabeth McMahon, Gary Gordon (mcmahone(AT)lafayette.edu), Jun 29 2009", "a(n) is the number of ways to write down each n-permutation and underline some (possibly none or all) of the elements that are not fixed points. a(n) = Sum_{k=0..n} A008290(n,k)*2^(n-k). - _Geoffrey Critzer_, Dec 15 2012", "Type B derangement numbers: the number of fixed point free permutations in the n-th hyperoctahedral group of signed permutations of {1,2,...,n}. See Chow 2006. See A000166 for type A derangement numbers. - _Peter Bala_, Jan 30 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"my(x='x+O('x^66)); Vec(serlaplace(exp(-x)/(1-2*x))) \\\\ _Joerg Arndt_, Apr 15 2013", "vector(100, n, n--; sum(k=0, n, (-1)^(n+k)*binomial(n, k)*k!*2^k)) \\\\ _Altug Alkan_, Oct 30 2015", "{a(n) = if( n<1, n==0, (2*n - 1) * a(n-1) + (2*n - 2) * a(n-2))}; /* _Michael Somos_, Sep 28 2017 */"}
 |>,
- "FormerIDs" -> {"M3957", "N1631", "#171", "Feb", "08", "2026", "09:59:00"},
  "CrossReferenceIDs" -> {"A000166", "A008290", "A061714", "A113012", "A263895", "A320032"},
  "PureFunction" -> Function[n, Sum[(-1)^(n + k)*Binomial[n, k]*k!*2^k, {k, 0, n}]],
  "LLMComment" -> "Computes a(n) = Sum_{k=0..n} (-1)^(n+k)*C(n,k)*k!*2^k, which are the coefficients of the e.g.f. exp(-x)/(1-2x) scaled by n!, using the explicit alternating sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

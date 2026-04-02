@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000553",
+ "FormerIDs" -> {"M5378", "N2335"},
+ "Revision" -> 31,
+ "LastModified" -> "Dec 19 2021 09:37:24",
  "Sequence" -> {120, 2520, 43680, 757680, 13747104, 264181680, 5395040640, 117080049240, 2696387899920, 65774992411128, 1695845836077120, 46110625382246880, 1319345179723609920, 39640903618873667040, 1248193457738661143808},
  "Name" -> "Number of labeled rooted trees of height 4 with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5378", "N2335", "#31", "Dec", "19", "2021", "09:37:24"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[x*(Exp[x*Exp[x*Exp[x*Exp[x]]]] - Exp[x*Exp[x*Exp[x]]]), {x, 0, n}]*n!],
  "LLMComment" -> "Counts labeled rooted trees of height exactly 4 with n nodes; computed via the e.g.f. x*(exp(x*exp(x*exp(x*exp(x)))) - exp(x*exp(x*exp(x)))) by extracting the n-th series coefficient and multiplying by n!.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 15
+|>]
 |>

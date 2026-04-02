@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000552",
+ "FormerIDs" -> {"M5159", "N2241"},
+ "Revision" -> 29,
+ "LastModified" -> "Apr 03 2017 04:23:25",
  "Sequence" -> {24, 300, 3360, 38850, 475776, 6231960, 87530400, 1316954430, 21173760960, 362670636900, 6596214691248, 126980000240730, 2579214238608000, 55118036257959600, 1235935135837111104, 29009023670878484598},
  "Name" -> "Number of labeled rooted trees of height 3 with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5159", "N2241", "#29", "Apr", "03", "2017", "04:23:25"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Round[n!*SeriesCoefficient[x*(Exp[x*Exp[x*Exp[x]]] - Exp[x*Exp[x]]), {x, 0, n}]]],
  "LLMComment" -> "Counts labeled rooted trees of height exactly 3 with n nodes, computed via the e.g.f. x*(exp(x*exp(x*exp(x)))-exp(x*exp(x))) by extracting the nth coefficient and multiplying by n!.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 16
+|>]
 |>

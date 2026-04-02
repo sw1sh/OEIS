@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000786",
+ "FormerIDs" -> {"M1020", "N0383"},
+ "Revision" -> 38,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 1, 1, 2, 4, 6, 11, 19, 33, 55, 95, 158, 267, 442, 731, 1193, 1947, 3137, 5039, 8026, 12726, 20024, 31373, 48835, 75673, 116606, 178889, 273061, 415086, 628115, 946723, 1421082, 2125207, 3166152, 4700564, 6954151, 10254486, 15071903},
  "Name" -> "Number of inequivalent planar partitions of n, when considering them as 3D objects.",
  "Comments" -> {"Partitions that are the same when regarded as 3-D objects are counted only once. - _Wouter Meeussen_, May 2006"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1020", "N0383", "#38", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000219", "A000784", "A000785", "A005987", "A048142", "A051056", "A051061", "A096419"},
  "LLMComment" -> "Counts inequivalent planar partitions of n under 3D symmetries; no simple closed form exists as it requires combining multiple auxiliary sequences (A000784, A000785, A048141, A048142).",
  "SequenceClassification" -> "Combinatorial"

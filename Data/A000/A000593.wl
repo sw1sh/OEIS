@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000593",
+ "FormerIDs" -> {"M3197", "N1292"},
+ "Revision" -> 293,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 4, 1, 6, 4, 8, 1, 13, 6, 12, 4, 14, 8, 24, 1, 18, 13, 20, 6, 32, 12, 24, 4, 31, 14, 40, 8, 30, 24, 32, 1, 48, 18, 48, 13, 38, 20, 56, 6, 42, 32, 44, 12, 78, 24, 48, 4, 57, 31, 72, 14, 54, 40, 72, 8, 80, 30, 60, 24, 62, 32, 104, 1, 84, 48, 68, 18, 96, 48, 72, 13, 74, 38, 124},
  "Name" -> "Sum of odd divisors of n.",
  "Comments" -> {"Denoted by Delta(n) or Delta_1(n) in Glaisher 1907. - _Michael Somos_, May 17 2013", "A069289(n) <= a(n). - _Reinhard Zumkeller_, Apr 05 2015", "A000203, A001227 and this sequence have the same parity: A053866. - _Omar E. Pol_, May 14 2016", "For the g.f.s given below by Somos Oct 29 2005, Jovovic, Oct 11 2002 and Arndt, Nov 09 2010, see the Hardy-Wright reference, proof of Theorem 382, p. 312, with x^2 replaced by x. - _Wolfdieter Lang_, Dec 11 2016", "a(n) is also the total number of parts in all partitions of n into an odd number of equal parts. - _Omar E. Pol_, Jun 04 2017", "It seems that a(n) divides A000203(n) for every n. - _Ivan N. Ianakiev_, Nov 25 2017 [Yes, see the formula dated Dec 14 2017].", "Also, alternating row sums of A126988. - _Omar E. Pol_, Feb 11 2018", "Where a(n) shows the number of equivalence classes of Hurwitz quaternions with norm n (equivalence defined by right multiplication with one of the 24 Hurwitz units as in A055672), A046897(n) seems to give the number of equivalence classes of Lipschitz quaternions with norm n (equivalence defined by right multiplication with one of the 8 Lipschitz units). - _R. J. Mathar_, Aug 03 2025"},
@@ -21,9 +24,11 @@
  "Magma" -> {"m:=50; R<x>:=PowerSeriesRing(Integers(), m); Coefficients(R!( (&+[j*x^j/(1+x^j): j in [1..2*m]])  )); // _G. C. Greubel_, Nov 07 2018", "[&+[d:d in Divisors(n)|IsOdd(d)]:n in [1..75]]; // _Marius A. Burtea_, Aug 12 2019"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000593(n): return prod((p**(e+1)-1)//(p-1) for p, e in factorint(n).items() if p > 2) # _Chai Wah Wu_, Sep 09 2021"}
 |>,
- "FormerIDs" -> {"M3197", "N1292", "#293", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000005", "A000203", "A000265", "A001227", "A006128", "A050999", "A051000", "A051001", "A051002", "A065442", "A069289", "A078471", "A247837", "A301799", "A301800"},
  "PureFunction" -> Function[n, Total[Select[Divisors[n], OddQ]]],
  "LLMComment" -> "Sum of odd divisors of n, computed by selecting odd divisors and summing them directly.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 75
+|>]
 |>

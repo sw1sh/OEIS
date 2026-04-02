@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000737",
+ "FormerIDs" -> {},
+ "Revision" -> 52,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 3, 8, 21, 60, 197, 756, 3367, 17136, 98153, 624804, 4375283, 33424512, 276622829, 2465449252, 23543304919, 239810132288, 2595353815825, 29740563986500, 359735190398875, 4580290700420064, 61233976084442741},
  "Name" -> "Boustrophedon transform of natural numbers, cf. A000027.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000737 n = sum $ zipWith (*) (a109449_row n) [1..]\n-- _Reinhard Zumkeller_, Nov 05 2013"},
  "Python" -> {"from itertools import count, accumulate, islice\ndef A000737_gen(): # generator of terms\nblist = tuple()\nfor i in count(1):\nyield (blist := tuple(accumulate(reversed(blist),initial=i)))[-1]\nA000737_list = list(islice(A000737_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#52", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A231179"},
  "PureFunction" -> Function[n, With[{terms = CoefficientList[Series[(1 + x)*(Tan[x] + 1/Cos[x])*E^x, {x, 0, n + 1}], x]*Range[0, n + 1]!}, terms[[n + 1]]]],
  "LLMComment" -> "Boustrophedon transform of natural numbers, computed via coefficient extraction from the e.g.f. (1+x)(tan x + sec x)exp(x).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

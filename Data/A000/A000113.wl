@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000113",
+ "FormerIDs" -> {},
+ "Revision" -> 26,
+ "LastModified" -> "Oct 23 2022 02:54:44",
  "Sequence" -> {1, 3, 4, 3, 6, 12, 8, 6, 4, 18, 12, 12, 14, 24, 24, 6, 18, 12, 20, 18, 32, 36, 24, 24, 30, 42, 12, 24, 30, 72, 32, 12, 48, 54, 48, 12, 38, 60, 56, 36, 42, 96, 44, 36, 24, 72, 48, 24, 56, 90, 72, 42, 54, 36, 72, 48, 80, 90, 60, 72, 62, 96, 32, 12, 84, 144, 68},
  "Name" -> "Number of transformation groups of order n.",
  "Comments" -> {"A strong divisibility sequence, that is, gcd(a(n), a(m)) = a(gcd(n, m)) for all positive integers n and m. - _Michael Somos_, Jan 03 2017"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<1, 0, n * sumdiv(n, d, moebius(d)^2 / d) / (2^min(3, valuation(n, 2)\\2) * 3^(1 < valuation(n, 3))))}; /* _Michael Somos_, Jan 03 2017 */"}
 |>,
- "FormerIDs" -> {"#26", "Oct", "23", "2022", "02:54:44"},
  "CrossReferenceIDs" -> {"A001615"},
  "PureFunction" -> Function[n, Module[{psi, i, j, ip, jp}, psi[m_] := m*DivisorSum[m, MoebiusMu[#1]^2/#1 & ]; i = IntegerExponent[n, 2]; j = IntegerExponent[n, 3]; ip = If[i < 6, Floor[i/2], 3]; jp = If[j < 2, 0, 1]; psi[n]/(2^ip*3^jp)]],
  "LLMComment" -> "Counts transformation groups of order n using Dedekind's psi function divided by correction factors based on the 2-adic and 3-adic valuations of n.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 67
+|>]
 |>

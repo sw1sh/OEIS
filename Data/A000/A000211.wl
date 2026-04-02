@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000211",
+ "FormerIDs" -> {"M2396", "N0953"},
+ "Revision" -> 85,
+ "LastModified" -> "Apr 13 2022 13:25:14",
  "Sequence" -> {4, 3, 5, 6, 9, 13, 20, 31, 49, 78, 125, 201, 324, 523, 845, 1366, 2209, 3573, 5780, 9351, 15129, 24478, 39605, 64081, 103684, 167763, 271445, 439206, 710649, 1149853, 1860500, 3010351, 4870849, 7881198},
  "Name" -> "a(n) = a(n-1) + a(n-2) - 2, a(0) = 4, a(1) = 3.",
  "Comments" -> {"Let I=I_n be the n X n identity matrix and P=P_n be the incidence matrix of the cycle (1,2,3,...,n). Then, for n>=3, a(n) is the number of (0,1) n X n matrices A<=P^(-1)+I+P with exactly two 1's in every row and column. - _Vladimir Shevelev_, Apr 11 2010"},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000211 n = a000211_list !! n\na000211_list = 4 : 3 : map (subtract 2)\n(zipWith (+) a000211_list (tail a000211_list))\n-- _Reinhard Zumkeller_, Feb 29 2012"},
  "PARI" -> {"a(n)=([0,1,0; 0,0,1; -1,0,2]^n*[4;3;5])[1,1] \\\\ _Charles R Greathouse IV_, Jan 05 2016"}
 |>,
- "FormerIDs" -> {"M2396", "N0953", "#85", "Apr", "13", "2022", "13:25:14"},
  "CrossReferenceIDs" -> {"A000204"},
  "PureFunction" -> Function[n, LucasL[n] + 2],
  "LLMComment" -> "a(n) = Lucas(n) + 2; uses the closed-form identity that the sequence equals the n-th Lucas number plus 2.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 34
+|>]
 |>

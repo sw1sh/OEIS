@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000675",
+ "FormerIDs" -> {"M0977", "N0366"},
+ "Revision" -> 28,
+ "LastModified" -> "Sep 16 2018 16:58:36",
  "Sequence" -> {1, 1, 0, 1, 1, 1, 2, 4, 5, 10, 19, 36, 68, 138, 277, 581, 1218, 2591, 5545, 12026, 26226, 57719, 127685, 284109, 634919, 1425516, 3212890, 7269605, 16504439, 37592604, 85876345, 196717882, 451768247, 1039990913, 2399476030, 5547849750},
  "Name" -> "Number of centered 3-valent (or boron, or binary) trees with n nodes.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0977", "N0366", "#28", "Sep", "16", "2018", "16:58:36"},
  "CrossReferenceIDs" -> {"A000022", "A000200", "A000602", "A000672", "A000673", "A000675"},
  "LLMComment" -> "Counts centered 3-valent (boron/binary) trees with n nodes; computed via a recursive algorithm (Rains-Sloane) involving multiset symmetrization, no simple closed form exists.",
  "SequenceClassification" -> "Combinatorial"

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000676",
+ "FormerIDs" -> {"M0831", "N0316"},
+ "Revision" -> 64,
+ "LastModified" -> "Feb 27 2026 17:52:40",
  "Sequence" -> {1, 1, 0, 1, 1, 2, 3, 7, 12, 27, 55, 127, 284, 682, 1618, 3979, 9823, 24722, 62651, 160744, 415146, 1081107, 2831730, 7462542, 19764010, 52599053, 140580206, 377244482, 1016022191, 2745783463, 7443742141, 20239038700, 55178647926, 150820588425, 413226000775},
  "Name" -> "Number of centered trees with n nodes.",
  "Comments" -> {"A tree has either a center or a bicenter and either a centroid or a bicentroid. (These terms were introduced by Jordan.)", "If the number of edges in a longest path in the tree is 2m, then the middle node in the path is the unique center, otherwise the two middle nodes in the path are the unique bicenters.", "On the bottom of first page 266 of article Cayley (1881) is a table of A000676 and A000677 for n = 1..13. - _Michael Somos_, Aug 20 2018"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0831", "N0316", "#64", "Feb", "27", "2026", "17:52:40"},
  "CrossReferenceIDs" -> {"A000055", "A000081", "A000677", "A027416", "A102911"},
  "LLMComment" -> "Counts centered (one-center) unlabeled free trees with n nodes; no simple closed form exists, computed via recursive enumeration of rooted trees.",
  "SequenceClassification" -> "Combinatorial"

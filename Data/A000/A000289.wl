@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000289",
+ "FormerIDs" -> {"M3316", "N1333"},
+ "Revision" -> 66,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 4, 7, 31, 871, 756031, 571580604871, 326704387862983487112031, 106735757048926752040856495274871386126283608871, 11392521832807516835658052968328096177131218666695418950023483907701862019030266123104859068031},
  "Name" -> "A nonlinear recurrence: a(n) = a(n-1)^2 - 3*a(n-1) + 3 (for n>1).",
  "Comments" -> {"An infinite coprime sequence defined by recursion. - _Michael Somos_, Mar 14 2004", "This is the special case k=3 of sequences with exact mutual k-residues. In general, a(1)=k+1 and a(n)=min{m | m>a(n-1), mod(m,a(i))=k, i=1,...,n-1}. k=1 gives Sylvester's sequence A000058 and k=2 Fermat sequence A000215. - _Seppo Mustonen_, Sep 04 2005"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<2,max(0,1+3*n),a(n-1)^2-3*a(n-1)+3)"}
 |>,
- "FormerIDs" -> {"M3316", "N1333", "#66", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000058"},
  "PureFunction" -> Function[n, If[n == 0, 1, NestList[#1^2 - 3*#1 + 3 & , 4, n - 1][[-1]]]],
  "LLMComment" -> "Nonlinear recurrence a(n) = a(n-1)^2 - 3*a(n-1) + 3 with a(0)=1, a(1)=4; computed via NestList iteration of the quadratic map.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 10
+|>]
 |>

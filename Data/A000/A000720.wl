@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000720",
+ "FormerIDs" -> {"M0256", "N0090"},
+ "Revision" -> 437,
+ "LastModified" -> "Feb 11 2026 17:10:26",
  "Sequence" -> {0, 1, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 17, 17, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 21, 21, 21, 21, 21, 21},
  "Name" -> "pi(n), the number of primes <= n. Sometimes called PrimePi(n) to distinguish it from the number 3.14159...",
  "Comments" -> {"Partial sums of A010051 (characteristic function of primes). - _Jeremy Gardiner_, Aug 13 2002", "pi(n) and prime(n) are inverse functions: a(A000040(n)) = n and A000040(n) is the least number m such that A000040(a(m)) = A000040(n). A000040(a(n)) = n if (and only if) n is prime. - _Jonathan Sondow_, Dec 27 2004", "See the additional references and links mentioned in A143227. - _Jonathan Sondow_, Aug 03 2008", "A lower bound that gets better with larger N is that there are at least T prime numbers less than N, where the recursive function T is: T = N - N*Sum_{i=0..T(sqrt(N))} A005867(i)/A002110(i). - _Ben Paul Thurston_, Aug 23 2010", "Number of partitions of 2n into exactly two parts with the smallest part prime. - _Wesley Ivan Hurt_, Jul 20 2013", "Equivalent to the Riemann hypothesis: abs(a(n) - li(n)) < sqrt(n)*log(n)/(8*Pi), for n >= 2657, where li(n) is the logarithmic integral (Lowell Schoenfeld). - _Ilya Gutkovskiy_, Jul 05 2016", "The second Hardy-Littlewood conjecture, that pi(x) + pi(y) >= pi(x + y) for integers x and y with min{x, y} >= 2, is known to hold for (x, y) sufficiently large (Udrescu 1975). - _Peter Luschny_, Jan 12 2021"},
@@ -21,9 +24,11 @@
  "Haskell" -> {"a000720 n = a000720_list !! (n-1)\na000720_list = scanl1 (+) a010051_list  -- _Reinhard Zumkeller_, Sep 15 2011"},
  "Python" -> {"from sympy import primepi\nfor n in range(1,100): print(primepi(n), end=', ') # _Stefano Spezia_, Nov 30 2018"}
 |>,
- "FormerIDs" -> {"M0256", "N0090", "#437", "Feb", "11", "2026", "17:10:26"},
  "CrossReferenceIDs" -> {"A000040", "A002386", "A002808", "A005669", "A006879", "A006880", "A007053", "A010051", "A014085", "A033270", "A033844", "A034386", "A034387", "A035250", "A036234", "A036378", "A038107", "A048989", "A056171", "A060715", "A063124", "A065855", "A070046", "A075084", "A077463", "A099802", "A104272", "A108954", "A132090", "A137588", "A139328", "A143223", "A143224", "A143225", "A143226", "A143227", "A143538", "A179215", "A205827", "A212210", "A212213", "A214935", "A233824", "A246514", "A304483", "A307912", "A307989", "A376759", "A376760", "A376761"},
  "PureFunction" -> Function[n, PrimePi[n]],
  "LLMComment" -> "Counts the number of primes <= n (the prime counting function), computed directly using Mathematica's built-in PrimePi.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 78
+|>]
 |>

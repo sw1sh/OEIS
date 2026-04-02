@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000180",
+ "FormerIDs" -> {"M2063", "N0816"},
+ "Revision" -> 65,
+ "LastModified" -> "May 06 2022 16:34:09",
  "Sequence" -> {1, 2, 13, 116, 1393, 20894, 376093, 7897952, 189550849, 5117872922, 153536187661, 5066694192812, 182400990941233, 7113638646708086, 298772823161739613, 13444777042278282584, 645349298029357564033, 32912814199497235765682},
  "Name" -> "Expansion of E.g.f. exp(-x)/(1-3x).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"x='x+O('x^33); Vec(serlaplace(exp(-x) / (1-3*x))) \\\\ _Gheorghe Coserea_, Aug 06 2015"}
 |>,
- "FormerIDs" -> {"M2063", "N0816", "#65", "May", "06", "2022", "16:34:09"},
  "CrossReferenceIDs" -> {"A320032"},
  "PureFunction" -> Function[n, Sum[(-1)^(n + k)*Binomial[n, k]*k!*3^k, {k, 0, n}]],
  "LLMComment" -> "Computes coefficients of exp(-x)/(1-3x) scaled by n!, using the explicit alternating sum formula over binomial coefficients.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

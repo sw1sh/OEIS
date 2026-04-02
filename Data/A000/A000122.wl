@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000122",
+ "FormerIDs" -> {},
+ "Revision" -> 176,
+ "LastModified" -> "Jan 14 2026 07:00:11",
  "Sequence" -> {1, 2, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0},
  "Name" -> "Expansion of Jacobi theta function theta_3(x) = Sum_{m =-oo..oo} x^(m^2) (number of integer solutions to k^2 = n).",
  "Comments" -> {"Ramanujan theta functions: f(q) (see A121373), phi(q) (the present sequence), psi(q) (A010054), chi(q) (A000700).", "Theta series of the one-dimensional lattice Z.", "Also, essentially the same as the theta series of the one-dimensional lattices A_1, A*_1, D_1, D*_1.", "Number of ways of writing n as a square.", "Closely related: theta_4(x) = Sum_{m = -oo..oo} (-x)^(m^2). See A002448.", "Number 6 of the 14 primitive eta-products which are holomorphic modular forms of weight 1/2 listed by D. Zagier on page 30 of \"The 1-2-3 of Modular Forms\". - _Michael Somos_, May 04 2016"},
@@ -18,13 +21,15 @@
  "PARI" -> {"{a(n) = my(A); if( n<0, 0, A = x * O(x^n); polcoeff( eta(x^2 + A)^5 / (eta(x + A) * eta(x^4 + A))^2, n))}; /* _Michael Somos_, Mar 14 2011 */", "{a(n) = issquare(n) * 2 -(n==0)}; /* _Michael Somos_, Jun 17 1999 */"},
  "Magma" -> {"Basis( ModularForms( Gamma0(4), 1/2), 100) [1]; /* _Michael Somos_, Jun 10 2014 */", "L := Lattice(\"A\",1); A<q> := ThetaSeries(L, 20); A; /* _Michael Somos_, Nov 13 2014 */"},
  "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, [1])\nQ.representation_number_list(105) # _Peter Luschny_, Jun 20 2014"},
- "Julia" -> {"using Nemo\nfunction JacobiTheta3(len, r)\nR, x = PolynomialRing(ZZ, \"x\")\ne = theta_qexp(r, len, x)\n[fmpz(coeff(e, j)) for j in 0:len - 1] end\nA000122List(len) = JacobiTheta3(len, 1)\nA000122List(105) 
+ "Julia" -> {"using Nemo\nfunction JacobiTheta3(len, r)\nR, x = PolynomialRing(ZZ, \"x\")\ne = theta_qexp(r, len, x)\n[fmpz(coeff(e, j)) for j in 0:len - 1] end\nA000122List(len) = JacobiTheta3(len, 1)\nA000122List(105) \n\n\n
 |> println # _Peter Luschny_, Mar 12 2018"},
  "Python" -> {"from sympy.ntheory.primetest import is_square\ndef A000122(n): return is_square(n)<<1 if n else 1 # _Chai Wah Wu_, May 17 2023"}
 |>,
- "FormerIDs" -> {"#176", "Jan", "14", "2026", "07:00:11"},
  "CrossReferenceIDs" -> {"A000007", "A001650", "A002448", "A004015", "A004016", "A008444", "A008445", "A008446", "A008447", "A008448", "A008449", "A010052", "A010054", "A089801", "A122141", "A175573", "A286815"},
  "PureFunction" -> Function[n, SquaresR[1, n]],
  "LLMComment" -> "Counts the number of ways to represent n as a sum of 1 square (i.e., integer solutions to k^2 = n), using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

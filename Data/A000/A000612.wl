@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000612",
+ "FormerIDs" -> {"M1712", "N0677"},
+ "Revision" -> 72,
+ "LastModified" -> "Dec 23 2024 11:38:10",
  "Sequence" -> {1, 2, 6, 40, 1992, 18666624, 12813206169137152, 33758171486592987164087845043830784, 1435913805026242504952006868879460423834904914948818373264705576411070464},
  "Name" -> "Number of P-equivalence classes of switching functions of n or fewer variables, divided by 2.",
  "Comments" -> {"Also number of nonisomorphic sets of nonempty subsets of an n-set.", "Equivalently, number of nonisomorphic fillings of a Venn diagram of n sets. - _Joerg Arndt_, Mar 24 2020", "Number of hypergraphs on n unlabeled nodes. - _Charles R Greathouse IV_, Apr 06 2021"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Python" -> {"def partition(n, I=1):\nyield () if n==0 else (n,)\nfor i in range(I, n//2 + 1):\nfor p in partition(n-i, i):\nyield (i,) + p\ndef a(n):\nimport math, operator, functools\nfracs = [(1<<(sum(functools.reduce(operator.mul, (1<<math.gcd(t, li) for li in l), 1) for t in range(1, w+1))//w), functools.reduce(operator.mul, (j**c*math.factorial(c) for j in range(1, max(l,default=0)+1) for c in (sum(li==j for li in l),)), 1)) for l in partition(n) for w in (math.lcm(*l),)]\nreturn next(iter(sum(x*(m//y) for x, y in fracs)//m//2 for m in (math.lcm(*(z for _, z in fracs)),)))\n[a(n) for n in range(13)] # _Gregory Morse_, Dec 23 2024"}
 |>,
- "FormerIDs" -> {"M1712", "N0677", "#72", "Dec", "23", "2024", "11:38:10"},
  "CrossReferenceIDs" -> {"A003180", "A007716", "A055621", "A058891", "A283877", "A300913", "A306005", "A317533", "A317757"},
  "PureFunction" -> Function[n, Sum[(1/Function[p, Product[Function[c, j^c*c!][Coefficient[p, x, j]], {j, 1, Exponent[p, x]}]][Total[x^l]])*2^Function[w, Sum[Product[2^GCD[t, l[[i]]], {i, 1, Length[l]}], {t, 1, w}]/w][If[l == {}, 1, LCM @@ l]], {l, IntegerPartitions[n]}]/2],
  "LLMComment" -> "Counts P-equivalence classes of switching functions of n or fewer variables divided by 2, using Burnside's lemma over integer partitions of n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 9
+|>]
 |>

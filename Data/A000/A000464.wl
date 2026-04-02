@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000464",
+ "FormerIDs" -> {"M4812", "N2059"},
+ "Revision" -> 110,
+ "LastModified" -> "Jan 13 2026 13:39:30",
  "Sequence" -> {1, 11, 361, 24611, 2873041, 512343611, 129570724921, 44110959165011, 19450718635716001, 10784052561125704811, 7342627959965776406281, 6023130568334172003579011, 5858598896811701995459355761, 6667317162352419006959182803611, 8776621742176931117228228227924441},
  "Name" -> "Expansion of e.g.f. sin(x)/cos(2*x).",
  "Comments" -> {"From _Peter Bala_, Dec 22 2021: (Start)", "Conjectures:", "1) Taking the sequence (a(n))n>=1 modulo an integer k gives a purely periodic sequence with period dividing phi(k). For example, the sequence taken modulo 21 begins [11, 4, 20, 10, 17, 1, 11, 4, 20, 10, 17, 1, 11, 4, 20, 10, 17, 1, ...] with an apparent period of length 6, which divides phi(21) = 12.", "2) For i >= 0, define a_i(n) = a(n+i). Then for each i the Gauss congruences a_i(n*p^k) == a_i(n*p^(k-1)) ( mod p^k ) hold for all prime p and positive integers n and k. If true, then for each i the expansion of exp(Sum_{n >= 1} a_i(n)*x^n/n) has integer coefficients.", "3) a(m*n) == a(m)^n (mod 2^k) for k = 2*v_2(m) + 4, where v_p(i) denotes the p-adic valuation of i.", "4)(i)   a(2*m*n) == a(n)^(2*m) (mod 2^k) for k = v_2(m) + 4", "(ii)  a((2*m+1)*n) == a(n)^(2*m+1) (mod 2^k) for k = v_2(m) + 4. (End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<0, 0, n+=n+1; n!*polcoeff(sin(x+x*O(x^n))/cos(2*x+x*O(x^n)),n)) /* _Michael Somos_, Feb 09 2006 */"}
 |>,
- "FormerIDs" -> {"M4812", "N2059", "#110", "Jan", "13", "2026", "13:39:30"},
  "CrossReferenceIDs" -> {"A000364", "A000822", "A000828", "A001586", "A002105", "A002439", "A064073", "A079144", "A158690", "A235606"},
  "PureFunction" -> Function[n, Round[With[{nn = 2*n + 1}, SeriesCoefficient[Sin[x]/Cos[2*x], {x, 0, nn}]*nn!]]],
  "LLMComment" -> "a(n) gives the (2n+1)-th e.g.f. coefficient of sin(x)/cos(2x) times (2n+1)!, computed via series expansion",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 15
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000582",
+ "FormerIDs" -> {"M4712", "N2013"},
+ "Revision" -> 129,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 10, 55, 220, 715, 2002, 5005, 11440, 24310, 48620, 92378, 167960, 293930, 497420, 817190, 1307504, 2042975, 3124550, 4686825, 6906900, 10015005, 14307150, 20160075, 28048800, 38567100, 52451256, 70607460, 94143280, 124403620, 163011640, 211915132},
  "Name" -> "a(n) = binomial coefficient C(n,9).",
  "Comments" -> {"Figurate numbers based on 9-dimensional regular simplex. - _Jonathan Vos Post_, Nov 28 2004", "Product of 9 consecutive numbers divided by 9!. - _Artur Jasinski_, Dec 02 2007", "In this sequence there are no primes. - _Artur Jasinski_, Dec 02 2007", "a(9+n) gives the number of words with n letters over the alphabet {0,1,..,9} such that these letters are read from left to right in weakly increasing (nondecreasing) order. - _R. J. Cano_, Jul 20 2014", "a(n) = fallfac(n, 9)/9! = binomial(n, 9) is also the number of independent components of an antisymmetric tensor of rank 9 and dimension n >= 9 (for n=1..8 this becomes 0). Here fallfac is the falling factorial. - _Wolfdieter Lang_, Dec 10 2015", "From _Juergen Will_, Jan 23 2016: (Start)", "Number of compositions (ordered partitions) of n+1 into exactly 10 parts.", "Number of weak compositions (ordered weak partitions) of n-9 into exactly 10 parts. (End)", "Number of integers divisible by 9 in the interval [0, 10^(n-8)-1]. - _Miquel Cerda_, Jul 02 2017"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[Binomial(n,9) : n in [9..50]]; // _Wesley Ivan Hurt_, Jul 20 2014"},
  "PARI" -> {"a(n)=binomial(n,9) \\\\ _Charles R Greathouse IV_, Jul 21 2014"}
 |>,
- "FormerIDs" -> {"M4712", "N2013", "#129", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000581", "A001787", "A035927", "A053131", "A053138", "A242091"},
  "PureFunction" -> Function[n, Binomial[n, 9]],
  "LLMComment" -> "Computes the binomial coefficient C(n,9) directly using Binomial.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000713",
+ "FormerIDs" -> {"M2731", "N1096"},
+ "Revision" -> 60,
+ "LastModified" -> "Sep 25 2023 14:26:38",
  "Sequence" -> {1, 3, 8, 18, 38, 74, 139, 249, 434, 734, 1215, 1967, 3132, 4902, 7567, 11523, 17345, 25815, 38045, 55535, 80377, 115379, 164389, 232539, 326774, 456286, 633373, 874213, 1200228, 1639418, 2228546, 3015360, 4062065, 5448995, 7280060, 9688718, 12846507, 16972577},
  "Name" -> "EULER transform of 3, 2, 2, 2, 2, 2, 2, 2, ...",
  "Comments" -> {"Equals row sums of triangle A146023. - _Gary W. Adamson_, Oct 26 2008", "Partial sums of A000712. - _Geoffrey Critzer_, Apr 19 2012, corrected by _Omar E. Pol_, Jun 19 2012", "Equals the number of partitions of n with 1's of three kinds and all parts >1 of two kinds. - _Gregory L. Simay_, Mar 25 2018"},
@@ -18,9 +21,11 @@
  "PARI" -> {"x='x+O('x^66); Vec(1/((1-x)*eta(x)^2)) \\\\ _Joerg Arndt_, May 01 2013"},
  "Python" -> {"from functools import lru_cache\nfrom sympy import divisor_sigma\n@lru_cache(maxsize=None)\ndef A000713(n): return sum(A000713(k)*((divisor_sigma(n-k)<<1)+1) for k in range(n))//n if n else 1 # _Chai Wah Wu_, Sep 25 2023"}
 |>,
- "FormerIDs" -> {"M2731", "N1096", "#60", "Sep", "25", "2023", "14:26:38"},
  "CrossReferenceIDs" -> {"A000041", "A000716", "A093010", "A146023"},
  "PureFunction" -> Function[n, SeriesCoefficient[Product[1/(1 - x^i), {i, 1, n + 1}]^2/(1 - x), {x, 0, n}]],
  "LLMComment" -> "Counts partitions into parts with repetition allowing two colors, accumulated via division by (1-x); computed as coefficient of x^n in the g.f. (Product[1/(1-x^i)]^2)/(1-x), i.e., A000712 g.f. divided by (1-x).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

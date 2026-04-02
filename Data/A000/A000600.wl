@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000600",
+ "FormerIDs" -> {"M2664", "N1063"},
+ "Revision" -> 34,
+ "LastModified" -> "Jul 05 2019 15:37:17",
  "Sequence" -> {0, 0, 0, 0, 1, 1, 3, 7, 17, 40, 102, 249, 631, 1594, 4074, 10443, 26981, 69923, 182158, 476141, 1249237, 3287448, 8677074, 22962118, 60915508, 161962845, 431536102, 1152022025, 3081015684, 8253947104, 22147214029, 59514474967},
  "Name" -> "Number of tertiary alcohols (alkanols or alkyl alcohols C_n H_{2n+1} OH) with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2664", "N1063", "#34", "Jul", "05", "2019", "15:37:17"},
  "CrossReferenceIDs" -> {"A000598"},
- "LLMComment" -> "Counts tertiary alkanols (alkyl alcohols C_n H_{2n+1} OH) with n carbons; no simple closed form exists, computed via a recurrence related to rooted ternary trees and the cycle index of S3 applied to the generating function of A000598.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of tertiary alcohols; translated from the Java cycle-index code using cycle_index(S3,B(x)-1) with B(x) the generating function for A000598.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n < 0, Missing["NotAvailable"], If[n < 4, 0, Coefficient[x*((1/6)*((b[x] - 1)^3 + 3*(b[x] - 1)*(b[x^2] - 1) + 2*(b[x^3] - 1))), x, n]]]]
 |>

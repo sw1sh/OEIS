@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000263",
+ "FormerIDs" -> {"M2967", "N1200"},
+ "Revision" -> 20,
+ "LastModified" -> "Feb 06 2016 12:10:08",
  "Sequence" -> {3, 14, 39, 91, 173, 307, 502, 779, 1150, 1651, 2280, 3090, 4090, 5313, 6787, 8564, 10643, 13103, 15948, 19235, 23000, 27316, 32174, 37677, 43849, 50758, 58427, 66978, 76373, 86765, 98171, 110662, 124310, 139202, 155339, 172885},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality x_1^(1/2)+x_2^(1/2)<=n for any two distinct integers 1<=x_1<x_2. - _R. J. Mathar_, Jul 03 2009"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2967", "N1200", "#20", "Feb", "06", "2016", "12:10:08"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Module[{a = 0, x1, x2}, For[x1 = 1, x1 <= n^2, x1++, x2 = (n - x1^(1/2))^2; If[Floor[x2] >= x1 + 1, a = a + Floor[x2 - x1]]]; a]],
  "LLMComment" -> "Counts partitions of n into two non-integral powers (non-perfect-square summands x1+x2=n where neither is a perfect square), computed by iterating over possible first parts and accumulating valid second parts.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000171",
+ "FormerIDs" -> {"M0014", "N0780"},
+ "Revision" -> 68,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 0, 0, 1, 2, 0, 0, 10, 36, 0, 0, 720, 5600, 0, 0, 703760, 11220000, 0, 0, 9168331776, 293293716992, 0, 0, 1601371799340544, 102484848265030656, 0, 0, 3837878966366932639744, 491247277315343649710080, 0, 0},
  "Name" -> "Number of self-complementary graphs with n nodes.",
  "Comments" -> {"a(n) = A007869(n)-A054960(n), where A007869(n) is number of unlabeled graphs with n nodes and an even number of edges and A054960(n) is number of unlabeled graphs with n nodes and an odd number of edges."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(v) = {4*sum(i=2, #v, sum(j=1, i-1, gcd(v[i],v[j]))) + 2*sum(i=1, #v, v[i])}\na(n) = {my(s=0); if(n%4<2, forpart(p=n\\4, s+=permcount(4*Vec(p)) * 2^edges(p) * if(n%2, n*2^#p, 1))); s/n!} \\\\ _Andrew Howroyd_, Sep 16 2018"}
 |>,
- "FormerIDs" -> {"M0014", "N0780", "#68", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A008406", "A047660", "A047832", "A051251"},
- "LLMComment" -> "Number of self-complementary graphs with n nodes; computed via Polya enumeration theory requiring partition-based summation with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of self-complementary graphs with n nodes; translated directly from the Mathematica code using permcount and edges over IntegerPartitions.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{s = 0}, Switch[Mod[n, 4], 2 | 3, 0, _, Do[s += permcount[4*p]*2^edges[p]*If[OddQ[n], n*2^Length[p], 1], {p, IntegerPartitions[Quotient[n, 4]]}]; s/n!]]]
 |>

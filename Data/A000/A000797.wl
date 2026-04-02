@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000797",
+ "FormerIDs" -> {"M5033", "N2172"},
+ "Revision" -> 48,
+ "LastModified" -> "Nov 04 2025 12:34:01",
  "Sequence" -> {17, 27, 33, 52, 73, 82, 83, 103, 107, 137, 153, 162, 217, 219, 227, 237, 247, 258, 268, 271, 282, 283, 302, 303, 313, 358, 383, 432, 437, 443, 447, 502, 548, 557, 558, 647, 662, 667, 709, 713, 718, 722, 842, 863, 898, 953, 1007, 1117, 1118, 1153, 1227, 1233, 1243},
  "Name" -> "Numbers that are not the sum of 4 tetrahedral numbers.",
  "Comments" -> {"It is an open problem of long standing (\"Pollock's Conjecture\") to show that this sequence is finite.", "More precisely, Salzer and Levine conjecture that every number is the sum of at most 5 tetrahedral numbers and in fact that there are exactly 241 numbers (the terms of this sequence) that require 5 tetrahedral numbers, the largest of which is 343867."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5033", "N2172", "#48", "Nov", "04", "2025", "12:34:01"},
  "CrossReferenceIDs" -> {"A000292", "A102795", "A102796", "A102797", "A102800", "A104246"},
  "LLMComment" -> "Numbers that cannot be expressed as a sum of exactly 4 tetrahedral numbers (T(k)=k(k+1)(k+2)/6); this is a finite irregular set with no known closed form.",
  "SequenceClassification" -> "NumberTheoretic"

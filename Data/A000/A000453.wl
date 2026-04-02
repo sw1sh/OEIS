@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000453",
+ "FormerIDs" -> {"M4722", "N2018"},
+ "Revision" -> 89,
+ "LastModified" -> "Feb 22 2023 18:32:11",
  "Sequence" -> {1, 10, 65, 350, 1701, 7770, 34105, 145750, 611501, 2532530, 10391745, 42355950, 171798901, 694337290, 2798806985, 11259666950, 45232115901, 181509070050, 727778623825, 2916342574750, 11681056634501, 46771289738810, 187226356946265, 749329038535350},
  "Name" -> "Stirling numbers of the second kind, S(n,4).",
  "Comments" -> {"Given a set {1,2,3,4}, a(n) is the number of occurrences where the first 2 comes after the first '1', the first '3' after the first '2' and the first '4' after the first '3' in a list of n+3. For example, a(1): 1234; a(2): 11234, 12134, 12314, 12341, 12234, 12324, 12342, 12334, 12343, 12344. Related to the cereal box problem. - _Kevin Nowaczyk_, Aug 02 2007", "a(n) is the number of partitions of [n] into 4 nonempty subsets. - _Enrique Navarrete_, Aug 27 2021"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=(4^n-4*3^n+6*2^n-4)/24 \\\\ _Charles R Greathouse IV_, Sep 24 2015"}
 |>,
- "FormerIDs" -> {"M4722", "N2018", "#89", "Feb", "22", "2023", "18:32:11"},
  "CrossReferenceIDs" -> {"A008277", "A016269", "A056280"},
  "PureFunction" -> Function[n, (4^n - 4*3^n + 6*2^n - 4)/24],
  "LLMComment" -> "Stirling numbers of the second kind S(n,4), computed via the closed form (4^n - 4*3^n + 6*2^n - 4)/24 derived from inclusion-exclusion.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

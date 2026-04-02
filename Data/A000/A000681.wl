@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000681",
+ "FormerIDs" -> {"M3084", "N1250"},
+ "Revision" -> 123,
+ "LastModified" -> "Nov 05 2025 15:35:23",
  "Sequence" -> {1, 1, 3, 21, 282, 6210, 202410, 9135630, 545007960, 41514583320, 3930730108200, 452785322266200, 62347376347779600, 10112899541133589200, 1908371363842760216400, 414517594539154672566000, 102681435747106627787376000, 28772944645196614863048048000},
  "Name" -> "Number of n X n matrices with nonnegative entries and every row and column sum 2.",
  "Comments" -> {"Or, number of labeled 2-regular pseudodigraphs (multiple arcs and loops allowed) of order n.", "Also, number of permutations of the multiset {1^2,2^2,...,n^2} with the descent set consisting of multiples of 2. - _Max Alekseyev_, Apr 28 2014"},
@@ -18,9 +21,11 @@
  "SageMath" -> {"from sage.combinat.integer_matrices import IntegerMatrices\ndef a(n): return IntegerMatrices([2]*n, [2]*n).cardinality() # _Ralf Stephan_, Mar 02 2014"},
  "PARI" -> {"Vec( serlaplace(serlaplace( exp(x/2)/sqrt(1-x) )) ) /* _Max Alekseyev_, Apr 28 2014 */"}
 |>,
- "FormerIDs" -> {"M3084", "N1250", "#123", "Nov", "05", "2025", "15:35:23"},
  "CrossReferenceIDs" -> {"A000142", "A001499", "A001500", "A005650", "A123544", "A172806", "A172862", "A172894", "A172919", "A172944", "A172958", "A257493", "A269742", "A307804"},
  "PureFunction" -> Function[n, n!*(HypergeometricPFQ[{1/2, -n}, {}, -2]/2^n)],
  "LLMComment" -> "Counts n x n matrices with nonneg integer entries and all row/column sums equal to 2; computed via a closed-form hypergeometric expression.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

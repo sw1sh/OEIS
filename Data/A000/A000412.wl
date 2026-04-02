@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000412",
+ "FormerIDs" -> {"M2657", "N1060"},
+ "Revision" -> 91,
+ "LastModified" -> "Jan 01 2024 08:00:59",
  "Sequence" -> {3, 7, 16, 31, 57, 97, 162, 257, 401, 608, 907, 1325, 1914, 2719, 3824, 5313, 7316, 9973, 13495, 18105, 24132, 31938, 42021, 54948, 71484, 92492, 119120, 152686, 194887, 247693, 313613, 395547, 497154, 622688, 777424, 967525, 1200572, 1485393, 1832779, 2255317},
  "Name" -> "Number of bipartite partitions of n white objects and 3 black ones.",
  "Comments" -> {"Number of ways to factor p^n*q^3 where p and q are distinct primes.", "Number of Gaussian partitions of n+3*i or 3+n*i where a \"Gaussian partition\" is a way of writing a Gaussian integer with nonnegative parts as a sum of Gaussian integers with nonnegative parts, imaginary numbers and real numbers. For k = 3+1*i (where i is the imaginary unit), the a(1)=7 ways to write k (where parentheses represent a complex number and a lack of them represents a sum of a real and imaginary number) would be 3+i, (3+i), 2+1+i, (2+i)+1, (1+i)+2, 1+1+1+i, (1+i)+1+1. - _Yali Harrary_, Nov 20 2022", "a(n) is the number of multiset partitions of the multiset {r^n, s^3}. - _Joerg Arndt_, Jan 01 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2657", "N1060", "#91", "Jan", "01", "2024", "08:00:59"},
  "CrossReferenceIDs" -> {"A005380", "A054225"},
  "PureFunction" -> Function[n, Module[{nmax = n + 10}, SeriesCoefficient[Series[((3 + x - x^2 - 2*x^3 - x^4 + x^5)/((1 - x)*(1 - x^2)*(1 - x^3)))*Product[1/(1 - x^k), {k, 1, nmax}], {x, 0, n}], n]]],
  "LLMComment" -> "Counts bipartite partitions of n white and 3 black objects; computed via generating function with a rational factor times the partition generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

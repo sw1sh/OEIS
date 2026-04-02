@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000343",
+ "FormerIDs" -> {"M3901", "N1601"},
+ "Revision" -> 33,
+ "LastModified" -> "Jan 03 2021 04:31:08",
  "Sequence" -> {1, 5, 20, 70, 230, 721, 2200, 6575, 19385, 56575, 163952, 472645, 1357550, 3888820, 11119325, 31753269, 90603650, 258401245, 736796675, 2100818555, 5990757124, 17087376630, 48753542665, 139155765455, 397356692275, 1135163887190, 3244482184720, 9277856948255},
  "Name" -> "5th power of rooted tree enumerator; number of linear forests of 5 rooted trees.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3901", "N1601", "#33", "Jan", "03", "2021", "04:31:08"},
  "CrossReferenceIDs" -> {"A000081", "A000106", "A000242", "A000300", "A000395", "A339067"},
- "LLMComment" -> "Counts linear forests of 5 rooted trees (5th power of the rooted tree enumerator A000081); no closed form exists, computed via the g.f. B(x)^5 where B(x) enumerates rooted trees using a recursive formula.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "5th power of rooted tree enumerator; translated directly from the provided Mathematica code defining b, s, B, and a[n].",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Series[B[n - 4]^5, {x, 0, n + 1}], x, n]]
 |>

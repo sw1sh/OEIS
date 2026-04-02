@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000583",
+ "FormerIDs" -> {"M5004", "N2154"},
+ "Revision" -> 276,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 1, 16, 81, 256, 625, 1296, 2401, 4096, 6561, 10000, 14641, 20736, 28561, 38416, 50625, 65536, 83521, 104976, 130321, 160000, 194481, 234256, 279841, 331776, 390625, 456976, 531441, 614656, 707281, 810000, 923521, 1048576, 1185921, 1336336, 1500625, 1679616, 1874161},
  "Name" -> "Fourth powers: a(n) = n^4.",
  "Comments" -> {"Figurate numbers based on 4-dimensional regular convex polytope called the 4-measure polytope, 4-hypercube or tesseract with Schlaefli symbol {4,3,3}. - Michael J. Welch (mjw1(AT)ntlworld.com), Apr 01 2004", "Totally multiplicative sequence with a(p) = p^4 for prime p. - _Jaroslav Krizek_, Nov 01 2009", "The binomial transform yields A058649. The inverse binomial transforms yields the (finite) 0, 1, 14, 36, 24, the 4th row in A019538 and A131689. - _R. J. Mathar_, Jan 16 2013", "Generate Pythagorean triangles with parameters a and b to get sides of lengths x = b^2-a^2, y = 2*a*b, and z = a^2 + b^2. In particular use a=n-1 and b=n for a triangle with sides (x1,y1,z1) and a=n and b=n+1 for another triangle with sides (x2,y2,z2). Then x1*x2 + y1*y2 + z1*z2 = 8*a(n). - _J. M. Bergot_, Jul 22 2013", "For n > 0, a(n) is the largest integer k such that k^4 + n is a multiple of k + n. Also, for n > 0, a(n) is the largest integer k such that k^2 + n^2 is a multiple of k + n^2. - _Derek Orr_, Sep 04 2014", "Does not satisfy Benford's law [Ross, 2012]. - _N. J. A. Sloane_, Feb 08 2017", "a(n+2)/2 is the area of a trapezoid with vertices at (T(n), T(n+1)), (T(n+1), T(n)), (T(n+1), T(n+2)), and (T(n+2), T(n+1)) with T(n)=A000292(n) for n >= 0. - _J. M. Bergot_, Feb 16 2018"},
@@ -21,9 +24,11 @@
  "Magma" -> {"[n^4 : n in [0..50]]; // _Wesley Ivan Hurt_, Sep 05 2014"},
  "Python" -> {"def a(n): return n**4\nprint([a(n) for n in range(34)]) # _Michael S. Branicky_, Nov 10 2022"}
 |>,
- "FormerIDs" -> {"M5004", "N2154", "#276", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000290", "A000332", "A000538", "A002415", "A002593", "A002646", "A004831", "A005917", "A006008", "A014820", "A039623", "A047928", "A062392", "A071270", "A092181", "A092182", "A092183", "A132366", "A139584", "A187756", "A231303", "A260810", "A267315"},
  "PureFunction" -> Function[n, n^4],
  "LLMComment" -> "Computes the fourth power of n using direct exponentiation.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

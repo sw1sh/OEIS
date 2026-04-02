@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000605",
+ "FormerIDs" -> {"M4406", "N1860"},
+ "Revision" -> 54,
+ "LastModified" -> "Feb 22 2026 10:13:16",
  "Sequence" -> {1, 7, 33, 123, 257, 515, 925, 1419, 2109, 3071, 4169, 5575, 7153, 9171, 11513, 14147, 17077, 20479, 24405, 28671, 33401, 38911, 44473, 50883, 57777, 65267, 73525, 82519, 91965, 101943, 113081, 124487, 137065, 150555, 164517, 179579, 195269, 212095},
  "Name" -> "Number of points of norm <= n in cubic lattice.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "PARI" -> {"N=66;  q='q+O('q^(N^2));\nt=Vec((eta(q^2)^5/(eta(q)^2*eta(q^4)^2))^3/(1-q));  /* A117609 */\nvector(sqrtint(#t),n,t[(n-1)^2+1])\n/* _Joerg Arndt_, Apr 08 2013 */"},
  "Python" -> {"from math import isqrt\ndef A000605(n): return 1+((n<<1)+sum(1+((s:=isqrt(t:=(n+k)*(n-k)))<<1)+(sum(isqrt(t-m**2) for m in range(s+1))<<2) for k in range(1,n+1))<<1) # _Chai Wah Wu_, Feb 21 2026"}
 |>,
- "FormerIDs" -> {"M4406", "N1860", "#54", "Feb", "22", "2026", "10:13:16"},
  "CrossReferenceIDs" -> {"A117609", "A302997"},
  "PureFunction" -> Function[n, Sum[SquaresR[3, k], {k, 0, n^2}]],
  "LLMComment" -> "Counts integer lattice points (x,y,z) with x^2+y^2+z^2 <= n^2 by summing the number of representations as a sum of 3 squares from 0 to n^2.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

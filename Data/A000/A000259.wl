@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000259",
+ "FormerIDs" -> {"M2943", "N1185"},
+ "Revision" -> 62,
+ "LastModified" -> "Oct 24 2024 12:33:55",
  "Sequence" -> {1, 3, 13, 63, 326, 1761, 9808, 55895, 324301, 1908878, 11369744, 68395917, 414927215, 2535523154, 15592255913, 96419104103, 599176447614, 3739845108057, 23435007764606, 147374772979438, 929790132901804, 5883377105975922, 37328490926964481, 237427707464042693},
  "Name" -> "Number of certain rooted planar maps.",
  "Comments" -> {"a(n) is also the number of North-East lattice paths from (0,0) to (2n,n) that begin with a North step, end with an East step, and do not bounce off the line y =1/2 x. Similarly, also the number of paths that begin with an East step, end with a North step, and do not bounce off the line y=1/2 x. - _Michael D. Weiner_, Aug 03 2017"},
@@ -19,9 +22,11 @@
  "Magma" -> {"[&+[(-1)^(k-1)*Binomial(3*n, n-k)*k/n*Fibonacci(k - 2):k in [0..n]]: n in [1..30]]; // _Vincenzo Librandi_, Aug 05 2017"},
  "Python" -> {"from sympy import binomial, fibonacci\ndef a(n): return sum((-1)**(k - 1)*binomial(3*n, n - k)*k//n*fibonacci(k - 2) for k in range(1, n + 1))\nprint([a(n) for n in range(1, 21)]) # _Indranil Ghosh_, Aug 05 2017"}
 |>,
- "FormerIDs" -> {"M2943", "N1185", "#62", "Oct", "24", "2024", "12:33:55"},
  "CrossReferenceIDs" -> {"A046651"},
  "PureFunction" -> Function[n, Sum[(-1)^(k - 1)*Binomial[3*n, n - k]*(k/n)*Fibonacci[k - 2], {k, 1, n}]],
  "LLMComment" -> "Counts certain rooted planar maps; computed via a signed sum involving binomial coefficients and Fibonacci numbers.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

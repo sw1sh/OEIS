@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000446",
+ "FormerIDs" -> {},
+ "Revision" -> 53,
+ "LastModified" -> "Jul 15 2024 23:35:19",
  "Sequence" -> {0, 25, 325, 1105, 4225, 5525, 203125, 27625, 71825, 138125, 2640625, 160225, 17850625, 1221025, 1795625, 801125, 1650390625, 2082925, 49591064453125, 4005625, 44890625, 2158203125, 30525625, 5928325, 303460625, 53955078125},
  "Name" -> "Smallest number that is the sum of 2 squares (allowing zeros) in exactly n ways.",
  "Comments" -> {"Could start with a(0) = 3: the smallest nonnegative integer that can be written as sum of two squares in 0 ways. - _M. F. Hasler_, Jul 05 2024"},
@@ -18,8 +21,8 @@
  "PARI" -> {"A000446(n)=if(n>1, A124980(n), 0) \\\\ _M. F. Hasler_, Jul 06 2024"},
  "Python" -> {"A000446=lambda n: A124980(n) if n>1 else 0 # _M. F. Hasler_, Jul 07 2024"}
 |>,
- "FormerIDs" -> {"#53", "Jul", "15", "2024", "23:35:19"},
  "CrossReferenceIDs" -> {"A000448", "A002144", "A016032", "A018782", "A054994", "A093195", "A124980"},
- "LLMComment" -> "Smallest number that is the sum of 2 squares in exactly n ways; no simple closed form exists, requires a search over integers counting representations as sums of two squares.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "A000446: smallest number that is the sum of 2 squares (allowing zeros) in exactly n ways; PARI/Java both defer to A124980/A018782, but no implementable Wolfram code for those referenced sequences is provided here.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000724",
+ "FormerIDs" -> {"M3175", "N1287"},
+ "Revision" -> 27,
+ "LastModified" -> "Aug 20 2017 23:27:49",
  "Sequence" -> {1, 3, 196, 3406687200, 2141364232858913975435172249600, 43025354066936633335853878219659247776604712057098163541301459387254457761792000000},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of (C_2)^n on domain and F_n=[S_2]^(S_n) on range. - _Sean A. Irvine_, Mar 16 2011", "Technical report version of Harrison's paper contains incorrect value for a(4). - _Sean A. Irvine_, Mar 16 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3175", "N1287", "#27", "Aug", "20", "2017", "23:27:49"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, ((2^n)! + (2^n - 1)*(2^(n - 1))!*2^2^(n - 1)*(n!*Sum[(2^(n - 2*k) - 1)/((n - 2*k)!*k!), {k, 0, Floor[(n - 1)/2]}]))/(n!*2^(2*n))],
  "LLMComment" -> "Counts invertible Boolean functions of n variables using a closed-form formula involving factorials and a double-sum correction term.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 6
+|>]
 |>

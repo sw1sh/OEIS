@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000131",
+ "FormerIDs" -> {"M1535", "N0599"},
+ "Revision" -> 46,
+ "LastModified" -> "Sep 26 2025 13:18:07",
  "Sequence" -> {2, 5, 21, 61, 214, 669, 2240, 7330, 24695, 83257, 284928, 981079, 3410990, 11937328, 42075242, 149171958, 531866972, 1905842605, 6861162880, 24805692978, 90035940227, 327987890608, 1198853954688, 4395797189206, 16165195705544, 59609156824273, 220373268471398, 816677398144221},
  "Name" -> "Number of asymmetrical dissections of n-gon.",
  "Comments" -> {"This sequence, U_n in Guy's 1958 paper, counts triangulations of a regular n-gon into n-2 triangles with no nonidentity symmetries.  Triangulations related by a symmetry of the underlying n-gon do not count as distinct. - _Joseph Myers_, Jun 21 2012", "Also the number of chiral pairs of asymmetric polyominoes with n-2 cells of the hyperbolic regular tiling with Schläfli symbol {3,oo}. A stereographic projection of the {3,oo} tiling on the Poincaré disk can be obtained via the Christersson link. Each member of a chiral pair is a reflection but not a rotation of the other. - _Robert A. Russell_, Sep 18 2025"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"C(n)=if(denominator(n)==1,binomial(2*n,n)/(n+1),0)\na(n)=(C(n-2)/n-C(n/2-1)/2-C(n\\2-1)-C(n/3-1)/3+C(n/4-1)+C(n/6-1))/2 \\\\ _Charles R Greathouse IV_, Apr 05 2013"}
 |>,
- "FormerIDs" -> {"M1535", "N0599", "#46", "Sep", "26", "2025", "13:18:07"},
  "CrossReferenceIDs" -> {"A000063", "A000108", "A000207", "A001683", "A208355", "A369314", "A385149"},
  "PureFunction" -> Function[n, Module[{catalan = Function[x, With[{c = Binomial[2*x, x]/(x + 1)}, If[IntegerQ[x] && x >= 0, c, 0]]]}, (catalan[n - 2] - (n/2)*catalan[n/2 - 1] - n*catalan[Floor[n/2] - 1] - (n/3)*catalan[n/3 - 1] + n*catalan[n/4 - 1] + n*catalan[n/6 - 1])/(2*n)]],
  "LLMComment" -> "Counts asymmetrical dissections of an n-gon using a closed-form formula involving Catalan numbers, where Catalan(x) is 0 for non-integer x, derived from Guy's 1958 paper.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000785",
+ "FormerIDs" -> {"M1392", "N0542"},
+ "Revision" -> 24,
+ "LastModified" -> "Feb 12 2023 10:02:54",
  "Sequence" -> {0, 0, 0, 1, 2, 5, 11, 21, 39, 73, 129, 226, 388, 659, 1100, 1821, 2976, 4828, 7754, 12370, 19574, 30789, 48097, 74725, 115410, 177366, 271159, 412665, 625098, 942932, 1416362, 2119282, 3158840, 4691431, 6942882, 10240503, 15054705},
  "Name" -> "Number of asymmetrical planar partitions of n: planar partitions (A000219) that when regarded as 3-D objects have no symmetry.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1392", "N0542", "#24", "Feb", "12", "2023", "10:02:54"},
  "CrossReferenceIDs" -> {"A000219", "A000784", "A000786", "A005987", "A048140", "A048141", "A048142"},
  "LLMComment" -> "Counts asymmetrical planar partitions (planar partitions with no 3D symmetry); no simple closed form exists as it requires computing planar partition counts and symmetry class sizes via recursive methods.",
  "SequenceClassification" -> "Combinatorial"

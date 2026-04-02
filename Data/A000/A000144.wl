@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000144",
+ "FormerIDs" -> {},
+ "Revision" -> 62,
+ "LastModified" -> "Oct 04 2025 12:13:54",
  "Sequence" -> {1, 20, 180, 960, 3380, 8424, 16320, 28800, 52020, 88660, 129064, 175680, 262080, 386920, 489600, 600960, 840500, 1137960, 1330420, 1563840, 2050344, 2611200, 2986560, 3358080, 4194240, 5318268, 5878440, 6299520, 7862400, 9619560},
  "Name" -> "Number of ways of writing n as a sum of 10 squares.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( sum(k=1, sqrtint(n), 2 * x^k^2, 1 + x * O(x^n))^10, n))}; /* _Michael Somos_, Sep 12 2005 */"},
  "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, [1]*10)\nQ.representation_number_list(37) # _Peter Luschny_, Jun 20 2014"}
 |>,
- "FormerIDs" -> {"#62", "Oct", "04", "2025", "12:13:54"},
  "CrossReferenceIDs" -> {"A122141", "A286815", "A319574"},
  "PureFunction" -> Function[n, SquaresR[10, n]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 10 squares, computed directly using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000405",
+ "FormerIDs" -> {"M4261", "N1781"},
+ "Revision" -> 54,
+ "LastModified" -> "Aug 06 2018 14:55:47",
  "Sequence" -> {1, 1, 6, 51, 561, 7556, 120196, 2201856, 45592666, 1051951026, 26740775306, 742069051906, 22310563733864, 722108667742546, 25024187820786357, 924161461265888370, 36223781285638309482, 1501552062016443881514},
  "Name" -> "Number of 6-level labeled rooted trees with n leaves.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4261", "N1781", "#54", "Aug", "06", "2018", "14:55:47"},
  "CrossReferenceIDs" -> {"A000110", "A000258", "A000307", "A000357", "A001669", "A144150"},
  "PureFunction" -> Function[n, Module[{f}, f[x_] := Exp[Exp[Exp[Exp[Exp[Exp[x] - 1] - 1] - 1] - 1] - 1]; SeriesCoefficient[f[x], {x, 0, n}]*n!]],
  "LLMComment" -> "Counts 6-level labeled rooted trees with n leaves using the e.g.f. exp(exp(exp(exp(exp(exp(x)-1)-1)-1)-1)-1); PureFunction extracts coefficients via SeriesCoefficient and multiplies by n! to recover the sequence values.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

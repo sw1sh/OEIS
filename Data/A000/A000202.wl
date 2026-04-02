@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000202",
+ "FormerIDs" -> {"M2323", "N0918"},
+ "Revision" -> 43,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 3, 4, 6, 8, 9, 11, 12, 14, 16, 17, 19, 21, 22, 24, 25, 27, 29, 30, 32, 34, 35, 37, 38, 40, 42, 43, 45, 47, 48, 50, 51, 53, 55, 56, 58, 60, 61, 63, 64, 66, 68, 69, 71, 73, 74, 76, 77, 79, 81, 82, 84, 86, 87, 89, 90, 92, 94, 95, 97, 99, 100, 102, 103, 105, 107, 108, 110},
  "Name" -> "a(8i+j) = 13i + a(j), where 1<=j<=8.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = floor((13*n - 1)/8); \\\\ _Jon E. Schoenfield_, Aug 21 2022"}
 |>,
- "FormerIDs" -> {"M2323", "N0918", "#43", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000045", "A000201", "A066096", "A090908"},
  "PureFunction" -> Function[n, Floor[(13*n - 1)/8]],
  "LLMComment" -> "Beatty-like sequence with closed form floor((13n-1)/8), derived from the recurrence a(8i+j)=13i+a(j) with base values 1,3,4,6,8,9,11,12.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 68
+|>]
 |>

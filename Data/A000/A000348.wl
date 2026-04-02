@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000348",
+ "FormerIDs" -> {},
+ "Revision" -> 33,
+ "LastModified" -> "Dec 18 2016 22:45:15",
  "Sequence" -> {1, 1, 2, 4, 12, 9, 72, 160, 428, 2434, 3011, 10337, 126962, 264182, 783550, 5004266, 34340141, 176302123, 1188146567, 4457147441, 7845512385, 132253267889, 1004345333251, 3865703506342, 40719018858150, 213982561376958, 1266218151414286, 10976172953868304, 59767467676582641, 512279001476451101, 6189067229056357433},
  "Name" -> "Number of ways to pair up {1^2, 2^2, ..., (2n)^2 } so sum of each pair is prime.",
  "Comments" -> {},
@@ -17,9 +20,9 @@
  "OtherCode" -> <|
  "PARI" -> {"permRWNb(a)=n=matsize(a)[1];if(n==1,return(a[1,1]));sg=1;nc=0;in=vectorv(n);x=in;x=a[,n]-sum(j=1,n,a[,j])/2;p=prod(i=1,n,x[i]);for(k=1,2^(n-1)-1,sg=-sg;j=valuation(k,2)+1;z=1-2*in[j];in[j]+=z;nc+=z;x+=z*a[,j];p+=prod(i=1,n,x[i],sg));return(2*(2*(n%2)-1)*p)\nfor(n=1,24,a=matrix(n,n,i,j,isprime((2*i)^2+(2*j-1)^2));print1(permRWNb(a)\", \")) \\\\ Herman Jamke (hermanjamke(AT)fastmail.fm), May 13 2007"}
 |>,
- "FormerIDs" -> {"#33", "Dec", "18", "2016", "22:45:15"},
  "CrossReferenceIDs" -> {"A000341"},
  "PureFunction" -> Function[n, Permanent[Table[Boole[PrimeQ[(2*i)^2 + (2*j - 1)^2]], {i, 1, n}, {j, 1, n}]]],
  "LLMComment" -> "Counts ways to pair squares {1^2,...,(2n)^2} so each pair sums to a prime, computed via the permanent of a 0-1 matrix where entry (i,j) indicates primality of (2i)^2+(2j-1)^2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> $Aborted
 |>

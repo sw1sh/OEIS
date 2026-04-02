@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000240",
+ "FormerIDs" -> {"M2763", "N1111"},
+ "Revision" -> 137,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 0, 3, 8, 45, 264, 1855, 14832, 133497, 1334960, 14684571, 176214840, 2290792933, 32071101048, 481066515735, 7697064251744, 130850092279665, 2355301661033952, 44750731559645107, 895014631192902120, 18795307255050944541, 413496759611120779880},
  "Name" -> "Rencontres numbers: number of permutations of [n] with exactly one fixed point.",
  "Comments" -> {"a(n) is also the number of permutations of [n] having no circular succession. A circular succession in a permutation p of [n] is either a pair p(i), p(i+1), where p(i+1)=p(i)+1 or the pair p(n), p(1) if p(1)=p(n)+1. a(4)=8 because we have 1324, 1432, 4132, 2143, 2413, 3214, 3241, and 4321. - _Emeric Deutsch_, Sep 06 2010", "a(n) is also the number of permutations of [n] having no substring in {12, 23, ..., (n-1)n, n1}. For example, a(4) = 8 since we have 1324, 1432, 4213, 2143, 2431, 3214, 3142, 4321 (different from permutations having no circular succession). - _Enrique Navarrete_, Oct 07 2016", "a(n-1) is also the number of permutations of [n] that allow the substring n1 in the set of permutations of [n] having no substring in {12, 23, ..., (n-1)n}. For example, for n=5 the 8 permutations in S5 having no substring in {12,23,34,45} that allow the substring 51 are {51324,51432,25143,24351,35142,32514,42513,43251} (see link). - _Enrique Navarrete_, Jan 11 2017", "From _Enrique Navarrete_, Mar 25 2017: (Start)", "Let D(n,k) be the set of permutations on [n] that for fixed k, 0 < k < n, avoid substrings j(j+k) for 1 <= j <= n - k, and avoid substrings j(j+k) (mod n) for n-k < j <= n. Then the number of permutations in D(n,k) with k relative prime to n, n>=2, is given by a(n). For example, the forbidden substrings in D(4,3) are {14;21,32,43} (the forbidden substrings (mod 4) are written after the semicolon and lie below the diagonal in the chessboard below):", "1 2 3 4", "1 |_|_|_|x|", "2 |x|_|_|_|", "3 |_|x|_|_|", "4 |_|_|x|_|", "_", "Then since 4 and 3 are relatively prime, a(4)=8, and the permutations in D(4,3) are 1234, 1342, 2341, 2413, 3124, 3412, 4123, 4231.", "For another example, the forbidden substrings in D(8,5) are {16,27,38;41, 52,63,74,85} and the number of permutations in D(8,5) is a(8)=14832 (see the \"K-Shift Forbidden Substrings\" link).", "(End)"},
@@ -18,9 +21,11 @@
  "Python" -> {"a = 0\nfor i in range(1, 51):\na = (a - (-1)**i)*i\nprint(a, end=',') # _Alex Ratushnyak_, Apr 20 2012"},
  "PARI" -> {"x='x+O('x^66); Vec( serlaplace(x*exp(-x)/(1-x)) ) \\\\ _Joerg Arndt_, Feb 19 2014", "a(n,p=vector(n,i,i),s=x->!x)=sum(k=1,n!,#select(s,numtoperm(n,k)-p)==1) \\\\ For illustrative purpose. #select(...) is almost twice as fast as {p=numtoperm(n,k);sum(i=1,n,p[i]==i)}. - _M. F. Hasler_, Jan 16 2017"}
 |>,
- "FormerIDs" -> {"M2763", "N1111", "#137", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000166", "A000387", "A000449", "A000475", "A008290", "A008291", "A129135", "A170942", "A180188"},
  "PureFunction" -> Function[n, Sum[(-1)^k*(n!/k!), {k, 0, n - 1}]],
  "LLMComment" -> "Computes the number of permutations of [n] with exactly one fixed point (rencontres numbers) using the closed-form sum: n! * Sum_{k=0}^{n-1} (-1)^k/k!",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

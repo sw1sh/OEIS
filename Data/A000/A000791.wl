@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000791",
+ "FormerIDs" -> {"M2530", "N0998"},
+ "Revision" -> 112,
+ "LastModified" -> "Sep 10 2025 17:33:34",
  "Sequence" -> {1, 3, 6, 9, 14, 18, 23, 28, 36},
  "Name" -> "Ramsey numbers R(3,n).",
  "Comments" -> {"a(10) is either 40, 41, or 42 (Goedgebeur, Radziszowski). - _Ray G. Opao_, Oct 07 2015", "Kim proves that a(n) ~ n^2/log n; the lower and upper constants, respectively, can be chosen arbitrarily close to 1/162 and 1. (Kim notes that he made no attempt to make 1/162 tight.) - _Charles R Greathouse IV_, Jun 23 2023", "As of 31 December 2023, Vigleik Angeltveit claims to have ruled out a(10)=42 with a massive computer search. See links. That would mean that 40 <= a(10) <= 41. - _Allan C. Wechsler_, Apr 05 2024"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2530", "N0998", "#112", "Sep", "10", "2025", "17:33:34"},
  "CrossReferenceIDs" -> {"A059442", "A120414"},
  "LLMComment" -> "Ramsey numbers R(3,n) have no known closed form and are computationally determined; values are tabulated but no general formula exists.",
  "SequenceClassification" -> "Combinatorial"

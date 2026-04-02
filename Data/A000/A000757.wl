@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000757",
+ "FormerIDs" -> {"M4521", "N1915"},
+ "Revision" -> 80,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 0, 0, 1, 1, 8, 36, 229, 1625, 13208, 120288, 1214673, 13469897, 162744944, 2128047988, 29943053061, 451123462673, 7245940789072, 123604151490592, 2231697509543361, 42519034050101745, 852495597142800376},
  "Name" -> "Number of cyclic permutations of [n] with no i -> i+1 (mod n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, (-1)^n + sum( k=0, n-1, (-1)^k * binomial( n, k) * (n - k - 1)!))}; /* _Michael Somos_, Jun 21 2002 */"}
 |>,
- "FormerIDs" -> {"M4521", "N1915", "#80", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000142", "A000166", "A002741"},
  "PureFunction" -> Function[n, (-1)^n + Sum[(-1)^k*Binomial[n, k]*(n - k - 1)!, {k, 0, n - 1}]],
  "LLMComment" -> "Counts cyclic permutations of [n] avoiding i->i+1 (mod n); uses the closed-form alternating sum with binomial coefficients and factorials from Somos's formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

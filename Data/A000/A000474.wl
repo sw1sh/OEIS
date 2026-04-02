@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000474",
+ "FormerIDs" -> {},
+ "Revision" -> 39,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 1, 6, 396, 526915620, 1132835421602062347},
  "Name" -> "Number of nonisomorphic 1-factorizations of complete graph K_{2n}.",
  "Comments" -> {"Number of essentially different ways of scheduling a tournament of 2n teams."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#39", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000438", "A350017"},
- "LLMComment" -> "Counts nonisomorphic 1-factorizations of the complete graph K_{2n}; no closed form exists, only known for small n and an asymptotic formula.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of nonisomorphic 1-factorizations of complete graph K_{2n}; no Mathematica, PARI, or Java code provided to translate.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

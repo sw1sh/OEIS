@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000630",
+ "FormerIDs" -> {},
+ "Revision" -> 38,
+ "LastModified" -> "Dec 19 2021 09:39:34",
  "Sequence" -> {1, 1, 2, 3, 7, 12, 23, 41, 81, 149, 282, 522, 987, 1843, 3463, 6473, 12160, 22773, 42719, 80025, 150074, 281258, 527320, 988334, 1852849, 3473061, 6510681, 12204139, 22877649, 42884585, 80389797, 150692973, 282481747, 529522496, 992614937, 1860696007},
  "Name" -> "Number of ways to represent n using the binary operator a * b = 2^a + b.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#38", "Dec", "19", "2021", "09:39:34"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts ways to represent n using the binary operator a*b = 2^a + b; defined by a functional equation with no known closed form, requiring recursive/generating function computation.",
  "SequenceClassification" -> "Recursive"

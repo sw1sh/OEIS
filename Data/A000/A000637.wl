@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000637",
+ "FormerIDs" -> {"M1730", "N0685"},
+ "Revision" -> 57,
+ "LastModified" -> "Aug 17 2025 21:11:10",
  "Sequence" -> {1, 0, 1, 2, 7, 8, 37, 40, 200, 258, 1039, 1501, 7629, 10109, 54322, 83975, 527036, 780193, 5808293},
  "Name" -> "Number of fixed-point-free permutation groups of degree n.",
  "Comments" -> {"a(1) = 0 since the trivial group of degree 1 has a fixed point. One could also argue that one should set a(1) = 1 by convention."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1730", "N0685", "#57", "Aug", "17", "2025", "21:11:10"},
  "CrossReferenceIDs" -> {"A000001", "A000019", "A000638", "A002106", "A005226", "A005432", "A116693"},
- "LLMComment" -> "Counts fixed-point-free permutation groups of degree n; defined via a difference of A000638 values, but no closed-form formula is known.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of fixed-point-free permutation groups of degree n; no Mathematica/PARI/Java code provided, only relation to A000638.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

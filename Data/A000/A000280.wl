@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000280",
+ "FormerIDs" -> {},
+ "Revision" -> 25,
+ "LastModified" -> "Jan 31 2017 01:28:00",
  "Sequence" -> {0, 1, 1, 2, 3, 11, 38, 1369, 56241, 2565782650, 177895665388171, 16891164530321501264425013171, 5629840598310484749297545401724540333537382},
  "Name" -> "a(n) = a(n-1) + a(n-2)^3.",
  "Comments" -> {"Next term has 85 digits. - _Harvey P. Dale_, Jun 20 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#25", "Jan", "31", "2017", "01:28:00"},
  "CrossReferenceIDs" -> {"A000278"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 0; a[1] = 1; a[k_] := a[k] = a[k - 1] + a[k - 2]^3; a[n]]],
  "LLMComment" -> "Computes the recurrence a(n) = a(n-1) + a(n-2)^3 with a(0)=0, a(1)=1, using memoized recursion; no closed form exists.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

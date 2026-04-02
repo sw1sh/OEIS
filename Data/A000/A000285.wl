@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000285",
+ "FormerIDs" -> {"M3246", "N1309"},
+ "Revision" -> 210,
+ "LastModified" -> "Dec 23 2025 11:21:36",
  "Sequence" -> {1, 4, 5, 9, 14, 23, 37, 60, 97, 157, 254, 411, 665, 1076, 1741, 2817, 4558, 7375, 11933, 19308, 31241, 50549, 81790, 132339, 214129, 346468, 560597, 907065, 1467662, 2374727, 3842389, 6217116, 10059505, 16276621, 26336126, 42612747, 68948873, 111561620, 180510493, 292072113, 472582606},
  "Name" -> "a(0) = 1, a(1) = 4, and a(n) = a(n-1) + a(n-2) for n >= 2.",
  "Comments" -> {"a(n-1) = Sum_{k=0..ceiling((n-1)/2)} P(4;n-1-k,k), n >= 1, with a(-1)=3. These are the sums over the SW-NE diagonals in P(4;n,k), the (4,1) Pascal triangle A093561. Observation by _Paul Barry_, Apr 29 2004. Proof via recursion relations and comparison of inputs. Also SW-NE diagonal sums in the Pascal (1,3) triangle A095660.", "In general, for a Fibonacci sequence beginning with 1,b we have a(n) = (2^(-1-n)*((1-sqrt(5))^n*(1+sqrt(5)-2b) + (1+sqrt(5))^n*(-1+sqrt(5)+2b)))/sqrt(5). In this case we have b=4. - _Herbert Kociemba_, Dec 18 2011", "Pisano period lengths: 1, 3, 8, 6, 20, 24, 16, 12, 24, 60, 5, 24, 28, 48, 40, 24, 36, 24, 18, 60, ... - _R. J. Mathar_, Aug 10 2012", "a(n) = number of independent vertex subsets (i.e., the Merrifield-Simmons index) of the tree obtained from the path tree P_{n-1} by attaching two pendant edges to one of its endpoints (n >= 2). Example: if n=3, then we have the star tree with edges ab, ac, ad; it has 9 independent vertex subsets: empty, a, b, c, d, bc, cd, bd, bcd.", "For n >= 2, the number a(n-1) is the dimension of a commutative Hecke algebra of type D_n with independent parameters. See Theorem 1.4 and Corollary 1.5 in the link \"Hecke algebras with independent parameters\". - _Jia Huang_, Jan 20 2019", "For n >= 1, a(n) is the number of edge covers of the tadpole graph T_{3,n-1} with T_{3,0} interpreted as just the cycle C_3. Example: If n=2, we have C_3 and P_1 joined by a bridge, which is just the triangle with a pendant, and this graph has 5 edge covers. In general, because of the path portion of the graph, the number of edge covers of T{3,n-1} satisfies the same recurrence as Fibonacci sequence and it starts with 4,5. - _Feryal Alayont_, Aug 27 2023", "Eswarathasan (1978) called these numbers \"pseudo-Fibonacci numbers\", and proved that 1, 4, and 9 are the only squares in this sequence. If the recurrence is extended to negative indices, then there is only one more square, a(-9) = 81. Eswarathasan (1979) proved that none of the terms (even with negative indices) are twice a square. - _Amiram Eldar_, Mar 09 2024", "For n>2, a(n) + (-1)^ceiling(n/2) is the number of ways to tile this strip of length n-1, with a central staircase, using unit squares and dominoes:", "_", "_|_|", "_______|_|_|_________", "|_|_|_|_|_|_|_|_|_|_|_|. - _Greg Dresden_ and Runhe Zhang, Sep 07 2024"},
@@ -22,9 +25,11 @@
  "SageMath" -> {"f=fibonacci; [f(n+2) +2*f(n) for n in (0..40)] # _G. C. Greubel_, Nov 08 2019"},
  "GAP" -> {"F:=Fibonacci;; List([0..40], n-> F(n+2) +2*F(n) ); # _G. C. Greubel_, Nov 08 2019"}
 |>,
- "FormerIDs" -> {"M3246", "N1309", "#210", "Dec", "23", "2025", "11:21:36"},
  "CrossReferenceIDs" -> {"A013655", "A090888", "A091157", "A101220", "A104449", "A109754", "A131775"},
  "PureFunction" -> Function[n, Fibonacci[n] + LucasL[n + 1]],
  "LLMComment" -> "Lucas-Fibonacci variant sequence with a(0)=1, a(1)=4 satisfying the Fibonacci recurrence; computed via the closed form Fibonacci[n] + LucasL[n+1].",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 41
+|>]
 |>

@@ -14,14 +14,17 @@ $outDir = If[Length[$ScriptCommandLine] >= 3, $ScriptCommandLine[[3]],
   FileNameJoin[{$rootDir, "Data"}]];
 $batchSize = If[Length[$ScriptCommandLine] >= 4, ToExpression[$ScriptCommandLine[[4]]], All];
 
-(* Formatted file writer: ToString[InputForm] + regex newlines *)
+(* Formatted file writer: split at every Association key *)
 writeFormattedData[file_String, data_Association] :=
-  Module[{str},
+  Module[{str, nl},
+    nl = FromCharacterCode[10];
     str = ToString[data, InputForm];
-    str = StringReplace[str, "<|" -> "<|\n "];
-    str = StringReplace[str, "|>" -> "\n|>"];
+    str = StringReplace[str, "<|" -> "<|" <> nl <> " "];
+    str = StringReplace[str, "|>" -> nl <> "|>"];
+    (* Split at every top-level Association key: ", "Key" -> " *)
     str = StringReplace[str, 
-      RegularExpression[",\\s*(\"\\w+\"\\s*->)"] :> ",\n $1"];
+      RegularExpression[",\\s*(\"[A-Z]\\w*\"\\s*->)"] :> "," <> nl <> " $1"
+    ];
     Export[file, str, "Text"];
   ];
 
@@ -106,7 +109,7 @@ Do[
         If[AssociationQ[existing],
           Scan[
             If[KeyExistsQ[existing, #], data[#] = existing[#]]&,
-            {"PureFunction", "LLMComment", "SequenceClassification"}
+            {"PureFunction", "LLMComment", "SequenceClassification", "VerifiedQ"}
           ];
         ];
       ];

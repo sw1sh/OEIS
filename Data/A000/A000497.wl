@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000497",
+ "FormerIDs" -> {"M5186", "N2254"},
+ "Revision" -> 37,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 25, 490, 9450, 190575, 4099095, 94594500, 2343240900, 62199262125, 1764494857125, 53338158823950, 1712934942468750, 58274046742786875, 2094379201311271875, 79318164037837725000, 3157886388887074845000},
  "Name" -> "S2(j,2j+2) where S2(n,k) is a 2-associated Stirling number of the second kind.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5186", "N2254", "#37", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000504", "A008299"},
  "PureFunction" -> Function[n, n*(n + 1)*(2*n + 1)*2^n*(Gamma[n + 3/2]/(9*Sqrt[Pi]))],
  "LLMComment" -> "Computes 2-associated Stirling numbers of the second kind S2(2n+2, n) using the closed form involving Gamma function: a(n) = n*(n+1)*(2*n+1)*2^n*Gamma(n+3/2)/(9*sqrt(Pi)).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 16
+|>]
 |>

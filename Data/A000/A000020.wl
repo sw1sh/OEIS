@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000020",
+ "FormerIDs" -> {},
+ "Revision" -> 37,
+ "LastModified" -> "Feb 02 2026 05:35:02",
  "Sequence" -> {2, 1, 2, 2, 6, 6, 18, 16, 48, 60, 176, 144, 630, 756, 1800, 2048, 7710, 7776, 27594, 24000, 84672, 120032, 356960, 276480, 1296000, 1719900, 4202496, 4741632, 18407808, 17820000, 69273666, 67108864, 211016256, 336849900, 929275200, 725594112, 3697909056},
  "Name" -> "Number of primitive polynomials of degree n over GF(2) (version 2).",
  "Comments" -> {"The initial 2 should really be a 1. See A011260 for official version."},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n==1,2,eulerphi(2^n-1)/n) \\\\ Hauke Worpel (thebigh(AT)outgun.com), Jun 10 2008"}
 |>,
- "FormerIDs" -> {"#37", "Feb", "02", "2026", "05:35:02"},
  "CrossReferenceIDs" -> {"A011260", "A058947"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[If[n == 1, 2, EulerPhi[2^n - 1]/n], {n, 1, 50}]]}
 |>,
  "PureFunction" -> Function[n, If[n == 1, 2, EulerPhi[2^n - 1]/n]],
  "LLMComment" -> "Computes the number of degree n primitive polynomials over GF(2) using Euler's totient function, with a(1)=2 as specified.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

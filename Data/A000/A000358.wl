@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000358",
+ "FormerIDs" -> {},
+ "Revision" -> 145,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 2, 2, 3, 3, 5, 5, 8, 10, 15, 19, 31, 41, 64, 94, 143, 211, 329, 493, 766, 1170, 1811, 2787, 4341, 6713, 10462, 16274, 25415, 39651, 62075, 97109, 152288, 238838, 375167, 589527, 927555, 1459961, 2300348, 3626242, 5721045, 9030451, 14264309, 22542397, 35646312, 56393862, 89264835, 141358275},
  "Name" -> "Number of binary necklaces of length n with no subsequence 00, excluding the necklace \"0\".",
  "Comments" -> {"a(n) is also the number of inequivalent compositions of n into parts 1 and 2 where two compositions are considered to be equivalent if one is a cyclic rotation of the other.  a(6)=5 because we have: 2+2+2, 2+2+1+1, 2+1+2+1, 2+1+1+1+1, 1+1+1+1+1+1. - _Geoffrey Critzer_, Feb 01 2014", "Moebius transform is A006206. - _Michael Somos_, Jun 02 2019"},
@@ -18,9 +21,11 @@
  "PARI" -> {"N=66;  x='x+O('x^N);\nB(x)=x*(1+x);\nA=sum(k=1, N, eulerphi(k)/k*log(1/(1-B(x^k))));\nVec(A)\n/* _Joerg Arndt_, Aug 06 2012 */", "{a(n) = if( n<1, 0, sumdiv(n, d, eulerphi(n/d) * (fibonacci(d+1) + fibonacci(d-1)))/n)}; /* _Michael Somos_, Jun 02 2019 */"},
  "Python" -> {"from sympy import totient, lucas, divisors\ndef A000358(n): return (n&1^1)+sum(totient(n//k)*(lucas(k)-((k&1^1)<<1)) for k in divisors(n,generator=True))//n # _Chai Wah Wu_, Sep 23 2023"}
 |>,
- "FormerIDs" -> {"#145", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A006206", "A032190", "A093305", "A280218", "A320341"},
  "PureFunction" -> Function[n, (1/n)*Sum[EulerPhi[n/d]*(Fibonacci[d - 1] + Fibonacci[d + 1]), {d, Divisors[n]}]],
  "LLMComment" -> "Counts binary necklaces of length n with no '00' subsequence (excluding '0'), using Burnside's lemma with Fibonacci numbers summed over divisors weighted by Euler's totient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 47
+|>]
 |>

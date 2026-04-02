@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000100",
+ "FormerIDs" -> {"M1394", "N0543"},
+ "Revision" -> 120,
+ "LastModified" -> "Feb 27 2026 14:24:48",
  "Sequence" -> {0, 0, 0, 1, 2, 5, 11, 23, 47, 94, 185, 360, 694, 1328, 2526, 4781, 9012, 16929, 31709, 59247, 110469, 205606, 382087, 709108, 1314512, 2434364, 4504352, 8328253, 15388362, 28417385, 52451811, 96771787, 178473023, 329042890, 606466009, 1117506500},
  "Name" -> "a(n) is the number of compositions of n in which the maximal part is 3.",
  "Comments" -> {"For n > 5, a(n) - (a(n-3)+a(n-2)+a(n-1)) = F(n-2) where F(i) is the i-th Fibonacci number; e.g., 11 - (1+2+5) = 3, 23 - (2+5+11) = 8; also lim_{n->oo} a(n)/(a(n-1)+a(n-2)+a(n-3)) = 1 and lim_{n->oo} a(n)*a(n-2)/a(n-1)^2 = 1. - _Gerald McGarvey_, Jun 26 2004", "a(n) is also the number of binary sequences of length n-1 in which the longest run of 0's is exactly two. - _Geoffrey Critzer_, Nov 06 2008", "a(n) is also the difference between the n-th tribonacci number and the n-th Fibonacci number; i.e., a(n) = A000073(n) - A000045(n). - _Gregory L. Simay_, Jan 31 2018", "Let F_0(n) be the n-th Fibonacci number, A000045(n). Let F_1(n) = Sum_{j=1..n} A000045(n+1-j)*A000045(j). Let F_r(n) = Sum_{j=1..n} F_(r-1)(n+1-j)*A000045(j). Then the number of compositions of n having exactly r 3's as the highest part is F_r(n), and a(n+1) = F_1(n-3) + F_1(n-6) + ... - _Gregory L. Simay_, Apr 17 2018", "The Apr 17 2018 comment can be generalized. Let F(n,k) be the n-th k-step Fibonacci number, with the convention that F(0,k)=0 and F(1,k)=1. Let F(n,k,0)= F(n,k) Let F(n, k, 1) = Sum_{j=1..n} F(n+1-j,k)*F(j,k). Let F(n,k,r) = Sum_{j=1..n} F(n+1-j, k, r-1) * A000045(j, k). Let G(n,k,r) be the number of compositions of n having k as the largest part exactly r times. Then G(n,k,r) = F(n+1 - kr, k-1, r). - _Gregory L. Simay_, May 17 2018"},
@@ -18,7 +21,6 @@
  "Haskell" -> {"a000100 n = a000100_list !! (n-1)\na000100_list = f (tail a000045_list) [head a000045_list] where\nf (x:xs) ys = (sum $ zipWith (*) ys a000073_list) : f xs (x:ys)\n-- _Reinhard Zumkeller_, Jul 31 2012"},
  "PARI" -> {"{a(n) = polcoeff( if( n>0, x^3 / ((1 - x - x^2) * (1 - x - x^2 - x^3)), -x^2 / ((1 + x - x^2) * (1 + x + x^2 - x^3))) + x * O(x^abs(n)), abs(n))}; /* _Michael Somos_, Jun 01 2013 */"}
 |>,
- "FormerIDs" -> {"M1394", "N0543", "#120", "Feb", "27", "2026", "14:24:48"},
  "CrossReferenceIDs" -> {"A000045"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := SeriesCoefficient[If[n > 0, x^3/((1 - x - x^2)*(1 - x - x^2 - x^3)), -x^2/((1 + x - x^2)*(1 + x + x^2 - x^3))], {x, 0, Abs[n]}]]},
@@ -27,5 +29,8 @@
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[x^3/((1 - x - x^2)*(1 - x - x^2 - x^3)), {x, 0, n}]],
  "LLMComment" -> "Number of compositions of n with maximum part exactly 3, calculated using the rational generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

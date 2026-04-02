@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000441",
+ "FormerIDs" -> {"M4613", "N1968"},
+ "Revision" -> 70,
+ "LastModified" -> "Jan 04 2025 06:19:17",
  "Sequence" -> {0, 1, 9, 34, 95, 210, 406, 740, 1161, 1920, 2695, 4116, 5369, 7868, 9690, 13640, 16116, 22419, 25365, 34160, 38640, 50622, 55154, 73320, 77225, 100100, 107730, 135576, 141085, 182340, 184760, 233616, 243408, 297738, 301420, 385110, 377511, 467210, 478842},
  "Name" -> "a(n) = Sum_{k=1..n-1} k*sigma(k)*sigma(n-k).",
  "Comments" -> {"Apart from initial zero this is the convolution of A340793 and A143128. - _Omar E. Pol_, Feb 16 2021"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n) = sum(k=1, n-1, k*sigma(k)*sigma(n-k)); \\\\ _Michel Marcus_, Feb 02 2014", "a(n) = my(f = factor(n)); ((n - 6*n^2) * sigma(f) + 5*n * sigma(f, 3)) / 24; \\\\ _Amiram Eldar_, Jan 04 2025"},
  "Python" -> {"from sympy import divisor_sigma\ndef A000441(n): return (n*(1-6*n)*divisor_sigma(n)+5*n*divisor_sigma(n,3))//24 # _Chai Wah Wu_, Jul 25 2024"}
 |>,
- "FormerIDs" -> {"M4613", "N1968", "#70", "Jan", "04", "2025", "06:19:17"},
  "CrossReferenceIDs" -> {"A000203", "A000385", "A000477", "A000499", "A001158", "A064987", "A143128", "A259692", "A259693", "A259694", "A259695", "A259696", "A340793"},
  "PureFunction" -> Function[n, (n/24 - n^2/4)*DivisorSigma[1, n] + (5*(n/24))*DivisorSigma[3, n]],
  "LLMComment" -> "Computes a(n) = Sum_{k=1..n-1} k*sigma(k)*sigma(n-k) using the closed form involving sigma_1 and sigma_3 divisor functions.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 39
+|>]
 |>

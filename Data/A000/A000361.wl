@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000361",
+ "FormerIDs" -> {},
+ "Revision" -> 23,
+ "LastModified" -> "Apr 20 2017 12:09:14",
  "Sequence" -> {1, 0, 2, 1, 1, 2, 5, 0, 10, 6, 3, 2, 19, 2, 10, 1, 5, 10, 89, 1, 170, 28, 7, 2, 71, 12, 170, 5, 25, 10, 21, 0, 42, 26, 51, 10, 1251, 38, 682, 6, 301, 170, 5833, 3, 2730, 120, 15, 2, 271, 56},
  "Name" -> "From a fractal set of positive Lebesgue measure, a self-replicating tiling with holes, the 4-reptile following the 2-reptile of Paul Levy.",
  "Comments" -> {"Counting filled equal triangles along lines on the Mandelvyn Triangle."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#23", "Apr", "20", "2017", "12:09:14"},
  "CrossReferenceIDs" -> {"A000360", "A000876"},
- "LLMComment" -> "Sequence arises from a fractal self-replicating tiling (4-reptile related to Paul Levy's 2-reptile); no closed-form formula is known.",
- "SequenceClassification" -> "Other"
+ "LLMComment" -> "Fractal tiling/Mandelvyn Triangle line counts; no Mathematica, PARI, or Java code provided to translate.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

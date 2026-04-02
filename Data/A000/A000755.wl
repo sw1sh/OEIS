@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000755",
+ "FormerIDs" -> {"M1997", "N0788"},
+ "Revision" -> 47,
+ "LastModified" -> "Feb 08 2026 13:48:56",
  "Sequence" -> {0, 1, 2, 11, 32, 50, 132, 380, 368, 1135, 1120, 4348, 3622, 10568, 30634, 46304, 55576, 152210, 258176},
  "Name" -> "No-3-in-line problem on n X n grid: total number of ways of placing 2n points on n X n grid so no 3 are in a line. No symmetries are taken into account.",
  "Comments" -> {"This means no three on any line, not just lines in the X or Y directions."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1997", "N0788", "#47", "Feb", "08", "2026", "13:48:56"},
  "CrossReferenceIDs" -> {"A000769"},
  "LLMComment" -> "Counts total ways to place 2n non-collinear points on an n X n grid (no 3 in a line); no closed form is known and values are computed by exhaustive search.",
  "SequenceClassification" -> "Combinatorial"

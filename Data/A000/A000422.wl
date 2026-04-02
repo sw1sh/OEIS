@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000422",
+ "FormerIDs" -> {},
+ "Revision" -> 88,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 21, 321, 4321, 54321, 654321, 7654321, 87654321, 987654321, 10987654321, 1110987654321, 121110987654321, 13121110987654321, 1413121110987654321, 151413121110987654321, 16151413121110987654321, 1716151413121110987654321, 181716151413121110987654321},
  "Name" -> "Concatenation of numbers from n down to 1.",
  "Comments" -> {"The first prime term in this sequence is a(82) (see A176024). - _Artur Jasinski_, Mar 30 2008", "For n < 10^4, a(n)/A000217(n) is an integer for n = 1, 2, and 18. The integers are 1, 7 (prime), and 1062667552123515268933651, respectively. - _Derek Orr_, Sep 04 2014"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=my(t=n);forstep(k=n-1,1,-1,t=t*10^#Str(k)+k);t \\\\ _Charles R Greathouse IV_, Jul 15 2011", "A000422(n,p=1,L=1)=sum(k=1,n,k*p*=L+(k==L&&!L*=10)) \\\\ _M. F. Hasler_, Nov 02 2016"},
  "Python" -> {"def a(n): return int(\"\".join(map(str, range(n, 0, -1))))\nprint([a(n) for n in range(1, 19)]) # _Michael S. Branicky_, Dec 08 2021"}
 |>,
- "FormerIDs" -> {"#88", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A007908", "A058183", "A104759", "A116504", "A116505", "A138789", "A138790", "A138793", "A176024"},
  "PureFunction" -> Function[n, FromDigits[Flatten[IntegerDigits /@ Range[n, 1, -1]]]],
  "LLMComment" -> "Concatenates the digits of integers from n down to 1 into a single number using IntegerDigits and FromDigits.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

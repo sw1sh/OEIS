@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000372",
+ "FormerIDs" -> {"M0817", "N0309"},
+ "Revision" -> 351,
+ "LastModified" -> "Jan 25 2026 09:24:02",
  "Sequence" -> {2, 3, 6, 20, 168, 7581, 7828354, 2414682040998, 56130437228687557907788, 286386577668298411128469151667598498812366},
  "Name" -> "Dedekind numbers or Dedekind's problem: number of monotone Boolean functions of n variables, number of antichains of subsets of an n-set, number of elements in a free distributive lattice on n generators, number of Sperner families.",
  "Comments" -> {"A monotone Boolean function is an increasing function from P(S), the set of subsets of S, to {0,1}.", "The count of antichains includes the empty antichain which contains no subsets and the antichain consisting of only the empty set.", "a(n) is also equal to the number of upsets of an n-set S. A set U of subsets of S is an upset if whenever A is in U and B is a superset of A then B is in U. - _W. Edwin Clark_, Nov 06 2003", "Also the number of simple games with n players in minimal winning form. - _Fabián Riquelme_, May 29 2011", "The unlabeled case is A003182. - _Gus Wiseman_, Feb 20 2019", "From _Amiram Eldar_, May 28 2021 and _Michel Marcus_, Apr 07 2023: (Start)", "The terms were first calculated by:", "a(0)-a(4) - Dedekind (1897)", "a(5) - Church (1940)", "a(6) - Ward (1946)", "a(7) - Church (1965, verified by Berman and Kohler, 1976)", "a(8) - Wiedemann (1991)", "a(9) - Jäkel (2023)", "a(9) - independently computed by Lennart Van Hirtum, Patrick De Causmaecker, Jens Goemaere, Tobias Kenter, Heinrich Riebler, Michael Lass, and Christian Plessl (2023)", "(End)"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0817", "N0309", "#351", "Jan", "25", "2026", "09:24:02"},
  "CrossReferenceIDs" -> {"A003182", "A006126", "A006602", "A007153", "A014466", "A059119", "A261005", "A293606", "A293993", "A304996", "A305000", "A305844", "A306505", "A317674", "A319721", "A320449", "A321679"},
- "LLMComment" -> "Dedekind numbers count monotone Boolean functions of n variables; no closed-form formula exists and only 10 values are known, so the function returns the precomputed list.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Dedekind numbers: number of antichains of subsets of an n-set; translated directly from the Mathematica stableSets code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Length[stableSets[Subsets[Range[n]], SubsetQ]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000275",
+ "FormerIDs" -> {"M3065", "N1242"},
+ "Revision" -> 125,
+ "LastModified" -> "Feb 04 2026 16:51:31",
  "Sequence" -> {1, 1, 3, 19, 211, 3651, 90921, 3081513, 136407699, 7642177651, 528579161353, 44237263696473, 4405990782649369, 515018848029036937, 69818743428262376523, 10865441556038181291819, 1923889742567310611949459, 384565973956329859109177427, 86180438505835750284241676121},
  "Name" -> "Coefficients of a Bessel function (reciprocal of J_0(z)); also pairs of permutations with rise/rise forbidden.",
  "Comments" -> {"a(n) has the Lucas property, namely a(n) is congruent to a(n_0)a(n_1)...a(n_k) modulo p for any prime p where n_0,n_1,... are the base p digits of n. (Carlitz via McIntosh)", "Let P_n be the Segre product of the Boolean lattice with itself. (-1)^n*a(n) = mu(P_n). See Yifei Li and Sheila Sundaram link below. - _Geoffrey Critzer_, Jan 20 2026"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, n!^2 * 4^n * polcoeff( 1 / besselj(0, x + x * O(x^(2*n))), 2*n))}; /* _Michael Somos_, May 17 2004 */"}
 |>,
- "FormerIDs" -> {"M3065", "N1242", "#125", "Feb", "04", "2026", "16:51:31"},
  "CrossReferenceIDs" -> {"A008683", "A055133", "A115368", "A192721", "A212855", "A340986"},
  "PureFunction" -> Function[n, If[n < 0, 0, (n!*2^n)^2*SeriesCoefficient[1/BesselJ[0, x], {x, 0, 2*n}]]],
  "LLMComment" -> "Coefficients related to the reciprocal of Bessel function J_0; computed via series expansion of 1/BesselJ[0,x] scaled by (n! 2^n)^2.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

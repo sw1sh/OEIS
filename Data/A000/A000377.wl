@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000377",
+ "FormerIDs" -> {},
+ "Revision" -> 68,
+ "LastModified" -> "Aug 05 2025 10:34:02",
  "Sequence" -> {1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 2, 2, 1, 0, 2, 2, 1, 0, 1, 0, 2, 2, 2, 0, 1, 3, 0, 1, 2, 2, 2, 2, 1, 2, 0, 4, 1, 0, 0, 0, 2, 0, 2, 0, 2, 2, 0, 0, 1, 3, 3, 0, 0, 2, 1, 4, 2, 0, 2, 2, 2, 0, 2, 2, 1, 0, 2, 0, 0, 0, 4, 0, 1, 2, 0, 3, 0, 4, 0, 2, 2, 1, 0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 0, 1, 2, 3, 2, 3, 2},
  "Name" -> "Expansion of f(-q^3) * f(-q^8) * chi(-q^12) / chi(-q) in powers of q where chi(), f() are Ramanujan theta functions.",
  "Comments" -> {"Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).", "Number 42 of the 74 eta-quotients listed in Table I of Martin (1996)."},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<1, n==0, sumdiv( n, d, kronecker( -6, d)))};", "{a(n) = if( n<1, n==0, direuler( p=2, n, 1 / ((1 - X) * (1 - kronecker( -6, p) * X)))[n])};", "{a(n) = my(A); if( n<0, 0, A = x * O(x^n); polcoeff( eta(x^2 + A) * eta(x^3 + A) * eta(x^8 + A) * eta(x^12 + A) / (eta(x + A) * eta(x^24 + A)), n))};"},
  "Magma" -> {"A := Basis( ModularForms( Gamma1(24), 1), 102); A[1] + A[2] + A[3] + A[4] + A[5] + 2*A[6] + A[7] + 2*A[8] + A[9] + A[10] + 2*A[11] + 2*A[12]; /* _Michael Somos_, May 17 2015 */"}
 |>,
- "FormerIDs" -> {"#68", "Aug", "05", "2025", "10:34:02"},
  "CrossReferenceIDs" -> {"A129402", "A190611"},
  "PureFunction" -> Function[n, If[n < 1, Boole[n == 0], DivisorSum[n, KroneckerSymbol[-6, #1] & ]]],
  "LLMComment" -> "Counts representations related to Ramanujan theta functions; computes the Dirichlet series coefficient via summing the Kronecker symbol (-6/d) over divisors of n.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 102
+|>]
 |>

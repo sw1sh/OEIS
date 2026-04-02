@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000051",
+ "FormerIDs" -> {"M0717", "N0266"},
+ "Revision" -> 300,
+ "LastModified" -> "Feb 13 2026 13:15:43",
  "Sequence" -> {2, 3, 5, 9, 17, 33, 65, 129, 257, 513, 1025, 2049, 4097, 8193, 16385, 32769, 65537, 131073, 262145, 524289, 1048577, 2097153, 4194305, 8388609, 16777217, 33554433, 67108865, 134217729, 268435457, 536870913, 1073741825, 2147483649, 4294967297, 8589934593},
  "Name" -> "a(n) = 2^n + 1.",
  "Comments" -> {"Same as Pisot sequence L(2,3).", "Length of the continued fraction for Sum_{k=0..n} 1/3^(2^k). - _Benoit Cloitre_, Nov 12 2003", "See also A004119 for a(n) = 2a(n-1)-1 with first term = 1. - _Philippe Deléham_, Feb 20 2004", "From the second term on (n>=1), in base 2, these numbers present the pattern 1000...0001 (with n-1 zeros), which is the \"opposite\" of the binary 2^n-2: (0)111...1110 (cf. A000918). - _Alexandre Wajnberg_, May 31 2005", "Let A be the Hessenberg matrix of order n, defined by: A[1,j]=1, A[i,i]:=5, (i>1), A[i,i-1]=-1, and A[i,j]=0 otherwise. Then, for n>=1, a(n-1)=(-1)^(n-1)* charpoly(A,3). - _Milan Janjic_, Jan 27 2010", "First differences of A006127. - _Reinhard Zumkeller_, Apr 14 2011", "The odd prime numbers in this sequence form A019434, the Fermat primes. - _David W. Wilson_, Nov 16 2011", "Pisano period lengths: 1, 1, 2, 1, 4, 2, 3, 1, 6, 4, 10, 2, 12, 3, 4, 1, 8, 6, 18, 4, ... . - _R. J. Mathar_, Aug 10 2012", "Is the mentioned Pisano period lengths (see above) the same as A007733? - _Omar E. Pol_, Aug 10 2012", "Only positive integers that are not 1 mod (2k+1) for any k>1. - _Jon Perry_, Oct 16 2012", "For n >= 1, a(n) is the total length of the segments of the Hilbert curve after n iterations. - _Kival Ngaokrajang_, Mar 30 2014", "Frénicle de Bessy (1657) proved that a(3) = 9 is the only square in this sequence. - _Charles R Greathouse IV_, May 13 2014", "a(n) is the number of distinct possible sums made with at most two elements in {1,...,a(n-1)} for n > 0. - _Derek Orr_, Dec 13 2014", "For n > 0, given any set of a(n) lattice points in R^n, there exist 2 distinct members in this set whose midpoint is also a lattice point. - _Melvin Peralta_, Jan 28 2017", "Also the number of independent vertex sets, irredundant sets, and vertex covers in the (n+1)-star graph. - _Eric W. Weisstein_, Aug 04 and Sep 21 2017", "Also the number of maximum matchings in the 2(n-1)-crossed prism graph. - _Eric W. Weisstein_, Dec 31 2017", "Conjecture: For any integer n >= 0, a(n) is the permanent of the (n+1) X (n+1) matrix with M(j, k) = -floor((j - k - 2)/(n + 1)). This conjecture is inspired by the conjecture of _Zhi-Wei Sun_ in A036968. - _Peter Luschny_, Sep 07 2021", "The corrected Luschny's conjecture is true (see Fried link). - _Sela Fried_, Dec 02 2025", "Also the number of maximum matchings and minimum edge covers in the n-necklace graph. - _Eric W. Weisstein_, Feb 12-13 2026"},
@@ -20,7 +23,6 @@
  "Python" -> {"def A000051(n): return (1<<n)|1 if n else 2 # _Chai Wah Wu_, Dec 21 2022"},
  "Magma" -> {"[2^n+1: n in [0..40]]; // _G. C. Greubel_, Jan 18 2025"}
 |>,
- "FormerIDs" -> {"M0717", "N0266", "#300", "Feb", "13", "2026", "13:15:43"},
  "CrossReferenceIDs" -> {"A000079", "A000225", "A000918", "A004119", "A005126", "A006217", "A006521", "A007583", "A007689", "A007733", "A008776", "A019434", "A024036", "A027641", "A027642", "A034472", "A034474", "A034491", "A034524", "A036968", "A052539", "A052944", "A062394", "A062395", "A062396", "A062397", "A063376", "A063481", "A074600", "A074624", "A094373", "A103438", "A127904", "A173786", "A176691", "A178248", "A194455", "A228081", "A323482"},
  "FormattedWLCode" -> <|
  "LinearRecurrence" -> {HoldForm[LinearRecurrence[{3, -2}, {2, 3}, 40]]},
@@ -29,5 +31,8 @@
 |>,
  "PureFunction" -> Function[n, 2^n + 1],
  "LLMComment" -> "Computes a(n) = 2^n + 1 using a direct arithmetic expression.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 34
+|>]
 |>

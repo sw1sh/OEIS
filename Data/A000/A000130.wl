@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000130",
+ "FormerIDs" -> {"M1528", "N0598"},
+ "Revision" -> 25,
+ "LastModified" -> "Mar 27 2015 03:23:48",
  "Sequence" -> {0, 0, 1, 2, 5, 20, 115, 790, 6217, 55160, 545135, 5938490, 70686805, 912660508, 12702694075, 189579135710, 3019908731105, 51139445487680, 917345570926087, 17376071107513090, 346563420097249645, 7259714390232227300, 159352909727731210835, 3657569576966074846118},
  "Name" -> "One-half the number of permutations of length n with exactly 1 rising or falling successions.",
  "Comments" -> {"(1/2) times number of permutations of 12...n such that exactly one of the following occurs: 12, 23, ..., (n-1)n, 21, 32, ..., n(n-1).", "Partial sums seem to be in A000239. - _Ralf Stephan_, Aug 28 2003"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1528", "N0598", "#25", "Mar", "27", "2015", "03:23:48"},
  "CrossReferenceIDs" -> {"A002464", "A010028", "A086852", "A086853"},
  "PureFunction" -> Function[n, Module[{S}, S[k_] := S[k] = If[k < 4, {1, 1, 2*t, 4*t + 2*t^2}[[k + 1]], Expand[(k + 1 - t)*S[k - 1] - (1 - t)*(k - 2 + 3*t)*S[k - 2] - (1 - t)^2*(k - 5 + t)*S[k - 3] + (1 - t)^3*(k - 3)*S[k - 4]]]; Coefficient[S[n], t, 1]/2]],
  "LLMComment" -> "Computes half the number of permutations of length n with exactly 1 rising or falling succession, using a recursive polynomial generating function S[n] in t and extracting the coefficient of t^1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

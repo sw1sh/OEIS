@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000810",
+ "FormerIDs" -> {},
+ "Revision" -> 38,
+ "LastModified" -> "Sep 22 2025 16:00:14",
  "Sequence" -> {1, 1, 8, 26, 352, 1936, 38528, 297296, 7869952, 78098176, 2583554048, 31336418816, 1243925143552, 17831101321216, 825787662368768, 13658417358350336, 722906928498737152, 13551022195053101056},
  "Name" -> "Expansion of e.g.f. (sin x + cos x)/cos 3x.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "SageMath" -> {"from mpmath import mp, lerchphi\nmp.dps = 32; mp.pretty = True\ndef A000810(n): return abs(3^n*2^(n+1)*lerchphi(-1,-n,1/3))\n[int(A000810(n)) for n in (0..17)]  # _Peter Luschny_, Apr 27 2013"},
  "PARI" -> {"x='x+O('x^66); v=Vec(serlaplace( (sin(x)+cos(x)) / cos(3*x) ) ) \\\\ _Joerg Arndt_, Apr 27 2013"}
 |>,
- "FormerIDs" -> {"#38", "Sep", "22", "2025", "16:00:14"},
  "CrossReferenceIDs" -> {"A007286", "A007289", "A225118"},
  "PureFunction" -> Function[n, Abs[EulerE[n, 1/3]]*6^n],
  "LLMComment" -> "Coefficients of e.g.f. (sin x + cos x)/cos 3x, computed using the closed form |EulerE[n, 1/3]| * 6^n involving Euler polynomials.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

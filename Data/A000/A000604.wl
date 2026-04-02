@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000604",
+ "FormerIDs" -> {"M3419", "N1383"},
+ "Revision" -> 28,
+ "LastModified" -> "Sep 29 2019 13:06:18",
  "Sequence" -> {1, 4, 11, 29, 54, 99, 163, 239, 344, 486, 648, 847, 1069, 1355, 1680, 2046, 2446, 2911, 3443, 4022, 4662, 5395, 6145, 6998, 7913, 8913, 10006, 11194, 12437, 13751, 15216, 16710, 18361, 20123, 21950, 23919, 25956, 28150, 30415, 32876, 35385, 38049, 40876},
  "Name" -> "Number of nonnegative solutions to x^2 + y^2 + z^2 <= n^2.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3419", "N1383", "#28", "Sep", "29", "2019", "13:06:18"},
  "CrossReferenceIDs" -> {"A000606", "A302998"},
  "PureFunction" -> Function[n, Sum[Boole[x^2 + y^2 + z^2 <= n^2], {x, 0, n}, {y, 0, Floor[Sqrt[n^2 - x^2]]}, {z, 0, Floor[Sqrt[n^2 - x^2 - y^2]]}]],
  "LLMComment" -> "Counts nonnegative integer solutions to x^2+y^2+z^2<=n^2 by directly summing over valid (x,y,z) triples using nested loops with integer bounds.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 43
+|>]
 |>

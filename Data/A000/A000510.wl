@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000510",
+ "FormerIDs" -> {},
+ "Revision" -> 5,
+ "LastModified" -> "May 09 2013 11:03:13",
  "Sequence" -> {7, 9, 9, 11, 15, 15, 17},
  "Name" -> "Maximal number of points in PG(2,q) with at most 3 on a line (next term is 21 or 22).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#5", "May", "09", "2013", "11:03:13"},
  "CrossReferenceIDs" -> {"A000509"},
- "LLMComment" -> "Maximal number of points in PG(2,q) with at most 3 collinear; no closed-form formula is known and the sequence is finite/irregular.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided for A000510; cannot reliably construct a matching pure function from the available data alone.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

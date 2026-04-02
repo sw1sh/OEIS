@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000260",
+ "FormerIDs" -> {"M2946", "N1187"},
+ "Revision" -> 240,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, 3, 13, 68, 399, 2530, 16965, 118668, 857956, 6369883, 48336171, 373537388, 2931682810, 23317105140, 187606350645, 1524813969276, 12504654858828, 103367824774012, 860593023907540, 7211115497448720, 60776550501588855},
  "Name" -> "Number of rooted simplicial 3-polytopes with n+3 nodes; or rooted 3-connected triangulations with 2n+2 faces; or rooted 3-connected trivalent maps with 2n+2 vertices.",
  "Comments" -> {"Number of rooted loopless planar maps with n edges. E.g., there are a(2)=3 loopless planar maps with 2 edges: two rooted paths (.-.-.) and one digon (.=.). - _Valery A. Liskovets_, Sep 25 2003", "Number of intervals (i.e., ordered pairs (x,y) such that x<=y) in the Tamari lattice (rotation lattice of binary trees) of size n (see Pallo and Chapoton references). - _Ralf Stephan_, May 08 2007, Jean Pallo (Jean.Pallo(AT)u-bourgogne.fr), Sep 11 2007", "Number of rooted triangulations of type [n, 0] (see Brown paper eq (4.8)). - _Michel Marcus_, Jun 23 2013", "Equivalently, number of rooted bridgeless planar maps with n edges. - _Noam Zeilberger_, Oct 06 2016", "The September 2018 talk by Noam Zeilberger (see link to video) connects three topics (planar maps, Tamari lattices, lambda calculus) and eight sequences: A000168, A000260, A000309, A000698, A000699, A002005, A062980, A267827. - _N. J. A. Sloane_, Sep 17 2018", "Number of uniquely sorted permutations of [2n+1] that avoid the pattern 231. Also the number of uniquely sorted permutations of [2n+1] that avoid 132. - _Colin Defant_, Jun 13 2019", "The sequence 1,3,13,68,... appears naturally in integral geometry, namely in the algebra of unitarily invariant valuations on complex space forms. - _Andreas Bernig_, Feb 02 2020"},
@@ -19,9 +22,11 @@
  "SageMath" -> {"def a(n):\nn = ZZ(n)\nreturn (4*n + 2).binomial(n + 1) // ((2*n + 1) * (3*n + 2))\n# _F. Chapoton_, Aug 06 2015"},
  "Magma" -> {"[Binomial(4*n+1, n+1)-9*Binomial(4*n+1, n-1): n in [0..25]]; // _Vincenzo Librandi_, Nov 24 2016"}
 |>,
- "FormerIDs" -> {"M2946", "N1187", "#240", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000168", "A000256", "A000260", "A000309", "A000698", "A000699", "A002005", "A006013", "A027836", "A062980", "A069271", "A146305", "A255918", "A263191", "A267827", "A290326", "A341856", "A342981"},
  "PureFunction" -> Function[n, Binomial[4*n + 1, n + 1] - 9*Binomial[4*n + 1, n - 1]],
  "LLMComment" -> "Counts rooted simplicial 3-polytopes with n+3 nodes using the closed form a(n) = Binomial[4n+1, n+1] - 9*Binomial[4n+1, n-1].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

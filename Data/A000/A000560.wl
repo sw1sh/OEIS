@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000560",
+ "FormerIDs" -> {"M1420", "N0557"},
+ "Revision" -> 84,
+ "LastModified" -> "Oct 02 2025 16:29:40",
  "Sequence" -> {1, 2, 5, 12, 33, 87, 252, 703, 2105, 6099, 18689, 55639, 173423, 526937, 1664094, 5137233, 16393315, 51255709, 164951529, 521138861, 1688959630, 5382512216, 17547919924, 56335234064, 184596351277, 596362337295, 1962723402375},
  "Name" -> "Number of symmetric ways of folding a strip of n labeled stamps.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1420", "N0557", "#84", "Oct", "02", "2025", "16:29:40"},
  "CrossReferenceIDs" -> {"A000136", "A000682", "A001011"},
- "LLMComment" -> "Counts symmetric ways of folding a strip of n labeled stamps; defined as half of A000682(n+1), which has no simple closed form and requires external sequence data or recursive computation.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "A000560: number of symmetric ways of folding a strip of n labeled stamps; Mathematica code depends on importing OEIS sequences A000682/A000136 with no direct closed-form code provided here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

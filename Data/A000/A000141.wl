@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000141",
+ "FormerIDs" -> {},
+ "Revision" -> 88,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 12, 60, 160, 252, 312, 544, 960, 1020, 876, 1560, 2400, 2080, 2040, 3264, 4160, 4092, 3480, 4380, 7200, 6552, 4608, 8160, 10560, 8224, 7812, 10200, 13120, 12480, 10104, 14144, 19200, 16380, 11520, 17400, 24960, 18396, 16440, 24480, 27200},
  "Name" -> "Number of ways of writing n as a sum of 6 squares.",
  "Comments" -> {"The relevant identity for the o.g.f. is theta_3(x)^6 = 1 + 16*Sum_{j>=1} j^2*x^j/(1 + x^(2*j)) - 4*Sum_{j >=0} (-1)^j*(2*j+1)^2 *x^(2*j+1)/(1 - x^(2*j+1)), See the Hardy-Wright reference, p. 315, first equation. - _Wolfdieter Lang_, Dec 08 2016"},
@@ -19,9 +22,11 @@
  "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, [1]*6)\nQ.representation_number_list(40) # _Peter Luschny_, Jun 20 2014"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000141(n):\nif n == 0: return 1\nf = [(p,e,(0,1,0,-1)[p&3]) for p,e in factorint(n).items()]\nreturn (prod((p**(e+1<<1)-c)//(p**2-c) for p, e, c in f)<<2)-prod(((k:=p**2*c)**(e+1)-1)//(k-1) for p, e, c in f)<<2 # _Chai Wah Wu_, Jun 21 2024"}
 |>,
- "FormerIDs" -> {"#88", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A002173", "A050470", "A122141", "A286815", "A319574"},
  "PureFunction" -> Function[n, SquaresR[6, n]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 6 squares, computed directly using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

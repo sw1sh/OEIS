@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000008",
+ "FormerIDs" -> {"M0280", "N0099"},
+ "Revision" -> 131,
+ "LastModified" -> "Sep 07 2025 12:49:01",
  "Sequence" -> {1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 11, 12, 15, 16, 19, 22, 25, 28, 31, 34, 40, 43, 49, 52, 58, 64, 70, 76, 82, 88, 98, 104, 114, 120, 130, 140, 150, 160, 170, 180, 195, 205, 220, 230, 245, 260, 275, 290, 305, 320, 341, 356, 377, 392, 413, 434, 455, 476, 497, 518, 546},
  "Name" -> "Number of ways of making change for n cents using coins of 1, 2, 5, 10 cents.",
  "Comments" -> {"Number of partitions of n into parts 1, 2, 5, and 10.", "There is a unique solution to this puzzle: \"There are a prime number of ways that I can make change for n cents using coins of 1, 2, 5, 10 cents; but a semiprime number of ways that I can make change for n-1 cents and for n+1 cents.\" There is a unique solution to this related puzzle: \"There are a prime number of ways that I can make change for n cents using coins of 1, 2, 5, 10 cents; but a 3-almost prime number of ways that I can make change for n-1 cents and for n+1 cents.\" - _Jonathan Vos Post_, Aug 26 2005"},
@@ -20,7 +23,6 @@
  "Haskell" -> {"a000008 = p [1,2,5,10] where\np _          0 = 1\np []         _ = 0\np ks'@(k:ks) m = if m < k then 0 else p ks' (m - k) + p ks m\n-- _Reinhard Zumkeller_, Dec 15 2013"},
  "Magma" -> {"[#RestrictedPartitions(n,{1,2,5,10}):n in [0..60]]; // _Marius A. Burtea_, May 07 2019"}
 |>,
- "FormerIDs" -> {"M0280", "N0099", "#131", "Sep", "07", "2025", "12:49:01"},
  "CrossReferenceIDs" -> {"A001299", "A001300", "A025810", "A169718"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := SeriesCoefficient[1/((1 - x)*(1 - x^2)*(1 - x^5)*(1 - x^10)), {x, 0, n}]], HoldForm[a[n_, d_] := SeriesCoefficient[1/Times @@ (1 - x^#1 & ) /@ d, {x, 0, n}]], HoldForm[a[n_] := Quotient[With[{r = Mod[n, 10, 1]}, n^3 + 27*n^2 + (191 + 3*{4, 13, 0, 5, 8, 9, 8, 5, 0, 13}[[r]])*n + 25], 600] + 1]},
@@ -29,5 +31,8 @@
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[1/((1 - x)*(1 - x^2)*(1 - x^5)*(1 - x^10)), {x, 0, n}]],
  "LLMComment" -> "Computes the number of ways to make change for n cents using denominations 1, 2, 5, and 10 using the coefficient of the generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 61
+|>]
 |>

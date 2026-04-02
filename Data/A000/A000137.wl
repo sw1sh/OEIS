@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000137",
+ "FormerIDs" -> {"M1625", "N0636"},
+ "Revision" -> 31,
+ "LastModified" -> "Aug 08 2017 08:44:24",
  "Sequence" -> {1, 2, 6, 18, 58, 186, 614, 2034, 6818, 22970, 77858, 264970, 905294, 3102434, 10661370, 36722642, 126752218, 438294018, 1518032598, 5265341314, 18286911130, 63586988434, 221342104842, 771235606050, 2689688538646, 9388096331642},
  "Name" -> "Series-parallel numbers.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1625", "N0636", "#31", "Aug", "08", "2017", "08:44:24"},
  "CrossReferenceIDs" -> {"A000084", "A036654", "A036655", "A058756"},
- "LLMComment" -> "Series-parallel numbers related to A000084; computed via a generating function involving a recursively-defined power series, so no simple closed form is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Series-parallel numbers; translated from the given Mathematica generating-function code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 1, 1, Module[{m = n - 1, x, s, S}, s = 1/(1 - x) + O[x]^(m + 1); Do[s = s/(1 - x^k)^Coefficient[s, x^k] + O[x]^(m + 1), {k, 2, m}]; S = s - 1; Coefficient[(1 + S)/(1 - S) + O[x]^(m + 1), x, m]]]]
 |>

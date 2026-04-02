@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000621",
+ "FormerIDs" -> {"M0697", "N0258"},
+ "Revision" -> 90,
+ "LastModified" -> "Jun 02 2022 03:29:07",
  "Sequence" -> {1, 1, 1, 2, 3, 5, 8, 14, 23, 39, 65, 110, 184, 310, 520, 876, 1471, 2475, 4159, 6996, 11759, 19775, 33244, 55902, 93984, 158030, 265696, 446746, 751128, 1262940, 2123444, 3570318, 6002983, 10093259, 16970431, 28533590, 47975381, 80664329, 135626284, 228037752},
  "Name" -> "Number of monosubstituted alkanes C(n-1)H(2n-1)-X with n-1 carbon atoms that are not stereoisomers.",
  "Comments" -> {"Also number of monosubstituted alkanes C(n)H(2n+1)-X of the form R-CH2-X (primary) that are not stereoisomers.", "Let the entries in the nine columns of Blair and Henze's Table I (JACS 54 (1932), p. 1098) be denoted by Ps(n), Pn(n), Ss(n), Sn(n), Ts(n), Tn(n), As(n), An(n), T(n) respectively (here P = Primary, S = Secondary, T = Tertiary, s = stereoisomers, n = non-stereoisomers and the last column T(n) gives total).", "Then Ps (and As) = A000620, Pn (and An, Sn) = this sequence, Ss = A000622, Ts = A000623, Tn = A000624, T = A000625. Recurrences generating these sequences are given in the Maple program in A000620."},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = my(A, m); if( n<1, 0, n--; m = 1; A = 1 + O(x); while( m<=n, m *= 2; A = 1 / (1 - x * subst(A, x, x^2)) ); polcoeff( A, n )) }; /* _Michael Somos_, Sep 03 2007 */"},
  "Maxima" -> {"T(n,m):=if m=n then 1 else sum(binomial(i+m-1,i)*((1+(-1)^(n-m))/2)*T((n-m)/2,i),i,1,n-m);\nmakelist(T(2*n-1,1),n,1,30); /* _Vladimir Kruchinin_, Mar 18 2015 */"}
 |>,
- "FormerIDs" -> {"M0697", "N0258", "#90", "Jun", "02", "2022", "03:29:07"},
  "CrossReferenceIDs" -> {"A000620", "A000625", "A239804", "A239806"},
  "PureFunction" -> Function[n, Module[{nmax = n + 5, a, x}, a = 1 - x; Do[a = 1/(1 - x*(a /. x -> x^2)), {Floor[Log[2, nmax]] + 2}]; CoefficientList[Series[a, {x, 0, nmax}], x][[n]]]],
  "LLMComment" -> "Counts monosubstituted alkanes (rooted unlabeled trees with specific structure); computed via iterative g.f. satisfying A(x)=1/(1-x*A(x^2)) by repeated substitution and extracting the nth coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000862",
+ "FormerIDs" -> {"M2765", "N1112"},
+ "Revision" -> 19,
+ "LastModified" -> "Apr 01 2017 00:32:33",
  "Sequence" -> {3, 8, 49, 3963, 7320535610, 32969104250143930769244222, 690132542115048296423766100299538236974685246850905568050026},
  "Name" -> "Number of n-input 2-output switching networks under action of AG(n,2) and complementing group C(2,2) on inputs and outputs.",
  "Comments" -> {"Next term has 133 digits. - _Sean A. Irvine_, Jan 20 2012"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2765", "N1112", "#19", "Apr", "01", "2017", "00:32:33"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts n-input 2-output switching networks under the action of the affine group AG(n,2) and complementing group C(2,2) on inputs and outputs; no simple closed form is known and the terms grow extremely rapidly requiring Burnside's lemma with complex group actions.",
  "SequenceClassification" -> "Combinatorial"

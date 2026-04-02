@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000721",
+ "FormerIDs" -> {"M1721", "N0683"},
+ "Revision" -> 62,
+ "LastModified" -> "Dec 16 2024 14:35:16",
  "Sequence" -> {1, 2, 6, 74, 169112, 39785643746726, 37126652766640082937217814348006, 558874591495497577231218517843968898077072559983411918227348931497772},
  "Name" -> "Number of NP-equivalence classes of balanced Boolean functions of n variables.",
  "Comments" -> {"These are distinct groups of Boolean functions of n variables that output an equal number of 0s and 1s across all possible inputs (balanced), and cannot be transformed into each other by negating or permuting inputs. - _Aniruddha Biswas_, Nov 12 2024"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1721", "N0683", "#62", "Dec", "16", "2024", "14:35:16"},
  "CrossReferenceIDs" -> {"A000370", "A037293"},
  "LLMComment" -> "Counts NP-equivalence classes of balanced Boolean functions of n variables; no known closed form exists, only an asymptotic formula involving binomial coefficients divided by n!*2^n.",
  "SequenceClassification" -> "Combinatorial"

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000046",
+ "FormerIDs" -> {"M0696", "N0257"},
+ "Revision" -> 51,
+ "LastModified" -> "May 28 2025 16:20:28",
  "Sequence" -> {1, 1, 1, 1, 2, 3, 5, 8, 14, 21, 39, 62, 112, 189, 352, 607, 1144, 2055, 3885, 7154, 13602, 25472, 48670, 92204, 176770, 337590, 649341, 1246840, 2404872, 4636389, 8964143, 17334800, 33587072, 65107998, 126387975, 245492232, 477349348, 928772649, 1808669170, 3524337789, 6872471442},
  "Name" -> "Number of primitive n-bead necklaces (turning over is allowed) where complements are equivalent.",
  "Comments" -> {"Also, number of \"twills\" (Grünbaum and Shephard). - _N. J. A. Sloane_, Oct 21 2015"},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"apply( {A000046(n)=if(n, sumdiv(n, d, moebius(d)*A000011(n/d)), 1)}, [0..40]) \\\\ _M. F. Hasler_, May 27 2025"}
 |>,
- "FormerIDs" -> {"M0696", "N0257", "#51", "May", "28", "2025", "16:20:28"},
  "CrossReferenceIDs" -> {"A000011", "A000048", "A054199", "A179781", "A308706"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a11[0] = 1; a11[n_] := 2^Floor[n/2]/2 + Sum[EulerPhi[2*d]*2^(n/d), {d, Divisors[n]}]/n/4; a[0] = 1; a[n_] := Sum[MoebiusMu[d]*a11[n/d], {d, Divisors[n]}]; Table[a[n], {n, 0, 36}]], HoldForm[Join[{1}, Table[(DivisorSum[NestWhile[#1/2 & , n, EvenQ], MoebiusMu[#1]*2^(n/#1) & ]/(2*n) + DivisorSum[n, MoebiusMu[n/#1]*2^Floor[#1/2] & ])/2, {n, 1, 40}]]]}
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, (DivisorSum[n, If[OddQ[#1], MoebiusMu[#1]*2^(n/#1), 0] & ]/(2*n) + DivisorSum[n, MoebiusMu[n/#1]*2^Floor[#1/2] & ])/2]],
  "LLMComment" -> "Computes the number of primitive bracelets (necklaces allowing turnover) where complements are equivalent using Moebius inversion.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 41
+|>]
 |>

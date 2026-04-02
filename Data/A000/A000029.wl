@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000029",
+ "FormerIDs" -> {"M0563", "N0202"},
+ "Revision" -> 172,
+ "LastModified" -> "Nov 05 2025 15:21:37",
  "Sequence" -> {1, 2, 3, 4, 6, 8, 13, 18, 30, 46, 78, 126, 224, 380, 687, 1224, 2250, 4112, 7685, 14310, 27012, 50964, 96909, 184410, 352698, 675188, 1296858, 2493726, 4806078, 9272780, 17920860, 34669602, 67159050, 130216124, 252745368, 490984488, 954637558, 1857545300},
  "Name" -> "Number of necklaces with n beads of 2 colors, allowing turning over (these are also called bracelets).",
  "Comments" -> {"\"Necklaces with turning over allowed\" are usually called bracelets. - _Joerg Arndt_, Jun 10 2016"},
@@ -18,12 +21,14 @@
  "PARI" -> {"a(n)=if(n<1,!n,(n%2+3)/4*2^(n\\2)+sumdiv(n,d,eulerphi(n/d)*2^d)/2/n)"},
  "Python" -> {"from sympy import divisors, totient\ndef a(n):\nreturn 1 if n<1 else ((2**(n//2+1) if n%2 else 3*2**(n//2-1)) + sum(totient(n//d)*2**d for d in divisors(n))//n)//2\nprint([a(n) for n in range(51)]) # _Indranil Ghosh_, Apr 23 2017"}
 |>,
- "FormerIDs" -> {"M0563", "N0202", "#172", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000011", "A000013", "A000031", "A001371", "A051137", "A052307", "A059076", "A081720", "A164090"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[0] := 1; a[n_] := Fold[#1 + EulerPhi[#2]*(2^(n/#2)/(2*n)) & , If[OddQ[n], 2^((n - 1)/2), 2^(n/2 - 1) + 2^(n/2 - 2)], Divisors[n]]], HoldForm[mx = 40; CoefficientList[Series[(1 - Sum[EulerPhi[n]*(Log[1 - 2*x^n]/n), {n, mx}] + (1 + x)^2/(1 - 2*x^2))/2, {x, 0, mx}], x]], HoldForm[a[0] = 1; a[n_] := (1/4)*(Mod[n, 2] + 3)*2^Quotient[n, 2] + DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/(2*n); Array[a, 36, 0]]}
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/(2*n) + If[OddQ[n], 2^((n - 1)/2), 2^(n/2 - 2) + 2^(n/2 - 1)]]],
  "LLMComment" -> "Number of bracelets (necklaces with turning over) with n beads of 2 colors. Uses Burnside's lemma counting orbits under dihedral group.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

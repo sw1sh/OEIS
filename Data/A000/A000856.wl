@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000856",
+ "FormerIDs" -> {"M3108", "N1259"},
+ "Revision" -> 26,
+ "LastModified" -> "Jan 17 2025 09:45:25",
  "Sequence" -> {3, 24, 1676, 22920064, 19218307944059712, 59076800018995725211209511239630848, 2871827610052485008814239127114787142200471197616427462842969283498868736},
  "Name" -> "Number of n-input 2-output switching networks under the action of S(n) on the inputs and S(2) and complementing group C(2,2) on the outputs.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3108", "N1259", "#26", "Jan", "17", "2025", "09:45:25"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts n-input 2-output switching networks under symmetry groups acting on inputs and outputs; no simple closed form is available for this Burnside/Polya enumeration.",
  "SequenceClassification" -> "Combinatorial"

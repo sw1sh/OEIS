@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000523",
+ "FormerIDs" -> {},
+ "Revision" -> 200,
+ "LastModified" -> "Jul 19 2024 20:58:20",
  "Sequence" -> {0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6},
  "Name" -> "a(n) = floor(log_2(n)).",
  "Comments" -> {"Or, n >= 0 appears 2^n times. - _Jon Perry_, Sep 21 2002", "a(n) + 1 = number of bits in binary expansion of n.", "Largest power of 2 dividing lcm(1..n): A007814(A003418(n)).", "log_2(0) = -infinity.", "Also Max_{k=1..n} Omega(k), where Omega(n) = A001222(n), number of prime factors with repetition; see A080613. - _Reinhard Zumkeller_, Feb 25 2003", "From _Paul Weisenhorn_, Sep 29 2010, updated Aug 11 2020: (Start)", "Arithmetic mean: m(1,(c+1)/c) = (2*c+1)/(2*c); harmonic mean: h(1,(c+1)/c) = 2*(c+1)/(2*c+1);", "a(n) is the number of means to reach (n+1)/n from 2/1; with m for 0 and h for 1, the inverse binary expansion of n, without the leading 1, gives the sequence of means.", "For example, n=20; inverse binary expansion without the leading 1: 0010 ---> m m h m or m(1, m(1, h(1, m(1, 2)))) = 21/20.", "The 4 twofold means for n from 4 to 7:", "m(1,m(1,2)) = m(1,3/2) = 5/4,", "h(1,m(1,2)) = h(1,3/2) = 6/5,", "m(1,h(1,2)) = m(1,4/3) = 7/6,", "h(1,h(1,2)) = h(1,4/3) = 8/7. (End) [Edited by _Petros Hadjicostas_, Jul 23 2020]", "As function of the absolute value, defines the minimal Euclidean function v on Z\\{0}. A ring R is Euclidean if for some function v : R\\{0}->N a division by nonzero b can be defined with remainder r satisfying either r=0 or v(r) < v(b). For the integers taking v(n)=|n| works, but v(n) = floor(log_2(|n|)) works as well; moreover it is the possibility with smallest possible values. For division by b>0 one can always choose |r| <= floor(b/2); this sequence satisfies a(1) = 0 and recursively a(n) = 1 + max(a(1), ..., a(floor(n/2))) for n > 1. - _Marc A. A. van Leeuwen_, Feb 16 2011", "Maximum number of guesses required to find any k in a range of 1..n, with 'higher', 'lower' and 'correct' as answers. - _Jon Perry_, Nov 02 2013", "Number of powers of 2 <= n. - _Ralph-Joseph Tatt_, Apr 23 2018", "a(n) + 1 is the minimum number of pairwise disjoint subsets of an n-element set such that for each k from 1 to n there is a set with cardinality k which is the union of some of those subsets. - _Wojciech Raszka_, Apr 15 2019", "Minimum height of an n-node binary tree. - _Yuchun Ji_, Mar 22 2021"},
@@ -20,9 +23,11 @@
  "Haskell" -> {"a000523 1 = 0\na000523 n = 1 + a000523 (div n 2)\na000523_list = 0 : f [0] where\nf xs = ys ++ f ys where ys = map (+ 1) (xs ++ xs)\n-- _Reinhard Zumkeller_, Dec 31 2012, Feb 04 2012, Mar 18 2011"},
  "Python" -> {"def A000523(n):\nreturn len(bin(n))-3 # _Chai Wah Wu_, Jul 09 2020", "def a(n): return n.bit_length() - 1\nprint([a(n) for n in range(1, 106)]) # _Michael S. Branicky_, Apr 18 2023"}
 |>,
- "FormerIDs" -> {"#200", "Jul", "19", "2024", "20:58:20"},
  "CrossReferenceIDs" -> {"A000193", "A000195", "A001222", "A001620", "A003462", "A004233", "A029837", "A032924", "A061168", "A070939", "A081604", "A107680", "A113473", "A152487", "A240857"},
  "PureFunction" -> Function[n, Floor[Log[2, n]]],
  "LLMComment" -> "Computes floor(log base 2 of n) using the direct closed-form expression.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

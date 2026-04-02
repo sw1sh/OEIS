@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000257",
+ "FormerIDs" -> {"M2927", "N1175"},
+ "Revision" -> 241,
+ "LastModified" -> "Oct 02 2025 17:44:18",
  "Sequence" -> {1, 1, 3, 12, 56, 288, 1584, 9152, 54912, 339456, 2149888, 13891584, 91287552, 608583680, 4107939840, 28030648320, 193100021760, 1341536993280, 9390758952960, 66182491668480, 469294031831040, 3346270487838720, 23981605162844160, 172667557172477952},
  "Name" -> "Number of rooted bicubic maps: a(n) = (8*n-4)*a(n-1)/(n+2) for n >= 2, a(0) = a(1) = 1.",
  "Comments" -> {"Number of rooted Eulerian planar maps with n edges. - _Valery A. Liskovets_, Apr 07 2002", "Number of indecomposable 1342-avoiding permutations of length n.", "Also counts rooted planar 2-constellations with n digons. - _Valery A. Liskovets_, Dec 01 2003", "a(n) is also the number of rooted planar hypermaps with n darts (darts are semi-edges in the particular case of ordinary maps). - _Valery A. Liskovets_, Apr 13 2006", "Number of \"new\" intervals in Tamari lattices of size n (see Chapoton paper). - _Ralf Stephan_, May 08 2007", "Number of intervals in the greedy Tamari lattice. - _Mireille Bousquet-Mélou_, Sep 25 2025"},
@@ -19,9 +22,11 @@
  "Magma" -> {"[1] cat [3*2^n*Factorial(2*n)/((2*n^2+6*n+4)*Factorial(n)^2): n in [1.. 25]]; // _Vincenzo Librandi_, Oct 21 2014"},
  "Python" -> {"a000257 = [1]\nfor n in range(1, 25): a000257.append((8*n-4)*a000257[-1]//(n+2))\nprint(a000257) # _Gennady Eremin_, Mar 22 2022"}
 |>,
- "FormerIDs" -> {"M2927", "N1175", "#241", "Oct", "02", "2025", "17:44:18"},
  "CrossReferenceIDs" -> {"A007054", "A069726", "A101477", "A298358"},
  "PureFunction" -> Function[n, If[n == 0, 1, 3*2^(n - 1)*(CatalanNumber[n]/(n + 2))]],
  "LLMComment" -> "Counts rooted bicubic maps; uses the closed form a(n) = 3*2^(n-1)*C(n)/(n+2) for n>=1 where C(n) is the nth Catalan number, and a(0)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

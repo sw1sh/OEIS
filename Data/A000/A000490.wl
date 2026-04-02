@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000490",
+ "FormerIDs" -> {"M5027", "N2169"},
+ "Revision" -> 46,
+ "LastModified" -> "Oct 26 2024 22:58:51",
  "Sequence" -> {1, 16, 1280, 249856, 90767360, 52975108096, 45344872202240, 53515555843342336, 83285910482761809920, 165262072909347030040576, 407227428060372417275494400, 1219998300294918683087199010816, 4366953142363907901751614431559680, 18406538229888710811704852978971181056},
  "Name" -> "Generalized Euler numbers c(4,n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5027", "N2169", "#46", "Oct", "26", "2024", "22:58:51"},
  "CrossReferenceIDs" -> {"A000187", "A000318", "A000436", "A235605", "A349264"},
  "PureFunction" -> Function[n, With[{E2n = (-1)^n*Sum[(-1)^k*Binomial[2*n, k]*((n - k)^(2*n)/2^(2*n - 1)), {k, 0, n}]}, Round[(2*n)!*SeriesCoefficient[Sec[4*x], {x, 0, 2*n}]]]],
  "LLMComment" -> "Generalized Euler numbers c(4,n) = A000364(n)*16^n, computed as (2n)! times the coefficient of x^(2n) in sec(4x); the PureFunction uses SeriesCoefficient on Sec[4x].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 14
+|>]
 |>

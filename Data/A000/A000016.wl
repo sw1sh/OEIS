@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000016",
+ "FormerIDs" -> {"M0324", "N0121"},
+ "Revision" -> 145,
+ "LastModified" -> "Nov 05 2025 15:35:21",
  "Sequence" -> {1, 1, 1, 2, 2, 4, 6, 10, 16, 30, 52, 94, 172, 316, 586, 1096, 2048, 3856, 7286, 13798, 26216, 49940, 95326, 182362, 349536, 671092, 1290556, 2485534, 4793492, 9256396, 17895736, 34636834, 67108864, 130150588, 252645136, 490853416},
  "Name" -> "a(n) is the number of distinct (infinite) output sequences from binary n-stage shift register which feeds back the complement of the last stage.",
  "Comments" -> {"Also a(n+1) = number of distinct (infinite) output sequences from binary n-stage shift register which feeds back the complement of the sum of its contents. E.g., for n=5 there are 6 such sequences.", "Also a(n+1) = number of binary vectors (x_1,...x_n) satisfying Sum_{i=1..n} i*x_i = 0 (mod n+1) = size of Varshamov-Tenengolts code VT_0(n). E.g., |VT_0(5)| = 6 = a(6).", "Number of binary necklaces with an odd number of zeros. - _Joerg Arndt_, Oct 26 2015", "Also, number of subsets of {1,2,...,n-1} which sum to 0 modulo n (cf. A063776). - _Max Alekseyev_, Mar 26 2016", "From _Gus Wiseman_, Sep 14 2019: (Start)", "Also the number of subsets of {1..n} containing n whose mean is an element. For example, the a(1) = 1 through a(8) = 16 subsets are:", "1  2  3    4    5      6      7        8", "123  234  135    246    147      258", "345    456    357      468", "12345  1236   567      678", "1456   2347     1348", "23456  2567     1568", "12467    3458", "13457    3678", "34567    12458", "1234567  14578", "23578", "24568", "45678", "123468", "135678", "2345678", "(End)", "Number of self-dual binary necklaces with 2n beads (cf. A263768, A007147). - _Bernd Mulansky_, Apr 25 2023"},
@@ -19,12 +22,14 @@
  "Haskell" -> {"a000016 0 = 1\na000016 n = (`div` (2 * n)) $ sum $\nzipWith (*) (map a000010 oddDivs) (map ((2 ^) . (div n)) $ oddDivs)\nwhere oddDivs = a182469_row n\n-- _Reinhard Zumkeller_, May 01 2012"},
  "Python" -> {"from sympy import totient, divisors\ndef A000016(n): return sum(totient(d)<<n//d-1 for d in divisors(n>>(~n&n-1).bit_length(),generator=True))//n if n else 1 # _Chai Wah Wu_, Feb 21 2023"}
 |>,
- "FormerIDs" -> {"M0324", "N0121", "#145", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000013", "A000031", "A000048", "A051293", "A053633", "A053634", "A065795", "A068009", "A082550", "A135342", "A182469", "A237984", "A240850", "A327471", "A327477", "A327478"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a[0] = 1; a[n_] := Sum[Mod[k, 2]*EulerPhi[k]*(2^(n/k)/(2*n)), {k, Divisors[n]}]; Table[a[n], {n, 0, 35}]]}
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, Sum[If[OddQ[d], EulerPhi[d]*2^(n/d), 0], {d, Divisors[n]}]/(2*n)]],
  "LLMComment" -> "Computes the number of distinct output sequences from an n-stage shift register with complement feedback using a divisor sum formula involving the Euler totient function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

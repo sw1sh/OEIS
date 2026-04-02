@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000473",
+ "FormerIDs" -> {"M4953", "N2122"},
+ "Revision" -> 33,
+ "LastModified" -> "Mar 28 2021 19:31:01",
  "Sequence" -> {14, 386, 5868, 65954, 614404, 5030004, 37460376, 259477218, 1697186964, 10596579708, 63663115880, 370293754740, 2095108370600, 11574690111400, 62629794691632, 332742342741090, 1739371969822260, 8961709528660140, 45576855706440520, 229087231033907708},
  "Name" -> "Number of genus 0 rooted maps with 5 faces and n vertices.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(n)={my(g=sqrt(1-4*x + O(x*x^n))); Vec((1-g)*(17+16*x-(10+4*x)*g)/((1-4*x)^5*g))} \\\\ _Andrew Howroyd_, Mar 28 2021"}
 |>,
- "FormerIDs" -> {"M4953", "N2122", "#33", "Mar", "28", "2021", "19:31:01"},
  "CrossReferenceIDs" -> {"A269920", "A270409"},
  "PureFunction" -> Function[n, SeriesCoefficient[x^3*(1 - Sqrt[1 - 4*x])*((17 + 16*x - (10 + 4*x)*Sqrt[1 - 4*x])/(1 - 4*x)^(11/2)), {x, 0, n}]],
  "LLMComment" -> "Counts genus-0 rooted maps with 5 faces and n vertices; computed via coefficient extraction from the generating function involving sqrt(1-4x) factors.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

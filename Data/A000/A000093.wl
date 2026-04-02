@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000093",
+ "FormerIDs" -> {"M1344", "N0515"},
+ "Revision" -> 43,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {0, 1, 2, 5, 8, 11, 14, 18, 22, 27, 31, 36, 41, 46, 52, 58, 64, 70, 76, 82, 89, 96, 103, 110, 117, 125, 132, 140, 148, 156, 164, 172, 181, 189, 198, 207, 216, 225, 234, 243, 252, 262, 272, 281, 291, 301, 311, 322, 332, 343, 353, 364, 374, 385, 396, 407, 419, 430},
  "Name" -> "a(n) = floor(n^(3/2)).",
  "Comments" -> {},
@@ -19,12 +22,14 @@
  "Haskell" -> {"a000093 = a000196 . a000578  -- _Reinhard Zumkeller_, Jul 11 2014"},
  "Python" -> {"from math import isqrt\ndef A000093(n): return isqrt(n**3) # _Chai Wah Wu_, Sep 08 2024"}
 |>,
- "FormerIDs" -> {"M1344", "N0515", "#43", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {"A000196", "A002821", "A155013", "A155014", "A155015", "A155016", "A155018", "A155019", "A185549"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[Floor[Sqrt[n^3]], {n, 0, 60}]]}
 |>,
  "PureFunction" -> Function[n, Floor[n^(3/2)]],
  "LLMComment" -> "Computes the floor of n raised to the 3/2 power.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 58
+|>]
 |>

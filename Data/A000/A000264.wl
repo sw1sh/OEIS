@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000264",
+ "FormerIDs" -> {"M2974", "N1203"},
+ "Revision" -> 31,
+ "LastModified" -> "Jan 01 2019 06:34:05",
  "Sequence" -> {1, 1, 3, 14, 80, 518, 3647, 27274, 213480, 1731652, 14455408, 123552488, 1077096124, 9548805240, 85884971043, 782242251522, 7203683481720, 66989439309452, 628399635777936, 5940930064989720, 56562734108608536},
  "Name" -> "Number of 3-edge-connected rooted cubic maps with 2n nodes and a distinguished Hamiltonian cycle.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2974", "N1203", "#31", "Jan", "01", "2019", "06:34:05"},
  "CrossReferenceIDs" -> {"A000309", "A000356", "A004304"},
- "LLMComment" -> "Counts 3-edge-connected rooted cubic maps with 2n nodes and a distinguished Hamiltonian cycle; computed via a functional equation relating two generating functions, with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 3-edge-connected rooted cubic maps with 2n nodes and a distinguished Hamiltonian cycle; translated from the Java/Mathematica functional-equation coefficient recursion.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{u, vals = {0, 1, 1}, mU = 0, v, w, i, k}, u[i_] := (2*i)!*((2*i + 2)!/(2*i!*(i + 1)!^2*(i + 2)!)); If[n <= 2, vals[[n + 1]], For[i = 1, i <= n, i++, mU += 2*u[i]*x^i; If[i >= 3, v = u[i]; For[k = 1, k < i, k++, w = SeriesCoefficient[(1 + mU)^(2*k), {x, 0, i - k}]; v -= w*vals[[k + 1]]]; vals = Append[vals, v]]]; vals[[n + 1]]]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000540",
+ "FormerIDs" -> {"M5335", "N2322"},
+ "Revision" -> 136,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {0, 1, 65, 794, 4890, 20515, 67171, 184820, 446964, 978405, 1978405, 3749966, 6735950, 11562759, 19092295, 30482920, 47260136, 71397705, 105409929, 152455810, 216455810, 302221931, 415601835, 563637724, 754740700, 998881325, 1307797101, 1695217590},
  "Name" -> "Sum of 6th powers: 0^6 + 1^6 + 2^6 + ... + n^6.",
  "Comments" -> {"This sequence is related to A000539 by a(n) = n*A000539(n)-sum(A000539(i), i=0..n-1). - _Bruno Berselli_, Apr 26 2010"},
@@ -21,9 +24,11 @@
  "Python" -> {"A000540_list, m = [0], [720, -1800, 1560, -540, 62, -1, 0, 0]\nfor _ in range(10**2):\nfor i in range(7):\nm[i+1] += m[i]\nA000540_list.append(m[-1]) # _Chai Wah Wu_, Nov 05 2014"},
  "Magma" -> {"[n*(n+1)*(2*n+1)*(3*n^4+6*n^3-3*n+1)/42: n in [0..30]]; // _Vincenzo Librandi_, Apr 04 2015"}
 |>,
- "FormerIDs" -> {"M5335", "N2322", "#136", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000539", "A001014", "A101093", "A103438"},
  "PureFunction" -> Function[n, n*(n + 1)*(2*n + 1)*((3*n^4 + 6*n^3 - 3*n + 1)/42)],
  "LLMComment" -> "Sum of 6th powers from 0 to n, computed via the closed-form polynomial formula n*(n+1)*(2*n+1)*(3*n^4+6*n^3-3*n+1)/42.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

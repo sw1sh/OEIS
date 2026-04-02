@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000416",
+ "FormerIDs" -> {"M4391", "N1848"},
+ "Revision" -> 25,
+ "LastModified" -> "Sep 24 2020 11:36:32",
  "Sequence" -> {1, 7, 28, 105, 357, 1197, 3857, 12300, 38430, 118874, 362670, 1095430, 3271751, 9673993, 28310881, 82033609, 235359901, 668779076, 1882412994, 5249817573, 14510628853},
  "Name" -> "Number of 6-dimensional partitions of n.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4391", "N1848", "#25", "Sep", "24", "2020", "11:36:32"},
  "CrossReferenceIDs" -> {"A000390", "A000427"},
- "LLMComment" -> "Counts the number of 6-dimensional partitions of n; no known closed-form formula exists, so the function is not available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 6-dimensional partitions of n; implemented via the standard generating function for multidimensional partitions, since only Java code using MultidimensionalIntegerPartition was provided.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Series[Exp[Sum[DivisorSigma[5, k]*(x^k/k), {k, 1, n}]], {x, 0, n}], x, n]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000014",
+ "FormerIDs" -> {"M0320", "N0118"},
+ "Revision" -> 101,
+ "LastModified" -> "Nov 05 2025 15:21:37",
  "Sequence" -> {0, 1, 1, 0, 1, 1, 2, 2, 4, 5, 10, 14, 26, 42, 78, 132, 249, 445, 842, 1561, 2988, 5671, 10981, 21209, 41472, 81181, 160176, 316749, 629933, 1256070, 2515169, 5049816, 10172638, 20543579, 41602425, 84440886, 171794492, 350238175, 715497037, 1464407113},
  "Name" -> "Number of series-reduced trees with n nodes.",
  "Comments" -> {"Other terms for \"series-reduced tree\": (i) homeomorphically irreducible tree, (ii) homeomorphically reduced tree, (iii) reduced tree, (iv) topological tree.", "In a series-reduced tree, vertices cannot have degree 2; they can be leaves or have >= 2 branches."},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = my(A); if( n<1, 0, A = x / (1 - x^2) + x * O(x^n); for(k=3, n-1, A /= (1 - x^k + x * O(x^n))^polcoeff(A, k)); polcoeff( (subst(A, x, x^2) * (1 - x) + A * (2 - A) * (1 + x)) / 2, n))}; /* _Michael Somos_, Dec 19 2014 */"}
 |>,
- "FormerIDs" -> {"M0320", "N0118", "#101", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000055", "A001678", "A007827", "A271205"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a[n_] := If[n < 1, 0, A = x/(1 - x^2) + x*O[x]^n; For[k = 3, k <= n - 1, k++, A = A/(1 - x^k + x*O[x]^n)^SeriesCoefficient[A, k]]; s = ((Normal[A] /. x -> x^2) + O[x]^(2*n))*(1 - x) + A*(2 - A)*(1 + x); SeriesCoefficient[s, n]/2]; Table[a[n], {n, 0, 40}]]}
 |>,
- "PureFunction" -> Function[n, If[n < 1, 0, Module[{b}, b[1] = 1; b[m_] := b[m] = Sum[DivisorSum[j, #1*b[#1] & ]*b[m - j], {j, 1, m - 1}]/(m - 1); b[n] - Sum[b[k]*b[n - k], {k, 1, n - 1}]/2 + If[OddQ[n], 0, b[n/2]/2]]]],
- "LLMComment" -> "Number of series-reduced trees with n nodes. Uses recursive enumeration via auxiliary b(n) counting rooted trees.",
- "SequenceClassification" -> "Combinatorial"
+ "PureFunction" -> Function[n, If[n < 1, 0, A = x/(1 - x^2) + x*O[x]^n; For[k = 3, k <= n - 1, k++, A = A/(1 - x^k + x*O[x]^n)^SeriesCoefficient[A, k]]; s = ((Normal[A] /. x -> x^2) + O[x]^(2*n))*(1 - x) + A*(2 - A)*(1 + x); SeriesCoefficient[s, n]/2]],
+ "LLMComment" -> "Translated from Mathematica: a[n_] := If[n<1, 0, ...",
+ "SequenceClassification" -> "Other",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

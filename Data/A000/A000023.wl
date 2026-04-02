@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000023",
+ "FormerIDs" -> {"M0373", "N0140"},
+ "Revision" -> 130,
+ "LastModified" -> "Sep 22 2025 16:00:12",
  "Sequence" -> {1, -1, 2, -2, 8, 8, 112, 656, 5504, 49024, 491264, 5401856, 64826368, 842734592, 11798300672, 176974477312, 2831591702528, 48137058811904, 866467058876416, 16462874118127616, 329257482363600896, 6914407129633521664, 152116956851941670912},
  "Name" -> "Expansion of e.g.f. exp(-2*x)/(1-x).",
  "Comments" -> {"A010843, A000023, A000166, A000142, A000522, A010842, A053486, A053487 are successive binomial transforms with the e.g.f. exp(k*x)/(1-x) and recurrence b(n) = n*b(n-1)+k^n and are related to incomplete gamma functions at k. In this case k=-2, a(n) = n*a(n-1)+(-2)^n = Gamma(n+1,k)*exp(k) = Sum_{i=0..n} (-1)^(n-i)*binomial(n,i)*i^(n-i)*(i+k)^i. - _Vladeta Jovovic_, Aug 19 2002", "a(n) is the permanent of the n X n matrix with -1's on the diagonal and 1's elsewhere. - _Philippe Deléham_, Dec 15 2003"},
@@ -20,7 +23,6 @@
  "SageMath" -> {"@CachedFunction\ndef A000023(n):\nif n == 0: return 1\nreturn n * A000023(n-1) + (-2)**n\n[A000023(i) for i in range(23)]   # _Peter Luschny_, Oct 17 2012"},
  "Python" -> {"from sympy import exp, uppergamma\ndef A000023(n):\nreturn exp(-2) * uppergamma(n + 1, -2)  # _David Radcliffe_, Aug 20 2025"}
 |>,
- "FormerIDs" -> {"M0373", "N0140", "#130", "Sep", "22", "2025", "16:00:12"},
  "CrossReferenceIDs" -> {"A000142", "A000166", "A000522", "A008290", "A010842", "A010843", "A053486", "A053487", "A087891", "A089258"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := (-1)^n*x*D[(1/x)*Exp[x], {x, n}]*x^n*Exp[-x]]},
@@ -30,5 +32,8 @@
 |>,
  "PureFunction" -> Function[n, n!*Sum[(-2)^k/k!, {k, 0, n}]],
  "LLMComment" -> "Expansion of e.g.f. exp(-2*x)/(1-x), computed using the closed-form summation formula for generalized subfactorials.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

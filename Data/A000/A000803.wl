@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000803",
+ "FormerIDs" -> {"M4472", "N2232"},
+ "Revision" -> 40,
+ "LastModified" -> "Oct 11 2025 16:15:47",
  "Sequence" -> {0, 0, 8, 4, 8, 16, 24, 44, 80, 144, 264, 484, 888, 1632, 3000, 5516, 10144, 18656, 34312, 63108, 116072, 213488, 392664, 722220, 1328368, 2443248, 4493832, 8265444, 15202520, 27961792, 51429752, 94594060, 173985600, 320009408},
  "Name" -> "a(n+3) = a(n+2) + a(n+1) + a(n) - 4.",
  "Comments" -> {"This sequence and A004306 coincide from the term \"24\" onwards. This follows easily by studying the two g.f.'s. - _R. J. Mathar_ and _Andrew S. Plewe_, Dec 04 2007"},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000803 n = a000803_list !! n\na000803_list = 0 : 0 : 8 : zipWith (+)\n(tail $ zipWith (+) (tail a000803_list) a000803_list)\n(map (subtract 4) a000803_list)\n-- _Reinhard Zumkeller_, Nov 18 2011"},
  "PARI" -> {"concat([0,0],Vec((8-12*x)/(1-2*x+x^4)+O(x^97))) \\\\ _Charles R Greathouse IV_, Nov 18 2011"}
 |>,
- "FormerIDs" -> {"M4472", "N2232", "#40", "Oct", "11", "2025", "16:15:47"},
  "CrossReferenceIDs" -> {"A000804", "A000805", "A004306"},
  "PureFunction" -> Function[n, LinearRecurrence[{2, 0, 0, -1}, {0, 0, 8, 4}, n + 1][[-1]]],
  "LLMComment" -> "Sequence defined by a(n+3)=a(n+2)+a(n+1)+a(n)-4 with initial values 0,0,8,4; computed via the equivalent linear recurrence a(n)=2a(n-1)-a(n-4).",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 34
+|>]
 |>

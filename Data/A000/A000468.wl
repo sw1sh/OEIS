@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000468",
+ "FormerIDs" -> {"M4870", "N2085"},
+ "Revision" -> 32,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {1, 12, 144, 1750, 23420, 303240, 3641100, 46113200, 575360400, 7346545000, 112402762000, 1351035564000, 16432451210000, 221411634520000, 2657142036440000, 34327724461500000, 434157115760200000, 5432127413542400000, 67405553164731000000, 1053071060221172000000},
  "Name" -> "Powers of ten written in base 8.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=fromdigits(digits(10^n,8)) \\\\ _Charles R Greathouse IV_, Feb 08 2017"},
  "Python" -> {"def a(n): return int(oct(10**n)[2:])\nprint([a(n) for n in range(20)]) # _Michael S. Branicky_, Jan 12 2021"}
 |>,
- "FormerIDs" -> {"M4870", "N2085", "#32", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, FromDigits[IntegerDigits[10^n, 8]]],
  "LLMComment" -> "Powers of ten written in base 8: converts 10^n to its base-8 representation and reads those digits as a decimal integer.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

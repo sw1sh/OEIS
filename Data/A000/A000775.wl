@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000775",
+ "FormerIDs" -> {},
+ "Revision" -> 19,
+ "LastModified" -> "Jun 21 2015 17:06:34",
  "Sequence" -> {1, 4, 12, 46, 220, 1268, 8568, 66456, 582048, 5681952, 61174080, 720089280, 9199906560, 126783809280, 1874605662720, 29601115891200, 497155992883200, 8849184886886400, 166399076525875200, 3296032301811916800, 68596838245232640000, 1496490349337948160000},
  "Name" -> "a(n) = n! * (n + 1 + 2*Sum_{k=1...n} 1/k).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#19", "Jun", "21", "2015", "17:06:34"},
  "CrossReferenceIDs" -> {"A000774"},
  "PureFunction" -> Function[n, n!*(n + 1 + 2*Sum[1/k, {k, 1, n}])],
  "LLMComment" -> "Computes a(n) = n! * (n + 1 + 2*HarmonicNumber(n)) using the closed-form formula directly with a sum of reciprocals.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000748",
+ "FormerIDs" -> {"M2520", "N0995"},
+ "Revision" -> 97,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, -3, 6, -9, 9, 0, -27, 81, -162, 243, -243, 0, 729, -2187, 4374, -6561, 6561, 0, -19683, 59049, -118098, 177147, -177147, 0, 531441, -1594323, 3188646, -4782969, 4782969, 0, -14348907, 43046721, -86093442, 129140163, -129140163, 0, 387420489, -1162261467},
  "Name" -> "Expansion of bracket function.",
  "Comments" -> {"It appears that the sequence coincides with its third-order absolute difference. - _John W. Layman_, Sep 05 2003", "It appears that, for n > 0, the (unsigned) a(n) = 3*|A057682(n)| = 3*|Sum_{j=0..floor(n/3)} (-1)^j*binomial(n,3*j+1)|. - _John W. Layman_, Sep 05 2003"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff(1 / (1 + 3*x + 3*x^2) + x * O(x^n), n))}; /* _Michael Somos_, Jun 07 2005 */", "{a(n) = if( n<0, 0, 3^((n+1)\\2) * (-1)^(n\\6) * ((-1)^n + (n%3==2)))}; /* _Michael Somos_, Sep 29 2007 */"},
  "Magma" -> {"I:=[1,-3]; [n le 2 select I[n] else -3*Self(n-1)-3*Self(n-2): n in [1..40]]; // _Vincenzo Librandi_, Feb 11 2016"}
 |>,
- "FormerIDs" -> {"M2520", "N0995", "#97", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000749", "A000750", "A001659", "A057682", "A307047"},
  "PureFunction" -> Function[n, 2*3^(n/2)*Sin[(1 - 5*n)*(Pi/6)]],
  "LLMComment" -> "Expansion of 1/((1+x)^3-x^3); computed via closed form 2*3^(n/2)*Sin[(1-5n)*Pi/6] satisfying the linear recurrence a(n)=-3a(n-1)-3a(n-2).",
- "SequenceClassification" -> "Algebraic"
+ "SequenceClassification" -> "Algebraic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

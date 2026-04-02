@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000703",
+ "FormerIDs" -> {"M3265", "N1318"},
+ "Revision" -> 32,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {4, 6, 7, 7, 8, 9, 9, 10, 10, 10, 11, 11, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 15, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24},
  "Name" -> "Chromatic number (or Heawood number) of nonorientable surface with n crosscaps.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Haskell" -> {"a000703 = floor . (/ 2) . (+ 7) . sqrt . (+ 1) . (* 24) . fromInteger\n-- _Reinhard Zumkeller_, Dec 04 2012"}
 |>,
- "FormerIDs" -> {"M3265", "N1318", "#32", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000934"},
  "PureFunction" -> Function[n, Floor[(7 + Sqrt[1 + 24*n])/2]],
  "LLMComment" -> "Heawood number giving the chromatic number of a nonorientable surface with n crosscaps, computed via the closed-form floor formula.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 74
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000669",
+ "FormerIDs" -> {"M1421", "N0558"},
+ "Revision" -> 188,
+ "LastModified" -> "Feb 05 2026 09:15:47",
  "Sequence" -> {1, 1, 2, 5, 12, 33, 90, 261, 766, 2312, 7068, 21965, 68954, 218751, 699534, 2253676, 7305788, 23816743, 78023602, 256738751, 848152864, 2811996972, 9353366564, 31204088381, 104384620070, 350064856815, 1176693361956, 3963752002320},
  "Name" -> "Number of series-reduced planted trees with n leaves. Also the number of essentially series series-parallel networks with n edges; also the number of essentially parallel series-parallel networks with n edges.",
  "Comments" -> {"Also the number of unlabeled connected cographs on n nodes. - _N. J. A. Sloane_ and _Eric W. Weisstein_, Oct 21 2003", "A cograph is a simple graph which contains no path of length 3 as an induced subgraph. - _Michael Somos_, Apr 19 2014", "Also called \"hierarchies\" by Genitrini (2016). - _N. J. A. Sloane_, Mar 24 2017"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = my(A, X); if( n<2, n>0, X = x + x * O(x^n); A = 1 / (1 - X); for(k=2, n, A /= (1 - X^k)^polcoeff(A, k)); polcoeff(A, n)/2)}; /* _Michael Somos_, Jul 25 2003 */"},
  "SageMath" -> {"from collections import Counter\ndef A000669_list(n):\nlist = [1] + [0] * (n - 1)\nfor i in range(1, n):\nfor p in Partitions(i + 1, min_length=2):\nm = Counter(p)\nlist[i] += prod(binomial(list[s - 1] + m[s] - 1, m[s]) for s in m)\nreturn list\nprint(A000669_list(20)) # _M. Eren Kesim_, Jun 21 2021"}
 |>,
- "FormerIDs" -> {"M1421", "N0558", "#188", "Feb", "05", "2026", "09:15:47"},
  "CrossReferenceIDs" -> {"A000055", "A000084", "A000311", "A001678", "A007827", "A292085", "A292086", "A319254", "A363064"},
  "PureFunction" -> Function[n, Module[{b, a}, b[n_, i_] := b[n, i] = If[n == 0, 1, If[i < 1, 0, Sum[Binomial[a[i] + j - 1, j]*b[n - i*j, i - 1], {j, 0, Floor[n/i]}]]]; a[n_] := a[n] = If[n < 2, n, b[n, n - 1]]; a[n]]],
  "LLMComment" -> "Counts series-reduced planted trees with n leaves using a recursive partition-based approach with memoization, where a(n) sums over all nontrivial partitions of n with multinomial-like binomial coefficients.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

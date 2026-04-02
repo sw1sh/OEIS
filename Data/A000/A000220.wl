@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000220",
+ "FormerIDs" -> {"M2583", "N1022"},
+ "Revision" -> 53,
+ "LastModified" -> "Jan 15 2026 13:24:38",
  "Sequence" -> {1, 0, 0, 0, 0, 0, 1, 1, 3, 6, 15, 29, 67, 139, 310, 667, 1480, 3244, 7241, 16104, 36192, 81435, 184452, 418870, 955860, 2187664, 5025990, 11580130, 26765230, 62027433, 144133676, 335731381, 783859852, 1834104934, 4300433063, 10102854473, 23778351222},
  "Name" -> "Number of asymmetric trees with n nodes (also called identity trees).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2583", "N1022", "#53", "Jan", "15", "2026", "13:24:38"},
  "CrossReferenceIDs" -> {"A000055", "A000081", "A004111", "A035056", "A246169"},
- "LLMComment" -> "Counts asymmetric (identity) rooted trees with n nodes; computed via a recursive generating function involving A004111, no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of asymmetric trees with n nodes (identity trees); translated from the Mathematica code using A004111 values and the final convolution formula.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{a}, a = Table[Count[AutomorphismGroup[Graph[UndirectedEdge @@@ Rest[EdgeList[TreeData[{i, "RootedTree"}]]]]]["GroupElements"], _] /. {1 -> 1}, {i, 1, n}]; If[n == 1, 1, a[[n]] - Sum[a[[j]]*a[[n - j]], {j, 1, Floor[n/2]}] + If[OddQ[n], 0, a[[n/2]]*((a[[n/2]] - 1)/2)]]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000366",
+ "FormerIDs" -> {},
+ "Revision" -> 125,
+ "LastModified" -> "Oct 20 2025 12:13:06",
  "Sequence" -> {1, 1, 2, 7, 38, 295, 3098, 42271, 726734, 15366679, 391888514, 11860602415, 420258768950, 17233254330343, 809698074358250, 43212125903877439, 2599512037272630686, 175079893678534943287, 13122303354155987156306, 1088559958829010054171343, 99456043127935948731527942},
  "Name" -> "Genocchi numbers of second kind (A005439) divided by 2^(n-1).",
  "Comments" -> {"The earliest known reference to these numbers is the Dellac Marseille memoir. - _Don Knuth_, Jul 11 2007", "According to Ira Gessel, Dellac's interpretation is the following: start with a 2n X n array of cells and consider the set D of cells in rows i through i+n of column i, for i from 1 to n. Then a(n) is the number of subsets of D containing two cells in each column and one cell in each row.", "Barsky proved that for even n>1, a(n) is congruent to 3 mod 4 and for odd n>1, congruent to 2 mod 4. Gessel shows that for even n>5, a(n) is congruent to 4n-1 mod 16 and for odd n>2 that a(n)/2 is congruent to 2-n mod 8.", "The entry for A005439 has further information.", "The number of sequences (I_1,...,I_{n-1}) consisting of subsets of the set {1,...,n} such that the number of elements in I_k is exactly k and I_k\\subset I_{k+1}\\cup {k+1}. The Euler characteristics of the degenerate flag varieties of type A. - _Evgeny Feigin_, Dec 15 2011", "Kreweras proved that for n>2, a(n) is alternatively congruent to 2 and to 7 mod 36. - _Michel Marcus_, Nov 06 2012"},
@@ -19,9 +22,11 @@
  "SageMath" -> {"# Algorithm of L. Seidel (1877)\n# n -> [a(1), ..., a(n)] for n >= 1.\ndef A000366_list(n) :\nD = [0]*(n+2); D[1] = 1\nR = []; z = 1/2; b = False\nfor i in(0..2*n-1) :\nh = i//2 + 1\nif b :\nfor k in range(h-1, 0, -1) : D[k] += D[k+1]\nz *= 2\nelse :\nfor k in range(1, h+1, 1) :  D[k] += D[k-1]\nb = not b\nif not b : R.append(D[1]/z)\nreturn R\nA000366_list(19) # _Peter Luschny_, Jun 29 2012"},
  "Python" -> {"from math import comb\nfrom sympy import bernoulli\ndef A000366(n): return (-1 if n&1 else 1)*sum(comb(n,k)*(1-(1<<n+k+1))*bernoulli(n+k+1) for k in range(n+1))>>n-2 if n>1 else 1 # _Chai Wah Wu_, Apr 14 2023"}
 |>,
- "FormerIDs" -> {"#125", "Oct", "20", "2025", "12:13:06"},
  "CrossReferenceIDs" -> {"A001469", "A005439", "A014784", "A130168", "A130169", "A239894"},
  "PureFunction" -> Function[n, (-2^(-1))^(n - 2)*Sum[Binomial[n, k]*(1 - 2^(n + k + 1))*BernoulliB[n + k + 1], {k, 0, n}]],
  "LLMComment" -> "Computes Genocchi numbers of the second kind divided by 2^(n-1), using a closed-form sum involving Bernoulli numbers and binomial coefficients.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

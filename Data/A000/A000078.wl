@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000078",
+ "FormerIDs" -> {"M1108", "N0423"},
+ "Revision" -> 430,
+ "LastModified" -> "Feb 27 2026 14:24:52",
  "Sequence" -> {0, 0, 0, 1, 1, 2, 4, 8, 15, 29, 56, 108, 208, 401, 773, 1490, 2872, 5536, 10671, 20569, 39648, 76424, 147312, 283953, 547337, 1055026, 2033628, 3919944, 7555935, 14564533, 28074040, 54114452, 104308960, 201061985, 387559437, 747044834, 1439975216, 2775641472},
  "Name" -> "Tetranacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) + a(n-4) for n >= 4 with a(0) = a(1) = a(2) = 0 and a(3) = 1.",
  "Comments" -> {"a(n) is the number of compositions of n-3 with no part greater than 4. Example: a(7) = 8 because we have 1+1+1+1 = 2+1+1 = 1+2+1 = 3+1 = 1+1+2 = 2+2 = 1+3 = 4. - _Emeric Deutsch_, Mar 10 2004", "In other words, a(n) is the number of ways of putting stamps in one row on an envelope using stamps of denominations 1, 2, 3 and 4 cents so as to total n-3 cents [Pólya-Szegő]. - _N. J. A. Sloane_, Jul 28 2012", "a(n+4) is the number of 0-1 sequences of length n that avoid 1111. - _David Callan_, Jul 19 2004", "a(n) is the number of matchings in the graph obtained by a zig-zag triangulation of a convex (n-3)-gon. Example: a(8) = 15 because in the triangulation of the convex pentagon ABCDEA with diagonals AD and AC we have 15 matchings: the empty set, seven singletons and {AB,CD}, {AB,DE}, {BC,AD}, {BC,DE}, {BC,EA}, {CD,EA} and {DE,AC}. - _Emeric Deutsch_, Dec 25 2004", "Number of permutations satisfying -k <= p(i)-i <= r, i=1..n-3, with k = 1, r = 3. - _Vladimir Baltic_, Jan 17 2005", "For n >= 0, a(n+4) is the number of palindromic compositions of 2*n+1 into an odd number of parts that are not multiples of 4. In addition, a(n+4) is also the number of Sommerville symmetric cyclic compositions (= bilaterally symmetric cyclic compositions) of 2*n+1 into an odd number of parts that are not multiples of 4. - _Petros Hadjicostas_, Mar 10 2018", "a(n) is the number of ways to tile a hexagonal double-strip (two rows of adjacent hexagons) containing (n-4) cells with hexagons and double-hexagons (two adjacent hexagons). - _Ziqian Jin_, Jul 28 2019", "The term \"tetranacci number\" was coined by Mark Feinberg (1963; see A000073). - _Amiram Eldar_, Apr 16 2021", "a(n) is the number of ways to tile a skew double-strip of n-3 cells using squares and all possible \"dominos\", as seen in Ziqian Jin's article, below. Here is the skew double-strip corresponding to n=15, with 12 cells:", "___ ___ ___ ___ ___ ___", "|   |   |   |   |   |   |", "_|___|___|___|___|_ _|___|", "|   |   |   |   |   |   |", "|___|___|___|___|___|___|,", "and here are the three possible \"domino\" tiles:", "___     ___", "|   |   |   |", "_|  _|   |_  |_      _______", "|   |       |   |    |       |", "|___|,      |___|,   |_______|.", "As an example, here is one of the a(15) = 1490 ways to tile the skew double-strip of 12 cells:", "___ ___ _______ _______", "|   |   |   |   |   |   |", "_|___|_  |___|_ _|_ _|  _|", "|       |   |   |   |   |", "|_______|___|___|___|___|. - _Greg Dresden_, Jun 05 2024"},
@@ -22,7 +25,6 @@
  "Magma" -> {"[n le 4 select Floor(n/4) else Self(n-1)+Self(n-2)+Self(n-3)+Self(n-4): n in [1..50]]; // _Vincenzo Librandi_, Jan 29 2016"},
  "GAP" -> {"a:=[0,0,0,1];; for n in [5..40] do a[n]:=a[n-1]+a[n-2]+a[n-3]+a[n-4]; od; a; # _Muniru A Asiru_, Mar 11 2018"}
 |>,
- "FormerIDs" -> {"M1108", "N0423", "#430", "Feb", "27", "2026", "14:24:52"},
  "CrossReferenceIDs" -> {"A001631", "A008287", "A048887", "A073817", "A092921"},
  "FormattedWLCode" -> <|
  "GeneratingFunction" -> {HoldForm[CoefficientList[Series[x^3/(1 - x - x^2 - x^3 - x^4), {x, 0, 50}], x]]},
@@ -32,5 +34,8 @@
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[x^3/(1 - x - x^2 - x^3 - x^4), {x, 0, n}]],
  "LLMComment" -> "Tetranacci numbers defined by a 4th-order linear recurrence, computed via the generating function coefficient.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

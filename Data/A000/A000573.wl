@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000573",
+ "FormerIDs" -> {},
+ "Revision" -> 27,
+ "LastModified" -> "Nov 18 2025 05:42:26",
  "Sequence" -> {4, 56, 6552, 1293216, 420909504, 207624560256, 147174521059584, 143968880078466048, 188237563987982390784, 320510030393570671051776, 695457005987768649183581184, 1888143905499961681708381310976, 6314083806394358817244705266941952, 25655084790196439186603345691314159616},
  "Name" -> "Number of 4 X n normalized Latin rectangles.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#27", "Nov", "18", "2025", "05:42:26"},
  "CrossReferenceIDs" -> {"A001009", "A003170"},
- "LLMComment" -> "Counts the number of 4 x n normalized Latin rectangles; no known closed-form formula exists and values are precomputed.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 4 X n normalized Latin rectangles; translated directly from the Java implementation (Doyle/Stones algorithm).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{m = n, g4}, g4[v_List] := (v[[2]] + v[[3]] + v[[4]] + v[[5]])*(v[[2]] + v[[3]] + v[[6]] + v[[7]])*(v[[2]] + v[[4]] + v[[6]] + v[[8]]) - (v[[2]] + v[[3]] + v[[4]] + v[[5]])*(v[[2]] + v[[6]]) - (v[[2]] + v[[3]])*(v[[2]] + v[[4]] + v[[6]] + v[[8]]) + 2*v[[2]] - (v[[2]] + v[[4]])*(v[[2]] + v[[3]] + v[[6]] + v[[7]]); Sum[Module[{a = {a0, a1, a2, a3, a4, a5, a6, a7}, internal}, internal = m!/Times @@ Factorial /@ a; If[OddQ[a[[3]] + a[[4]] + a[[6]] + a[[1]]], internal = -internal]; Do[internal *= With[{b = ReplacePart[a, x + 1 -> a[[x + 1]] - 1]}, g4[b]^a[[x + 1]]], {x, 0, 7}]; internal], {a1, 0, m}, {a2, 0, m - a1}, {a3, 0, m - a1 - a2}, {a4, 0, m - a1 - a2 - a3}, {a5, 0, m - a1 - a2 - a3 - a4}, {a6, 0, m - a1 - a2 - a3 - a4 - a5}, {a7, 0, m - a1 - a2 - a3 - a4 - a5 - a6}, {a0, m - a1 - a2 - a3 - a4 - a5 - a6 - a7, m - a1 - a2 - a3 - a4 - a5 - a6 - a7}]/((m - 1)*(m - 2)*(m - 3))]]
 |>

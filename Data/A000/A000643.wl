@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000643",
+ "FormerIDs" -> {},
+ "Revision" -> 21,
+ "LastModified" -> "Jan 05 2024 19:14:02",
  "Sequence" -> {0, 0, 1, 2, 4, 8, 24, 280, 16777496, 1942668892225729070919461906823518906642406839052139521251812409738904285205225275672},
  "Name" -> "a(n) = a(n-1) + 2^a(n-2).",
  "Comments" -> {"The next term is too large to include.", "The next term has 5050530 digits. - _Harvey P. Dale_, Jan 05 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#21", "Jan", "05", "2024", "19:14:02"},
  "CrossReferenceIDs" -> {"A000659"},
  "PureFunction" -> Function[n, Module[{a = {0, 0}}, Do[a = {Last[a], Last[a] + 2^First[a]}, {n}]; First[a]]],
  "LLMComment" -> "Computes the recurrence a(n) = a(n-1) + 2^a(n-2) with a(0)=a(1)=0 by iterating the state pair {a(k), a(k+1)} n times.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 10
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000371",
+ "FormerIDs" -> {"M0385", "N0145"},
+ "Revision" -> 160,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {2, 2, 10, 218, 64594, 4294642034, 18446744047940725978, 340282366920938463334247399005993378250, 115792089237316195423570985008687907850547725730273056332267095982282337798562},
  "Name" -> "a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n,k)*2^(2^k).",
  "Comments" -> {"Inverse binomial transform of A001146.", "Number of nondegenerate Boolean functions of n variables.", "Twice the number of covers of an n-set S (A003465). That is, the number of subsets of the power set of S whose union is S. [corrected by _Manfred Boergens_, May 02 2024]", "From David P. Moulton, Nov 11 2010: (Start)", "To see why the formula in the definition gives the number of covers of an n-set we use inclusion-exclusion.", "The set S has n elements and T, the power set of S, has 2^n elements.", "Let U be the power set of T; we want to know how many elements of U have union S.", "For any element i of S, let U_i be the subset of U whose unions do not contain i, so we want to compute the size of the complement of the union of the U_i s.", "Write U_I for the union of U_i for i in I. Then U_I consists of all subsets of T whose union is disjoint from I, so it consists of all subsets of the power set of S - I. The power set of S - I has 2^(n - #I) elements, so U_I has size 2^2^(n - #I).", "Then the basic inclusion-exclusion formula says that our answer is", "#(U - union_{i in S} U_i) = Sum_{I subseteq S} (-1)^#I #U_I = Sum_{j=0..n} (-1)^j Sum_{#I = j} #U_I = Sum_{j=0..n} (-1)^j binomial(n,j)*2^2^(n-j), as required.", "(End)", "Here is Comtet's proof: Let P'(S) be the power set of nonempty subsets of S. Then |P'(P'(S))| = 2^(2^n-1)-1 = Sum_k binomial(n,k)*a(k). Apply the inverse binomial transform to get a(n) = Sum_k (-1)^k*binomial(n,k)*2^(2^(n-k)-1). - _N. J. A. Sloane_, May 19 2011", "For disjoint subsets of the power set see A186021. For disjoint nonempty subsets of the power set see A000110. - _Manfred Boergens_, May 02 2024 and Apr 09 2025"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=sum(k=0,n,(-1)^(n-k)*binomial(n,k)<<(2^k)) \\\\ _Charles R Greathouse IV_, Jan 02 2012", "a(n) = sum(k=0, n, (-1)^k*n!/k!/(n-k)!*2^(2^(n-k))); \\\\ _Altug Alkan_, Dec 29 2015"},
  "Magma" -> {"[&+[(-1)^(n-k)*Binomial(n, k)*2^(2^k): k in [0..n]]: n in [0..10]]; // _Vincenzo Librandi_, Dec 28 2015"}
 |>,
- "FormerIDs" -> {"M0385", "N0145", "#160", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000110", "A001146", "A002110", "A003465", "A055154", "A076078", "A163353", "A186021", "A381683"},
  "PureFunction" -> Function[n, Sum[(-1)^(n - k)*Binomial[n, k]*2^2^k, {k, 0, n}]],
  "LLMComment" -> "Computes a(n) as an alternating binomial sum of powers-of-two towers; directly implements the closed-form formula using the inclusion-exclusion sum.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 9
+|>]
 |>

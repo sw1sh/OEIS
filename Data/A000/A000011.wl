@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000011",
+ "FormerIDs" -> {"M0312", "N0114"},
+ "Revision" -> 107,
+ "LastModified" -> "May 28 2025 09:15:50",
  "Sequence" -> {1, 1, 2, 2, 4, 4, 8, 9, 18, 23, 44, 63, 122, 190, 362, 612, 1162, 2056, 3914, 7155, 13648, 25482, 48734, 92205, 176906, 337594, 649532, 1246863, 2405236, 4636390, 8964800, 17334801, 33588234, 65108062, 126390032, 245492244, 477353376, 928772650, 1808676326, 3524337980},
  "Name" -> "Number of n-bead necklaces (turning over is allowed) where complements are equivalent.",
  "Comments" -> {"a(n) is also the number of minimal fibrations of a bidirectional n-cycle over the 2-bouquet up to precompositions with automorphisms of the n-cycle and postcomposition with automorphisms of the 2-bouquet. (Boldi et al.) - _Sebastiano Vigna_, Jan 08 2018", "For n >= 3, also the number of distinct planar embeddings of the n-sunlet graph. - _Eric W. Weisstein_, May 21 2024"},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<1, n==0, 2^(n\\2) / 2 + sumdiv(n, k, eulerphi(2*k) * 2^(n/k)) / (4*n))}; /* _Michael Somos_, Jun 03 2002 */"}
 |>,
- "FormerIDs" -> {"M0312", "N0114", "#107", "May", "28", "2025", "09:15:50"},
  "CrossReferenceIDs" -> {"A000011", "A000013", "A000117", "A053656", "A092668", "A123045", "A256216", "A256217", "A283846", "A283847", "A283848", "A320748"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := Fold[#1 + EulerPhi[2*#2]*(2^(n/#2)/(2*n)) & , 2^Floor[n/2], Divisors[n]]/2], HoldForm[a[n_] := If[n < 1, Boole[n == 0], 2^Quotient[n, 2]/2 + DivisorSum[n, EulerPhi[2*#1]*2^(n/#1) & ]/(4*n)]]}
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, 2^(Quotient[n, 2] - 1) + DivisorSum[n, EulerPhi[2*#1]*2^(n/#1) & ]/(4*n)]],
  "LLMComment" -> "Number of necklaces with n beads of 2 colors, no turning over allowed, up to rotation. Uses Burnside's lemma with Euler's phi function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

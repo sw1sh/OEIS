@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000162",
+ "FormerIDs" -> {"M1845", "N0731"},
+ "Revision" -> 114,
+ "LastModified" -> "Dec 29 2025 23:11:25",
  "Sequence" -> {1, 1, 2, 8, 29, 166, 1023, 6922, 48311, 346543, 2522522, 18598427, 138462649, 1039496297, 7859514470, 59795121480, 457409613979, 3516009200564, 27144143923583, 210375361379518, 1636229771639924, 12766882202755783},
  "Name" -> "Number of 3-dimensional polyominoes (or polycubes) with n cells.",
  "Comments" -> {"Here two polycubes that differ by reflection are considered different. - _Joerg Arndt_, Apr 26 2023", "Number of oriented polyominoes with n cubical cells of the regular tiling with Schläfli symbol {4,3,4}.  For oriented polyominoes, chiral pairs are counted as two. - _Robert A. Russell_, Mar 21 2024"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1845", "N0731", "#114", "Dec", "29", "2025", "23:11:25"},
  "CrossReferenceIDs" -> {"A001931", "A007743", "A038119", "A066453", "A371397"},
- "LLMComment" -> "Counts 3D polycubes with n cells; no closed-form formula exists, only computed combinatorially via exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 3-dimensional polyominoes (polycubes) with n cells; only Java symmetry-generation override is provided, inheriting the core counting algorithm from A001931, so the full computation is not recoverable from the given code alone.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

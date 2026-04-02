@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000118",
+ "FormerIDs" -> {},
+ "Revision" -> 214,
+ "LastModified" -> "Oct 04 2025 11:39:52",
  "Sequence" -> {1, 8, 24, 32, 24, 48, 96, 64, 24, 104, 144, 96, 96, 112, 192, 192, 24, 144, 312, 160, 144, 256, 288, 192, 96, 248, 336, 320, 192, 240, 576, 256, 24, 384, 432, 384, 312, 304, 480, 448, 144, 336, 768, 352, 288, 624, 576, 384, 96, 456, 744, 576, 336, 432, 960, 576, 192},
  "Name" -> "Number of ways of writing n as a sum of 4 squares; also theta series of four-dimensional cubic lattice Z^4.",
  "Comments" -> {"a^2 + b^2 + c^2 + d^2 is one of Ramanujan's 54 universal quaternary quadratic forms. - _Michael Somos_, Apr 01 2008", "a(n) is also the number of quaternions q = a + bi + cj + dk, where a, b, c, d are integers, such that a^2 + b^2 + c^2 + d^2 = n (i.e., so that n is the norm of q). These are Lipschitz integer quaternions. - _Rick L. Shepherd_, Mar 27 2009", "Number 5 and 35 of the 126 eta-quotients listed in Table 1 of Williams 2012. - _Michael Somos_, Nov 10 2018", "This is the convolution square of A004018. - _Pierre Abbat_, May 15 2023"},
@@ -19,14 +22,16 @@
  "SageMath" -> {"A = ModularForms( Gamma0(4), 2, prec=57) . basis(); A[0] + 8*A[1]; # _Michael Somos_, Jun 12 2014", "Q = DiagonalQuadraticForm(ZZ, [1]*4)\nQ.representation_number_list(60) # _Peter Luschny_, Jun 20 2014"},
  "Magma" -> {"A := Basis( ModularForms( Gamma0(4), 2), 57); A[1] + 8*A[2]; /* _Michael Somos_, Aug 21 2014 */"},
  "Haskell" -> {"a000118 0 = 1\na000118 n = 8 * a046897 n  -- _Reinhard Zumkeller_, Aug 12 2015"},
- "Julia" -> {"# JacobiTheta3 is defined in A000122.\nA000118List(len) = JacobiTheta3(len, 4)\nA000118List(57) 
+ "Julia" -> {"# JacobiTheta3 is defined in A000122.\nA000118List(len) = JacobiTheta3(len, 4)\nA000118List(57) \n\n\n
 |> println # _Peter Luschny_, Mar 12 2018"},
  "Python" -> {"from sympy import divisors\ndef a(n): return 1 if n==0 else 8*sum(d for d in divisors(n) if d%4 != 0)\nprint([a(n) for n in range(57)]) # _Michael S. Branicky_, Jan 08 2021", "from sympy import divisor_sigma\ndef A000118(n): return 1 if n == 0 else 8*divisor_sigma(n) if n % 2 else 24*divisor_sigma(int(bin(n)[2:].rstrip('0'),2)) # _Chai Wah Wu_, Jun 27 2022"},
  "MATLAB" -> {"a(n) = 8 * sum(find(mod(n,1:n)==0 & mod(1:n,4))) + (n==0) % _David Mellinger_, Aug 04 2025"}
 |>,
- "FormerIDs" -> {"#214", "Oct", "04", "2025", "11:39:52"},
  "CrossReferenceIDs" -> {"A000118", "A000122", "A000203", "A000265", "A004011", "A005879", "A046897", "A091670", "A096727", "A122141", "A236923", "A236926", "A236927", "A236928", "A236930", "A236931", "A236932", "A236933", "A286815", "A319574"},
  "PureFunction" -> Function[n, If[n == 0, 1, 8*DivisorSum[n, If[Mod[#1, 4] > 0, #1, 0] & ]]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 4 squares using Jacobi's formula: 8 times the sum of divisors of n not divisible by 4.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 57
+|>]
 |>

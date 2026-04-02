@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000815",
+ "FormerIDs" -> {"M5254", "N2286"},
+ "Revision" -> 19,
+ "LastModified" -> "Feb 01 2022 01:19:09",
  "Sequence" -> {36, 666, 384112, 735192450952, 20632358601785638477436416, 136221825854760195018034839832322234167109566010687488},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5254", "N2286", "#19", "Feb", "01", "2022", "01:19:09"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks as defined by Harrison; no known closed-form formula is available for direct computation.",
  "SequenceClassification" -> "Combinatorial"

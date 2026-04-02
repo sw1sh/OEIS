@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000207",
+ "FormerIDs" -> {"M2375", "N0942"},
+ "Revision" -> 161,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 1, 1, 3, 4, 12, 27, 82, 228, 733, 2282, 7528, 24834, 83898, 285357, 983244, 3412420, 11944614, 42080170, 149197152, 531883768, 1905930975, 6861221666, 24806004996, 90036148954, 327989004892, 1198854697588, 4395801203290, 16165198379984, 59609171366326, 220373278174641},
  "Name" -> "Number of inequivalent ways of dissecting a regular (n+2)-gon into n triangles by n-1 non-intersecting diagonals under rotations and reflections; also the number of (unlabeled) maximal outerplanar graphs on n+2 vertices.",
  "Comments" -> {"Also a(n) is the number of hexaflexagons of order n+2. - Mike Godfrey (m.godfrey(AT)umist.ac.uk), Feb 25 2002 (see the Kosters paper).", "Number of normally non-isomorphic realizations of the associahedron of type II with dimension n in Ceballos et al. - _Tom Copeland_, Oct 19 2011", "Number of polyforms with n cells in the hyperbolic tiling with Schläfli symbol {3,oo}, not distinguishing enantiomorphs. - _Thomas Anton_, Jan 16 2019", "A stereographic projection of the {3,oo} tiling on the Poincaré disk can be obtained via the Christersson link. - _Robert A. Russell_, Jan 20 2024", "A maximal outerplanar graph (MOP) has a plane embedding with all vertices on the exterior region and interior regions triangles. - _Allan Bickle_, Feb 25 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"A000207(n)=(A000108(n)/(n+2)+A000108(n\\2)*if(n%2,1,3/2))/2+if(n%3==1,A000108(n\\3)/3) \\\\ _M. F. Hasler_, Apr 19 2009"}
 |>,
- "FormerIDs" -> {"M2375", "N0942", "#161", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000131", "A000577", "A001683", "A005036", "A007173", "A070765", "A097998", "A097999", "A098000", "A111563", "A111564", "A111757", "A111758", "A111759", "A169808", "A208355", "A295260", "A369314"},
  "PureFunction" -> Function[n, (CatalanNumber[n]/(n + 2) + CatalanNumber[Quotient[n, 2]]*(1 + Mod[n - 1, 2]/2))/2 + If[Mod[n, 3] == 1, CatalanNumber[Quotient[n - 1, 3]]/3, 0]],
  "LLMComment" -> "Counts inequivalent triangulations of an (n+2)-gon under symmetry; uses Burnside's lemma with Catalan numbers for rotational and reflective equivalence classes.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

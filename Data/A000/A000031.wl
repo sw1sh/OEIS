@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000031",
+ "FormerIDs" -> {"M0564", "N0203"},
+ "Revision" -> 227,
+ "LastModified" -> "Nov 05 2025 15:21:37",
  "Sequence" -> {1, 2, 3, 4, 6, 8, 14, 20, 36, 60, 108, 188, 352, 632, 1182, 2192, 4116, 7712, 14602, 27596, 52488, 99880, 190746, 364724, 699252, 1342184, 2581428, 4971068, 9587580, 18512792, 35792568, 69273668, 134219796, 260301176, 505294128, 981706832},
  "Name" -> "Number of n-bead necklaces with 2 colors when turning over is not allowed; also number of output sequences from a simple n-stage cycling shift register; also number of binary irreducible polynomials whose degree divides n.",
  "Comments" -> {"Also a(n)-1 is the number of 1's in the truth table for the lexicographically least de Bruijn cycle (Fredricksen).", "In music, a(n) is the number of distinct classes of scales and chords in an n-note equal-tempered tuning system. - _Paul Cantrell_, Dec 28 2011", "Also, minimum cardinality of an unavoidable set of length-n binary words (Champarnaud, Hansel, Perrin). - _Jeffrey Shallit_, Jan 10 2019", "(1/n) * Dirichlet convolution of phi(n) and 2^n, n>0. - _Richard L. Ollerton_, May 06 2021", "From _Jianing Song_, Nov 13 2021: (Start)", "a(n) is even for n != 0, 2. Proof: write n = 2^e * s with odd s, then a(n) * s = Sum_{d|s} Sum_{k=0..e} phi((2^e*s)/(2^k*d)) * 2^(2^k*d-e) = Sum_{d|s} Sum_{k=0..e-1} phi(s/d) * 2^(2^k*d-k-1) + Sum_{d|s} phi(s/d) * 2^(2^e*d-e) == Sum_{k=0..e-1} 2^(2^k*s-k-1) + 2^(2^e*s-e) == Sum_{k=0..min{e-1,1}} 2^(2^k*s-k-1) (mod 2). a(n) is odd if and only if s = 1 and e-1 = 0, or n = 2.", "a(n) == 2 (mod 4) if and only if n = 1, 4 or n = 2*p^e with prime p == 3 (mod 4).", "a(n) == 4 (mod 8) if and only if n = 2^e, 3*2^e for e >= 3, or n = p^e, 4*p^e != 12 with prime p == 3 (mod 4), or n = 2s where s is an odd number such that phi(s) == 4 (mod 8). (End)"},
@@ -19,7 +22,6 @@
  "Haskell" -> {"a000031 0 = 1\na000031 n = (`div` n) $ sum $\nzipWith (*) (map a000010 divs) (map a000079 $ reverse divs)\nwhere divs = a027750_row n\n-- _Reinhard Zumkeller_, Mar 21 2013"},
  "Python" -> {"from sympy import totient, divisors\ndef A000031(n): return sum(totient(d)*(1<<n//d) for d in divisors(n,generator=True))//n if n else 1 # _Chai Wah Wu_, Nov 16 2022"}
 |>,
- "FormerIDs" -> {"M0564", "N0203", "#227", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000010", "A000011", "A000013", "A000016", "A000029", "A001037", "A001371", "A008965", "A014580", "A047996", "A052823", "A053634", "A053635", "A058766", "A075195", "A100447"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := Sum[If[Mod[n, d] == 0, EulerPhi[d]*2^(n/d), 0], {d, 1, n}]/n], HoldForm[a[n_] := Fold[#1 + 2^(n/#2)*EulerPhi[#2] & , 0, Divisors[n]]/n], HoldForm[mx = 40; CoefficientList[Series[1 - Sum[EulerPhi[i]*(Log[1 - 2*x^i]/i), {i, 1, mx}], {x, 0, mx}], x]]},
@@ -27,5 +29,8 @@
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, DivisorSum[n, EulerPhi[#1]*2^(n/#1) & ]/n]],
  "LLMComment" -> "Computes the number of n-bead 2-color necklaces (cyclic necklaces) using Polya Enumeration Theorem/Burnside's Lemma for the cyclic group.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

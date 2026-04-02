@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000115",
+ "FormerIDs" -> {"M0279", "N0098"},
+ "Revision" -> 61,
+ "LastModified" -> "Apr 30 2025 10:08:56",
  "Sequence" -> {1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 18, 20, 22, 24, 26, 29, 31, 34, 36, 39, 42, 45, 48, 51, 54, 58, 61, 65, 68, 72, 76, 80, 84, 88, 92, 97, 101, 106, 110, 115, 120, 125, 130, 135, 140, 146, 151, 157, 162, 168, 174, 180, 186, 192, 198, 205, 211, 218, 224, 231, 238},
  "Name" -> "Denumerants: Expansion of 1/((1-x)*(1-x^2)*(1-x^5)).",
  "Comments" -> {"Number of partitions of n into parts 1, 2, or 5.", "First differences are in A008616. First differences of A001304. Pairwise sums of A008720."},
@@ -18,9 +21,11 @@
  "Magma" -> {"[Round((n+4)^2/20): n in [0..70]]; // _Vincenzo Librandi_, Jun 23 2011"},
  "PARI" -> {"a(n)=(n^2+8*n+26)\\20 \\\\ _Charles R Greathouse IV_, Jun 23 2011"}
 |>,
- "FormerIDs" -> {"M0279", "N0098", "#61", "Apr", "30", "2025", "10:08:56"},
  "CrossReferenceIDs" -> {"A001304", "A008616", "A008720"},
  "PureFunction" -> Function[n, Round[(n + 4)^2/20]],
  "LLMComment" -> "Denumerants: number of ways to make change for n cents using 1, 2, and 5 cent coins; computed via the closed-form Round[(n+4)^2/20].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 66
+|>]
 |>

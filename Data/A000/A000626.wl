@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000626",
+ "FormerIDs" -> {"M3422", "N1386"},
+ "Revision" -> 19,
+ "LastModified" -> "Feb 01 2022 01:06:20",
  "Sequence" -> {0, 0, 0, 0, 0, 0, 4, 11, 35, 101, 290, 804, 2256, 6296, 17689, 49952, 142016, 406330, 1170272, 3390932, 9882412, 28955403, 85261439, 252213192, 749250700, 2234562027, 6688670232, 20088920730, 60525912003, 182895125096, 554186425193, 1683554604984, 5126814324715, 15647846830627, 47862034920652, 146691540312878},
  "Name" -> "Number of stereoisomeric paraffins with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3422", "N1386", "#19", "Feb", "01", "2022", "01:06:20"},
  "CrossReferenceIDs" -> {"A000627", "A000628"},
- "LLMComment" -> "Counts stereoisomeric paraffins (alkanes including stereoisomers) with n carbon atoms; no closed-form formula is known and the sequence is defined by a complex recurrence from chemical graph theory.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of stereoisomeric paraffins with n carbon atoms; Mathematica code unavailable and Java only defines this as A000628(n)-A000627(n), requiring other sequences' code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

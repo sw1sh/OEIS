@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000586",
+ "FormerIDs" -> {"M0022", "N0004", "N0039"},
+ "Revision" -> 96,
+ "LastModified" -> "Mar 27 2022 03:22:41",
  "Sequence" -> {1, 0, 1, 1, 0, 2, 0, 2, 1, 1, 2, 1, 2, 2, 2, 2, 3, 2, 4, 3, 4, 4, 4, 5, 5, 5, 6, 5, 6, 7, 6, 9, 7, 9, 9, 9, 11, 11, 11, 13, 12, 14, 15, 15, 17, 16, 18, 19, 20, 21, 23, 22, 25, 26, 27, 30, 29, 32, 32, 35, 37, 39, 40, 42, 44, 45, 50, 50, 53, 55, 57, 61, 64, 67, 70, 71, 76, 78, 83, 87, 89, 93, 96},
  "Name" -> "Number of partitions of n into distinct primes.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n,k=n)=if(n<1, !n, my(s);forprime(p=2,k,s+=a(n-p,p-1));s) \\\\ _Charles R Greathouse IV_, Nov 20 2012"},
  "Python" -> {"from sympy import isprime, primerange\nfrom functools import cache\n@cache\ndef a(n, k=None):\nif k == None: k = n\nif n < 1: return int(n == 0)\nreturn sum(a(n-p, p-1) for p in primerange(1, k+1))\nprint([a(n) for n in range(83)]) # _Michael S. Branicky_, Sep 03 2021 after _Charles R Greathouse IV_"}
 |>,
- "FormerIDs" -> {"M0022", "N0004", "N0039", "#96", "Mar", "27", "2022", "03:22:41"},
  "CrossReferenceIDs" -> {"A000009", "A000041", "A000607", "A046675", "A070215", "A112022", "A319264", "A319267"},
  "PureFunction" -> Function[n, With[{primes = Select[Range[2, n], PrimeQ]}, Length[Select[IntegerPartitions[n, All, primes], Length[#1] == Length[DeleteDuplicates[#1]] & ]]]],
  "LLMComment" -> "Counts partitions of n into distinct primes by enumerating integer partitions using only primes with no repeats; no simple closed form exists so a direct combinatorial computation is used.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 83
+|>]
 |>

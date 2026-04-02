@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000390",
+ "FormerIDs" -> {"M4143", "N1720"},
+ "Revision" -> 51,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 6, 21, 71, 216, 657, 1907, 5507, 15522, 43352, 119140, 323946, 869476, 2308071, 6056581, 15724170, 40393693, 102736274, 258790004, 645968054, 1598460229, 3923114261, 9554122089, 23098084695, 55458417125, 132293945737, 313657570114},
  "Name" -> "Number of 5-dimensional partitions of n.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4143", "N1720", "#51", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000012", "A000041", "A000219", "A000293", "A000334", "A000416", "A096751"},
- "LLMComment" -> "Counts 5-dimensional partitions of n; no simple closed form exists, computed via recursive plane partition methods.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 5-dimensional partitions of n; implemented in Wolfram Language from the Java MultidimensionalIntegerPartition(n,5).count() code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, multidimPartitions[n, 5]]
 |>

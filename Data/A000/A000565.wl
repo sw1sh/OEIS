@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000565",
+ "FormerIDs" -> {"M5227", "N2275"},
+ "Revision" -> 38,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {31, 696, 5823, 29380, 108933, 327840, 848380, 1958004, 4130895, 8107024, 14990889, 26372124, 44470165, 72305160, 113897310, 174496828, 260846703, 381480456, 547057075, 770735316, 1068589557, 1460069392, 1968505152, 2621661540},
  "Name" -> "Number of discordant permutations.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[243/560*n^7-243/16*n^6+3591/16*n^5-28737/16*n^4+ 82257/10*n^3 - 81931/4*n^2+151931/7*n: n in [7..45]]; // _Vincenzo Librandi_, Feb 10 2016"}
 |>,
- "FormerIDs" -> {"M5227", "N2275", "#38", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (243/560)*n^7 - (243/16)*n^6 + (3591/16)*n^5 - (28737/16)*n^4 + (82257/10)*n^3 - (81931/4)*n^2 + (151931/7)*n],
  "LLMComment" -> "Number of discordant permutations; computed via the closed-form degree-7 polynomial in n valid for n > 6 (offset 7).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

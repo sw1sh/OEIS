@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000571",
+ "FormerIDs" -> {"M1189", "N0459"},
+ "Revision" -> 153,
+ "LastModified" -> "Oct 27 2025 11:02:43",
  "Sequence" -> {1, 1, 1, 2, 4, 9, 22, 59, 167, 490, 1486, 4639, 14805, 48107, 158808, 531469, 1799659, 6157068, 21258104, 73996100, 259451116, 915695102, 3251073303, 11605141649, 41631194766, 150021775417, 542875459724, 1972050156181, 7189259574618, 26295934251565, 96478910768821, 354998461378719, 1309755903513481},
  "Name" -> "Number of different score sequences that are possible in an n-team round-robin tournament.",
  "Comments" -> {"A tournament is a complete graph with one arrow on each edge; the score of a node is its out-degree; a(n) is number of different score sequences when there are n nodes.", "Also number of nonnegative integer points (p_1, p_2, ..., p_n) in polytope p_0=p_{n+1}=0, 2p_i -(p_{i+1}+p_{i-1}) <= 1, p_i >= 0, i=1, ..., n.", "Also number of score sequences of length n: weakly increasing sequences a[0,1,...,n-1] where sum(j=0..k, a[j]) >= k*(k+1)/2 and sum(j=0..n-1, a[j]) = (n+1)*n/2; see example. - _Joerg Arndt_, Mar 29 2014"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"{A145855(n)=sumdiv(n,d, (-1)^(n+d)*eulerphi(n/d)*binomial(2*d,d)/(2*n))}\n{a(n)=polcoeff(exp(sum(m=1,n,A145855(m)*x^m/m)+x*O(x^n)),n)} \\\\ _Paul D. Hanna_, Jul 17 2013"}
 |>,
- "FormerIDs" -> {"M1189", "N0459", "#153", "Oct", "27", "2025", "11:02:43"},
  "CrossReferenceIDs" -> {"A007747", "A145855", "A210726", "A274098"},
- "LLMComment" -> "Counts distinct score sequences in n-team round-robin tournaments; no simple closed form exists, computed via recursive combinatorial formula or generating functions involving Euler phi and binomial coefficients.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of different score sequences possible in an n-team round-robin tournament; translated from the PARI/Mathematica generating-function code using A145855 divisor sum.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[Exp[Sum[DivisorSum[m, (-1)^(m + #1)*EulerPhi[m/#1]*(Binomial[2*#1, #1]/(2*m)) & ]*(x^m/m), {m, 1, n}]], {x, 0, n}]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000555",
+ "FormerIDs" -> {"M5319", "N2312"},
+ "Revision" -> 27,
+ "LastModified" -> "Feb 10 2016 03:44:12",
  "Sequence" -> {60, 720, 6090, 47040, 363384, 2913120, 24560910, 218386080, 2044958916, 20112075984, 207161237010, 2228884869120, 24989300398320, 291322535242176, 3524580157816854, 44176838981652000, 572725044049055100, 7668896804089696560, 105920137922879314650, 1507138839384235136640, 22068265782102952223400, 332178010291171425732000, 5135009134117954527323550, 81449458937043220255508640},
  "Name" -> "Number of labeled trees of diameter 4 with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5319", "N2312", "#27", "Feb", "10", "2016", "03:44:12"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, n*(n - 1)*(Sum[k^(n - k - 2)*Binomial[n - 2, k - 1], {k, 1, n - 2}] - 2^(n - 2) + 1)],
  "LLMComment" -> "Counts labeled trees of diameter exactly 4 with n nodes, computed via the formula for diameter<=4 trees minus diameter<=3 trees, using a sum over subtree sizes.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000799",
+ "FormerIDs" -> {"M0239", "N0082"},
+ "Revision" -> 60,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {2, 2, 2, 4, 6, 10, 18, 32, 56, 102, 186, 341, 630, 1170, 2184, 4096, 7710, 14563, 27594, 52428, 99864, 190650, 364722, 699050, 1342177, 2581110, 4971026, 9586980, 18512790, 35791394, 69273666, 134217728, 260301048, 505290270, 981706810, 1908874353},
  "Name" -> "a(n) = floor(2^n / n).",
  "Comments" -> {},
@@ -20,9 +23,11 @@
  "GAP" -> {"List([1..40],n->Int(2^n/n)); # _Muniru A Asiru_, Oct 20 2018"},
  "Python" -> {"for n in range(1, 40): print(int(2**n / n), end=\", \") # _Stefano Spezia_, Oct 20 2018"}
 |>,
- "FormerIDs" -> {"M0239", "N0082", "#60", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {"A000801", "A053638", "A065482", "A071354", "A082482", "A193359"},
  "PureFunction" -> Function[n, Floor[2^n/n]],
  "LLMComment" -> "Computes floor(2^n / n) directly using the closed-form integer division formula.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

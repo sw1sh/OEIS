@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000153",
+ "FormerIDs" -> {"M1791", "N0706"},
+ "Revision" -> 125,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {0, 1, 2, 7, 32, 181, 1214, 9403, 82508, 808393, 8743994, 103459471, 1328953592, 18414450877, 273749755382, 4345634192131, 73362643649444, 1312349454922513, 24796092486996338, 493435697986613143, 10315043624498196944},
  "Name" -> "a(n) = n*a(n-1) + (n-2)*a(n-2), with a(0) = 0, a(1) = 1.",
  "Comments" -> {"With offset 1, permanent of (0,1)-matrix of size n X (n+d) with d=2 and n zeros not on a line. This is a special case of Theorem 2.3 of Seok-Zun Song et al. Extremes of permanents of (0,1)-matrices, pp. 201-202. - _Jaap Spies_, Dec 12 2003", "Starting (1, 2, 7, 32, ...) = inverse binomial transform of A001710 starting (1, 3, 12, 60, 360, 2520, ...). - _Gary W. Adamson_, Dec 25 2008", "This sequence appears in Euler's analysis of the divergent series 1 - 1! + 2! - 3! + 4! ..., see Sandifer. For information about this and related divergent series see A163940. - _Johannes W. Meijer_, Oct 16 2009", "a(n+1)=:b(n), n>=1, enumerates the ways to distribute n beads labeled differently from 1 to n, over a set of (unordered) necklaces, excluding necklaces with exactly one bead, and two indistinguishable, ordered, fixed cords, each allowed to have any number of beads. Beadless necklaces as well as beadless cords contribute each a factor 1 in the counting, e.g., b(0):= 1*1 = 1. See A000255 for the description of a fixed cord with beads.", "This produces for b(n) the exponential (aka binomial) convolution of the subfactorial sequence {A000166(n)} and {(n+1)!}={A000042(n+1)}. This follows from the general problem with only k indistinguishable, ordered, fixed cords which has e.g.f. 1/(1-x)^k, and the pure necklace problem (no necklaces with one bead allowed) with e.g.f. for the subfactorials. Therefore also the recurrence b(n) = (n+1)*b(n-1) + (n-1)*b(n-2) with b(-1)=0 and b(0)=1 holds.", "This comment derives from a family of recurrences found by Malin Sjodahl for a combinatorial problem for certain quark and gluon diagrams (Feb 27 2010). - _Wolfdieter Lang_, Jun 02 2010", "a(n) is a function of the subfactorials..sf... A000166(n) a(n) = (n*sf(n+1) - (n+1)*sf(n))/(2*n*(n-1)*(n+1)),n>1, with offset 1. - _Gary Detlefs_, Nov 06 2010", "For even k the sequence a(n) (mod k) is purely periodic with exact period a divisor of k, while for odd k the sequence a(n) (mod k) is purely periodic with exact period a divisor of 2*k. See A047974. - _Peter Bala_, Dec 04 2017"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000153 n = a000153_list !! n\na000153_list = 0 : 1 : zipWith (+)\n(zipWith (*) [0..] a000153_list) (zipWith (*) [2..] $ tail a000153_list)\n-- _Reinhard Zumkeller_, Mar 05 2012"},
  "PARI" -> {"x='x+O('x^66); concat([0],Vec(x*serlaplace(exp(-x)/(1-x)^3)))  \\\\ _Joerg Arndt_, May 08 2013"}
 |>,
- "FormerIDs" -> {"M1791", "N0706", "#125", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000255", "A000261", "A001710", "A001909", "A001910", "A055790", "A086764", "A090010", "A090012", "A090016"},
  "PureFunction" -> Function[n, If[n == 0, 0, If[n == 1, 1, Module[{a}, a[0] = 0; a[1] = 1; a[k_] := a[k] = k*a[k - 1] + (k - 2)*a[k - 2]; a[n]]]]],
  "LLMComment" -> "Computes a recurrence sequence defined by a(n) = n*a(n-1) + (n-2)*a(n-2) with a(0)=0, a(1)=1, using memoized recursion.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000232",
+ "FormerIDs" -> {"M2718", "N1089"},
+ "Revision" -> 43,
+ "LastModified" -> "Dec 04 2025 20:24:47",
  "Sequence" -> {3, 8, 14, 14, 25, 24, 23, 22, 25, 59, 98, 97, 98, 97, 174, 176, 176, 176, 176, 291, 290, 289, 740, 874, 873, 872, 873, 872, 871, 870, 869, 868, 867, 866, 2180, 2179, 2178, 2177, 2771, 2770, 2769, 2768, 2767, 2766, 2765, 2764, 2763, 2763, 2763, 2763, 3366, 4208, 4207},
  "Name" -> "Construct a triangle as in A036262. Sequence is one less than the position of the first number larger than 2 in the n-th row (n-th difference).",
  "Comments" -> {"Related to Gilbreath conjecture.", "In particular, if a(n) > 2 for every n, then the Gilbreath conjecture is true. - _Bartlomiej Pawlik_, Nov 28 2025"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2718", "N1089", "#43", "Dec", "04", "2025", "20:24:47"},
  "CrossReferenceIDs" -> {"A001549"},
- "LLMComment" -> "Computes position-based statistics on iterated absolute differences of primes (Gilbreath's conjecture related); no closed form exists, requires explicit construction of the difference triangle",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Position minus 1 of the first entry > 2 in the n-th row of the absolute prime-difference triangle; translated from the given Mathematica code with adaptive max.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{max = n + 20, triangle, p}, While[True, triangle = NestList[Abs[Differences[#1]] & , Prime[Range[max]], n]; p = Position[triangle[[n + 1]], k_ /; k > 2, 1, 1]; If[p =!= {}, Return[p[[1,1]] - 1]]; max *= 2]]]
 |>

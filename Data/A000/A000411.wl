@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000411",
+ "FormerIDs" -> {"M4312", "N1805"},
+ "Revision" -> 47,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {6, 522, 152166, 93241002, 97949265606, 157201459863882, 357802951084619046, 1096291279711115037162, 4350684698032741048452486, 21709332137467778453687752842, 133032729004732721625426681085926, 982136301747914281420205946546842922, 8597768767880274820173388403096814519366},
  "Name" -> "Generalized tangent numbers d(6,n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "SageMath" -> {"t = PowerSeriesRing(QQ, 't', default_prec=24).gen()\nf = 2 * sin(3 * t) / (2 * cos(4 * t) - 1)\nf.egf_to_ogf().list()[1::2] # _F. Chapoton_, Oct 06 2020"}
 |>,
- "FormerIDs" -> {"M4312", "N1805", "#47", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000192", "A000320", "A001587", "A349264"},
  "PureFunction" -> Function[n, (2*n - 1)!*SeriesCoefficient[2*(Sin[3*x]/(2*Cos[4*x] - 1)), {x, 0, 2*n - 1}]],
  "LLMComment" -> "Generalized tangent numbers d(6,n), computed via the coefficient extraction formula a(n) = (2n-1)! * [x^(2n-1)] 2*sin(3x)/(2*cos(4x)-1).",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

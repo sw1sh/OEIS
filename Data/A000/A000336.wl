@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000336",
+ "FormerIDs" -> {},
+ "Revision" -> 30,
+ "LastModified" -> "Jan 21 2019 13:02:08",
  "Sequence" -> {1, 2, 3, 4, 24, 576, 165888, 9172942848, 21035720123168587776, 18437563379178327736384102280592359424, 590180110002114158896983994712576414865667267958188575935810179040280576},
  "Name" -> "a(n) = a(n-1)*a(n-2)*a(n-3)*a(n-4); for n < 5, a(n) = n.",
  "Comments" -> {"The next term has 139 digits. - _Harvey P. Dale_, Jan 21 2019"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n,a=[24,1,2,3,4])={for(n=6,n,a[n%5+1]=a[(n-1)%5+1]^2\\a[n%5+1]);a[n%5+1]} \\\\ _M. F. Hasler_, Apr 22 2018", "first(n) = n = max(n, 5); my(res = vector(n)); for(i=1, 4, res[i] = i); res[5]=24; for(i = 6, n, res[i] = res[i-1]^2 / res[i - 5]); res \\\\ _David A. Corneth_, Apr 22 2018"}
 |>,
- "FormerIDs" -> {"#30", "Jan", "21", "2019", "13:02:08"},
  "CrossReferenceIDs" -> {"A000301", "A000308", "A001631", "A003586", "A251656"},
  "PureFunction" -> Function[n, Module[{t = {1, 2, 3, 4}}, Do[AppendTo[t, t[[-1]]*t[[-2]]*t[[-3]]*t[[-4]]], {n - 4}]; t[[n]]]],
  "LLMComment" -> "Computes a(n) where a(n) = a(n-1)*a(n-2)*a(n-3)*a(n-4) with a(1)=1,a(2)=2,a(3)=3,a(4)=4, using iterative list building.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 11
+|>]
 |>

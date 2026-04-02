@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000103",
+ "FormerIDs" -> {"M1423", "N0559"},
+ "Revision" -> 52,
+ "LastModified" -> "Jan 22 2026 13:05:22",
  "Sequence" -> {0, 0, 1, 1, 2, 5, 12, 34, 130, 525, 2472, 12400, 65619, 357504, 1992985, 11284042, 64719885, 375126827, 2194439398, 12941995397, 76890024027, 459873914230, 2767364341936, 16747182732792},
  "Name" -> "Number of n-node triangulations of sphere in which every node has degree >= 4.",
  "Comments" -> {},
@@ -17,9 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1423", "N0559", "#52", "Jan", "22", "2026", "13:05:22"},
  "CrossReferenceIDs" -> {"A000109", "A081621"},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Counts unlabeled n-node triangulations of the sphere with minimum degree at least 4; no closed-form expression or simple recurrence is currently known.",
+ "PureFunction" -> Missing["NotAvailable"],
+ "LLMComment" -> "Number of n-node triangulations of the sphere with minimum degree >= 4; only Java code using external Plantri enumerator is provided, with no direct Mathematica/PARI formula to translate.",
  "SequenceClassification" -> "Combinatorial"
 |>

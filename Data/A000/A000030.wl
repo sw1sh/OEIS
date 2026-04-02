@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000030",
+ "FormerIDs" -> {"M0470"},
+ "Revision" -> 91,
+ "LastModified" -> "Aug 28 2025 06:57:51",
  "Sequence" -> {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
  "Name" -> "Initial digit of n.",
  "Comments" -> {"When n - a(n)*10^[log_10 n] >= 10^[(log_10 n) - 1], where [] denotes floor, or when n < 100 and 10|n, n is the concatenation of a(n) and A217657(n). - _Reinhard Zumkeller_, Oct 10 2012, improved by _M. F. Hasler_, Nov 17 2018, and corrected by _Glen Whitney_, Jul 01 2022", "Equivalent definition: The initial a(0) = 0 is followed by each digit in S = {1,...,9} once. Thereafter, repeat 10 times each digit in S. Then, repeat 100 times each digit in S, etc."},
@@ -20,7 +23,6 @@
  "Magma" -> {"[Intseq(n)[#Intseq(n)]: n in [1..100]]; // _Vincenzo Librandi_, Nov 17 2018"},
  "Python" -> {"def a(n): return int(str(n)[0])\nprint([a(n) for n in range(85)]) # _Michael S. Branicky_, Jul 01 2022"}
 |>,
- "FormerIDs" -> {"M0470", "#91", "Aug", "28", "2025", "06:57:51"},
  "CrossReferenceIDs" -> {"A002993", "A002994", "A010879", "A037904", "A052038", "A061681", "A072543", "A072544", "A073600", "A073601", "A089951", "A098174", "A098175", "A109453", "A130571", "A134010", "A143464"},
  "FormattedWLCode" -> <|
  "PureFunction" -> {HoldForm[Join[{0}, (First[IntegerDigits[#1]] & ) /@ Range[90]]]},
@@ -28,5 +30,8 @@
 |>,
  "PureFunction" -> Function[n, First[IntegerDigits[n]]],
  "LLMComment" -> "Computes the most significant digit of n by extracting the first element from its decimal representation.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 133
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000391",
+ "FormerIDs" -> {"M4144", "N1721"},
+ "Revision" -> 43,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 6, 21, 71, 216, 672, 1982, 5817, 16582, 46633, 128704, 350665, 941715, 2499640, 6557378, 17024095, 43756166, 111433472, 281303882, 704320180, 1749727370, 4314842893, 10565857064, 25700414815, 62115621317, 149214574760, 356354881511, 846292135184},
  "Name" -> "Euler transform of A000332.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<0, 0, polcoeff(exp(sum(k=1, n, x^k/(1-x^k)^5/k, x*O(x^n))), n)) /* _Joerg Arndt_, Apr 16 2010 */"}
 |>,
- "FormerIDs" -> {"M4144", "N1721", "#43", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000294", "A000335", "A000417", "A000428", "A255965"},
  "PureFunction" -> Function[n, Module[{nn = n + 1}, Rest[CoefficientList[Series[Product[1/(1 - x^k)^(k*(k + 1)*(k + 2)*((k + 3)/24)), {k, 1, nn}], {x, 0, nn}], x]][[n]]]],
  "LLMComment" -> "Euler transform of binomial(n+3,4): computes the n-th term via a product generating function where each factor 1/(1-x^k) is raised to the power k(k+1)(k+2)(k+3)/24.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

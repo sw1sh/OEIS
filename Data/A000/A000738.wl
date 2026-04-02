@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000738",
+ "FormerIDs" -> {},
+ "Revision" -> 55,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {0, 1, 3, 8, 25, 85, 334, 1497, 7635, 43738, 278415, 1949531, 14893000, 123254221, 1098523231, 10490117340, 106851450165, 1156403632189, 13251409502982, 160286076269309, 2040825708462175, 27283829950774822, 382127363497453243, 5595206208670390323},
  "Name" -> "Boustrophedon transform (first version) of Fibonacci numbers 0,1,1,2,3,...",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000738 n = sum $ zipWith (*) (a109449_row n) a000045_list\n-- _Reinhard Zumkeller_, Nov 03 2013"},
  "Python" -> {"from itertools import islice, accumulate\ndef A000738_gen(): # generator of terms\nblist, a, b = tuple(), 0, 1\nwhile True:\nyield (blist := tuple(accumulate(reversed(blist),initial=a)))[-1]\na, b = b, a+b\nA000738_list = list(islice(A000738_gen(),30)) # _Chai Wah Wu_, Jun 11 2022"}
 |>,
- "FormerIDs" -> {"#55", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000045", "A000687", "A000744", "A092073", "A109449"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := Fibonacci[m]; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of Fibonacci numbers, computed via a triangular recurrence where t[n,0]=Fibonacci[n] and t[n,k]=t[n,k-1]+t[n-1,n-k], returning t[n,n].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

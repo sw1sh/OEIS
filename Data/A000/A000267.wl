@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000267",
+ "FormerIDs" -> {},
+ "Revision" -> 100,
+ "LastModified" -> "Dec 06 2025 21:35:11",
  "Sequence" -> {1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17},
  "Name" -> "Integer part of square root of 4n+1.",
  "Comments" -> {"1^1, 2^1, 3^2, 4^2, 5^3, 6^3, 7^4, 8^4, 9^5, 10^5, ...", "Start with n, repeatedly subtract the square root of the previous term; a(n) gives number of steps to reach 0. - _Robert G. Wilson v_, Jul 22 2002", "Triangle A094727 read by diagonals. - _Philippe Deléham_, Mar 21 2014", "Partial sums of A240025; a(n) = number of quarter squares <= n. - _Reinhard Zumkeller_, Jul 05 2014", "Every number k is present consecutively (floor((2*k+3)/4)) times. - _Bernard Schott_, Jun 08 2019"},
@@ -20,9 +23,11 @@
  "Magma" -> {"[Floor(Sqrt(4*n+1)): n in [0..100]]; // _Vincenzo Librandi_, Jun 08 2019"},
  "Python" -> {"from math import isqrt\ndef A000267(n): return isqrt((n<<2)|1) # _Chai Wah Wu_, Nov 23 2024"}
 |>,
- "FormerIDs" -> {"#100", "Dec", "06", "2025", "21:35:11"},
  "CrossReferenceIDs" -> {"A000196", "A002620", "A016813", "A055086", "A070939", "A080037", "A094727", "A227368", "A240025"},
  "PureFunction" -> Function[n, Floor[Sqrt[4*n + 1]]],
  "LLMComment" -> "Computes the integer part of sqrt(4n+1) using a direct closed-form formula.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 77
+|>]
 |>

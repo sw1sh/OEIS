@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000667",
+ "FormerIDs" -> {},
+ "Revision" -> 110,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 2, 4, 9, 24, 77, 294, 1309, 6664, 38177, 243034, 1701909, 13001604, 107601977, 959021574, 9157981309, 93282431344, 1009552482977, 11568619292914, 139931423833509, 1781662223749884, 23819069385695177, 333601191667149054, 4884673638115922509},
  "Name" -> "Boustrophedon transform of all-1's sequence.",
  "Comments" -> {"Fill in a triangle, like Pascal's triangle, beginning each row with a 1 and filling in rows alternately right to left and left to right.", "Row sums of triangle A109449. - _Reinhard Zumkeller_, Nov 04 2013"},
@@ -20,9 +23,11 @@
  "PARI" -> {"x='x+O('x^33); Vec(serlaplace( exp(x)*(tan(x) + 1/cos(x)) ) ) \\\\ _Joerg Arndt_, Jul 30 2016"},
  "Python" -> {"from itertools import islice, accumulate\ndef A000667_gen(): # generator of terms\nblist = tuple()\nwhile True:\nyield (blist := tuple(accumulate(reversed(blist),initial=1)))[-1]\nA000667_list = list(islice(A000667_gen(),20)) # _Chai Wah Wu_, Jun 11 2022"}
 |>,
- "FormerIDs" -> {"#110", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000111", "A000795", "A002084", "A003719", "A009337", "A009747", "A109449", "A227862", "A292975"},
  "PureFunction" -> Function[n, Module[{t}, t[_, 0] = 1; t[nn_, k_] := t[nn, k] = t[nn, k - 1] + t[nn - 1, nn - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of the all-1's sequence, computed via the standard boustrophedon triangle recurrence t[n,k] = t[n,k-1] + t[n-1,n-k] with t[n,0]=1, returning t[n,n].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000304",
+ "FormerIDs" -> {},
+ "Revision" -> 57,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {2, 3, 6, 18, 108, 1944, 209952, 408146688, 85691213438976, 34974584955819144511488, 2997014624388697307377363936018956288, 104819342594514896999066634490728502944926883876041385836544},
  "Name" -> "a(n) = a(n-1)*a(n-2).",
  "Comments" -> {"A038500(a(n)) = A010098(n-2); for n > 2: A006519(a(n)) = A000301(n-3); A001222(a(n)) = A000045(n-1). - _Reinhard Zumkeller_, Jul 06 2014"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Haskell" -> {"a000304 n = a000304_list !! (n-2)\na000304_list = 2 : 3 : zipWith (*) a000304_list (tail a000304_list)\n-- _Reinhard Zumkeller_, Jul 06 2014"}
 |>,
- "FormerIDs" -> {"#57", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000045", "A000301", "A001222", "A006519", "A010098", "A038500", "A249406"},
  "PureFunction" -> Function[n, 2^Fibonacci[n - 3]*3^Fibonacci[n - 2]],
  "LLMComment" -> "A product recurrence a(n)=a(n-1)*a(n-2) with a(2)=2,a(3)=3; closed form uses Fibonacci numbers as exponents: 2^Fib(n-3)*3^Fib(n-2).",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 12
+|>]
 |>

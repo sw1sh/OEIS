@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000719",
+ "FormerIDs" -> {"M1452", "N0574"},
+ "Revision" -> 54,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {0, 0, 1, 2, 5, 13, 44, 191, 1229, 13588, 288597, 12297299, 1031342116, 166123498733, 50668194387427, 29104827043066808, 31455591302381718651, 64032471448906164191208, 245999896712611657677614268, 1787823725136869060356731751124},
  "Name" -> "Number of disconnected graphs with n nodes.",
  "Comments" -> {"a(n) is also the number of simple unlabeled graphs on n+1 nodes with diameter 2 and connectivity 1. - _Geoffrey Critzer_, Oct 23 2016"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "Python" -> {"from functools import lru_cache\nfrom itertools import combinations\nfrom fractions import Fraction\nfrom math import prod, gcd, factorial\nfrom sympy import mobius, divisors\nfrom sympy.utilities.iterables import partitions\ndef A000719(n):\nif n == 0: return 0\n@lru_cache(maxsize=None)\ndef b(n): return int(sum(Fraction(1<<sum(p[r]*p[s]*gcd(r,s) for r,s in combinations(p.keys(),2))+sum((q>>1)*r+(q*r*(r-1)>>1) for q, r in p.items()),prod(q**r*factorial(r) for q, r in p.items())) for p in partitions(n)))\n@lru_cache(maxsize=None)\ndef c(n): return n*b(n)-sum(c(k)*b(n-k) for k in range(1,n))\nreturn b(n)-sum(mobius(n//d)*c(d) for d in divisors(n,generator=True))//n # _Chai Wah Wu_, Jul 03 2024"}
 |>,
- "FormerIDs" -> {"M1452", "N0574", "#54", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000088", "A001349"},
  "LLMComment" -> "Counts disconnected graphs on n nodes; computed via generating functions and graph enumeration (A000088 minus connected graphs), no simple closed form available.",
  "SequenceClassification" -> "Combinatorial"

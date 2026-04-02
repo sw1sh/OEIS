@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000570",
+ "FormerIDs" -> {},
+ "Revision" -> 39,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {1, 1, 2, 4, 7, 11, 18, 31, 53, 89, 149, 251, 424, 715, 1204, 2028, 3418, 5761, 9708, 16358, 27565, 46452, 78279, 131910, 222285, 374581, 631222, 1063696, 1792472, 3020560, 5090059, 8577449, 14454177, 24357268, 41045336, 69167021, 116555915},
  "Name" -> "Number of tournaments on n nodes determined by their score vectors.",
  "Comments" -> {"a(n+1) is the number of multus bitstrings of length n with no runs of 5 ones. - _Steven Finch_, Mar 25 2020"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=([0,1,0,0,0; 0,0,1,0,0; 0,0,0,1,0; 0,0,0,0,1; 1,1,1,0,1]^(n-1)*[1;1;2;4;7])[1,1] \\\\ _Charles R Greathouse IV_, Jun 15 2015"}
 |>,
- "FormerIDs" -> {"#39", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, LinearRecurrence[{1, 0, 1, 1, 1}, {1, 1, 2, 4, 7}, n][[n]]],
  "LLMComment" -> "Counts tournaments on n nodes determined by their score vectors, computed via the linear recurrence a(n) = a(n-1) + a(n-3) + a(n-4) + a(n-5) with initial values {1,1,2,4,7}.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

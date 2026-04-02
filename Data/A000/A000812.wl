@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000812",
+ "FormerIDs" -> {"M5334", "N2321"},
+ "Revision" -> 29,
+ "LastModified" -> "Oct 21 2025 08:56:47",
  "Sequence" -> {64, 2304, 2928640, 11745443774464, 660235081293571848291745792, 8718196854704187882046649324045198931057057476097605632},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Total number of classes under permutation of n input variables and 3 output variables. - _Sean A. Irvine_, Jul 06 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5334", "N2321", "#29", "Oct", "21", "2025", "08:56:47"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks per Harrison's definition; no known closed-form formula is available for direct computation.",
  "SequenceClassification" -> "Combinatorial"

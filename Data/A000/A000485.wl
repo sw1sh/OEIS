@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000485",
+ "FormerIDs" -> {"M5008", "N2156"},
+ "Revision" -> 42,
+ "LastModified" -> "Mar 24 2023 09:04:08",
  "Sequence" -> {16, 125, 680, 3135, 13155, 51873, 195821, 715614, 2550577, 8911942, 30640888, 103951415, 348724844, 1158722880, 3818514232, 12493703403, 40620949971, 131336770375, 422536529249, 1353341880777, 4317248276746, 13722302173753},
  "Name" -> "Number of partially labeled trees with n nodes (4 of which are labeled).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5008", "N2156", "#42", "Mar", "24", "2023", "09:04:08"},
  "CrossReferenceIDs" -> {"A034799"},
- "LLMComment" -> "Counts partially labeled trees with n nodes where 4 are labeled; computed via g.f. involving rooted tree generating function B(x), no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partially labeled trees with n nodes (4 labeled); translated directly from the given Mathematica code using the rooted-tree series b.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[With[{B = Sum[b[k]*x^k, {k, 1, n - 3}]}, B^4*((16 - 19*B + 6*B^2)/(1 - B)^5)], {x, 0, n}]]
 |>

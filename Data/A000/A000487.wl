@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000487",
+ "FormerIDs" -> {"M5022", "N2165"},
+ "Revision" -> 36,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {16, 272, 2880, 24576, 185856, 1304832, 8728576, 56520704, 357888000, 2230947840, 13754155008, 84134068224, 511780323328, 3100738912256, 18733264797696, 112949304754176, 680032201605120, 4090088616099840, 24582312700149760, 147669797096652800},
  "Name" -> "Number of permutations of length n with exactly two valleys.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5022", "N2165", "#36", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000431", "A000517", "A008303", "A130651"},
  "PureFunction" -> Function[n, (6^n + (2 - 2*n)*4^n + (2*n^2 - 4*n - 1)*2^n)/32],
  "LLMComment" -> "Counts permutations of length n with exactly two valleys using a closed-form expression derived from the generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

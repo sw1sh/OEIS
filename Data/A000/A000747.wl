@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000747",
+ "FormerIDs" -> {},
+ "Revision" -> 49,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {2, 5, 13, 35, 103, 345, 1325, 5911, 30067, 172237, 1096319, 7677155, 58648421, 485377457, 4326008691, 41310343279, 420783672791, 4553946567241, 52184383350787, 631210595896453, 8036822912123765, 107444407853010597, 1504827158220643895, 22034062627659931905},
  "Name" -> "Boustrophedon transform of primes.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000747 n = sum $ zipWith (*) (a109449_row n) a000040_list\n-- _Reinhard Zumkeller_, Nov 03 2013"},
  "Python" -> {"from itertools import islice, count, accumulate\nfrom sympy import prime\ndef A000747_gen(): # generator of terms\nblist = tuple()\nfor i in count(1):\nyield (blist := tuple(accumulate(reversed(blist),initial=prime(i))))[-1]\nA000747_list = list(islice(A000747_gen(),30)) # _Chai Wah Wu_, Jun 11 2022"}
 |>,
- "FormerIDs" -> {"#49", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000040", "A109449", "A230953", "A230954", "A230955", "A230956"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := Prime[m + 1]; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of primes, computed via the triangular recurrence t[n,0]=Prime[n+1], t[n,k]=t[n,k-1]+t[n-1,n-k], returning t[n,n].",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

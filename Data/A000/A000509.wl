@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000509",
+ "FormerIDs" -> {},
+ "Revision" -> 23,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {6, 6, 8, 10, 12, 13, 14, 14, 17, 21, 22, 24},
  "Name" -> "Size of second largest n-arc in PG(2,q), where q runs through the primes and prime powers >= 7.",
  "Comments" -> {"The Davydov et al. reference arXiv:10004.2817 has data sufficient for a b-file. - _Jonathan Vos Post_, Apr 18 2010", "The terms run through indices q=A000961(i), i>=6. - _R. J. Mathar_, Jan 09 2017"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#23", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000510", "A000961"},
- "LLMComment" -> "Size of second largest n-arc in PG(2,q) for prime powers q >= 7; no known closed-form formula exists for this combinatorial geometry sequence.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Size of second largest n-arc in PG(2,q) for prime powers q>=7; no Mathematica, PARI, or Java code provided to translate.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

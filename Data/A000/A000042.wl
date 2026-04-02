@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000042",
+ "FormerIDs" -> {"M4804"},
+ "Revision" -> 118,
+ "LastModified" -> "Sep 22 2025 16:00:12",
  "Sequence" -> {1, 11, 111, 1111, 11111, 111111, 1111111, 11111111, 111111111, 1111111111, 11111111111, 111111111111, 1111111111111, 11111111111111, 111111111111111, 1111111111111111, 11111111111111111, 111111111111111111, 1111111111111111111, 11111111111111111111},
  "Name" -> "Unary representation of natural numbers.",
  "Comments" -> {"Or, numbers written in base 1.", "If p is a prime > 5 then d_{a(p)} == 1 (mod p) where d_{a(p)} is a divisor of a(p). This also gives an alternate elementary proof of the infinitude of prime numbers by the fact that for every prime p there exists at least one prime of the form k*p + 1. - _Amarnath Murthy_, Oct 05 2002", "11 = 1*9 + 2; 111 = 12*9 + 3; 1111 = 123*9 + 4; 11111 = 1234*9 + 5; 111111 = 12345*9 + 6; 1111111 = 123456*9 + 7; 11111111 = 1234567*9 + 8; 111111111 = 12345678*9 + 9. - _Vincenzo Librandi_, Jul 18 2010"},
@@ -21,12 +24,14 @@
  "Magma" -> {"[(10^n - 1)/9: n in [1..20]]; // _G. C. Greubel_, Nov 04 2018"},
  "Python" -> {"def a(n): return int(\"1\"*n) # _Michael S. Branicky_, Jan 01 2021"}
 |>,
- "FormerIDs" -> {"M4804", "#118", "Sep", "22", "2025", "16:00:12"},
  "CrossReferenceIDs" -> {"A002275", "A007088", "A007089", "A007090", "A007091", "A007092", "A007093", "A007094", "A007095", "A007908", "A065444"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[(10^n - 1)/9, {n, 1, 18}]], HoldForm[FromDigits /@ Table[PadLeft[{}, n, 1], {n, 20}]]}
 |>,
  "PureFunction" -> Function[n, (10^n - 1)/9],
  "LLMComment" -> "Computes repunits (numbers consisting only of 1s) using the geometric series closed form.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

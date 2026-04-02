@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000848",
+ "FormerIDs" -> {"M4572", "N1948"},
+ "Revision" -> 18,
+ "LastModified" -> "Feb 01 2022 01:28:25",
  "Sequence" -> {8, 120, 16880, 1791651440, 990442962518469863888, 38923012745870263852909632697729215009690731472},
  "Name" -> "Number of n-input 3-output switching networks under action of GL(n,2) on the inputs and complementing group C(3,2) on the outputs.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4572", "N1948", "#18", "Feb", "01", "2022", "01:28:25"},
  "CrossReferenceIDs" -> {"A000847"},
  "LLMComment" -> "Counts n-input 3-output switching networks under GL(n,2) acting on inputs and complementing group C(3,2) on outputs; no simple closed form is known, requiring Burnside/Polya enumeration with complex group actions.",
  "SequenceClassification" -> "Combinatorial"

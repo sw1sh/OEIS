@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000059",
+ "FormerIDs" -> {"M0867", "N0332"},
+ "Revision" -> 60,
+ "LastModified" -> "Jan 21 2022 03:42:08",
  "Sequence" -> {1, 2, 3, 8, 10, 12, 14, 17, 23, 24, 27, 28, 37, 40, 41, 44, 45, 53, 59, 66, 70, 71, 77, 80, 82, 87, 90, 97, 99, 102, 105, 110, 114, 119, 121, 124, 127, 133, 136, 138, 139, 144, 148, 156, 160, 164, 167, 170, 176, 182, 187, 207, 215, 218, 221, 233, 236, 238, 244, 246},
  "Name" -> "Numbers k such that (2k)^4 + 1 is prime.",
  "Comments" -> {},
@@ -19,12 +22,14 @@
  "Magma" -> {"[n: n in [1..10000] | IsPrime((2*n)^4+1)] # _Vincenzo Librandi_, Nov 18 2010"},
  "Python" -> {"from sympy import isprime\nprint([n for n in range(10**3) if isprime(16*n**4+1)])\n# _Derek Orr_, Aug 27 2014"}
 |>,
- "FormerIDs" -> {"M0867", "N0332", "#60", "Jan", "21", "2022", "03:42:08"},
  "CrossReferenceIDs" -> {"A037896"},
  "FormattedWLCode" -> <|
  "PureFunction" -> {HoldForm[Select[Range[300], PrimeQ[(2*#1)^4 + 1] & ]]}
 |>,
  "PureFunction" -> Function[n, Module[{k = 0, count = 0}, While[count < n, k++; If[PrimeQ[16*k^4 + 1], count++]]; k]],
  "LLMComment" -> "Computes the n-th value k such that 16*k^4 + 1 is prime via brute-force search.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 60
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000581",
+ "FormerIDs" -> {"M4626", "N1976"},
+ "Revision" -> 175,
+ "LastModified" -> "Feb 25 2026 09:57:53",
  "Sequence" -> {1, 9, 45, 165, 495, 1287, 3003, 6435, 12870, 24310, 43758, 75582, 125970, 203490, 319770, 490314, 735471, 1081575, 1562275, 2220075, 3108105, 4292145, 5852925, 7888725, 10518300, 13884156, 18156204, 23535820, 30260340, 38608020, 48903492, 61523748, 76904685},
  "Name" -> "a(n) = binomial coefficient C(n,8).",
  "Comments" -> {"Figurate numbers based on 8-dimensional regular simplex. - _Jonathan Vos Post_, Nov 28 2004", "Just as A005712 and A000574 are described as the coefficients of x^4 and x^5 in the expansion of (1+x+x^2)^n, so should this sequence be described as the coefficients of x^3 therein. - _R. K. Guy_, Oct 19 2007", "Product of 8 consecutive numbers divided by 8!. - _Artur Jasinski_, Dec 02 2007", "In this sequence there are no primes. - _Artur Jasinski_, Dec 02 2007", "a(n) = number of (n-8)-digit numbers with nondescending digits. E.g., a(9) = 9 = {1,2,3,..,9}, a(10) = 45 = {11-19, 22-29, 33-39, ..., 99} [0 is counted as a zero-digit number rather than a 1-digit number]. - _Toby Gottfried_, Feb 14 2012", "a(n) =fallfac(n, 8)/8! = binomial(n, 8) is also the number of independent components of an antisymmetric tensor of rank 8 and dimension n >= 8 (for n = 1..7 this becomes 0). Here fallfac is the falling factorial. - _Wolfdieter Lang_, Dec 10 2015", "Number of compositions (ordered partitions) of n+1 into exactly 9 parts. - _Juergen Will_, Jan 02 2016", "Number of weak compositions (ordered weak partitions) of n-8 into exactly 9 parts. - _Juergen Will_, Jan 02 2016", "Partial sums of A000580. - _Art Baker_, Mar 26 2019", "a(n) is the number of binary strings of length n-1 that contain exactly 4 runs of ones. - _Félix Balado_, Oct 07 2025"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[Binomial(n,8): n in [8..100]]; // _Vincenzo Librandi_, Apr 08 2011"},
  "PARI" -> {"a(n)=binomial(n,8) \\\\ _Charles R Greathouse IV_, Feb 14 2012"}
 |>,
- "FormerIDs" -> {"M4626", "N1976", "#175", "Feb", "25", "2026", "09:57:53"},
  "CrossReferenceIDs" -> {"A000217", "A000292", "A000332", "A000389", "A000579", "A000580", "A001787", "A053130", "A053137", "A242091", "A254142"},
  "PureFunction" -> Function[n, Binomial[n, 8]],
  "LLMComment" -> "Computes C(n,8), the binomial coefficient n-choose-8, directly using Binomial.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 33
+|>]
 |>

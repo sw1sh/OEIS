@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000228",
+ "FormerIDs" -> {"M2682", "N1072"},
+ "Revision" -> 106,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 1, 3, 7, 22, 82, 333, 1448, 6572, 30490, 143552, 683101, 3274826, 15796897, 76581875, 372868101, 1822236628, 8934910362, 43939164263, 216651036012, 1070793308942, 5303855973849, 26323064063884, 130878392115834, 651812979669234, 3251215493161062, 16240020734253127, 81227147768301723, 406770970805865187, 2039375198751047333},
  "Name" -> "Number of hexagonal polyominoes (or hexagonal polyforms, or planar polyhexes) with n cells.",
  "Comments" -> {"From _Markus Voege_, Nov 24 2009: (Start)", "On the difference between this sequence and A038147:", "The first term that differs is for n=6; for all subsequent terms, the number of polyhexes is larger than the number of planar polyhexes.", "If I recall correctly, polyhexes are clusters of regular hexagons that are joined at the edges and are LOCALLY embeddable in the hexagonal lattice.", "\"Planar polyhexes\" are polyhexes that are GLOBALLY embeddable in the honeycomb lattice.", "Example: (Planar) polyhex with 6 cells (x) and a hole (O):", ".. x x", ". x O x", ".. x x", "Polyhex with 6 cells that is cut open (I):", ".. xIx", ". x O x", ".. x x", "This polyhex is not globally embeddable in the honeycomb lattice, since adjacent cells of the lattice must be joined. But it can be embedded locally everywhere. It is a start of a spiral. For n>6 the spiral can be continued so that the cells overlap.", "Illegal configuration with cut (I):", ".. xIx", ". x x x", ".. x x", "This configuration is NOT a polyhex since the vertex at", ".. xIx", "... x", "is not embeddable in the honeycomb lattice.", "One has to keep in mind that these definitions are inspired by chemistry. Hence, potential molecules are often the motivation for these definitions. Think of benzene rings that are fused at a C-C bond.", "The (planar) polyhexes are \"free\" configurations, in contrast to \"fixed\" configurations as in A001207 = Number of fixed hexagonal polyominoes with n cells.", "A000228 (planar polyhexes) and A001207 (fixed hexagonal polyominoes) differ only by the attribute \"free\" vs. \"fixed,\" that is, whether the different orientations and reflections of an embedding in the lattice are counted.", "The configuration", ". x x .... x", ".. x .... x x", "is counted once as free and twice as fixed configurations.", "Since most configurations have no symmetry, (A001207 / A000228) -> 12 for n -> infinity. (End)"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2682", "N1072", "#106", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A000105", "A000228", "A000577", "A001207", "A001998", "A002216", "A005963", "A006535", "A018190", "A030225", "A036359", "A057779", "A057973", "A103465", "A258019", "A258206", "A364306"},
- "LLMComment" -> "Counts the number of fixed hexagonal polyforms (polyhexes) with n cells; no closed-form formula is known and values are computed by exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of planar polyhexes with n cells; Mathematica code absent and Java relies on external lattice-animal enumeration classes (Hunter/Hexagonal) not directly specified enough to reimplement here with confidence.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

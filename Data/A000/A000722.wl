@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000722",
+ "FormerIDs" -> {"M2144", "N0853"},
+ "Revision" -> 52,
+ "LastModified" -> "Mar 25 2024 00:15:35",
  "Sequence" -> {1, 2, 24, 40320, 20922789888000, 263130836933693530167218012160000000, 126886932185884164103433389335161480802865516174545192198801894375214704230400000000000000},
  "Name" -> "Number of invertible Boolean functions of n variables: a(n) = (2^n)!.",
  "Comments" -> {"These are invertible maps from {0,1}^n to {0,1}^n, or in other words permutations of the 2^n binary vectors of length n.", "2^n-th order derivative of n-th Mandelbrot iterate. Example: a(2) = 24, after one iterate in the Mandelbrot(z(n+1) = z(n)^2 + c) we have the function z(2) = z^4 + 2*c*z^2 + c^2 + c, for which the 4th-order derivative is 24. - Bert van den Bosch (zeusooooo(AT)hotmail.com), Sep 07 2003"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"atonfact(a,n) = {sr=0; for(x=1,n, y =(a^x)!; sr+=1.0/y; print1(y\" \"); ); print(); print(sr) }"}
 |>,
- "FormerIDs" -> {"M2144", "N0853", "#52", "Mar", "25", "2024", "00:15:35"},
  "CrossReferenceIDs" -> {"A000652", "A000653", "A000654", "A001038", "A001537", "A046856", "A046857", "A244061"},
  "PureFunction" -> Function[n, (2^n)!],
  "LLMComment" -> "Counts invertible Boolean functions of n variables as (2^n)!, the factorial of the number of input combinations; computed directly via the closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

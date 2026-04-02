@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000452",
+ "FormerIDs" -> {},
+ "Revision" -> 54,
+ "LastModified" -> "Oct 30 2023 13:24:36",
  "Sequence" -> {1, 2, 3, 5, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 19, 21, 22, 23, 24, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 46, 47, 48, 51, 53, 54, 55, 56, 57, 58, 59, 61, 62, 65, 66, 67, 69, 70, 71, 73, 74, 77, 78, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 91, 93, 94, 95, 97, 101},
  "Name" -> "The greedy sequence of integers which avoids 3-term geometric progressions.",
  "Comments" -> {"a(n) is the least integer greater than a(n-1) which does not form a 3-term geometric progression with 2 other terms already included in the sequence.", "Equivalently, lexicographically earliest increasing sequence of nonnegative numbers that does contains the geometric mean of any pair of terms. - _Keith F. Lynch_, Jan 28 2018", "A005117 is a subsequence. - _Charles R Greathouse IV_, Feb 24 2012", "This is the sequence of all integers such that in the prime factorization, all exponents are in A005836. - _Franklin T. Adams-Watters_, Mar 04 2014, corrected by _Charles R Greathouse IV_, Sep 16 2015", "From _Nathan McNew_, Jun 21 2014: (Start)", "Rankin showed that the integers in this sequence have asymptotic density 0.71974..., where the exact value is given by an infinite product of zeta values.", "Brown and Gordon showed that the sequence studied by Rankin is obtained by greedily including integers without creating a 3-term geometric progression. (End)", "The asymptotic density of this sequence is (1/zeta(2)) * Product_{k>=1} zeta(3^k)/zeta(2*3^k) = 0.7197452523101644272005259... (Rankin, 1961). - _Amiram Eldar_, Mar 20 2021"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"find(v,x,final=#v,startAt=1)=my(m);while(final-startAt>1,m=(final+startAt)\\2;if(v[m]>x,final=m-1,startAt=m));v[startAt]==x||v[final]==x\ngp3(v,mx,n)=my(c=core(n,1));fordiv(c[2],d,if(d>1&&find(v,n/d,mx)&&find(v,n/d^2,mx),return(1)));0\nv=vector(100);v[1]=n=1;for(i=2,#v,while(gp3(v,i-1,n++),);v[i]=n);v \\\\ _Charles R Greathouse IV_, Feb 24 2012", "is(n)=#select(n->while(n, if(n%3>1, return(1)); n\\=3); 0, factor(n)[,2])==0 \\\\ _Charles R Greathouse IV_, Sep 16 2015"}
 |>,
- "FormerIDs" -> {"#54", "Oct", "30", "2023", "13:24:36"},
  "CrossReferenceIDs" -> {"A005117", "A005836"},
- "LLMComment" -> "Greedy sequence avoiding 3-term geometric progressions; no closed form exists, computed by iteratively checking each candidate integer against all prior terms for geometric triple membership.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Integers whose prime-factor exponents have only base-3 digits 0 or 1; translated from PARI is(n)=... on factor(n)[,2].",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, Times @@ MapThread[Power, {Prime[Range[Length[Last /@ FactorInteger[n]]]], First /@ FactorInteger[n] /. {} -> Sequence[]; Last /@ FactorInteger[n]}] /; False]
 |>

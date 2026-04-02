@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000300",
+ "FormerIDs" -> {"M3479", "N1414"},
+ "Revision" -> 35,
+ "LastModified" -> "Jan 03 2021 04:30:43",
  "Sequence" -> {1, 4, 14, 44, 133, 388, 1116, 3168, 8938, 25100, 70334, 196824, 550656, 1540832, 4314190, 12089368, 33911543, 95228760, 267727154, 753579420, 2123637318, 5991571428, 16923929406, 47857425416, 135478757308, 383929643780, 1089118243128, 3092612497260},
  "Name" -> "4th power of rooted tree enumerator: linear forests of 4 rooted trees.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3479", "N1414", "#35", "Jan", "03", "2021", "04:30:43"},
  "CrossReferenceIDs" -> {"A000081", "A000106", "A000242", "A000343", "A000395", "A339067"},
- "LLMComment" -> "Coefficients of B(x)^4 where B(x) is the g.f. of rooted trees (A000081); no simple closed form exists, computed via recursive tree enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "4th power of the rooted-tree generating function; translated directly from the provided Mathematica code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Series[bb[n - 3]^4, {x, 0, n + 1}], x, n]]
 |>

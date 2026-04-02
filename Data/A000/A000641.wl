@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000641",
+ "FormerIDs" -> {"M1456", "N0575"},
+ "Revision" -> 19,
+ "LastModified" -> "Feb 01 2022 01:06:53",
  "Sequence" -> {0, 1, 2, 5, 14, 39, 109, 312, 890, 2552, 7325, 21047, 60465, 173750, 499068, 1433071, 4113105, 11799780, 33834367, 96968462, 277771344, 795310628, 2276055442, 6510786627, 18616389094, 53207964655, 152014267327, 434136228215},
  "Name" -> "Number of paraffins C_n H_{2n-1} X_3 with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1456", "N0575", "#19", "Feb", "01", "2022", "01:06:53"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts paraffins C_n H_{2n-1} X_3 with n carbon atoms; no simple closed form exists, defined via a complex generating function involving rooted ternary tree sequences A000598 and A000642.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of paraffins C_n H_{2n-1} X_3 with n carbon atoms; implemented from the generating-function structure used by the Java code via A000598 and A000642.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 0, Coefficient[Series[(x*(r[x]/6))*(1/(1 - x*R[x])^3 + 3/((1 - x*R[x])*(1 - x^2*R[x^2])) + 2/(1 - x^3*R[x^3])), {x, 0, n}], x, n]]]
 |>

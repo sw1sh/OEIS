@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000495",
+ "FormerIDs" -> {"N1373"},
+ "Revision" -> 17,
+ "LastModified" -> "Feb 01 2022 00:59:41",
  "Sequence" -> {0, 1, 4, 10, 27, 74, 202, 548, 1490, 4052, 11013, 29937, 81377, 221207, 601302, 1634509, 4443055, 12077476, 32829985, 89241150, 242582598, 659407867, 1792456423, 4872401723, 13244561065, 36002449669, 97864804714, 266024120301, 723128532146, 1965667148572},
  "Name" -> "Nearest integer to sinh(n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"N1373", "#17", "Feb", "01", "2022", "00:59:41"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Floor[Sinh[n] + 1/2]],
  "LLMComment" -> "Nearest integer to sinh(n), computed by rounding sinh(n) using Floor[x + 1/2].",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

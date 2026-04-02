@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000726",
+ "FormerIDs" -> {"M0316", "N0116"},
+ "Revision" -> 124,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 2, 2, 4, 5, 7, 9, 13, 16, 22, 27, 36, 44, 57, 70, 89, 108, 135, 163, 202, 243, 297, 355, 431, 513, 617, 731, 874, 1031, 1225, 1439, 1701, 1991, 2341, 2731, 3197, 3717, 4333, 5022, 5834, 6741, 7803, 8991, 10375, 11923, 13716, 15723, 18038, 20628, 23603},
  "Name" -> "Number of partitions of n in which no parts are multiples of 3.",
  "Comments" -> {"Case k=4, i=3 of Gordon Theorem.", "Expansion of q^(-1/12)*eta(q^3)/eta(q) in powers of q. - _Michael Somos_, Apr 20 2004", "Euler transform of period 3 sequence [1,1,0,...]. - _Michael Somos_, Apr 20 2004", "Also the number of partitions with at most 2 parts of size 1 and all differences between parts at distance 3 are greater than 1. Example: a(6)=7 because we have [6],[5,1],[4,2],[4,1,1],[3,3],[3,2,1] and [2,2,2] (for example, [2,2,1,1] does not qualify because the difference between the first and the fourth parts is equal to 1). - _Emeric Deutsch_, Apr 18 2006", "Also the number of partitions of n where no part appears more than twice. Example: a(6)=7 because we have [6],[5,1],[4,2],[4,1,1],[3,3],[3,2,1] and [2,2,1,1]. - _Emeric Deutsch_, Apr 18 2006", "Also the number of partitions of n with least part either 1 or 2 and with differences of consecutive parts at most 2. Example: a(6)=7 because we have [4,2], [3,2,1], [3,1,1,1], [2,2,2], [2,2,1,1], [2,1,1,1,1] and [1,1,1,1,1,1]. - _Emeric Deutsch_, Apr 18 2006", "Equals left border of triangle A174714. - _Gary W. Adamson_, Mar 27 2010", "Triangle A113685 is equivalent to p(x) = p(x^2) * A000009(x); given A000041(x) = p(x). Triangle A176202 is equivalent to p(x) = p(x^3) * A000726(x). - _Gary W. Adamson_, Apr 11 2010", "Convolution of A035382 and A035386. - _Vaclav Kotesovec_, Aug 23 2015", "The number of partitions of n in which no parts are multiples of k equals the number of partitions of n where no part appears more than k-1 times. - _Gregory L. Simay_, Oct 15 2022"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=if(n<0,0,polcoeff(eta(x^3+x*O(x^n))/eta(x+x*O(x^n)),n))", "lista(nn) = {q='q+O('q^nn); Vec(eta(q^3)/eta(q))} \\\\ _Altug Alkan_, Mar 20 2018"},
  "Haskell" -> {"a000726 n = p a001651_list n where\np _  0 = 1\np ks'@(k:ks) m | m < k     = 0\n| otherwise = p ks' (m - k) + p ks m\n-- _Reinhard Zumkeller_, Aug 23 2011"}
 |>,
- "FormerIDs" -> {"M0316", "N0116", "#124", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000009", "A000726", "A001651", "A001935", "A003105", "A035360", "A035361", "A035959", "A035985", "A046913", "A104502", "A113685", "A174714", "A176202", "A219601", "A261775", "A261776", "A286653", "A328545", "A328546"},
  "PureFunction" -> Function[n, SeriesCoefficient[Product[(1 - x^(3*k))/(1 - x^k), {k, 1, n + 1}], {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n with no parts divisible by 3, computed via the generating function Product[(1-x^(3k))/(1-x^k)] as a series coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 51
+|>]
 |>

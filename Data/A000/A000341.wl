@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000341",
+ "FormerIDs" -> {},
+ "Revision" -> 44,
+ "LastModified" -> "Sep 22 2023 05:15:14",
  "Sequence" -> {1, 2, 3, 6, 26, 96, 210, 1106, 3759, 12577, 74072, 423884, 2333828, 16736611, 99838851, 630091746, 4525325020, 38848875650, 342245714017, 3335164762941, 31315463942337, 241353231085002, 2350106537365732, 17903852593938447, 158065352670318614, 1815064841856534244, 20577063085601738871, 276081763499377227299},
  "Name" -> "Number of ways to pair up {1..2n} so sum of each pair is prime.",
  "Comments" -> {},
@@ -17,9 +20,9 @@
  "OtherCode" -> <|
  "PARI" -> {"permRWNb(a)=n=matsize(a)[1];if(n==1,return(a[1,1]));sg=1;nc=0;in=vectorv(n);x=in;x=a[,n]-sum(j=1,n,a[,j])/2;p=prod(i=1,n,x[i]);for(k=1,2^(n-1)-1,sg=-sg;j=valuation(k,2)+1;z=1-2*in[j];in[j]+=z;nc+=z;x+=z*a[,j];p+=prod(i=1,n,x[i],sg));return(2*(2*(n%2)-1)*p)\nfor(n=1,24,a=matrix(n,n,i,j,isprime(2*(i+j)-1));print1(permRWNb(a)\", \")) \\\\ Herman Jamke (hermanjamke(AT)fastmail.fm), May 13 2007", "a(n)=matpermanent(matrix(n,n,i,j,isprime(2*(i+j)-1))); \\\\ _Martin Fuller_, Sep 22 2023"}
 |>,
- "FormerIDs" -> {"#44", "Sep", "22", "2023", "05:15:14"},
  "CrossReferenceIDs" -> {"A005326", "A009692"},
  "PureFunction" -> Function[n, Permanent[Array[Boole[PrimeQ[2*#1 + 2*#2 - 1]] & , {n, n}]]],
  "LLMComment" -> "Counts pairings of {1..2n} where each pair sums to a prime, computed as the permanent of an n x n 0-1 matrix where entry (i,j) is 1 iff 2i+2j-1 is prime.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> $Aborted
 |>

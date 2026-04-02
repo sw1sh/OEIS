@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000549",
+ "FormerIDs" -> {},
+ "Revision" -> 56,
+ "LastModified" -> "Oct 27 2023 18:23:26",
  "Sequence" -> {1, 2, 4, 5, 8, 10, 13, 16, 20, 25, 32, 37, 40, 52, 58, 64, 80, 85, 100, 128, 130, 148, 160, 208, 232, 256, 320, 340, 400, 512, 520, 592, 640, 832, 928, 1024, 1280, 1360, 1600, 2048, 2080, 2368, 2560, 3328, 3712, 4096, 5120, 5440, 6400, 8192, 8320, 9472, 10240},
  "Name" -> "Numbers that are the sum of 2 squares but not sum of 3 nonzero squares.",
  "Comments" -> {"It appears that starting at 64, the sequence follows the pattern, 2^(2n) + {0, 16, 21, 36, 64, 66, 84, 96, 144, 168} * 2^(2n-6) for n >= 3. - _T. D. Noe_, Jun 20 2012", "Intersection of A001481 and A004214. - _Ralf Stephan_, Mar 28 2014"},
@@ -18,8 +21,8 @@
  "MATLAB" -> {"Asq = zeros(1,10^7);\nAsq( [0:3162] .^ 2 + 1) = 1;\nPsq = zeros(1,10^7);\nPsq( [1:3162] .^ 2 + 1) = 1;\nAs2 = conv(Asq,Asq);\nAs2 = min(1, As2(1:10^7));\nPs2 = conv(Psq,Psq);\nPs2 = min(1, Ps2(1:10^7));\nAs3 = conv(Asq,As2);\nAs3 = min(1, As3(1:10^7));\nPs3 = conv(Psq,Ps2);\nPs3 = min(1, Ps3(1:10^7));\nD = As3 - Ps3;\nA000549 = find(D(2:end))\n% _Robert Israel_, Mar 26 2014"},
  "PARI" -> {"istwo(n)=if(n<3,return(n>=0)); my(f=factor(n>>valuation(n,2))); for(i=1,#f~, if(f[i,2]%2&&f[i,1]%4==3, return(0))); 1\nis(n)=if(!istwo(n),return(0)); if(n<3, return(1)); for(x=sqrtint(n\\3),sqrtint(n-2), my(t=n-x^2); for(y=sqrtint(t\\2),sqrtint(t-1), if(t&&issquare(t-y^2), return(0)))); 1 \\\\ _Charles R Greathouse IV_, Jan 28 2016"}
 |>,
- "FormerIDs" -> {"#56", "Oct", "27", "2023", "18:23:26"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Numbers that are sums of 2 squares but not sums of 3 nonzero squares; no simple closed form exists, so computed by filtering integers via SquaresR and PowersRepresentations.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Numbers that are the sum of 2 squares but not sum of 3 nonzero squares; reimplemented from the given Mathematica/PARI code.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, Select[Range[1, 10^6], Sum[Boole[x^2 + y^2 == #1], {x, 0, Floor[Sqrt[#1]]}, {y, 0, Floor[Sqrt[#1]]}] > 0 && Sum[Boole[x^2 + y^2 + z^2 == #1], {x, 1, Floor[Sqrt[#1]]}, {y, 1, Floor[Sqrt[#1]]}, {z, 1, Floor[Sqrt[#1]]}] == 0 & ][[n]]]
 |>

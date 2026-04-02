@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000635",
+ "FormerIDs" -> {"M1418", "N0555"},
+ "Revision" -> 39,
+ "LastModified" -> "Dec 19 2021 09:40:21",
  "Sequence" -> {0, 1, 2, 5, 12, 31, 80, 210, 555, 1479, 3959, 10652, 28760, 77910, 211624, 576221, 1572210, 4297733, 11767328, 32266801, 88594626, 243544919, 670228623, 1846283937, 5090605118, 14047668068, 38794922293, 107215238057, 296501478704},
  "Name" -> "Number of paraffins C_n H_{2n} X Y with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1418", "N0555", "#39", "Dec", "19", "2021", "09:40:21"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts paraffins C_n H_{2n} XY (alkene-like structures with two distinct substituents) by carbon count; computed via nested functional equations for rooted tree generating functions with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of paraffins C_n H_{2n} X Y with n carbon atoms; translated from the given Mathematica generating-function iteration via A000642.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Module[{terms = n + 5, B, B642, A, x}, B[_] = 0; Do[B[x_] = Normal[1 + (1/6)*x*(B[x]^3 + 3*B[x]*B[x^2] + 2*B[x^3]) + O[x]^terms], terms]; B642[x_] = (1/2)*x*(B[x^2] + B[x]^2) + O[x]^terms; A[x_] = B642[x]/(1 - B642[x]); A[x]], x, n]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000327",
+ "FormerIDs" -> {"M3819", "N1563"},
+ "Revision" -> 32,
+ "LastModified" -> "Jul 01 2022 22:18:09",
  "Sequence" -> {1, 5, 12, 23, 39, 62, 91, 127, 171, 228, 294, 370, 461, 561, 677, 811, 955, 1121, 1303, 1499, 1719, 1960, 2218, 2499, 2806, 3131, 3485, 3868, 4274, 4706, 5166, 5658, 6175, 6725, 7309, 7923, 8572, 9256, 9972, 10728, 11521, 12349, 13218, 14126, 15072},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality x_1^(2/3) + x_2^(2/3) <= n for any two distinct integers 1 <= x_1 < x_2. - _R. J. Mathar_, Jul 03 2009"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3819", "N1563", "#32", "Jul", "01", "2022", "22:18:09"},
  "CrossReferenceIDs" -> {"A000148", "A000158", "A000160"},
  "PureFunction" -> Function[n, Sum[Min[x1 - 1, Floor[(n - x1^(2/3))^(3/2)]], {x1, 2, Floor[n^(3/2)]}]],
  "LLMComment" -> "Counts partitions of n into non-integral powers (pairs x1^(2/3)+x2^(2/3) <= n with x1<x2 integers); uses a direct summation over valid x1 values.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 45
+|>]
 |>

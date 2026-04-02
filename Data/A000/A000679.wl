@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000679",
+ "FormerIDs" -> {"M1470", "N0581"},
+ "Revision" -> 94,
+ "LastModified" -> "Nov 05 2025 15:35:23",
  "Sequence" -> {1, 1, 2, 5, 14, 51, 267, 2328, 56092, 10494213, 49487367289},
  "Name" -> "Number of groups of order 2^n.",
  "Comments" -> {},
@@ -17,9 +20,12 @@
  "OtherCode" -> <|
  "GAP" -> {"A000679 := List([0..8],n -> NumberSmallGroups(2^n)); # _Muniru A Asiru_, Oct 15 2017"}
 |>,
- "FormerIDs" -> {"M1470", "N0581", "#94", "Nov", "05", "2025", "15:35:23"},
  "CrossReferenceIDs" -> {"A000001", "A046058"},
  "PureFunction" -> Function[n, If[n == 0, 1, FiniteGroupCount[2^n]]],
  "LLMComment" -> "Counts the number of distinct groups of order 2^n; uses Mathematica's built-in FiniteGroupCount for powers of 2, with a special case for n=0.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 11,
+ "Errors" -> {"a(10) expected 49487367289 got 49487365422"}
+|>]
 |>

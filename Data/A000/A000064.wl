@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000064",
+ "FormerIDs" -> {"M1002", "N0375"},
+ "Revision" -> 49,
+ "LastModified" -> "Jul 16 2023 20:10:10",
  "Sequence" -> {1, 2, 4, 6, 9, 13, 18, 24, 31, 39, 50, 62, 77, 93, 112, 134, 159, 187, 218, 252, 292, 335, 384, 436, 494, 558, 628, 704, 786, 874, 972, 1076, 1190, 1310, 1440, 1580, 1730, 1890, 2060, 2240, 2435, 2640, 2860, 3090, 3335, 3595, 3870, 4160, 4465, 4785, 5126},
  "Name" -> "Partial sums of (unordered) ways of making change for n cents using coins of 1, 2, 5, 10 cents.",
  "Comments" -> {"Number of partitions of n into two kinds of part 1 and one kind of parts 2, 5, and 10. - _Joerg Arndt_, May 10 2014"},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<0,0,polcoeff(1/((1-x)^2*(1-x^2)*(1-x^5)*(1-x^10))+x*O(x^n),n))", "a(n)=floor((n^4+38*n^3+476*n^2+2185*n+3735)/2400+(n+1)*(-1)^n/160+(n\\5+1)*[0,0,1,0,-1][n%5+1]/10) \\\\ _Tani Akinari_, May 10 2014"}
 |>,
- "FormerIDs" -> {"M1002", "N0375", "#49", "Jul", "16", "2023", "20:10:10"},
  "CrossReferenceIDs" -> {"A000008"},
  "FormattedWLCode" -> <|
  "GeneratingFunction" -> {HoldForm[CoefficientList[Series[1/((1 - x)^2*(1 - x^2)*(1 - x^5)*(1 - x^10)), {x, 0, 100}], x]]}
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[1/((1 - x)^2*(1 - x^2)*(1 - x^5)*(1 - x^10)), {x, 0, n}]],
  "LLMComment" -> "This sequence represents the partial sums of the number of ways to make change for n cents using coins of 1, 2, 5, and 10 cents, computed using the generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 51
+|>]
 |>

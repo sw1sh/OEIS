@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000541",
+ "FormerIDs" -> {"M5394", "N2343"},
+ "Revision" -> 107,
+ "LastModified" -> "Feb 04 2026 08:44:06",
  "Sequence" -> {0, 1, 129, 2316, 18700, 96825, 376761, 1200304, 3297456, 8080425, 18080425, 37567596, 73399404, 136147921, 241561425, 412420800, 680856256, 1091194929, 1703414961, 2597286700, 3877286700, 5678375241, 8172733129, 11577558576, 16164030000, 22267545625},
  "Name" -> "Sum of 7th powers: 1^7 + 2^7 + ... + n^7.",
  "Comments" -> {"a(n) is divisible by A000537(n) if and only n is congruent to 1 mod 3 (see A016777) - _Artur Jasinski_, Oct 10 2007", "This sequence is related to A000540 by a(n) = n*A000540(n) - Sum_{i=0..n-1} A000540(i). - _Bruno Berselli_, Apr 26 2010"},
@@ -19,9 +22,11 @@
  "Python" -> {"A000541_list, m = [0], [5040, -15120, 16800, -8400, 1806, -126, 1, 0, 0]\nfor _ in range(10**2):\nfor i in range(8):\nm[i+1] += m[i]\nA000541_list.append(m[-1]) # _Chai Wah Wu_, Nov 05 2014"},
  "Magma" -> {"[n^2*(n+1)^2*(3*n^4+6*n^3-n^2-4*n+2)/24: n in [0..30]]; // _Vincenzo Librandi_, Feb 20 2016"}
 |>,
- "FormerIDs" -> {"M5394", "N2343", "#107", "Feb", "04", "2026", "08:44:06"},
  "CrossReferenceIDs" -> {"A000217", "A000537", "A000539", "A001015", "A069092", "A103438", "A250212"},
  "PureFunction" -> Function[n, n^2*(n + 1)^2*((3*n^4 + 6*n^3 - n^2 - 4*n + 2)/24)],
  "LLMComment" -> "Sum of 7th powers 1^7+2^7+...+n^7, computed via the closed-form polynomial formula n^2*(n+1)^2*(3n^4+6n^3-n^2-4n+2)/24.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

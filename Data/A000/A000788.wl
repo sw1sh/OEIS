@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000788",
+ "FormerIDs" -> {"M0964", "N0360"},
+ "Revision" -> 302,
+ "LastModified" -> "Sep 28 2025 23:18:23",
  "Sequence" -> {0, 1, 2, 4, 5, 7, 9, 12, 13, 15, 17, 20, 22, 25, 28, 32, 33, 35, 37, 40, 42, 45, 48, 52, 54, 57, 60, 64, 67, 71, 75, 80, 81, 83, 85, 88, 90, 93, 96, 100, 102, 105, 108, 112, 115, 119, 123, 128, 130, 133, 136, 140, 143, 147, 151, 156, 159, 163, 167, 172, 176, 181, 186},
  "Name" -> "Total number of 1's in binary expansions of 0, ..., n.",
  "Comments" -> {"Partial sums of A000120.", "The graph of this sequence is a version of the Takagi curve: see Lagarias (2012), Section 9, especially Theorem 9.1. - _N. J. A. Sloane_, Mar 12 2016", "a(n-1) is the largest possible number of ordered pairs (a,b) such that a/b is a prime in a subset of the positive integers with n elements. - _Yifan Xie_, Feb 21 2025"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000788_list = scanl1 (+) A000120_list\n-- _Walt Rorie-Baety_, Jun 30 2012", "{a000788 0 = 0; a00788 n = a000788 n2 + a000788 (n-n2-1) + (n-n2) where n2 = n `div` 2}\n-- _Walt Rorie-Baety_, Jul 15 2012"},
  "Python" -> {"def A000788(n): return sum(i.bit_count() for i in range(1,n+1)) # _Chai Wah Wu_, Mar 01 2023", "def A000788(n): return (n+1)*n.bit_count()+(sum((m:=1<<j)*((k:=n>>j)-(r if n<<1>=m*(r:=k<<1|1) else 0)) for j in range(1,n.bit_length()+1))>>1) # _Chai Wah Wu_, Nov 11 2024"}
 |>,
- "FormerIDs" -> {"M0964", "N0360", "#302", "Sep", "28", "2025", "23:18:23"},
  "CrossReferenceIDs" -> {"A000069", "A000120", "A000788", "A001969", "A005183", "A023416", "A027868", "A037123", "A054899", "A055640", "A055641", "A059015", "A070939", "A083652", "A083741", "A102669", "A102685", "A117804", "A122840", "A122841", "A136013", "A160093", "A160094", "A196563", "A196564", "A360189"},
  "PureFunction" -> Function[n, Total[DigitCount[Range[0, n], 2, 1]]],
  "LLMComment" -> "Computes the total number of 1-bits in binary representations of 0 through n by summing the count of 1s in each integer's binary expansion using DigitCount.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 63
+|>]
 |>

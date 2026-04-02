@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000616",
+ "FormerIDs" -> {"M0819", "N0310", "N1026"},
+ "Revision" -> 111,
+ "LastModified" -> "Nov 06 2025 03:33:47",
  "Sequence" -> {1, 2, 3, 6, 22, 402, 1228158, 400507806843728, 527471432057653004017274030725792, 11218076601767519586965281984173341005925142853855481024470471657123840},
  "Name" -> "a(-1)=1 by convention; for n >= 0, a(n) = number of irreducible Boolean functions of n variables.",
  "Comments" -> {"Number of NP-equivalence classes of switching functions of n or fewer variables.", "Number of inequivalent binary nonlinear codes of length n (and all sizes).", "a(n+1) = number of NPN-equivalence classes of canalizing functions (see A102449) with n variables. NPN-equivalence allows complementing the function value as well as the individual variables. E.g., the 6 inequivalent canalizing functions when n=3 are 0, x, x AND y, x AND y AND z, x AND (y OR z), x AND (y XOR z). - _Don Knuth_, Aug 24 2005, Aug 06 2006", "Functions' truth tables are colorings of the vertices of n-dimensional hypercubes, where each axis is an input. Actions of reduction (by exchanging pairs of inputs and mapping NOT to them) correspond with invariance under the hypercube's symmetry group, so it is column k=2 of A361870. - _Natalia L. Skirrow_, Jun 24 2023"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "Python" -> {"# Using function get_num_equiv_bool_func from A000370.\n[1]+[get_num_equiv_bool_func(n) for n in range(0,10)] # _Gregory Morse_, Dec 23 2024"}
 |>,
- "FormerIDs" -> {"M0819", "N0310", "N1026", "#111", "Nov", "06", "2025", "03:33:47"},
  "CrossReferenceIDs" -> {"A000231", "A000618", "A003180", "A039754", "A102449", "A109460", "A109462", "A361870"},
- "LLMComment" -> "Counts irreducible Boolean functions of n variables; no simple closed-form formula is available, as it requires computing cycle indices of symmetric groups acting on Boolean functions.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of NPN-equivalence classes of Boolean functions; translated from the Java implementation using wreath exponentiation/cycle index into WL via BooleanFunctionRepresentatives under negations, permutations, and output negation.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Which[n == -1, 1, n == 0, 2, True, Module[{vars, reps, maps}, vars = Array[x, n]; reps = BooleanFunctionRepresentatives[vars, GroupActions -> {"Negations", "Permutations", "OutputNegation"}]; Length[reps]]]]
 |>

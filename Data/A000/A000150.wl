@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000150",
+ "FormerIDs" -> {"M1753", "N0696"},
+ "Revision" -> 71,
+ "LastModified" -> "Dec 31 2022 01:32:52",
  "Sequence" -> {0, 0, 1, 2, 7, 20, 66, 212, 715, 2424, 8398, 29372, 104006, 371384, 1337220, 4847208, 17678835, 64821680, 238819350, 883629164, 3282060210, 12233125112, 45741281820, 171529777432, 644952073662, 2430973096720, 9183676536076},
  "Name" -> "Number of dissections of an n-gon, rooted at an exterior edge, asymmetric with respect to that edge.",
  "Comments" -> {"Number of Dyck paths of length 2n having an odd number of peaks at even height. Example: a(3)=2 because we have UDU(UD)D and U(UD)DUD, where U=(1,1), D=(1,-1) and the peaks at even height are shown between parentheses. - _Emeric Deutsch_, Nov 13 2004", "For n>=1, a(n) is the number of unordered binary trees with n internal nodes in which the left subtree is distinct from the right subtree. - _Geoffrey Critzer_, Feb 21 2013", "Assuming offset -1 this is an analog of A275166: pairs of distinct Catalan numbers with index sum n. - _R. J. Mathar_, Jul 19 2016"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1753", "N0696", "#71", "Dec", "31", "2022", "01:32:52"},
  "CrossReferenceIDs" -> {"A005430", "A007595", "A051168"},
  "PureFunction" -> Function[n, SeriesCoefficient[(Sqrt[1 - 4*z^2] - Sqrt[1 - 4*z] - 2*z)/(4*z), {z, 0, n}]],
  "LLMComment" -> "Counts asymmetric dissections of an n-gon rooted at an exterior edge, computed via the closed-form generating function (sqrt(1-4z^2) - sqrt(1-4z) - 2z)/(4z) using SeriesCoefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

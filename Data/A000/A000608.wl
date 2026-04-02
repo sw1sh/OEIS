@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000608",
+ "FormerIDs" -> {"M2864", "N1152"},
+ "Revision" -> 83,
+ "LastModified" -> "Sep 04 2022 16:49:31",
  "Sequence" -> {1, 1, 1, 3, 10, 44, 238, 1650, 14512, 163341, 2360719, 43944974, 1055019099, 32664984238, 1303143553205, 66900392672168, 4413439778321689},
  "Name" -> "Number of connected partially ordered sets with n unlabeled elements.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2864", "N1152", "#83", "Sep", "04", "2022", "16:49:31"},
  "CrossReferenceIDs" -> {"A000112", "A263864", "A342500"},
- "LLMComment" -> "Counts connected partially ordered sets (posets) with n unlabeled elements; computed via Euler inverse transform of the poset sequence A000112, with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Connected unlabeled posets; Mathematica code says this is {1} joined with EulerInvTransform[Rest[A000112]], but A000112 is imported externally and not reimplementable here from the provided code alone.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, Missing["NotAvailable"]]]
 |>

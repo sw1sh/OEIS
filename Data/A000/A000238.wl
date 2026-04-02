@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000238",
+ "FormerIDs" -> {"M2756", "N1108"},
+ "Revision" -> 64,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, 3, 8, 27, 91, 350, 1376, 5743, 24635, 108968, 492180, 2266502, 10598452, 50235931, 240872654, 1166732814, 5702001435, 28088787314, 139354922608, 695808554300, 3494390057212, 17641695461662, 89495023510876, 456009893224285, 2332997330210440},
  "Name" -> "Number of oriented trees with n nodes.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(N) = {my(A=vector(N, j, 1)); for (n=1, N-1, A[n+1] = 2/n * sum(i=1, n, sumdiv(i, d, d*A[d]) * A[n-i+1] ) ); Vec(Ser(A)-x*Ser(A)^2)} \\\\ _Andrew Howroyd_, May 13 2018"}
 |>,
- "FormerIDs" -> {"M2756", "N1108", "#64", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000060", "A000151", "A051437", "A334827", "A335362"},
- "LLMComment" -> "Number of oriented trees with n nodes; computed via iterative series expansion of a generating function involving exponential of rooted tree generating functions, no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of oriented trees with n nodes; translated from the given Mathematica recursion for A[n][y] and a[n].",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{A}, A[0] = {0}; Do[A[m] = CoefficientList[Series[x*Exp[2*Sum[FromDigits[PadRight[A[m - 1], Floor[(m - 1)/k] + 1], x^k]/k, {k, 1, m - 1}]], {x, 0, m}], x], {m, 1, n + 1}]; Coefficient[A[n + 1][[n + 1]] - Sum[A[n + 1][[k + 1]]*A[n + 1][[n - k + 1]], {k, 0, n}], x^0] /. _Coefficient -> Sequence[]; A[n + 1][[n + 1]] - Sum[A[n + 1][[k + 1]]*A[n + 1][[n - k + 1]], {k, 0, n}]]]
 |>

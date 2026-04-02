@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000557",
+ "FormerIDs" -> {"M1881", "N0743"},
+ "Revision" -> 106,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 2, 8, 50, 416, 4322, 53888, 783890, 13031936, 243733442, 5064992768, 115780447730, 2887222009856, 77998677862562, 2269232452763648, 70734934220015570, 2351893466832306176, 83086463910558199682, 3107896091715557654528, 122711086194279627711410},
  "Name" -> "Expansion of e.g.f. 1/(1 - 2*sinh(x)).",
  "Comments" -> {"Inverse binomial transform of A005923. - _Vladimir Reshetnikov_, Oct 29 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"my(x='x+O('x^30)); Vec(serlaplace(1/(1-2*sinh(x)))) \\\\ _Michel Marcus_, May 18 2022"}
 |>,
- "FormerIDs" -> {"M1881", "N0743", "#106", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000045", "A000556", "A005923", "A006154", "A107403", "A136630", "A320352", "A358031", "A358032"},
  "PureFunction" -> Function[n, Sum[k!*StirlingS2[n, k]*Fibonacci[k + 2], {k, 0, n}]],
  "LLMComment" -> "Coefficients of e.g.f. 1/(1-2*sinh(x)), computed via sum over Stirling numbers of the second kind weighted by factorials and Fibonacci numbers.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000809",
+ "FormerIDs" -> {"M5258", "N2290"},
+ "Revision" -> 34,
+ "LastModified" -> "Jan 06 2024 03:59:30",
  "Sequence" -> {36, 1072, 2100736, 17592201773056, 2475880078571033228681936896, 98079714615416886934934209815610010226578261138395365376},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"The next term a(7) is too large to be displayed here."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(2^(3*2^n)+(2^n-1)*2^(3*2^(n-1)))/2^n: n in [1..8]]; // _Vincenzo Librandi_, Jul 04 2011"}
 |>,
- "FormerIDs" -> {"M5258", "N2290", "#34", "Jan", "06", "2024", "03:59:30"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (2^(3*2^n) + (2^n - 1)*2^(3*2^(n - 1)))/2^n],
  "LLMComment" -> "Counts switching networks via a closed-form formula involving powers of 2 with exponential exponents, derived from Burnside/Polya enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 6
+|>]
 |>

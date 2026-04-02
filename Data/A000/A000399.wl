@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000399",
+ "FormerIDs" -> {"M4218", "N1762"},
+ "Revision" -> 101,
+ "LastModified" -> "Nov 18 2025 17:05:08",
  "Sequence" -> {1, 6, 35, 225, 1624, 13132, 118124, 1172700, 12753576, 150917976, 1931559552, 26596717056, 392156797824, 6165817614720, 102992244837120, 1821602444624640, 34012249593822720, 668609730341153280, 13803759753640704000},
  "Name" -> "Unsigned Stirling numbers of first kind s(n,3).",
  "Comments" -> {"Number of permutations of n elements with exactly 3 cycles.", "The asymptotic expansion of the higher order exponential integral E(x,m=3,n=1) ~ exp(-x)/x^3*(1 - 6/x + 35/x^2 - 225/x^3 + 1624/x^4 - 13132/x^5 + ...) leads to the sequence given above. See A163931 and A163932 for more information. - _Johannes W. Meijer_, Oct 20 2009"},
@@ -20,9 +23,11 @@
  "SageMath" -> {"[stirling_number1(i+2,3) for i in range(1,22)] # _Zerinvary Lajos_, Jun 27 2008"},
  "Magma" -> {"A000399:=func< n | Abs(StirlingFirst(n, 3)) >; [ A000399(n): n in [3..25] ]; // _Klaus Brockhaus_, Jan 14 2011"}
 |>,
- "FormerIDs" -> {"M4218", "N1762", "#101", "Nov", "18", "2025", "17:05:08"},
  "CrossReferenceIDs" -> {"A000254", "A000454", "A000482", "A001233", "A001234", "A008275", "A243569", "A243570"},
  "PureFunction" -> Function[n, Abs[StirlingS1[n, 3]]],
  "LLMComment" -> "Unsigned Stirling numbers of the first kind s(n,3), computed directly using Mathematica's built-in StirlingS1 function with absolute value.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

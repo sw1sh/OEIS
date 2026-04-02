@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000784",
+ "FormerIDs" -> {"M0322", "N0119"},
+ "Revision" -> 24,
+ "LastModified" -> "Jun 17 2022 14:51:26",
  "Sequence" -> {0, 1, 2, 2, 4, 6, 6, 11, 16, 20, 28, 41, 51, 70, 93, 122, 158, 211, 266, 350, 450, 577, 730, 948, 1186, 1510, 1901, 2408, 2999, 3790, 4703, 5898, 7310, 9111, 11231, 13979, 17168, 21229, 26036, 32095, 39188, 48155, 58657, 71798, 87262, 106472, 129014},
  "Name" -> "Number of symmetrical planar partitions of n (planar partitions (A000219) that when regarded as 3-D objects have just one symmetry plane).",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0322", "N0119", "#24", "Jun", "17", "2022", "14:51:26"},
  "CrossReferenceIDs" -> {"A000219", "A000785", "A000786", "A005987", "A048140", "A048141", "A048142"},
  "LLMComment" -> "Counts symmetrical planar partitions of n (those with exactly one symmetry plane); no simple closed form is available, requiring recursive computation via planar partition generating functions.",
  "SequenceClassification" -> "Combinatorial"

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000798",
+ "FormerIDs" -> {"M3631", "N1476"},
+ "Revision" -> 288,
+ "LastModified" -> "Feb 10 2026 11:50:07",
  "Sequence" -> {1, 1, 4, 29, 355, 6942, 209527, 9535241, 642779354, 63260289423, 8977053873043, 1816846038736192, 519355571065774021, 207881393656668953041, 115617051977054267807460, 88736269118586244492485121, 93411113411710039565210494095, 134137950093337880672321868725846, 261492535743634374805066126901117203},
  "Name" -> "Number of different quasi-orders (or topologies, or transitive digraphs) with n labeled elements.",
  "Comments" -> {"From _Altug Alkan_, Dec 18 2015 and Feb 28 2017: (Start)", "a(p^k) == k+1 (mod p) for all primes p. This is proved by Kizmaz at On The Number Of Topologies On A Finite Set link. For proof see Theorem 2.4 in page 2 and 3. So a(19) == 2 (mod 19).", "a(p+n) == A265042(n) (mod p) for all primes p. This is also proved by Kizmaz at related link, see Theorem 2.7 in page 4. If n=2 and p=17, a(17+2) == A265042(2) (mod 17), that is a(19) == 51 (mod 17). So a(19) is divisible by 17.", "In conclusion, a(19) is a number of the form 323*n - 17. (End)", "The BII-numbers of finite topologies without their empty set are given by A326876. - _Gus Wiseman_, Aug 01 2019", "From _Tian Vlasic_, Feb 23 2022: (Start)", "Although no general formula is known for a(n), by considering the number of topologies with a fixed number of open sets, it is possible to explicitly represent the sequence in terms of Stirling numbers of the second kind.", "For example: a(n,3) = 2*S(n,2), a(n,4) = S(n,2) + 6*S(n,3), a(n,5) = 6*S(n,3) + 24*S(n,4).", "Lower and upper bounds are known: 2^n <= a(n) <= 2^(n*(n-1)), n > 1.", "This follows from the fact that there are 2^(n*(n-1)) reflexive relations on a set with n elements.", "Furthermore: a(n+1) <= a(n)*(3a(n)+1). (End)"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3631", "N1476", "#288", "Feb", "10", "2026", "11:50:07"},
  "CrossReferenceIDs" -> {"A000110", "A000112", "A000798", "A001035", "A001927", "A001929", "A001930", "A006056", "A006057", "A006058", "A006059", "A102894", "A102895", "A102897", "A306445", "A326866", "A326876", "A326878", "A326881", "A326882"},
  "LLMComment" -> "Counts quasi-orders (topologies/transitive digraphs) on n labeled elements; computed via Sum of Stirling2(n,k)*A001035(k) but A001035 has no simple closed form, making this sequence not directly computable by a pure closed-form function.",
  "SequenceClassification" -> "Combinatorial"

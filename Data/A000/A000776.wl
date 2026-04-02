@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000776",
+ "FormerIDs" -> {},
+ "Revision" -> 37,
+ "LastModified" -> "Apr 18 2017 07:02:29",
  "Sequence" -> {1, 3, 8, 28, 124, 668, 4248, 31176, 259488, 2416032, 24886080, 281004480, 3451887360, 45832538880, 654109585920, 9986000371200, 162391354675200, 2802498609254400, 51156349822771200, 984775394044108800, 19938798081699840000, 423580563732049920000},
  "Name" -> "a(n) = n! * (1 + 2*Sum_{k=1..n} 1/k).",
  "Comments" -> {"a(n-1) equals -1 times the coefficient of x of the characteristic polynomial of the n X n matrix whose (i,j)-entry is equal to i if i=j and is equal to 1 otherwise. - _John M. Campbell_, May 23 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#37", "Apr", "18", "2017", "07:02:29"},
  "CrossReferenceIDs" -> {"A000774"},
  "PureFunction" -> Function[n, n!*(1 + 2*HarmonicNumber[n])],
  "LLMComment" -> "Computes n! * (1 + 2*H(n)) where H(n) is the n-th harmonic number, using Mathematica's built-in HarmonicNumber function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000524",
+ "FormerIDs" -> {"M1927", "N0761"},
+ "Revision" -> 38,
+ "LastModified" -> "Mar 23 2023 23:09:32",
  "Sequence" -> {2, 9, 34, 119, 401, 1316, 4247, 13532, 42712, 133816, 416770, 1291731, 3987444, 12266845, 37627230, 115125955, 351467506, 1070908135, 3257389088, 9892759091, 30002923380, 90879555521, 274963755791, 831064788976},
  "Name" -> "Number of rooted trees with n nodes, 2 of which are labeled.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1927", "N0761", "#38", "Mar", "23", "2023", "23:09:32"},
  "CrossReferenceIDs" -> {"A008295"},
- "LLMComment" -> "Counts rooted trees with n nodes where 2 are labeled; computed via generating functions involving rooted tree GF (A000081), no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of rooted trees with n nodes, 2 of which are labeled; translated from the provided Mathematica code using the rooted-tree recursion and generating function.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Series[Sum[rt[k]*x^k, {k, 1, n - 1}]^2*((2 - Sum[rt[k]*x^k, {k, 1, n - 1}])/(1 - Sum[rt[k]*x^k, {k, 1, n - 1}])^3), {x, 0, n + 1}], x, n]]
 |>

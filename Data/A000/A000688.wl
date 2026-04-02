@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000688",
+ "FormerIDs" -> {"M0064", "N0020"},
+ "Revision" -> 205,
+ "LastModified" -> "Dec 15 2025 13:19:49",
  "Sequence" -> {1, 1, 1, 2, 1, 1, 1, 3, 2, 1, 1, 2, 1, 1, 1, 5, 1, 2, 1, 2, 1, 1, 1, 3, 2, 1, 3, 2, 1, 1, 1, 7, 1, 1, 1, 4, 1, 1, 1, 3, 1, 1, 1, 2, 2, 1, 1, 5, 2, 2, 1, 2, 1, 3, 1, 3, 1, 1, 1, 2, 1, 1, 2, 11, 1, 1, 1, 2, 1, 1, 1, 6, 1, 1, 2, 2, 1, 1, 1, 5, 5, 1, 1, 2, 1, 1, 1, 3, 1, 2, 1, 2, 1, 1, 1, 7, 1, 2, 2, 4, 1, 1, 1, 3, 1, 1, 1},
  "Name" -> "Number of Abelian groups of order n; number of factorizations of n into prime powers.",
  "Comments" -> {"Equivalently, number of Abelian groups with n conjugacy classes. - _Michael Somos_, Aug 10 2010", "a(n) depends only on prime signature of n (cf. A025487). So a(24) = a(375) since 24 = 2^3*3 and 375 = 3*5^3 both have prime signature (3, 1).", "Also number of rings with n elements that are the direct product of fields; these are the commutative rings with n elements having no nilpotents; likewise the commutative rings where for every element x there is a k > 0 such that x^(k+1) = x. - _Franklin T. Adams-Watters_, Oct 20 2006", "Range is A033637.", "a(n) = 1 if and only if n is from A005117 (squarefree numbers). See the Ahmed Fares comment there, and the formula for n>=2 below. - _Wolfdieter Lang_, Sep 09 2012", "Also, from a theorem of Molnár (see [Molnár]), the number of (non-isomorphic) abelian groups of order 2*n + 1 is equal to the number of non-congruent lattice Z-tilings of R^n by crosses, where a \"cross\" is a unit cube in R^n for which at each facet is attached another unit cube (Z, R are the integers and reals, respectively). (Cf. [Horak].) - _L. Edson Jeffery_, Nov 29 2012", "Zeta(k*s) is the Dirichlet generating function of the characteristic function of numbers which are k-th powers (k=1 in A000012, k=2 in A010052, k=3 in A010057, see arXiv:1106.4038 Section 3.1). The infinite product over k (here) is the number of representations n=product_i (b_i)^(e_i) where all exponents e_i are distinct and >=1. Examples: a(n=4)=2: 4^1 = 2^2. a(n=8)=3: 8^1 = 2^1*2^2 = 2^3. a(n=9)=2: 9^1 = 3^2. a(n=12)=2: 12^1 = 3*2^2. a(n=16)=5: 16^1 = 2*2^3 = 4^2 = 2^2*4^1 = 2^4. If the e_i are the set {1,2} we get A046951, the number of representations as a product of a number and a square. - _R. J. Mathar_, Nov 05 2016", "See A060689 for the number of non-abelian groups of order n. - _M. F. Hasler_, Oct 24 2017", "Kendall & Rankin prove that the density of {n: a(n) = m} exists for each m. - _Charles R Greathouse IV_, Jul 14 2024"},
@@ -20,9 +23,11 @@
  "Haskell" -> {"a000688 = product . map a000041 . a124010_row\n-- _Reinhard Zumkeller_, Aug 28 2014"},
  "Python" -> {"from sympy import factorint, npartitions\nfrom math import prod\ndef A000688(n): return prod(map(npartitions,factorint(n).values())) # _Chai Wah Wu_, Jan 14 2022"}
 |>,
- "FormerIDs" -> {"M0064", "N0020", "#205", "Dec", "15", "2025", "13:19:49"},
  "CrossReferenceIDs" -> {"A000001", "A000041", "A000961", "A001055", "A005361", "A021002", "A034382", "A046054", "A046055", "A046056", "A046101", "A050360", "A050361", "A051532", "A055653", "A057521", "A060689", "A080729", "A101872", "A101876", "A124010", "A129667", "A188585", "A369634"},
  "PureFunction" -> Function[n, Times @@ PartitionsP /@ Last /@ FactorInteger[n]],
  "LLMComment" -> "Counts Abelian groups of order n by taking the product of partition numbers of each prime exponent in the factorization of n, using the multiplicative structure of the sequence.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 107
+|>]
 |>

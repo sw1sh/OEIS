@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000188",
+ "FormerIDs" -> {},
+ "Revision" -> 180,
+ "LastModified" -> "Dec 01 2025 10:36:39",
  "Sequence" -> {1, 1, 1, 2, 1, 1, 1, 2, 3, 1, 1, 2, 1, 1, 1, 4, 1, 3, 1, 2, 1, 1, 1, 2, 5, 1, 3, 2, 1, 1, 1, 4, 1, 1, 1, 6, 1, 1, 1, 2, 1, 1, 1, 2, 3, 1, 1, 4, 7, 5, 1, 2, 1, 3, 1, 2, 1, 1, 1, 2, 1, 1, 3, 8, 1, 1, 1, 2, 1, 1, 1, 6, 1, 1, 5, 2, 1, 1, 1, 4, 9, 1, 1, 2, 1, 1, 1, 2, 1, 3},
  "Name" -> "(1) Number of solutions to x^2 == 0 (mod n). (2) Also square root of largest square dividing n. (3) Also max_{ d divides n } gcd(d, n/d).",
  "Comments" -> {"Shadow transform of the squares A000290. - _Vladeta Jovovic_, Aug 02 2002", "_Labos Elemer_ and _Henry Bottomley_ independently proved that (2) and (3) define the same sequence. Bottomley also showed that (1) and (2) define the same sequence.", "Proof that (2) = (3): Let max{gcd(d, n/d)} = K, then d = Kx, n/d = Ky so n = KKxy where xy is the squarefree part of n, otherwise K is not maximal. Observe also that g = gcd(K, xy) is not necessarily 1. Thus K is also the \"maximal square-root factor\" of n. - _Labos Elemer_, Jul 2000", "We can write sqrt(n) = b*sqrt(c) where c is squarefree. Then b = A000188(n) is the \"inner square root\" of n, c = A007913(n) and b*c = A019554(n) = \"outer square root\" of n."},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000188 n = product $ zipWith (^)\n(a027748_row n) $ map (`div` 2) (a124010_row n)\n-- _Reinhard Zumkeller_, Apr 22 2012"},
  "Python" -> {"from sympy.ntheory.factor_ import core\nfrom sympy import integer_nthroot\ndef A000188(n): return integer_nthroot(n//core(n),2)[0] # _Chai Wah Wu_, Jun 14 2021"}
 |>,
- "FormerIDs" -> {"#180", "Dec", "01", "2025", "10:36:39"},
  "CrossReferenceIDs" -> {"A000189", "A000190", "A007913", "A007947", "A008833", "A015052", "A015053", "A019554", "A019555", "A027748", "A046951", "A053150", "A053164", "A053166", "A055210", "A117811", "A120486", "A124010", "A240976"},
  "PureFunction" -> Function[n, Times @@ (First[#1]^Floor[Last[#1]/2] & ) /@ FactorInteger[n]],
  "LLMComment" -> "Computes the square root of the largest square dividing n using the multiplicative formula a(p^e) = p^Floor[e/2] applied via FactorInteger.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 90
+|>]
 |>

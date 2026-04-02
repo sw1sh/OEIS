@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000531",
+ "FormerIDs" -> {},
+ "Revision" -> 115,
+ "LastModified" -> "Feb 09 2026 08:41:21",
  "Sequence" -> {1, 7, 38, 187, 874, 3958, 17548, 76627, 330818, 1415650, 6015316, 25413342, 106853668, 447472972, 1867450648, 7770342787, 32248174258, 133530264682, 551793690628, 2276098026922, 9373521044908, 38546133661492, 158301250009768, 649328801880622, 2660520510741364, 10890041309439508},
  "Name" -> "From area of cyclic polygon of 2n + 1 sides.",
  "Comments" -> {"Expected number of matches remaining in Banach's original matchbox problem (counted when empty box is chosen), multiplied by 2^(2*n-1). - _Michael Steyer_, Apr 13 2001", "A conjectured definition: Let 0 < a_1 < a_2 <...<a_{2n} < 1. Then how many ways are there in which one can add or subtract all the a_i to get an odd number. For example, take n = 2. Then the options are a_1+a_2+a_3+a_4 = 1 or 3; one can change the sign of any of the a_i's and get 1; or -a_1-a_2+a_3+a_4 = 1. That's a total of 7, which is the 2nd number of this sequence. One of the definitions of the sequence (which was how I came across it) is the degree of the equation giving the area of a cyclic polygon in terms of the sides. I conjectured that for any set of side lengths there is a unique way of fitting them together for any possible winding number and any possible subset of sides which go round the circle in a retrograde manner. - Simon Norton (simon(AT)dpmms.cam.ac.uk), May 14 2001", "a(n) = total weight of upsteps in all Dyck n-paths (A000108) when each upstep is weighted with its position in the path. For example, the Dyck path UDUUDUDD has upsteps in positions 1,3,4,6 and contributes 1+3+4+6=14 to the weight for Dyck 4-paths. The summand (n-k)*binomial(2*n+1, k) in the Maple formula below is the total weight of upsteps terminating at height n-k, 0<=k<=n-1. - _David Callan_, Dec 29 2006", "Catalan transform of binomial transform of squares. - _Philippe Deléham_, Oct 31 2008", "a(n) is also the number of walks of length 2n in the quarter plane starting and ending at the origin using steps {(1,1),(1,0),(-1,0), (-1,-1)} (which appear in Gessel's conjecture) in which the steps (1,0) and (-1,0) appear exactly once each. - _Arvind Ayyer_, Mar 02 2009", "Equals the Catalan sequence, A000108, convolved with A002457: (1, 6, 30, 140, ...). - _Gary W. Adamson_, May 14 2009", "Total number  of occurrences of the pattern 213 (or 132) in all skew-indecomposable (n+2)-permutations avoiding the pattern 123. For example, a(1) = 1, since there is one occurrence of the pattern 213 in the set {213, 132}. - _Cheyne Homberger_, Mar 13 2013"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<1,0,((2*n+1)!/n!^2-4^n)/2)"}
 |>,
- "FormerIDs" -> {"#115", "Feb", "09", "2026", "08:41:21"},
  "CrossReferenceIDs" -> {"A002457", "A135404", "A258431"},
  "PureFunction" -> Function[n, ((2*n + 1)!/n!^2 - 4^n)/2],
  "LLMComment" -> "Computes a(n) = ((2n+1)!/(n!)^2 - 4^n)/2, related to the area of cyclic polygons with 2n+1 sides, using the closed-form formula involving factorials and powers of 4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

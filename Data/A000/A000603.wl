@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000603",
+ "FormerIDs" -> {"M2541", "N1004"},
+ "Revision" -> 52,
+ "LastModified" -> "Jul 18 2024 14:29:28",
  "Sequence" -> {1, 3, 6, 11, 17, 26, 35, 45, 58, 73, 90, 106, 123, 146, 168, 193, 216, 243, 271, 302, 335, 365, 402, 437, 473, 516, 557, 600, 642, 687, 736, 782, 835, 886, 941, 999, 1050, 1111, 1167, 1234, 1297, 1357, 1424, 1491, 1564, 1636, 1703, 1778, 1852, 1931, 2012, 2095},
  "Name" -> "Number of nonnegative solutions to x^2 + y^2 <= n^2.",
  "Comments" -> {"Row sums of triangle A255238. - _Wolfdieter Lang_, Mar 15 2015"},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n)=my(n2=n^2);sum(a=0,n,sqrtint(n2-a^2)+1) \\\\ _Charles R Greathouse IV_, Apr 03 2013"},
  "Python" -> {"from math import isqrt\ndef A000603(n): return (m:=n<<1)+sum(isqrt(k*(m-k)) for k in range(1,n))+1 # _Chai Wah Wu_, Jul 18 2024"}
 |>,
- "FormerIDs" -> {"M2541", "N1004", "#52", "Jul", "18", "2024", "14:29:28"},
  "CrossReferenceIDs" -> {"A000328", "A036695", "A036702", "A255195", "A255238", "A302998"},
  "PureFunction" -> Function[n, Length[Select[Flatten[Table[{x, y}, {x, 0, n}, {y, 0, n}], 1], #1[[1]]^2 + #1[[2]]^2 <= n^2 & ]]],
  "LLMComment" -> "Counts nonnegative integer solutions to x^2 + y^2 <= n^2 by brute-force enumeration over the grid [0,n]x[0,n]",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 52
+|>]
 |>

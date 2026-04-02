@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000706",
+ "FormerIDs" -> {"M5458", "N2367"},
+ "Revision" -> 29,
+ "LastModified" -> "Nov 08 2015 05:24:17",
  "Sequence" -> {1, 504, 270648, 144912096, 77599626552, 41553943041744, 22251789971649504, 11915647845248387520, 6380729991419236488504, 3416827666558895485479576, 1829682703808504464920468048, 979779820147442370107345764512},
  "Name" -> "Expansion of modular function 1/E_3 (cf. A013973).",
  "Comments" -> {"Ramanujan Lambert series: P(q) (see A006352), Q(q) (A004009), R(q) (A013973)."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( 1 / sum(k=1, n, -504*sigma(k, 5)*x^k, 1 + x * O(x^n)), n))}; /* _Michael Somos_, Aug 09 2007 */", "{a(n) = my(A, e1, e4); if( n<0, 0, A = x * O(x^n); e1 = eta(x + A)^8; e4 = 32 * x * eta(x^4 + A)^8; polcoeff( eta(x^2 + A)^12 / ((e1 + e4) * (e1^2 - 16*e1*e4 - 8*e4^2)), n))}; /* _Michael Somos_, Apr 26 2015 */"}
 |>,
- "FormerIDs" -> {"M5458", "N2367", "#29", "Nov", "08", "2015", "05:24:17"},
  "CrossReferenceIDs" -> {"A013973", "A259150"},
  "PureFunction" -> Function[n, SeriesCoefficient[1/(1 + Sum[-504*DivisorSigma[5, k]*q^k, {k, n}]), {q, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of 1/E_3 (the reciprocal of the Eisenstein series E_6 related Lambert series); computed via series inversion of the convolution of 1 + 504*Sum[sigma_5(k)*q^k].",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 12
+|>]
 |>

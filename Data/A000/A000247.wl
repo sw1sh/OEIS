@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000247",
+ "FormerIDs" -> {"M2836", "N1141"},
+ "Revision" -> 172,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 3, 10, 25, 56, 119, 246, 501, 1012, 2035, 4082, 8177, 16368, 32751, 65518, 131053, 262124, 524267, 1048554, 2097129, 4194280, 8388583, 16777190, 33554405, 67108836, 134217699, 268435426, 536870881, 1073741792, 2147483615},
  "Name" -> "a(n) = 2^n - n - 2.",
  "Comments" -> {"Ways of placing n+1 labeled balls into 2 indistinguishable boxes with at least 2 balls in each box.", "2^a(n) is an integer of the form 1/(2 - Sum_{i=1..m} i/2^i). - _Benoit Cloitre_, Oct 25 2002", "Number of permutations avoiding 13-2 that contain the pattern 23-1 exactly twice.", "Cost of ternary maximum height Huffman tree with N internal nodes (non-leaves) for minimizing absolutely ordered sequences of size n = 2N + 1. - Alex Vinokur (alexvn(AT)barak-online.net), Nov 02 2004", "a(n) is the number of Dyck n-paths whose third upstep initiates the last long ascent, n >= 1. A long ascent is one consisting of 2 or more upsteps. For example, a(3)=3 counts UUDuUDDD, UDUDuUDD, UUDDuUDD (third upstep in small type). - _David Callan_, Dec 08 2004", "Subsequence of A158581; A000120(a(n)) > 1. - _Reinhard Zumkeller_, Apr 16 2009", "Number of vertices of the tropical Grassmannian simplicial complex G(2,n), related to phylogenetic trees. - _Tom Copeland_, Oct 03 2011", "(Conjecture) Let a(2)=0. For n > 2, let N = 2*n + 1. For each n, define the n X n tridiagonal unit-primitive matrix (see [Jeffery]) A_{N,1}=[0,1,0,...,0; 1,0,1,0,...,0; 0,1,0,1,0,...,0; ...; 0,...,0,1,0,1; 0,...,0,1,1] associated with N. Define the n-dimensional column vectors V_N = [v_1,v_2,...,v_n]^T = [A_{N,1}]^n*[1,1,...,1]^T, where [.]^T denotes matrix transpose and [1,...,1] is the n-dimensional unit vector. Let (v_k)_N denote the k-th element of V_N, k in {1,...,n}. Then a(n) = (v_(n-2))_N. - _L. Edson Jeffery_, Jan 20 2012", "For n>0, (a(n)) is row 3 of the convolution array A213568. - _Clark Kimberling_, Jun 20 2012", "For n>2, a(n-2) is the number of connected induced (non-null) subgraphs of the n-centipede graph. - _Giovanni Resta_, May 04 2017", "a(n) is the number of maximal boundary strata of the moduli space of stable rational curves with n+1 marked points. The closures of the maximal boundary strata are called the irreducible boundary divisors of the moduli space; see Cavalieri Section 2.1. - _Harry Richman_, Aug 13 2024"},
@@ -21,9 +24,11 @@
  "SageMath" -> {"[2^n -n-2 for n in (2..40)] # _G. C. Greubel_, Jul 26 2019"},
  "GAP" -> {"List([2..40], n-> 2^n -n-2); # _G. C. Greubel_, Jul 26 2019"}
 |>,
- "FormerIDs" -> {"M2836", "N1141", "#172", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000478", "A058844"},
  "PureFunction" -> Function[n, 2^n - n - 2],
  "LLMComment" -> "Computes 2^n - n - 2 directly as a closed-form arithmetic expression; the sequence starts at offset 2.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

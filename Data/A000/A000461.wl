@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000461",
+ "FormerIDs" -> {},
+ "Revision" -> 53,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 22, 333, 4444, 55555, 666666, 7777777, 88888888, 999999999, 10101010101010101010, 1111111111111111111111, 121212121212121212121212, 13131313131313131313131313, 1414141414141414141414141414, 151515151515151515151515151515, 16161616161616161616161616161616},
  "Name" -> "Concatenate n n times.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n) = eval(concat(apply(x->Str(x), vector(n, k, n)))); \\\\ _Michel Marcus_, Oct 05 2018; Feb 12 2023"},
  "Python" -> {"def a(n): return int(str(n)*n)\nprint([a(n) for n in range(1, 17)]) # _Michael S. Branicky_, Jan 22 2021"}
 |>,
- "FormerIDs" -> {"#53", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A048376", "A053422"},
  "PureFunction" -> Function[n, n*((10^(n*(Floor[Log[10, n]] + 1)) - 1)/(10^(Floor[Log[10, n]] + 1) - 1))],
  "LLMComment" -> "Concatenates n with itself n times using the closed-form formula n*(10^(n*L)-1)/(10^L-1) where L=floor(log10(n))+1 is the digit length of n.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 16
+|>]
 |>

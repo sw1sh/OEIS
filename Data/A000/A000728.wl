@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000728",
+ "FormerIDs" -> {"M3742", "N1529"},
+ "Revision" -> 45,
+ "LastModified" -> "Oct 02 2025 11:50:50",
  "Sequence" -> {1, -5, 5, 10, -15, -6, -5, 25, 15, -20, 9, -45, -5, 25, 20, 10, 15, 20, -50, -35, -30, 55, -50, 15, 80, 1, 50, -35, -45, -15, 5, -50, -25, -55, 85, 51, 50, 10, -40, 65, 10, -10, -115, 50, -115, -100, 85, 80, -30, 5, 20, 45, 70, 65, 45, -55, -100},
  "Name" -> "Expansion of Product_{n>=1} (1-x^n)^5.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3742", "N1529", "#45", "Oct", "02", "2025", "11:50:50"},
  "CrossReferenceIDs" -> {"A258405"},
  "PureFunction" -> Function[n, SeriesCoefficient[QPochhammer[x]^5, {x, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of Product_{k>=1}(1-x^k)^5; computed via QPochhammer which directly encodes the infinite product.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 57
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000782",
+ "FormerIDs" -> {},
+ "Revision" -> 64,
+ "LastModified" -> "Oct 03 2025 04:29:15",
  "Sequence" -> {1, 3, 8, 23, 70, 222, 726, 2431, 8294, 28730, 100776, 357238, 1277788, 4605980, 16715250, 61020495, 223931910, 825632610, 3056887680, 11360977650, 42368413620, 158498860260, 594636663660, 2236748680998, 8433988655580, 31872759742852, 120699748759856, 457962352584716},
  "Name" -> "a(n) = 2*Catalan(n) - Catalan(n-1).",
  "Comments" -> {"Number of Dyck (n+1)-paths that have a leading or trailing hill. - _David Scambler_, Aug 22 2012", "a(n) is the number of parking functions of size n avoiding the patterns 132, 213, 312, and 321. - _Lara Pudwell_, Apr 10 2023", "Number of Dyck (n+1)-paths that have exactly one return to the x-axis and/or a peak in the center of the path. - _Roger Ford_, May 15 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[2*Catalan(n)-Catalan(n-1): n in [1..30]]; // _Vincenzo Librandi_, Jun 10 2012"}
 |>,
- "FormerIDs" -> {"#64", "Oct", "03", "2025", "04:29:15"},
  "CrossReferenceIDs" -> {"A000108", "A026012", "A061557", "A071735"},
  "PureFunction" -> Function[n, ((7*n - 5)/(n + 1))*CatalanNumber[n - 1]],
  "LLMComment" -> "Computes a(n) = (7n-5)/(n+1) * Catalan(n-1), a sequence related to Catalan numbers with offset 1, using the closed-form formula by Ralf Stephan.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

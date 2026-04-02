@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000404",
+ "FormerIDs" -> {},
+ "Revision" -> 186,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {2, 5, 8, 10, 13, 17, 18, 20, 25, 26, 29, 32, 34, 37, 40, 41, 45, 50, 52, 53, 58, 61, 65, 68, 72, 73, 74, 80, 82, 85, 89, 90, 97, 98, 100, 101, 104, 106, 109, 113, 116, 117, 122, 125, 128, 130, 136, 137, 145, 146, 148, 149, 153, 157, 160, 162, 164, 169, 170, 173, 178},
  "Name" -> "Numbers that are the sum of 2 nonzero squares.",
  "Comments" -> {"From the formula it is easy to see that if k is in this sequence, then so are all odd powers of k. - _T. D. Noe_, Jan 13 2009", "Also numbers whose cubes are the sum of two nonzero squares. - Joe Namnath and Lawrence Sze", "A line perpendicular to y=mx has its first integral y-intercept at a^2+b^2. The remaining ones for that slope are multiples of that primitive value. - _Larry J Zimmermann_, Aug 19 2010", "The primes in this sequence are sequence A002313.", "Complement of A018825; A025426(a(n)) > 0; A063725(a(n)) > 0. - _Reinhard Zumkeller_, Aug 16 2011", "If the two squares are not equal, then any power is still in the sequence: if k = x^2 + y^2 with x != y, then k^2 = (x^2-y^2)^2 + (2xy)^2 and k^3 = (x(x^2-3y^2))^2 + (y(3x^2-y^2))^2, etc. - _Carmine Suriano_, Jul 13 2012", "There are never more than 3 consecutive terms that differ by 1. Triples of consecutive terms that differ by 1 occur infinitely many times, for example, 2(k^2 + k)^2, (k^2 - 1)^2 + (k^2 + 2 k)^2, and (k^2 + k - 1)^2 + (k^2 + k + 1)^2 for any integer k > 1. - _Ivan Neretin_, Mar 16 2017 [Corrected by _Jerzy R Borysowicz_, Apr 14 2017]", "Number of terms less than 10^k, k=1,2,3,...: 3, 34, 308, 2690, 23873, 215907, 1984228, ... - _Muniru A Asiru_, Feb 01 2018", "The squares in this sequence are the squares of the so-called hypotenuse numbers A009003. - _M. F. Hasler_, Jun 20 2025"},
@@ -21,9 +24,8 @@
  "GAP" -> {"P:=List([1..10^4],i->i^2);;\nA000404 := Set(Flat(List(P, i->List(P, j -> i+j)))); # _Muniru A Asiru_, Feb 01 2018"},
  "Python" -> {"from itertools import count, islice\nfrom sympy import factorint\ndef A000404_gen(startvalue=1): # generator of terms >= startvalue\nfor n in count(max(startvalue,1)):\nc = False\nfor p in (f:=factorint(n)):\nif (q:= p & 3)==3 and f[p]&1:\nbreak\nelif q == 1:\nc = True\nelse:\nif c or f.get(2,0)&1:\nyield n\nA000404_list = list(islice(A000404_gen(),30)) # _Chai Wah Wu_, Jul 01 2022"}
 |>,
- "FormerIDs" -> {"#186", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000290", "A000578", "A001105", "A001481", "A003325", "A003336", "A004431", "A007692", "A009003", "A018825", "A024509", "A025284", "A033431", "A050801", "A050803", "A057961", "A063725", "A084888", "A232499", "A336725", "A355237", "A355238"},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Returns numbers expressible as sum of two nonzero squares, computed by enumerating integers and checking the number-theoretic characterization based on prime factorization mod 4 conditions",
+ "PureFunction" -> Function[n, Select[Range[2, 2*n^2], Length[PowersRepresentations[#1, 2, 2] /. {0, _} -> Sequence[]] > 0 & ][[n]]],
+ "LLMComment" -> "Numbers that are the sum of 2 nonzero squares; translated from Mathematica using PowersRepresentations test.",
  "SequenceClassification" -> "NumberTheoretic"
 |>

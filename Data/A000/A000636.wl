@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000636",
+ "FormerIDs" -> {"M1185", "N0457"},
+ "Revision" -> 28,
+ "LastModified" -> "Jan 29 2022 00:59:56",
  "Sequence" -> {1, 2, 4, 9, 21, 52, 129, 332, 859, 2261, 5983, 15976, 42836, 115469, 312246, 847241, 2304522, 6283327, 17164401, 46972357, 128741107, 353345434, 970999198, 2671347292, 7356752678, 20279171785, 55948407837, 154479213626, 426845422807, 1180229767202},
  "Name" -> "Number of paraffins C_n H_{2n} X_2 with n carbon atoms.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1185", "N0457", "#28", "Jan", "29", "2022", "00:59:56"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts paraffin molecules C_n H_{2n} X_2 with two substituents; defined via a complex Polya-based generating function involving A000642, no simple closed form available.",
  "SequenceClassification" -> "Combinatorial"

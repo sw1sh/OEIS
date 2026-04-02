@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000435",
+ "FormerIDs" -> {"M4558", "N1940"},
+ "Revision" -> 216,
+ "LastModified" -> "Jan 31 2026 15:43:53",
  "Sequence" -> {0, 1, 8, 78, 944, 13800, 237432, 4708144, 105822432, 2660215680, 73983185000, 2255828154624, 74841555118992, 2684366717713408, 103512489775594200, 4270718991667353600, 187728592242564421568, 8759085548690928992256, 432357188322752488126152, 22510748754252398927872000},
  "Name" -> "Normalized total height of all nodes in all rooted trees with n labeled nodes.",
  "Comments" -> {"This is the sequence that started it all: the first sequence in the database!", "The height h(V) of a node V in a rooted tree is its distance from the root. a(n) = Sum_{all nodes V in all n^(n-1) rooted trees on n nodes} h(V)/n.", "In the trees which have [0, n-1] = (0, 1, ..., n-1) as their ordered set of nodes, the number of nodes at distance i from node 0 is f(n,i) = (n-1)...(n-i)(i+1)n^(j-1), 0 <= i < n-1, i+j = n-1 (and f(n,n-1) = (n-1)!): (n-1)...(n-i) counts the words coding the paths of length i from any node to 0, n^(j-1) counts the Pruefer codes of the rest, words build by iterated deletion of the greater node of degree 1 ... except the last one, (i+1), necessary pointing at the path. If g(n,i) = (n-1)...(n-i)n^j, i+j = n-1, f(n,i) = g(n,i) - g(n,i+1), g(n,i) = Sum_{k>=i} f(n,k), the sequence is Sum_{i=1..n-1} g(n,i). - Claude Lenormand (claude.lenormand(AT)free.fr), Jan 26 2001", "If one randomly selects one ball from an urn containing n different balls, with replacement, until exactly one ball has been selected twice, the probability that this ball was also the second ball to be selected once is a(n)/n^n. See also A001865. - _Matthew Vandermast_, Jun 15 2004", "a(n) is the number of connected endofunctions with no fixed points. - _Geoffrey Critzer_, Dec 13 2011", "a(n) is the number of weakly connected simple digraphs on n labeled nodes where every node has out-degree 1. A digraph where all out-degrees are 1 can be called a functional digraph due to the correspondence with endofunctions. - _Andrew Howroyd_, Feb 06 2024"},
@@ -18,9 +21,11 @@
  "PARI" -> {"x='x+O('x^30); concat(0, Vec(serlaplace(lambertw(-x)-log(1+lambertw(-x))))) \\\\ _Altug Alkan_, Sep 05 2018", "A000435(n)=(n-1)*A001863(n) \\\\ _M. F. Hasler_, Dec 10 2018"},
  "Python" -> {"from math import comb\ndef A000435(n): return ((sum(comb(n,k)*(n-k)**(n-k)*k**k for k in range(1,(n+1>>1)))<<1) + (0 if n&1 else comb(n,m:=n>>1)*m**n))//n # _Chai Wah Wu_, Apr 25-26 2023"}
 |>,
- "FormerIDs" -> {"M4558", "N1940", "#216", "Jan", "31", "2026", "15:43:53"},
  "CrossReferenceIDs" -> {"A001854", "A001863", "A001864", "A002862", "A234953", "A259334", "A350452"},
  "PureFunction" -> Function[n, (n - 1)!*Sum[n^k/k!, {k, 0, n - 2}]],
  "LLMComment" -> "Computes the normalized total height of all nodes in all rooted trees with n labeled nodes using the closed-form formula (n-1)! * Sum_{k=0}^{n-2} n^k/k!",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

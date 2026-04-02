@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000291",
+ "FormerIDs" -> {"M1168", "N0447"},
+ "Revision" -> 69,
+ "LastModified" -> "Jan 01 2024 08:00:55",
  "Sequence" -> {2, 4, 9, 16, 29, 47, 77, 118, 181, 267, 392, 560, 797, 1111, 1541, 2106, 2863, 3846, 5142, 6808, 8973, 11733, 15275, 19753, 25443, 32582, 41569, 52770, 66757, 84078, 105555, 131995, 164566, 204450, 253292, 312799, 385285, 473183, 579722, 708353, 863553},
  "Name" -> "Number of bipartite partitions of n white objects and 2 black ones.",
  "Comments" -> {"Number of ways to factor p^n*q^2 where p and q are distinct primes.", "a(n) is the number of multiset partitions of the multiset {r^n, s^2}. - _Joerg Arndt_, Jan 01 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1168", "N0447", "#69", "Jan", "01", "2024", "08:00:55"},
  "CrossReferenceIDs" -> {"A005380", "A054225"},
  "PureFunction" -> Function[n, Module[{max = n + 10}, SeriesCoefficient[Series[(1/(1 - x))*(1 + 1/(1 - x^2))*Product[1/(1 - x^k), {k, 1, max}], {x, 0, max}], n]]],
  "LLMComment" -> "Counts bipartite partitions of n white and 2 black objects; computed via the generating function 1/(1-x)*(1+1/(1-x^2))*Product[1/(1-x^k)] as a series coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 41
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000328",
+ "FormerIDs" -> {"M3829", "N1570"},
+ "Revision" -> 100,
+ "LastModified" -> "Aug 19 2025 11:07:34",
  "Sequence" -> {1, 5, 13, 29, 49, 81, 113, 149, 197, 253, 317, 377, 441, 529, 613, 709, 797, 901, 1009, 1129, 1257, 1373, 1517, 1653, 1793, 1961, 2121, 2289, 2453, 2629, 2821, 3001, 3209, 3409, 3625, 3853, 4053, 4293, 4513, 4777, 5025, 5261, 5525, 5789, 6077, 6361, 6625},
  "Name" -> "Number of points of norm <= n^2 in square lattice.",
  "Comments" -> {"Number of ordered pairs of integers (x,y) with x^2 + y^2 <= n^2."},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000328 n = length [(x,y) | x <- [-n..n], y <- [-n..n], x^2 + y^2 <= n^2]\n-- _Reinhard Zumkeller_, Jan 23 2012"},
  "Python" -> {"def A000328(n):\nreturn (sum([int((n**2 - y**2)**0.5) for y in range(1, n)]) * 4 + 4*n + 1)\n# _Karl-Heinz Hofmann_, Aug 03 2022", "from math import isqrt\ndef A000328(n): return 1+(sum(isqrt(k*((n<<1)-k)) for k in range(1,n+1))<<2) # _Chai Wah Wu_, Feb 12 2025"}
 |>,
- "FormerIDs" -> {"M3829", "N1570", "#100", "Aug", "19", "2025", "11:07:34"},
  "CrossReferenceIDs" -> {"A000603", "A046109", "A051132", "A057655", "A093832", "A093836", "A093837", "A255238", "A302997", "A305575", "A305576"},
  "PureFunction" -> Function[n, Sum[SquaresR[2, k], {k, 0, n^2}]],
  "LLMComment" -> "Counts lattice points (x,y) with x^2+y^2 <= n^2 by summing the number of representations of each integer up to n^2 as a sum of two squares.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 47
+|>]
 |>

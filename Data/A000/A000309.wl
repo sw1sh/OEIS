@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000309",
+ "FormerIDs" -> {"M3601", "N1460"},
+ "Revision" -> 115,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {1, 1, 4, 24, 176, 1456, 13056, 124032, 1230592, 12629760, 133186560, 1436098560, 15774990336, 176028860416, 1990947110912, 22783499599872, 263411369705472, 3073132646563840, 36143187370967040, 428157758086840320, 5105072641718353920, 61228492804372561920},
  "Name" -> "Number of rooted planar bridgeless cubic maps with 2n nodes.",
  "Comments" -> {"Also counts rooted planar non-separable triangulations with 3n edges. - _Valery A. Liskovets_, Dec 01 2003", "Equivalently, rooted planar loopless triangulations with 2n triangles. - _Noam Zeilberger_, Oct 06 2016", "Description trees of type (2,2) with n edges. (A description tree of type (a,b) is a rooted plane tree where every internal node is labeled by an integer between a and [b + sum of labels of its children], every leaf is labeled a, and the root is labeled [b + sum of labels of its children]. See Definition 1 and Section 5.2 of Cori and Schaeffer 2003.) - _Noam Zeilberger_, Oct 08 2017", "The September 2018 talk by Noam Zeilberger (see link to video) connects three topics (planar maps, Tamari lattices, lambda calculus) and eight sequences: A000168, A000260, A000309, A000698, A000699, A002005, A062980, A267827. - _N. J. A. Sloane_, Sep 17 2018"},
@@ -20,9 +23,11 @@
  "SageMath" -> {"[2^n*factorial(3*n)/(factorial(n+1)*factorial(2*n+1))for n in range(20)] # _G. C. Greubel_ Nov 29 2018"},
  "GAP" -> {"List([0..20], n -> 2^(n+1)*Factorial(3*n)/(Factorial(n)* Factorial(2*n+2))); # _G. C. Greubel_, Nov 29 2018"}
 |>,
- "FormerIDs" -> {"M3601", "N1460", "#115", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000139", "A000168", "A000260", "A000264", "A000309", "A000356", "A000698", "A000699", "A002005", "A006335", "A062980", "A267827", "A358091"},
  "PureFunction" -> Function[n, 2^n*((3*n)!/((n + 1)!*(2*n + 1)!))],
  "LLMComment" -> "Counts rooted planar bridgeless cubic maps with 2n nodes; uses the closed form a(n) = 2^n*(3n)!/((n+1)!*(2n+1)!) with offset 0.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

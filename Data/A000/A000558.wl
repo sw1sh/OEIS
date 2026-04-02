@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000558",
+ "FormerIDs" -> {"M4213", "N1758"},
+ "Revision" -> 59,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 6, 32, 175, 1012, 6230, 40819, 283944, 2090424, 16235417, 132609666, 1135846062, 10175352709, 95108406130, 925496853980, 9357279554071, 98118527430960, 1065259283215810, 11956366813630835, 138539436100687988, 1655071323662574756, 20361556640795422729},
  "Name" -> "Generalized Stirling numbers of second kind.",
  "Comments" -> {"From _Olivier Gérard_, Mar 25 2009: (Start)", "a(n) is the number of hierarchical partitions of a set of n elements into two second level classes : k>1 subsets of [n] are further grouped in two classes.", "a(n) is equivalently the number of trees of uniform height 3 with n labeled leaves, and a root of order two. (End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4213", "N1758", "#59", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000110", "A000559", "A001861", "A046817", "A130191"},
  "PureFunction" -> Function[n, Sum[StirlingS2[n, k]*StirlingS2[k, 2], {k, 0, n}]],
  "LLMComment" -> "Generalized Stirling numbers of the second kind computed as a double sum over Stirling2(n,k)*Stirling2(k,2), with offset starting at n=2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

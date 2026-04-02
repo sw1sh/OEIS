@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000511",
+ "FormerIDs" -> {},
+ "Revision" -> 15,
+ "LastModified" -> "Sep 01 2015 06:32:54",
  "Sequence" -> {1, 1, 2, 3, 5, 8, 11, 17, 25, 33, 47, 67, 87, 117, 160, 207, 270, 356, 455, 584, 751, 945, 1195, 1513, 1882, 2345, 2927, 3608, 4446, 5483, 6701, 8180, 9986, 12109, 14664, 17750, 21371, 25694, 30872, 36937, 44127, 52672, 62658, 74429, 88327, 104524, 123518, 145819, 171737, 201990, 237332, 278289, 325901, 381278, 445272, 519381, 605230, 704170, 818357, 950150, 1101634, 1275907, 1476384, 1706226, 1969869, 2272224, 2618007, 3013559, 3465917, 3982025, 4570898, 5242569, 6007170, 6877474, 7867709, 8992510, 10269905, 11719991, 13363733, 15226469, 17336450, 19723485, 22423058, 25474712, 28920541, 32810028, 37198284, 42144403, 47717124, 53992936, 61054313, 68996364, 77924848, 87954283, 99215750, 111854888},
  "Name" -> "Number of n-step spiral self-avoiding walks on hexagonal lattice, where at each step one may continue in same direction or make turn of 2*Pi/3 counterclockwise.",
  "Comments" -> {"The hexagonal lattice is the familiar 2-dimensional lattice in which each point has 6 neighbors. This is sometimes called the triangular lattice."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#15", "Sep", "01", "2015", "06:32:54"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts n-step spiral self-avoiding walks on a hexagonal lattice; no known closed-form formula exists for this combinatorial walk-counting sequence.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of n-step spiral self-avoiding walks on hexagonal lattice; translated from the given Java backtracking code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, Module[{dx = {2, 1, -1, -2, -1, 1}, dy = {0, 1, 1, 0, -1, -1}}, extend[2, 0, 1, 0, {{0, 0}}, n - 1, dx, dy]]]]
 |>

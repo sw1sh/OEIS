@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000316",
+ "FormerIDs" -> {"M3702", "N1513"},
+ "Revision" -> 91,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 0, 4, 80, 4752, 440192, 59245120, 10930514688, 2649865335040, 817154768973824, 312426715251262464, 145060238642780180480, 80403174342119992692736, 52443098500204184915312640, 39764049487996490505336537088},
  "Name" -> "Two decks each have n kinds of cards, 2 of each kind. The first deck is laid out in order. The second deck is shuffled and laid out next to the first. A match occurs if a card from the second deck is next to a card of the same kind from the first deck. a(n) is the number of ways of achieving no matches.",
  "Comments" -> {"Each deck contains 2n cards.", "The probability of no matches is a(n)/(2n)!.", "n couples meet for a party and they exchange gifts. Each of the 2n writes their name on a piece of paper and puts it into a hat. They take turns drawing names and give their gift to the person whose name they drew. If anyone draws either their own name or the name of their partner, everyone puts the name they have drawn back into the hat and everyone draws anew. a(n) is the number of different permissible drawings. - _Dan Dima_, Dec 17 2006", "(2n)! / a(n) is the expected number of deck shuffles until no matches occur. a(n) / (2n)! is the probability for a permissible drawing to be achieved. (2n)! / a(n) is the expected number of drawings before a permissible drawing is achieved. As n goes to infinity (2n)! / a(n) will strictly decrease very slowly to e^2 ~ 7.38906 (starting from n > 2) - _Dan Dima_, Dec 17 2006", "a(n) equals the permanent of the (2n)X(2n) matrix with 0's along the main diagonal and the antidiagonal, and 1's everywhere else. - _John M. Campbell_, Jul 11 2011", "Also, number of permutations p of (1,...,2n) such that round(p(k)/2) != round(k/2) for all k=1,...,2n (where half-integers are rounded up). - _M. F. Hasler_, Sep 30 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n==0, 1, round(2^(n/2+3/4)/Pi^.5*exp(-2)*n!*besselk(1/2+n,2^.5))<<n) \\\\ requires sufficient realprecision. - _M. F. Hasler_, Sep 27 2015", "\\\\ Illustration of the multiset-fixed-point interpretation\ncount(n,c=ceil(vector(n,i,i)/2))=sum(k=1,n!,!setsearch(Set(ceil(Vec(numtoperm(n,k))/2)-c),0))\na(n) = count(2*n) \\\\ _M. F. Hasler_, Sep 30 2015"}
 |>,
- "FormerIDs" -> {"M3702", "N1513", "#91", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000166", "A000459", "A337302"},
  "PureFunction" -> Function[n, Module[{b}, b[0] = 1; b[1] = 0; b[2] = 1; b[k_] := b[k] = k*(2*k - 1)*b[k - 1] + 2*k*(k - 1)*b[k - 2] - (2*k - 1); b[n]*2^n]],
  "LLMComment" -> "Counts arrangements of a shuffled duplicate deck with no matches next to the original ordered deck; uses the recurrence for A000459 (scaled by 2^n) with memoization.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 15
+|>]
 |>

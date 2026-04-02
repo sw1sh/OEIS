@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000701",
+ "FormerIDs" -> {"M0645", "N0239"},
+ "Revision" -> 82,
+ "LastModified" -> "Aug 27 2022 18:33:17",
  "Sequence" -> {0, 0, 1, 1, 2, 3, 5, 7, 10, 14, 20, 27, 37, 49, 66, 86, 113, 146, 190, 242, 310, 392, 497, 623, 782, 973, 1212, 1498, 1851, 2274, 2793, 3411, 4163, 5059, 6142, 7427, 8972, 10801, 12989, 15572, 18646, 22267, 26561, 31602, 37556, 44533, 52743, 62338, 73593},
  "Name" -> "One half of number of non-self-conjugate partitions; also half of number of asymmetric Ferrers graphs with n nodes.",
  "Comments" -> {"Also number of cycle types of odd permutations.", "Also number of partitions of n with an odd number of even parts. There is no restriction on the odd parts. - _N. Sato_, Jul 20 2005. E.g., a(6)=5 because we have [6],[4,1,1],[3,2,1],[2,2,2] and [2,1,1,1,1]. - _Emeric Deutsch_, Mar 02 2006", "Also number of partitions of n with largest part not congruent to n modulo 2: a(2*n)=A027193(2*n), a(2*n+1)=A027187(2*n+1); a(n)=A000041(n)-A046682(n). - _Reinhard Zumkeller_, Apr 22 2006", "From _Gus Wiseman_, Mar 31 2022: (Start)", "Also the number of integer partitions of n with Heinz number greater than that of their conjugate, where the Heinz number of a partition (y_1,...,y_k) is prime(y_1)*...*prime(y_k). These partitions are ranked by A352490. The complement is counted by A046682. For example, the a(n) partitions for n = 2...8 are:", "(11)  (111)  (211)   (221)    (222)     (331)      (2222)", "(1111)  (2111)   (2211)    (2221)     (3221)", "(11111)  (3111)    (3211)     (3311)", "(21111)   (22111)    (22211)", "(111111)  (31111)    (32111)", "(211111)   (41111)", "(1111111)  (221111)", "(311111)", "(2111111)", "(11111111)", "Also the number of integer partitions of n with Heinz number less than that of their conjugate, ranked by A352487. For example, the a(n) partitions for n = 2...8 are:", "(2)  (3)  (4)   (5)   (6)    (7)    (8)", "(31)  (32)  (33)   (43)   (44)", "(41)  (42)   (52)   (53)", "(51)   (61)   (62)", "(411)  (322)  (71)", "(421)  (422)", "(511)  (431)", "(521)", "(611)", "(5111)", "(End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = my(A); if( n<0, 0, A = x * O(x^n); polcoeff( (1 - eta(x^2 + A)^2 / eta(x^4 + A) ) / (2 * eta(x + A)), n))}; /* _Michael Somos_, Aug 25 2015 */", "q='q+O('q^60); concat([0, 0], Vec((1-eta(q^2)^2/eta(q^4))/(2*eta(q)))) \\\\ _Altug Alkan_, Sep 26 2018"}
 |>,
- "FormerIDs" -> {"M0645", "N0239", "#82", "Aug", "27", "2022", "18:33:17"},
  "CrossReferenceIDs" -> {"A000041", "A000700", "A000701", "A027187", "A027193", "A046682", "A088902", "A114088", "A115994", "A118302", "A122111", "A171966", "A236559", "A236914", "A238352", "A258116", "A296150", "A321649", "A325039", "A330644", "A352486", "A352487", "A352488", "A352489", "A352490", "A352491"},
  "PureFunction" -> Function[n, (PartitionsP[n] - SeriesCoefficient[Product[1 + x^k, {k, 1, n, 2}], {x, 0, n}])/2],
  "LLMComment" -> "Computes half the number of non-self-conjugate partitions of n as (PartitionsP[n] - number of partitions into distinct odd parts) / 2",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 49
+|>]
 |>

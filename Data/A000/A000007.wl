@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000007",
+ "FormerIDs" -> {"M0002"},
+ "Revision" -> 308,
+ "LastModified" -> "Nov 05 2025 15:21:37",
  "Sequence" -> {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
  "Name" -> "The characteristic function of {0}: a(n) = 0^n.",
  "Comments" -> {"Changing the offset to 1 gives the arithmetical function a(1) = 1, a(n) = 0 for n > 1, the identity function for Dirichlet multiplication (see Apostol). - _N. J. A. Sloane_", "Changing the offset to 1 makes this the decimal expansion of 1. - _N. J. A. Sloane_, Nov 13 2014", "Hankel transform (see A001906 for definition) of A000007 (powers of 0), A000012 (powers of 1), A000079 (powers of 2), A000244 (powers of 3), A000302 (powers of 4), A000351 (powers of 5), A000400 (powers of 6), A000420 (powers of 7), A001018 (powers of 8), A001019 (powers of 9), A011557 (powers of 10), A001020 (powers of 11), etc. - _Philippe Deléham_, Jul 07 2005", "This is the identity sequence with respect to convolution. - _David W. Wilson_, Oct 30 2006", "a(A000004(n)) = 1; a(A000027(n)) = 0. - _Reinhard Zumkeller_, Oct 12 2008", "The alternating sum of the n-th row of Pascal's triangle gives the characteristic function of 0, a(n) = 0^n. - _Daniel Forgues_, May 25 2010", "The number of maximal self-avoiding walks from the NW to SW corners of a 1 X n grid. - _Sean A. Irvine_, Nov 19 2010", "Historically there has been some disagreement as to whether 0^0 = 1. Graphing x^0 seems to support that conclusion, but graphing 0^x instead suggests that 0^0 = 0. Euler and Knuth have argued in favor of 0^0 = 1. For some calculators, 0^0 triggers an error, while in Mathematica, 0^0 is Indeterminate. - _Alonso del Arte_, Nov 15 2011", "Another consequence of changing the offset to 1 is that then this sequence can be described as the sum of Moebius mu(d) for the divisors d of n. - _Alonso del Arte_, Nov 28 2011", "With the convention 0^0 = 1, 0^n = 0 for n > 0, the sequence a(n) = 0^|n-k|, which equals 1 when n = k and is 0 for n >= 0, has g.f. x^k. A000007 is the case k = 0. - _George F. Johnson_, Mar 08 2013", "A fixed point of the run length transform. - _Chai Wah Wu_, Oct 21 2016"},
@@ -20,7 +23,6 @@
  "Haskell" -> {"a000007 = (0 ^)\na000007_list = 1 : repeat 0\n-- _Reinhard Zumkeller_, May 07 2012, Mar 27 2012"},
  "Python" -> {"def A000007(n): return int(n==0) # _Chai Wah Wu_, Feb 04 2022"}
 |>,
- "FormerIDs" -> {"M0002", "#308", "Nov", "05", "2025", "15:21:37"},
  "CrossReferenceIDs" -> {"A000012", "A027641", "A057427", "A059841", "A063524", "A074909", "A079978", "A079979", "A079998", "A082784", "A121262", "A185012", "A185013", "A185014", "A185015", "A185016", "A185017"},
  "FormattedWLCode" -> <|
  "LinearRecurrence" -> {HoldForm[Join[{1}, LinearRecurrence[{1}, {0}, 102]]]},
@@ -29,5 +31,8 @@
 |>,
  "PureFunction" -> Function[n, Boole[n == 0]],
  "LLMComment" -> "Computes the characteristic function of 0, which is 1 if n is 0 and 0 otherwise.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

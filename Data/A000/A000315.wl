@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000315",
+ "FormerIDs" -> {"M3690", "N1508"},
+ "Revision" -> 102,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 1, 1, 4, 56, 9408, 16942080, 535281401856, 377597570964258816, 7580721483160132811489280, 5363937773277371298119673540771840},
  "Name" -> "Number of reduced Latin squares of order n; also number of labeled loops (quasigroups with an identity element) with a fixed identity element.",
  "Comments" -> {"A reduced Latin square of order n is an n X n matrix where each row and column is a permutation of 1..n and the first row and column are 1..n in increasing order. - _Michael Somos_, Mar 12 2011", "The Stones-Wanless (2010) paper shows among other things that a(n) is 0 mod n if n is composite and 1 mod n if n is prime."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3690", "N1508", "#102", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000479", "A002860", "A003090", "A040082", "A057771", "A057997"},
- "LLMComment" -> "Number of reduced Latin squares of order n; no closed form exists, only known for small n via exhaustive enumeration",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of reduced Latin squares of order n; Java source calls ReducedLatinRectangles(n,n).count(), but that external algorithm is not provided and no Mathematica/PARI code is available to translate directly.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

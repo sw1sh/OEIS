@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000189",
+ "FormerIDs" -> {},
+ "Revision" -> 62,
+ "LastModified" -> "Sep 17 2025 14:51:22",
  "Sequence" -> {1, 1, 1, 2, 1, 1, 1, 4, 3, 1, 1, 2, 1, 1, 1, 4, 1, 3, 1, 2, 1, 1, 1, 4, 5, 1, 9, 2, 1, 1, 1, 8, 1, 1, 1, 6, 1, 1, 1, 4, 1, 1, 1, 2, 3, 1, 1, 4, 7, 5, 1, 2, 1, 9, 1, 4, 1, 1, 1, 2, 1, 1, 3, 16, 1, 1, 1, 2, 1, 1, 1, 12, 1, 1, 5, 2, 1, 1, 1, 4, 9, 1, 1, 2, 1, 1, 1, 4, 1, 3},
  "Name" -> "Number of solutions to x^3 == 0 (mod n).",
  "Comments" -> {"Shadow transform of the cubes A000578. - _Michel Marcus_, Jun 06 2013"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=my(f=factor(n));prod(i=1,#f[,1],f[i,1]^(2*f[i,2]\\3)) \\\\ _Charles R Greathouse IV_, Jun 06 2013", "for(n=1, 100, print1(direuler(p=2, n, (1 + X + p*X^2)/(1 - p^2*X^3))[n], \", \")) \\\\ _Vaclav Kotesovec_, Aug 30 2021"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000189(n): return prod(p**((e<<1)//3) for p, e in factorint(n).items()) # _Chai Wah Wu_, Sep 17 2025"}
 |>,
- "FormerIDs" -> {"#62", "Sep", "17", "2025", "14:51:22"},
  "CrossReferenceIDs" -> {"A000578", "A019555"},
  "PureFunction" -> Function[n, If[n == 1, 1, Times @@ Function[{p, e}, p^Floor[2*(e/3)]] @@@ FactorInteger[n]]],
  "LLMComment" -> "Counts solutions to x^3 == 0 (mod n); multiplicative with a(p^e) = p^Floor[2e/3], implemented via FactorInteger.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 90
+|>]
 |>

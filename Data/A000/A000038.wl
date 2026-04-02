@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000038",
+ "FormerIDs" -> {"M0004"},
+ "Revision" -> 60,
+ "LastModified" -> "Oct 23 2024 14:34:58",
  "Sequence" -> {2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
  "Name" -> "Twice A000007.",
  "Comments" -> {"Multiplicative with a(p^e) = 0. - _Mitch Harris_, Jun 09 2005", "Also decimal expansion of 1/5, with keyword cons. - _Wolfdieter Lang_, Jan 19 2023"},
@@ -18,7 +21,6 @@
  "Haskell" -> {"a000038 n = 2 * a000007 n -- _James Spahlinger_, Oct 08 2012"},
  "PARI" -> {"a(n)=if(n,0,2) \\\\ _Charles R Greathouse IV_, Oct 09 2012"}
 |>,
- "FormerIDs" -> {"M0004", "#60", "Oct", "23", "2024", "14:34:58"},
  "CrossReferenceIDs" -> {"A000007", "A007395"},
  "FormattedWLCode" -> <|
  "Other" -> {HoldForm[PadRight[{2}, 104]]},
@@ -26,5 +28,8 @@
 |>,
  "PureFunction" -> Function[n, 2*KroneckerDelta[n, 0]],
  "LLMComment" -> "This sequence is twice the characteristic function of n=0, returning 2 if n is 0 and 0 otherwise.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

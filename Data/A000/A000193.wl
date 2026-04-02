@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000193",
+ "FormerIDs" -> {},
+ "Revision" -> 19,
+ "LastModified" -> "Jun 28 2024 05:26:18",
  "Sequence" -> {0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},
  "Name" -> "Nearest integer to log n.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=round(log(n))"},
  "Haskell" -> {"a000193 = round . log . fromIntegral  -- _Reinhard Zumkeller_, Mar 17 2015"}
 |>,
- "FormerIDs" -> {"#19", "Jun", "28", "2024", "05:26:18"},
  "CrossReferenceIDs" -> {"A000195", "A004233"},
  "PureFunction" -> Function[n, Round[Log[n]]],
  "LLMComment" -> "Nearest integer to the natural logarithm of n, computed directly using Round and Log.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 84
+|>]
 |>

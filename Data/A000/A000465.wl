@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000465",
+ "FormerIDs" -> {"M3821", "N1565"},
+ "Revision" -> 50,
+ "LastModified" -> "Jan 01 2024 08:01:35",
  "Sequence" -> {5, 12, 29, 57, 109, 189, 323, 522, 831, 1279, 1941, 2876, 4215, 6066, 8644, 12151, 16933, 23336, 31921, 43264, 58250, 77825, 103362, 136371, 178975, 233532, 303268, 391831, 504069, 645520, 823419, 1046067, 1324136, 1669950, 2099104, 2629685, 3284325, 4089300},
  "Name" -> "Number of bipartite partitions of n white objects and 4 black ones.",
  "Comments" -> {"Number of ways to factor p^n*q^4 where p and q are distinct primes.", "a(n) is the number of multiset partitions of the multiset {r^n, s^4}. - _Joerg Arndt_, Jan 01 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3821", "N1565", "#50", "Jan", "01", "2024", "08:01:35"},
  "CrossReferenceIDs" -> {"A005380", "A054225"},
  "PureFunction" -> Function[n, Module[{nmax = n + 10}, Coefficient[Series[((5 + 2*x - 3*x^3 - 5*x^4 - x^5 + 3*x^7 + x^8 - x^9)/((1 - x)*(1 - x^2)*(1 - x^3)*(1 - x^4)))*Product[1/(1 - x^k), {k, 1, nmax}], {x, 0, nmax}], x, n]]],
  "LLMComment" -> "Counts bipartite partitions of n white and 4 black objects; computed via generating function using a rational factor times the partition generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

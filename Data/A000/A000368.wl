@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000368",
+ "FormerIDs" -> {"M3365", "N1356"},
+ "Revision" -> 79,
+ "LastModified" -> "Jul 28 2024 16:49:54",
  "Sequence" -> {1, 1, 4, 9, 28, 71, 202, 542, 1507, 4114, 11381, 31349, 86845, 240567, 668553, 1860361, 5188767, 14495502, 40572216, 113743293, 319405695, 898288484, 2530058013, 7135848125, 20152898513, 56986883801},
  "Name" -> "Number of connected graphs with one cycle of length 4.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"g(Q)={my(V=Vec(Q),D=Set(V),d=#D); if(d==4,return(3*f[D[1]]*f[D[2]]*f[D[3]]*f[D[4]]));\nif(d==1, return((f[D[1]]^4+2*f[D[1]]^3+3*f[D[1]]^2+2*f[D[1]])/8));\nmy(k=1, m = #select(x->x == D[k],V), t); while(m==1, k++; m = #select(x->x == D[k], V)); t = D[1]; D[1] = D[k]; D[k] = t;\nif(d == 3, return( f[D[1]] * f[D[2]] * f[D[3]] * (3 * f[D[1]] + 1)/2 ) );\nif(m==3, return(f[D[1]]^2 * f[D[2]] * (f[D[1]] + 1)/2));\n((3*f[D[2]]^2 + f[D[2]])*f[D[1]]^2 + (f[D[2]]^2 + 3*f[D[2]])*f[D[1]])/4 };\nseq(max_n) = { my(s, a = vector(max_n), U); f = vector(max_n); f[1] = 1;\nfor(j=1, max_n - 1, if(j%100==0,print(j)); f[j+1] = 1/j * sum(k=1, j, sumdiv(k,d, d * f[d]) * f[j-k+1]));\nfor(n=4, max_n, s=0; forpart(Q = n, if( (Q[4] > Q[3]) && (Q[3]-1 > Q[2]),\nU = U / (f[Q[4] + 1] * f[Q[3] - 1]) * f[Q[4]] * f[Q[3]],  U = g(Q)); s += U,\n[1,n],[4,4]); a[n] = s; if(n % 100 == 0, print(n\": \" s))); a[4..max_n] };\n\\\\ _Washington Bomfim_, Jul 19 2012 and Dec 22 2020"}
 |>,
- "FormerIDs" -> {"M3365", "N1356", "#79", "Jul", "28", "2024", "16:49:54"},
  "CrossReferenceIDs" -> {"A000081", "A000226", "A001429", "A005703", "A058879", "A217781"},
- "LLMComment" -> "Counts connected graphs with exactly one cycle of length 4; requires rooted tree counts (A000081) and cycle index summation over partitions, so no simple closed form is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of connected graphs with one cycle of length 4; translated from the Mathematica generating-function code using A000081 rooted-tree numbers.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[(2*r[x^4] + 3*r[x^2]^2 + 2*r[x]^2*r[x^2] + r[x]^4)/8, {x, 0, n}]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000689",
+ "FormerIDs" -> {},
+ "Revision" -> 88,
+ "LastModified" -> "Aug 14 2025 06:02:40",
  "Sequence" -> {1, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6},
  "Name" -> "Final decimal digit of 2^n.",
  "Comments" -> {"These are the analogs of the powers of 2 in carryless arithmetic mod 10.", "Let G = {2,4,8,6}. Let o be defined as XoY = least significant digit in XY. Then (G,o) is an Abelian group wherein 2 is a generator (also see the first comment under A001148). - _K.V.Iyer_, Mar 12 2010", "This is also the decimal expansion of 227/1818. - _Kritsada Moomuang_, Dec 21 2021"},
@@ -20,9 +23,11 @@
  "Magma" -> {"[2^n mod 10: n in [0..150]]; // _Vincenzo Librandi_, Apr 12 2011"},
  "Haskell" -> {"a000689 n = a000689_list !! n\na000689_list = 1 : cycle [2,4,8,6]  -- _Reinhard Zumkeller_, Sep 15 2011"}
 |>,
- "FormerIDs" -> {"#88", "Aug", "14", "2025", "06:02:40"},
  "CrossReferenceIDs" -> {"A000079", "A000855", "A008952", "A034887", "A173635"},
  "PureFunction" -> Function[n, PowerMod[2, n, 10]],
  "LLMComment" -> "Computes the last decimal digit of 2^n using modular exponentiation (periodic with period 4 after n=0).",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 81
+|>]
 |>

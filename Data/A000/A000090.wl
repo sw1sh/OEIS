@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000090",
+ "FormerIDs" -> {"M1295", "N0496"},
+ "Revision" -> 42,
+ "LastModified" -> "Aug 08 2021 11:34:54",
  "Sequence" -> {1, 1, 2, 4, 16, 80, 520, 3640, 29120, 259840, 2598400, 28582400, 343235200, 4462057600, 62468806400, 936987251200, 14991796019200, 254860532326400, 4587501779660800, 87162533813555200, 1743250676271104000, 36608259566534656000, 805381710463762432000},
  "Name" -> "Expansion of e.g.f. exp((-x^3)/3)/(1-x).",
  "Comments" -> {"a(n) is the number of permutations in the symmetric group S_n whose cycle decomposition contains no 3-cycle."},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, n! * polcoeff( exp( -(x^3 / 3) + x*O(x^n)) / (1 - x), n))} /* _Michael Somos_, Jul 28 2009 */"}
 |>,
- "FormerIDs" -> {"M1295", "N0496", "#42", "Aug", "08", "2021", "11:34:54"},
  "CrossReferenceIDs" -> {"A000138", "A000142", "A000266", "A060725"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[nn = 20; Range[0, nn]!*CoefficientList[Series[Exp[-x^3/3]/(1 - x), {x, 0, nn}], x]]}
 |>,
  "PureFunction" -> Function[n, n!*Sum[(-3^(-1))^i/i!, {i, 0, Floor[n/3]}]],
  "LLMComment" -> "Expansion of the e.g.f. exp(-x^3/3)/(1-x), which yields a sum formula based on the Taylor series of the exponential function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

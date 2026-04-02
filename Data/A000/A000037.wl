@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000037",
+ "FormerIDs" -> {"M0613", "N0223"},
+ "Revision" -> 188,
+ "LastModified" -> "Feb 15 2026 23:26:55",
  "Sequence" -> {2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99},
  "Name" -> "Numbers that are not squares (or, the nonsquares).",
  "Comments" -> {"Note the remarkable formula for the n-th term (see the FORMULA section)!", "These are the natural numbers with an even number of divisors. The number of divisors is odd for the complementary sequence, the squares (sequence A000290) and the numbers for which the number of divisors is divisible by 3 is sequence A059269. - Ola Veshta (olaveshta(AT)my-deja.com), Apr 04 2001", "a(n) is the largest integer m not equal to n such that n = (floor(n^2/m) + m)/2. - _Alexander R. Povolotsky_, Feb 10 2008", "Union of A007969 and A007970; A007968(a(n)) > 0. - _Reinhard Zumkeller_, Jun 18 2011", "Terms of even numbered rows in the triangle A199332. - _Reinhard Zumkeller_, Nov 23 2011", "If a(n) and a(n+1) are of the same parity then (a(n)+a(n+1))/2 is a square. - _Zak Seidov_, Aug 13 2012", "Theaetetus of Athens proved the irrationality of the square roots of these numbers in the 4th century BC. - _Charles R Greathouse IV_, Apr 18 2013", "4*a(n) are the even members of A079896, the discriminants of indefinite binary quadratic forms. - _Wolfdieter Lang_, Jun 14 2013"},
@@ -21,7 +24,6 @@
  "Maxima" -> {"A000037(n):=n + floor(1/2 + sqrt(n))$ makelist(A000037(n),n,1,50); /* _Martin Ettl_, Nov 15 2012 */"},
  "Python" -> {"from math import isqrt\ndef A000037(n): return n+isqrt(n+isqrt(n)) # _Chai Wah Wu_, Mar 31 2022", "from math import isqrt\ndef A000037(n): return n+(k:=isqrt(n))+int(n>=k*(k+1)+1) # _Chai Wah Wu_, Jun 17 2024"}
 |>,
- "FormerIDs" -> {"M0613", "N0223", "#188", "Feb", "15", "2026", "23:26:55"},
  "CrossReferenceIDs" -> {"A000005", "A000196", "A000290", "A007412", "A048395", "A049068", "A059269", "A086849", "A087153", "A134986", "A172151", "A183299", "A242401"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := If[n < 0, 0, n + Round[Sqrt[n]]]]},
@@ -30,5 +32,8 @@
 |>,
  "PureFunction" -> Function[n, n + Round[Sqrt[n]]],
  "LLMComment" -> "Computes the n-th non-square number using the explicit formula based on the nearest integer to the square root.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 90
+|>]
 |>

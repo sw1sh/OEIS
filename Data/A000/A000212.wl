@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000212",
+ "FormerIDs" -> {"M2439", "N0966"},
+ "Revision" -> 245,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {0, 0, 1, 3, 5, 8, 12, 16, 21, 27, 33, 40, 48, 56, 65, 75, 85, 96, 108, 120, 133, 147, 161, 176, 192, 208, 225, 243, 261, 280, 300, 320, 341, 363, 385, 408, 432, 456, 481, 507, 533, 560, 588, 616, 645, 675, 705, 736, 768, 800, 833, 867, 901, 936},
  "Name" -> "a(n) = floor(n^2/3).",
  "Comments" -> {"Let M_n be the n X n matrix of the following form: [3 2 1 0 0 0 0 0 0 0 / 2 3 2 1 0 0 0 0 0 0 / 1 2 3 2 1 0 0 0 0 0 / 0 1 2 3 2 1 0 0 0 0 / 0 0 1 2 3 2 1 0 0 0 / 0 0 0 1 2 3 2 1 0 0 / 0 0 0 0 1 2 3 2 1 0 / 0 0 0 0 0 1 2 3 2 1 / 0 0 0 0 0 0 1 2 3 2 / 0 0 0 0 0 0 0 1 2 3]. Then for n > 2 a(n) = det M_(n-2). - _Benoit Cloitre_, Jun 20 2002", "Largest possible size for the directed Cayley graph on two generators having diameter n - 2. - _Ralf Stephan_, Apr 27 2003", "It seems that for n >= 2, a(n) is the maximum number of non-overlapping 1 X 3 rectangles that can be packed into an n X n square. Rectangles can only be placed parallel to the sides of the square. Verified with Lobato's tool, see links. - _Dmitry Kamenetsky_, Aug 03 2009", "Maximum number of edges in a K4-free graph with n vertices. - _Yi Yang_, May 23 2012", "3a(n) + 1 = y^2 if n is not 0 mod 3 and 3a(n) = y^2 otherwise. - _Jon Perry_, Sep 10 2012", "Apart from the initial term this is the elliptic troublemaker sequence R_n(1, 3) (also sequence R_n(2, 3)) in the notation of Stange (see Table 1, p. 16). For other elliptic troublemaker sequences R_n(a, b) see the cross references below. - _Peter Bala_, Aug 08 2013", "The number of partitions of 2n into exactly 3 parts. - _Colin Barker_, Mar 22 2015", "a(n-1) is the maximum number of non-overlapping triples (i,k), (i+1, k+1), (i+2, k+2) in an n X n matrix. Details: The triples are distributed along the main diagonal and 2*(n-1) other diagonals. Their maximum number is floor(n/3) + 2*Sum_{k = 1..n-1} floor(k/3) = floor((n-1)^2/3). - _Gerhard Kirchner_, Feb 04 2017", "Conjecture: a(n) is the number of intersection points of n cevians that cut a triangle into the maximum number of pieces (see A007980). - _Anton Zakharov_, May 07 2017", "Zakharov's conjecture is true (see Fried link). - _Sela Fried_, Sep 25 2025", "From _Gus Wiseman_, Oct 05 2020: (Start)", "Also the number of unimodal triples (meaning the middle part is not strictly less than both of the other two) of positive integers summing to n + 1. The a(2) = 1 through a(6) = 12 triples are:", "(1,1,1)  (1,1,2)  (1,1,3)  (1,1,4)  (1,1,5)", "(1,2,1)  (1,2,2)  (1,2,3)  (1,2,4)", "(2,1,1)  (1,3,1)  (1,3,2)  (1,3,3)", "(2,2,1)  (1,4,1)  (1,4,2)", "(3,1,1)  (2,2,2)  (1,5,1)", "(2,3,1)  (2,2,3)", "(3,2,1)  (2,3,2)", "(4,1,1)  (2,4,1)", "(3,2,2)", "(3,3,1)", "(4,2,1)", "(5,1,1)", "(End)"},
@@ -19,9 +22,11 @@
  "Magma" -> {"[Floor(n^2 / 3): n in [0..50]]; // _Vincenzo Librandi_, May 08 2011"},
  "Python" -> {"def A000212(n): return n**2//3 # _Chai Wah Wu_, Jun 07 2022"}
 |>,
- "FormerIDs" -> {"M2439", "N0966", "#245", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000217", "A000290", "A001353", "A001399", "A001523", "A001840", "A002620", "A004523", "A005408", "A007052", "A007304", "A007590", "A007980", "A011782", "A014612", "A033436", "A033437", "A033438", "A033439", "A033440", "A033441", "A033442", "A033443", "A033444", "A056827", "A056834", "A056838", "A056865", "A069905", "A072706", "A115981", "A118013", "A118015", "A130519", "A184535", "A211540", "A220377", "A238738", "A332743", "A335373", "A337453", "A337459", "A337460", "A337461", "A337561", "A337603", "A337604"},
  "PureFunction" -> Function[n, Floor[n^2/3]],
  "LLMComment" -> "Computes floor(n^2/3) directly using the closed-form integer division formula.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 54
+|>]
 |>

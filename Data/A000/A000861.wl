@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000861",
+ "FormerIDs" -> {},
+ "Revision" -> 36,
+ "LastModified" -> "Apr 19 2024 01:58:47",
  "Sequence" -> {0, 1, 2, 3, 5, 9, 12, 21, 22, 23, 25, 29, 31, 32, 33, 35, 39, 41, 42, 43, 45, 49, 51, 52, 53, 55, 59, 61, 62, 63, 65, 69, 71, 72, 73, 75, 79, 81, 82, 83, 85, 89, 91, 92, 93, 95, 99, 101, 102, 103, 105, 109, 112, 121, 122, 123, 125, 129, 131, 132, 133, 135, 139, 141, 142},
  "Name" -> "Numbers ending with a vowel in American English.",
  "Comments" -> {"The German name of n ends in a vowel iff n==2 or n==3 (mod 100), so the German analog of this sequence would be {2, 3, 102, 103, 202, 203, ...}. - _M. F. Hasler_, Sep 20 2014"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"print1(0\",\");for(n=1,3,for(k=10^(n-1),10^n-1,m100=k%100;m10=k%10;if(m100==12 || ((m100>20 || m100<10) && ((m10==1)||(m10==2)||(m10==3)||(m10==5)||(m10==9))),print1(k\",\")))) \\\\ Herman Jamke (hermanjamke(AT)fastmail.fm), Nov 20 2006", "is(n,S=[1,2,3,5,9,12])=setsearch(S,if(n%100>19,n%10,n%100))||!n \\\\ Add 0 in S (and optionally remove trailing ||...) for the A059437 variant. Add \"Set()\" around [...] for PARI versions < 2.6. - _M. F. Hasler_, Sep 14 2014"}
 |>,
- "FormerIDs" -> {"#36", "Apr", "19", "2024", "01:58:47"},
  "CrossReferenceIDs" -> {"A059437", "A152592", "A247359", "A247360", "A247361"},
  "PureFunction" -> Function[n, Module[{terms = {0, 1, 2, 3, 5, 9, 12, 21, 22, 23, 25, 29, 31, 32, 33, 35, 39, 41, 42, 43, 45, 49, 51, 52, 53, 55, 59, 61, 62, 63, 65, 69, 71, 72, 73, 75, 79, 81, 82, 83, 85, 89, 91, 92, 93, 95, 99, 101}, a}, If[n <= Length[terms], terms[[n]], a = terms; Do[AppendTo[a, a[[-1]] + a[[-46]] - a[[-47]]], {i, Length[terms] + 1, n}]; a[[n]]]]],
  "LLMComment" -> "Numbers whose American English name ends with a vowel; computed using the linear recurrence a(n) = a(n-1) + a(n-46) - a(n-47) seeded with the first 47 known terms.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 65
+|>]
 |>

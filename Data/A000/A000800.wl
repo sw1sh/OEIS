@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000800",
+ "FormerIDs" -> {},
+ "Revision" -> 46,
+ "LastModified" -> "Sep 17 2023 21:40:36",
  "Sequence" -> {1, 1, 1, 2, 5, 13, 38, 125, 449, 1742, 7269, 32433, 153850, 772397, 4088773, 22746858, 132601933, 807880821, 5132235182, 33925263901, 232905588441, 1657807491222, 12215424018837, 93042845392105, 731622663432978, 5931915237693517, 49535826242154973},
  "Name" -> "Sum of upward diagonals of Eulerian triangle.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Maxima" -> {"a(n):=sum(m!*sum((binomial(n-m-k,k)*stirling2(n-k,m)*(-1)^(-n+m)),k,0,(n-m)/2),m,0,n); /* _Vladimir Kruchinin_, Jan 23 2018 */"}
 |>,
- "FormerIDs" -> {"#46", "Sep", "17", "2023", "21:40:36"},
  "CrossReferenceIDs" -> {"A173018"},
  "PureFunction" -> Function[n, Sum[Sum[(-1)^j*(k - j + 1)^(n - k)*Binomial[n - k + 1, j], {j, 0, k}], {k, 0, n}]],
  "LLMComment" -> "Computes sums along upward diagonals of the Eulerian triangle using a double sum closed form involving alternating binomial coefficients.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000512",
+ "FormerIDs" -> {},
+ "Revision" -> 22,
+ "LastModified" -> "Apr 04 2020 11:04:33",
  "Sequence" -> {0, 0, 1, 1, 2, 7, 16, 51, 224, 1165, 7454, 56349, 481309, 4548786, 46829325, 519812910, 6177695783, 78190425826, 1049510787100, 14886252250208, 222442888670708, 3492326723315796, 57468395960854710, 989052970923320185, 17767732298980160822, 332572885090541084172, 6475438355244504235759, 130954580036269713385884},
  "Name" -> "Number of equivalence classes of n X n matrices over {0,1} with rows and columns summing to 3, where equivalence is defined by row and column permutations.",
  "Comments" -> {"Also, isomorphism classes of bicolored cubic bipartite graphs, where isomorphism cannot exchange the colors."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#22", "Apr", "04", "2020", "11:04:33"},
  "CrossReferenceIDs" -> {"A000186", "A000513", "A000840", "A001501", "A008325", "A079815", "A133687", "A232215"},
- "LLMComment" -> "Counts equivalence classes of n x n 0-1 matrices with all row and column sums equal to 3, up to row and column permutations; no known closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of equivalence classes of n X n 0-1 matrices with all row and column sums 3; Java only references A133687.get(n,3) and no direct computable code is provided.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

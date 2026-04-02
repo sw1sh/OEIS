@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000282",
+ "FormerIDs" -> {"M3169", "N1285"},
+ "Revision" -> 43,
+ "LastModified" -> "Mar 08 2021 22:29:17",
  "Sequence" -> {3, 70, 3783, 338475, 40565585, 6061961733, 1083852977811, 225615988054171, 53595807366038234, 14308700593468127485, 4241390625289880226714, 1382214286200071777573643, 491197439886557439295166226, 189044982636675290371386547592, 78334771617452038208125184627931, 34771576300926271400714044414858372},
  "Name" -> "Finite automata.",
  "Comments" -> {"Given the name of A054747, another name for this sequence can be \"Number of inequivalent n-state 2-input 2-output connected automata with respect to an input permutation.\" - _Petros Hadjicostas_, Mar 08 2021"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"/* This program is a modification of _Christian G. Bower_'s PARI program for the inverse Euler transform from the link above. */\nlista(nn) = {local(A=vector(nn+1)); for(n=1, nn+1, A[n]=if(n==1, 1, A054747(n-1))); local(B=vector(#A-1,n,1/n),C); A[1] = 1; C = log(Ser(A)); A=vecextract(A,\"2..\"); for(i=1, #A, A[i] = polcoeff(C,i)); A = dirdiv(A,B); } \\\\ _Petros Hadjicostas_, Mar 08 2021"}
 |>,
- "FormerIDs" -> {"M3169", "N1285", "#43", "Mar", "08", "2021", "22:29:17"},
  "CrossReferenceIDs" -> {"A002854", "A054732", "A054747"},
- "LLMComment" -> "Counts finite automata; defined via the inverse Euler transform of A054747, with no known closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Finite automata; inverse Euler transform of A054747. No direct Mathematica code given, and computation depends on unavailable sequence A054747.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

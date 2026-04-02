@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000214",
+ "FormerIDs" -> {"M2470", "N0980"},
+ "Revision" -> 38,
+ "LastModified" -> "Apr 14 2019 02:10:09",
  "Sequence" -> {3, 5, 10, 32, 382, 15768919, 16224999167506438730294, 84575066435667906978109556031081616704183639810103015118},
  "Name" -> "Number of equivalence classes of Boolean functions of n variables under action of AG(n,2).",
  "Comments" -> {"AG denotes affine group."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2470", "N0980", "#38", "Apr", "14", "2019", "02:10:09"},
  "CrossReferenceIDs" -> {"A000585"},
- "LLMComment" -> "Counts equivalence classes of Boolean functions of n variables under the affine group AG(n,2); no simple closed form is known, requiring Burnside's lemma with complex group-theoretic computations.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of equivalence classes of Boolean functions of n variables under action of AG(n,2); no Mathematica code given, Java calls AffineGroupCycleIndex.cycleIndex(n).apply(1), which requires a substantial affine-group cycle-index implementation not directly recoverable here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

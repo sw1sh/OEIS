@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000631",
+ "FormerIDs" -> {"M2490", "N0987"},
+ "Revision" -> 78,
+ "LastModified" -> "Dec 06 2020 14:02:13",
  "Sequence" -> {1, 1, 3, 5, 13, 27, 66, 153, 377, 914, 2281, 5690, 14397, 36564, 93650, 240916, 623338, 1619346, 4224993, 11062046, 29062341, 76581151, 202365823, 536113477, 1423665699, 3788843391, 10103901486, 26995498151, 72253682560, 193706542776},
  "Name" -> "Number of ethylene derivatives with n carbon atoms.",
  "Comments" -> {"Number of structural isomers of alkenes C_n H_{2n} with n carbon atoms.", "Number of unicyclic graphs of n nodes where a double-edge replaces the cycle, [A217781], end-points of the double-edge of out-degrees <= 2, other nodes having out-degrees <= 3.", "Number of rooted trees on n+1 nodes where the root has degree 2, the 2 children of the root have out-degrees <= 2, and the other nodes have out-degrees <= 3.", "See illustration of initial terms. - _Washington Bomfim_, Nov 30 2020"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"\\\\ Here G(n) is A000598 as g.f., h is A000642.\nseq(n)={my(g=G(n), h=(subst(g, x, x^2) + g^2)/2); Vec(subst(h, x, x^2) + h^2)/2} \\\\ _Andrew Howroyd_, Dec 01 2020"}
 |>,
- "FormerIDs" -> {"M2490", "N0987", "#78", "Dec", "06", "2020", "14:02:13"},
  "CrossReferenceIDs" -> {"A000598", "A000642", "A027852"},
- "LLMComment" -> "Counts ethylene derivatives with n carbon atoms using a recursive formula based on A000642 (alkyl substituents); no simple closed form is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of ethylene derivatives with n carbon atoms; translated using the given summation with b(n)=A000642(n) and implemented A000642 from its standard generating function.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Sum[If[k < n - k, A000642[k + 1]*A000642[n - k + 1], A000642[k + 1]*((A000642[k + 1] + 1)/2)], {k, 1, Floor[n/2]}]]
 |>

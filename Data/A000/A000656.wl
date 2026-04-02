@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000656",
+ "FormerIDs" -> {"M0924", "N0348"},
+ "Revision" -> 23,
+ "LastModified" -> "Feb 01 2022 01:09:03",
  "Sequence" -> {2, 3, 56, 43265712, 219289731988435167257927904, 8742218740996073061357349746759733054713953086811227917496519524423937904640},
  "Name" -> "Invertible Boolean functions of n variables with S(n) acting on the domain and GL(n,2) acting on the range.",
  "Comments" -> {"Harrison paper gives incorrect a(4)=43265728. [_Sean A. Irvine_, Feb 27 2012]"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0924", "N0348", "#23", "Feb", "01", "2022", "01:09:03"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts invertible Boolean functions of n variables under symmetric group action on domain and GL(n,2) action on range; no known closed form exists for general n.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Invertible Boolean functions of n variables with S(n) on the domain and GL(n,2) on the range; no Mathematica code given, and Java depends on OEIS helper sequence/group cycle-index machinery not provided here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

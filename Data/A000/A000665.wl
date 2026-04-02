@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000665",
+ "FormerIDs" -> {"M1550", "N0606"},
+ "Revision" -> 71,
+ "LastModified" -> "Dec 15 2025 11:49:28",
  "Sequence" -> {1, 1, 1, 2, 5, 34, 2136, 7013320, 1788782616656, 53304527811667897248, 366299663432194332594005123072, 1171638318502989084030402509596875836036608, 3517726593606526072882013063011594224625680712384971214848},
  "Name" -> "Number of 3-uniform hypergraphs on n unlabeled nodes, or equivalently number of relations with 3 arguments on n nodes.",
  "Comments" -> {"The Qian reference has one incorrect term. The formula given in corollary 2.6 also contains a minor error. The second summation needs to be over p_i*p_j*p_h/lcm(p_i, p_j, p_h) rather than gcd(p_i, p_j, p_h)^2. - _Andrew Howroyd_, Dec 11 2018"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(p)={sum(i=1, #p, ceil((p[i]-1)*(p[i]-2)/6)) + sum(i=2, #p, sum(j=1, i-1, my(c=p[i], d=p[j]); gcd(c,d)*(c + d - 2 + (c-d)/gcd(c,d)%2)/2 + sum(k=1, j-1, c*d*p[k]/lcm(lcm(c,d), p[k]))))}\na(n) = {my(s=0); forpart(p=n, s+=permcount(p)*2^edges(p)); s/n!} \\\\ _Andrew Howroyd_, Dec 11 2018"}
 |>,
- "FormerIDs" -> {"M1550", "N0606", "#71", "Dec", "15", "2025", "11:49:28"},
  "CrossReferenceIDs" -> {"A000088", "A006129", "A038041", "A092337", "A299471", "A301922", "A302374", "A302394", "A306017", "A306021", "A309858", "A320395", "A322451"},
- "LLMComment" -> "Counts non-isomorphic 3-uniform hypergraphs on n unlabeled nodes using Burnside's lemma over the symmetric group acting on 3-element subsets; no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 3-uniform hypergraphs on n unlabeled nodes; translated from the PARI/Mathematica partition-sum code using permcount and edges.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, Sum[permcount[p]*2^edges[p], {p, IntegerPartitions[n]}]/n!]]
 |>

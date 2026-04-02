@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000633",
+ "FormerIDs" -> {"M2667", "N1065"},
+ "Revision" -> 27,
+ "LastModified" -> "May 21 2023 22:22:42",
  "Sequence" -> {1, 1, 3, 7, 18, 42, 109, 269, 691, 1759, 4542, 11733, 30559, 79743, 209136, 549959, 1451178, 3838925, 10182703, 27069940, 72121696, 192527888, 514908269, 1379454526, 3701556642, 9947456861, 26770280299, 72138803942, 194638086892, 525773470041, 1421850523472},
  "Name" -> "Number of acyclic quaternary ammonium ions with n carbon atoms.",
  "Comments" -> {"First page of Henze paper gives a(15)=11733, a(20)=1451178.", "Equivalent to the number of rooted trees where the root (the nitrogen atom) has four children and each child is a nonempty unlabeled ternary tree. - _Sean A. Irvine_, May 21 2023"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2667", "N1065", "#27", "May", "21", "2023", "22:22:42"},
  "CrossReferenceIDs" -> {"A000598"},
- "LLMComment" -> "Counts acyclic quaternary ammonium ions with n carbon atoms; defined via a cycle index of S4 applied to a generating function for A000598 (rooted ternary trees), with no closed-form formula available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of acyclic quaternary ammonium ions with n carbon atoms; translated from the Java code using the S4 cycle index applied to the generating function for A000598.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[CycleIndexPolynomial[SymmetricGroup[4], Array[x, 4]] /. x[k_] :> Normal[Series[Sum[If[j == 0, 0, a598[j]*x^(k*j)], {j, 0, Quotient[n, k]}], {x, 0, n}]], x^n]]
 |>

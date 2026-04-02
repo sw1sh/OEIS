@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000369",
+ "FormerIDs" -> {},
+ "Revision" -> 72,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {1, 3, 1, 21, 9, 1, 231, 111, 18, 1, 3465, 1785, 345, 30, 1, 65835, 35595, 7650, 825, 45, 1, 1514205, 848925, 196245, 24150, 1680, 63, 1, 40883535, 23586255, 5755050, 775845, 62790, 3066, 84, 1, 1267389585, 748471185, 190482705, 27478710},
  "Name" -> "Triangle of numbers related to triangle A049213; generalization of Stirling numbers of second kind A008277, Bessel triangle A001497.",
  "Comments" -> {"a(n,m) := S2p(-3; n,m), a member of a sequence of triangles including S2p(-1; n,m) := A001497(n-1,m-1) (Bessel triangle) and ((-1)^(n-m))*S2p(1; n,m) := A008277(n,m) (Stirling 2nd kind). a(n,1)= A008545(n-1).", "a(n,m), n>=m>=1, enumerates unordered n-vertex m-forests composed of m increasing plane (aka ordered) trees, with one vertex of out-degree r=0 (leafs or a root) and each vertex with out-degree r>=1 comes in r+2 types (like for an (r+2)-ary vertex). Proof from the e.g.f. of the first column Y(z):=1-(1-4*x)^(1/4) and the F. Bergeron et al. reference given in A001498, eq. (8), Y'(z)= phi(Y(z)), Y(0)=0, with out-degree o.g.f. phi(w)=1/(1-w)^3. - _Wolfdieter Lang_, Oct 12 2007", "Also the Bell transform of the quadruple factorial numbers Product_{k=0..n-1} (4*k+3) (A008545) adding 1,0,0,0,... as column 0. For the definition of the Bell transform see A264428 and for cross-references A265606. - _Peter Luschny_, Dec 31 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "SageMath" -> {"# uses[bell_transform from A264428]\n# Adds a column 1,0,0,0,... at the left side of the triangle.\ndef A000369_row(n):\nmultifact_4_3 = lambda n: prod(4*k + 3 for k in (0..n-1))\nmfact = [multifact_4_3(k) for k in (0..n)]\nreturn bell_transform(n, mfact)\n[A000369_row(n) for n in (0..9)] # _Peter Luschny_, Dec 31 2015"}
 |>,
- "FormerIDs" -> {"#72", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A004747", "A008545", "A016036", "A132163"},
  "PureFunction" -> Function[n, Module[{a, row, col, k, t}, a[r_, c_] /; r >= c >= 1 := a[r, c] = (4*(r - 1) - c)*a[r - 1, c] + a[r - 1, c - 1]; a[r_, c_] /; r < c = 0; a[_, 0] = 0; a[1, 1] = 1; k = Ceiling[(Sqrt[8*n + 1] - 1)/2]; row = k; col = n - k*((k - 1)/2); a[row, col]]],
  "LLMComment" -> "Triangle of generalized Stirling numbers related to A049213, computed by converting linear index n to (row,col) and using the recurrence a(n,m)=(4(n-1)-m)*a(n-1,m)+a(n-1,m-1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

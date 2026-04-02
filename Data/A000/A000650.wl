@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000650",
+ "FormerIDs" -> {"M1588", "N0618"},
+ "Revision" -> 27,
+ "LastModified" -> "Dec 19 2021 09:41:49",
  "Sequence" -> {1, 2, 6, 12, 31, 72, 178, 430, 1071, 2654, 6680, 16858, 42926, 109778, 282490, 730028, 1895456, 4940094, 12923600, 33919416, 89301052, 235762572, 624057892, 1655817422, 4403189781, 11733247076, 31326037116, 83786187152, 224475807465},
  "Name" -> "Number of alkyls S C_{n+4} H_{2n+4} with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1588", "N0618", "#27", "Dec", "19", "2021", "09:41:49"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts alkyls S C_{n+4} H_{2n+4} with n carbons; defined via a generating function involving A000598 (rooted ternary trees) with no simple closed form, requiring iterative power series computation.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of alkyls S C_{n+4} H_{2n+4} with n carbon atoms; translated from the Mathematica generating-function code using the defining equation for r(x).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[(r[x]^4 + r[x^2]^2)/2, {x, 0, n}] /. First[SolveAlways[r[x] == 1 + (1/6)*x*(r[x]^3 + 3*r[x]*r[x^2] + 2*r[x^3]), x]]]
 |>

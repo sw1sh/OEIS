@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000128",
+ "FormerIDs" -> {"M1120", "N0428"},
+ "Revision" -> 63,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 2, 4, 8, 16, 31, 58, 105, 185, 319, 541, 906, 1503, 2476, 4058, 6626, 10790, 17537, 28464, 46155, 74791, 121137, 196139, 317508, 513901, 831686, 1345888, 2177900, 3524140, 5702419, 9226966, 14929821, 24157253, 39087571, 63245353, 102333486},
  "Name" -> "A nonlinear binomial sum.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1120", "N0428", "#63", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000045", "A000071", "A000126"},
  "PureFunction" -> Function[n, Fibonacci[n + 4] - n*((n + 1)/2) - 3],
  "LLMComment" -> "Computes a nonlinear binomial sum using the closed form a(n) = Fibonacci(n+4) - n*(n+1)/2 - 3, offset at n=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

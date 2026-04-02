@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000256",
+ "FormerIDs" -> {"M2923", "N1173"},
+ "Revision" -> 89,
+ "LastModified" -> "Apr 13 2022 13:25:14",
  "Sequence" -> {1, 1, 0, 1, 3, 12, 52, 241, 1173, 5929, 30880, 164796, 897380, 4970296, 27930828, 158935761, 914325657, 5310702819, 31110146416, 183634501753, 1091371140915, 6526333259312, 39246152584304, 237214507388796, 1440503185260748},
  "Name" -> "Number of simple triangulations of the plane with n nodes.",
  "Comments" -> {"A triangulation is simple if it contains no separating 3-cycle. The triangulations are rooted with three fixed exterior nodes. - _Andrew Howroyd_, Feb 24 2021"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"A000260_ser(N) = {\nmy(v = vector(N, n, binomial(4*n+2, n+1)/((2*n+1)*(3*n+2))));\nSer(concat(1,v));\n};\nA000256_seq(N) = {\nmy(g = A000260_ser(N)); Vec(subst(2 - 1/g, 'x, serreverse(x*g^2)));\n};\nA000256_seq(24)\n\\\\ test: y = Ser(A000256_seq(200)); 0 == x*(x+4)^2*y^3 - x*(6*x^2+51*x+76)*y^2 + (12*x^3+108*x^2+115*x-1)*y - (8*x^3+76*x^2+54*x-1)\n\\\\ _Gheorghe Coserea_, Jul 31 2017", "seq(n)={my(g=1+serreverse(x/(1+x)^4 + O(x*x^n) )); Vec(2 - sqrt(serreverse( x*(2-g)^2*g^4)/x ))} \\\\ _Andrew Howroyd_, Feb 23 2021"}
 |>,
- "FormerIDs" -> {"M2923", "N1173", "#89", "Apr", "13", "2022", "13:25:14"},
  "CrossReferenceIDs" -> {"A210664"},
  "PureFunction" -> Function[n, Module[{a}, a[3] = 1; a[4] = 1; a[5] = 0; a[6] = 1; a[k_] := a[k] = ((1/4)*(7*Binomial[3*k - 9, k - 4] - (8*k^2 - 43*k + 57)*a[k - 1]))/(8*k^2 - 51*k + 81); a[n]]],
  "LLMComment" -> "Counts simple triangulations of the plane with n nodes; computed via Jovovic's recurrence relation using memoization.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000116",
+ "FormerIDs" -> {"M1156", "N0440"},
+ "Revision" -> 47,
+ "LastModified" -> "Mar 14 2024 05:20:00",
  "Sequence" -> {1, 2, 4, 8, 20, 56, 180, 596, 2068, 7316, 26272, 95420, 349716, 1290872, 4794088, 17896832, 67110932, 252648992, 954444608, 3616828364, 13743921632, 52357746896, 199911300472, 764877836468, 2932031358484, 11258999739560, 43303843861744, 166799988689300},
  "Name" -> "Number of even sequences with period 2n (bisection of A000013).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Haskell" -> {"a000116 n = a000116_list !! n\na000116_list = bis a000013_list where bis (x:_:xs) = x : bis xs\n-- _Reinhard Zumkeller_, Jul 08 2013"}
 |>,
- "FormerIDs" -> {"M1156", "N0440", "#47", "Mar", "14", "2024", "05:20:00"},
  "CrossReferenceIDs" -> {"A000013", "A026119"},
  "PureFunction" -> Function[n, If[n == 0, 1, Sum[EulerPhi[2*d]*2^(2*(n/d)), {d, Divisors[2*n]}]/(4*n)]],
  "LLMComment" -> "Counts even necklaces of length 2n over a binary alphabet using Burnside's lemma with Euler's totient function summed over divisors.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

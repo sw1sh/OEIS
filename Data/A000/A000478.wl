@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000478",
+ "FormerIDs" -> {"M4978", "N2138"},
+ "Revision" -> 76,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {15, 105, 490, 1918, 6825, 22935, 74316, 235092, 731731, 2252341, 6879678, 20900922, 63259533, 190957923, 575363776, 1731333808, 5205011031, 15638101281, 46962537810, 140988276150, 423174543025, 1269959836015, 3810785476980, 11434235478348, 34306598748315, 102927849307725},
  "Name" -> "Number of ways of placing n labeled balls into 3 indistinguishable boxes with at least 2 balls in each box.",
  "Comments" -> {"Associated Stirling numbers.", "From _Enrique Navarrete_, May 24 2025: (Start)", "6*a(n) is the number of ternary words of length n that contain at least two of each of the symbols of the alphabet. For example, 6*a(6) counts the 90 permutations of 001122.", "2*a(n+1) is the number of ternary strings of length n that contain at least one 0 and at least two 1's and at least two 2's. For example, for n = 6, 2*a(7) counts the 90 permutations of 001122, the 60 permutations of 011122, and the 60 permutations of 011222. (End)"},
@@ -18,9 +21,11 @@
  "PARI" -> {"Vec(x^6*(12*x^3-40*x^2+45*x-15)/((1-x)^3*(1-2*x)^2*(3*x-1))+O(x^66)) /* _Joerg Arndt_, Apr 10 2013 */"},
  "Python" -> {"# based on _Vladimir Kruchinin_'s formula\ndef A000478():\na = 15; n = 7; z = 4; s = 15;\nwhile True:\nyield a\nz = 2*z; s += n*(z-2) + 3; a = 3*a + s; n += 1\na = A000478(); print([next(a) for _ in range(6, 32)]) # _Peter Luschny_, Oct 04 2018"}
 |>,
- "FormerIDs" -> {"M4978", "N2138", "#76", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {"A000247", "A058844"},
  "PureFunction" -> Function[n, (1 + n + n^2)/2 - (1/2 + n/4)*2^n + 3^n/6],
  "LLMComment" -> "Counts ways to place n labeled balls into 3 indistinguishable boxes with at least 2 balls each, using the closed-form formula derived from the e.g.f. (exp(x)-1-x)^3/3!.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

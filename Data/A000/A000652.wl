@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000652",
+ "FormerIDs" -> {"M4315", "N1807"},
+ "Revision" -> 21,
+ "LastModified" -> "Feb 01 2022 01:08:43",
  "Sequence" -> {1, 1, 6, 924, 81738720000, 256963707943061374889193111552000, 30978254928194376001814792318154658399138184007229852126545533479881553257431040000000},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of (C_2)^n on both domain and range."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4315", "N1807", "#21", "Feb", "01", "2022", "01:08:43"},
  "CrossReferenceIDs" -> {"A000653", "A000654", "A000722", "A001038", "A001537", "A046856", "A046857"},
  "PureFunction" -> Function[n, ((2^n)! + (2^n - 1)^2*(2^(n - 1))!*2^2^(n - 1))/2^(2*n)],
  "LLMComment" -> "Counts invertible Boolean functions of n variables using a closed-form formula involving factorials of powers of 2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

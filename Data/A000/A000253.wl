@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000253",
+ "FormerIDs" -> {},
+ "Revision" -> 47,
+ "LastModified" -> "Aug 12 2022 20:01:55",
  "Sequence" -> {0, 1, 4, 11, 27, 63, 142, 312, 673, 1432, 3015, 6295, 13055, 26926, 55284, 113081, 230572, 468883, 951347, 1926527, 3894878, 7863152, 15855105, 31936240, 64269135, 129234351, 259690239, 521524126, 1046810092, 2100221753, 4212028452, 8444387067},
  "Name" -> "a(n) = 2*a(n-1) - a(n-2) + a(n-3) + 2^(n-1).",
  "Comments" -> {"From Holger Petersen (petersen(AT)informatik.uni-stuttgart.de), May 29 2006: (Start)", "Also number of binary strings of length n+2 containing the pattern 010. Proof: Clear for n = 0, 1, 2. For n > 2 each string with pattern 010 of length n-1 gives 2 strings of length n with the property by appending a symbol. In addition each string of length n-1 without 010 and ending in 01 contributes one new string. Denote by c_w(m) the number of strings of length m without 010 and ending in w.", "Since there is a total of 2^m strings of length m, we have c_01(m) = c_0(m-1) = (2^{m-1} - a(m-3)) - c_1(m-1) = (2^{m-1} - a(m-3)) - (2^{m-2} - a(m-4)) = 2^{m-2} - a(m-3) + a(m-4) (the first and third equalities follow from the fact that appending a 1 will not generate the pattern). The recurrence is a(n) = 2a(n-1) + c_01(n+1) = 2a(n-1) + 2^{n-1} - a(n-2) + a(n-3).", "(End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#47", "Aug", "12", "2022", "20:01:55"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, LinearRecurrence[{4, -5, 3, -2}, {0, 1, 4, 11}, n + 1][[n + 1]]],
  "LLMComment" -> "Sequence defined by a linear recurrence a(n)=4a(n-1)-5a(n-2)+3a(n-3)-2a(n-4); computed via LinearRecurrence with initial values {0,1,4,11}.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

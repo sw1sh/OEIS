@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000763",
+ "FormerIDs" -> {},
+ "Revision" -> 55,
+ "LastModified" -> "Jun 05 2021 16:36:48",
  "Sequence" -> {1, 3, 19, 195, 2831, 53703, 1264467, 35661979, 1173865927, 44218244943, 1877050837355, 88693432799667, 4618194424504623, 262771389992099719, 16223185411792992403, 1080238361814167993739, 77171781603974127429527},
  "Name" -> "Number of interval orders constructed from n intervals of generic lengths.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(n)={my(p=serreverse(2*x - x*exp(x + O(x^n)))/x); Vec(serlaplace(exp( intformal(p^2) )))} \\\\ _Andrew Howroyd_, Jun 05 2021"}
 |>,
- "FormerIDs" -> {"#55", "Jun", "05", "2021", "16:36:48"},
  "CrossReferenceIDs" -> {"A052894"},
  "LLMComment" -> "Counts interval orders on n generic-length intervals; defined via a complex e.g.f. involving a transcendental equation with no simple closed form, so direct term computation requires series expansion methods.",
  "SequenceClassification" -> "Combinatorial"

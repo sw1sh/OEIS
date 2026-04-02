@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000049",
+ "FormerIDs" -> {"M0714", "N0264"},
+ "Revision" -> 40,
+ "LastModified" -> "May 13 2022 07:58:11",
  "Sequence" -> {0, 0, 2, 3, 5, 9, 16, 29, 53, 98, 181, 341, 640, 1218, 2321, 4449, 8546, 16482, 31845, 61707, 119760, 232865, 453511, 884493, 1727125, 3376376, 6607207, 12941838, 25371086, 49776945, 97730393, 192009517, 377473965, 742511438, 1461351029, 2877568839, 5668961811},
  "Name" -> "Number of positive integers <= 2^n of the form 3*x^2 + 4*y^2.",
  "Comments" -> {},
@@ -17,12 +20,12 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0714", "N0264", "#40", "May", "13", "2022", "07:58:11"},
  "CrossReferenceIDs" -> {"A020677"},
  "FormattedWLCode" -> <|
  
 |>,
  "PureFunction" -> Function[n, Length[Union[Select[Flatten[Table[3*x^2 + 4*y^2, {x, 0, Floor[Sqrt[2^n/3]]}, {y, 0, Floor[Sqrt[2^n/4]]}]], Inequality[0, Less, #1, LessEqual, 2^n] & ]]]],
  "LLMComment" -> "Number of positive integers <= 2^n of the form 3x^2 + 4y^2. Counts representable integers via direct enumeration.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> $Aborted
 |>

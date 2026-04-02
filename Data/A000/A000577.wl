@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000577",
+ "FormerIDs" -> {"M2374", "N0941"},
+ "Revision" -> 86,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 1, 3, 4, 12, 24, 66, 160, 448, 1186, 3334, 9235, 26166, 73983, 211297, 604107, 1736328, 5000593, 14448984, 41835738, 121419260, 353045291, 1028452717, 3000800627, 8769216722, 25661961898, 75195166667, 220605519559, 647943626796, 1905104762320, 5607039506627, 16517895669575},
  "Name" -> "Number of triangular polyominoes (or triangular polyforms, or polyiamonds) with n cells (turning over is allowed, holes are allowed, must be connected along edges).",
  "Comments" -> {"If holes are not allowed, we get A070765. - _Joseph Myers_, Apr 20 2009", "It is a consequence of Madras's 1999 pattern theorem that almost all polyiamonds have holes, i.e., lim_{n->oo} A070765(n)/A000577(n) = 0. - _Johann Peters_, Jan 06 2024"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2374", "N0941", "#86", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000105", "A000207", "A000228", "A001420", "A006534", "A030223", "A030224", "A070765", "A096361", "A103465"},
- "LLMComment" -> "Counts triangular polyiamonds (polyforms on triangular grid) with n cells; no known closed form exists, values are computed combinatorially.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of polyiamonds with n cells; no Mathematica code given, and the Java relies on external jmason.poly enumeration classes not feasibly reimplementable here from the provided information.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

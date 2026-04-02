@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000491",
+ "FormerIDs" -> {"M4365", "N1830"},
+ "Revision" -> 53,
+ "LastModified" -> "Jan 01 2024 08:01:03",
  "Sequence" -> {7, 19, 47, 97, 189, 339, 589, 975, 1576, 2472, 3804, 5727, 8498, 12400, 17874, 25433, 35818, 49908, 68939, 94378, 128234, 172917, 231630, 308240, 407804, 536412, 701910, 913773, 1184022, 1527165, 1961432, 2508762, 3196473, 4057403, 5132066},
  "Name" -> "Number of bipartite partitions of n white objects and 5 black ones.",
  "Comments" -> {"Number of ways to factor p^n*q^5 where p and q are distinct primes.", "a(n) is the number of multiset partitions of the multiset {r^n, s^5}. - _Joerg Arndt_, Jan 01 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4365", "N1830", "#53", "Jan", "01", "2024", "08:01:03"},
  "CrossReferenceIDs" -> {"A005380", "A054225"},
  "PureFunction" -> Function[n, Module[{nmax = n + 15}, CoefficientList[Series[((7 + 5*x + 2*x^2 - 2*x^3 - 7*x^4 - 9*x^5 - 6*x^6 + x^7 + 4*x^8 + 6*x^9 + 3*x^10 + x^11 - 3*x^12 - 2*x^13 + x^14)/((1 - x)*(1 - x^2)*(1 - x^3)*(1 - x^4)*(1 - x^5)))*Product[1/(1 - x^k), {k, 1, nmax}], {x, 0, nmax}], x][[n + 1]]]],
  "LLMComment" -> "Counts bipartite partitions of n white and 5 black objects; computed via generating function as coefficient extraction using a rational prefactor times partition generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 35
+|>]
 |>

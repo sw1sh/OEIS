@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000829",
+ "FormerIDs" -> {"M4410", "N1863"},
+ "Revision" -> 27,
+ "LastModified" -> "Oct 21 2025 08:29:25",
  "Sequence" -> {7, 34, 1056, 5884954, 2402661748356256, 3692300014084218317379484106943488, 89744612814140156627611342470220985493433638691231381252948710213328896},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Next term is too big to list here. Equivalence is permutation and complementation of n variables on the domain and permutation of 2 variables on the output. - _Sean A. Irvine_, Jul 12 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4410", "N1863", "#27", "Oct", "21", "2025", "08:29:25"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks (Boolean functions under input/output complementation and permutation equivalence via Burnside's lemma); no simple closed-form expression is available for general n.",
  "SequenceClassification" -> "Combinatorial"

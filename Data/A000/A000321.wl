@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000321",
+ "FormerIDs" -> {"M3732", "N1526"},
+ "Revision" -> 98,
+ "LastModified" -> "Jan 14 2026 22:46:36",
  "Sequence" -> {1, -1, -1, 5, 1, -41, 31, 461, -895, -6481, 22591, 107029, -604031, -1964665, 17669471, 37341149, -567425279, -627491489, 19919950975, 2669742629, -759627879679, 652838174519, 31251532771999, -59976412450835, -1377594095061119, 4256461892701199, 64623242860354751},
  "Name" -> "H_n(-1/2), where H_n(x) is Hermite polynomial of degree n.",
  "Comments" -> {"Binomial transform gives A067994. Inverse binomial transform gives A062267(n)*(-1)^n. - _Vladimir Reshetnikov_, Oct 11 2016", "The congruence a(n+k) == (-1)^k*a(n) (mod k) holds for all n and k. It follows that for even k the sequence obtained by reducing a(n) modulo k is purely periodic with period a divisor of k, while for odd k the sequence obtained by reducing a(n) modulo k is purely periodic with period a divisor of 2*k. See A047974. - _Peter Bala_, Apr 10 2023"},
@@ -19,9 +22,11 @@
  "Python" -> {"from sympy import hermite\ndef a(n): return hermite(n, '-1/2') # _Indranil Ghosh_, May 26 2017"},
  "Magma" -> {"m:=30; R<x>:=PowerSeriesRing(Rationals(), m); b:=Coefficients(R!(Exp(-x-x^2))); [Factorial(n-1)*b[n]: n in [1..m]]; // _G. C. Greubel_, Jun 09 2018"}
 |>,
- "FormerIDs" -> {"M3732", "N1526", "#98", "Jan", "14", "2026", "22:46:36"},
  "CrossReferenceIDs" -> {"A000186", "A062267", "A144141", "A293604"},
  "PureFunction" -> Function[n, HermiteH[n, -2^(-1)]],
  "LLMComment" -> "Computes the Hermite polynomial H_n(-1/2) using Mathematica's built-in HermiteH function.",
- "SequenceClassification" -> "Algebraic"
+ "SequenceClassification" -> "Algebraic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

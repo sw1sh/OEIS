@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000428",
+ "FormerIDs" -> {"M4519", "N1913"},
+ "Revision" -> 33,
+ "LastModified" -> "Jul 08 2017 01:10:12",
  "Sequence" -> {1, 8, 36, 148, 554, 2094, 7624, 27428, 96231, 332159, 1126792, 3769418, 12437966, 40544836, 130643734, 416494314, 1314512589, 4110009734, 12737116845, 39144344587, 119350793207, 361173596536, 1085171968872},
  "Name" -> "Euler transform of A000579.",
  "Comments" -> {"In general, if g.f. = Product_{k>=1} 1/(1-x^k)^binomial(k+m-2,m-1) and m >= 1, then log(a(n)) ~ (m+1) * Zeta(m+1)^(1/(m+1)) * (n/m)^(m/(m+1)). - _Vaclav Kotesovec_, Mar 12 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<0, 0, polcoeff(exp(sum(k=1, n, x^k/(1-x^k)^7/k, x*O(x^n))), n)) /* _Joerg Arndt_, Apr 16 2010 */"}
 |>,
- "FormerIDs" -> {"M4519", "N1913", "#33", "Jul", "08", "2017", "01:10:12"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000294", "A000335", "A000391", "A000417", "A255965"},
  "PureFunction" -> Function[n, Module[{nn = n + 6, b}, b = Table[Binomial[k, 6], {k, 6, n + 6}]; Rest[CoefficientList[Series[Product[1/(1 - x^m)^b[[m]], {m, n}], {x, 0, n}], x]][[n]]]],
  "LLMComment" -> "Euler transform of A000579 (6-element subsets binomial coefficients); computes the nth term via generating function product expansion using Mathematica's Series and CoefficientList.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

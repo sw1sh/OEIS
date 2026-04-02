@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000216",
+ "FormerIDs" -> {},
+ "Revision" -> 65,
+ "LastModified" -> "Feb 15 2026 13:03:11",
  "Sequence" -> {2, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37, 58, 89, 145, 42, 20, 4, 16, 37},
  "Name" -> "Take sum of squares of digits of previous term, starting with 2.",
  "Comments" -> {"Periodic with period 8.", "As the orbit of 2 under A003132, this could also have offset 0. Merges into A080709 right after the first term: a(n+1) = A080709(n) for all n >= 1. - _M. F. Hasler_, Apr 27 2018"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000216 n = a000216_list !! (n-1)\na000216_list = iterate a003132 2 -- _Reinhard Zumkeller_, Aug 24 2011"},
  "Magma" -> {"[2] cat &cat[[4, 16, 37, 58, 89, 145, 42, 20]: n in [0..17]]; // _Vincenzo Librandi_, Jan 29 2013"}
 |>,
- "FormerIDs" -> {"#65", "Feb", "15", "2026", "13:03:11"},
  "CrossReferenceIDs" -> {"A000218", "A000221", "A003132", "A003621", "A007770", "A008460", "A008462", "A008463", "A031176", "A039943", "A080709", "A099645", "A122065", "A139566"},
  "PureFunction" -> Function[n, NestList[Total[IntegerDigits[#1]^2] & , 2, n - 1][[-1]]],
  "LLMComment" -> "Iterates the sum-of-squares-of-digits map starting from 2; the sequence enters a cycle of length 8 after the first two terms, computed by direct iteration.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 68
+|>]
 |>

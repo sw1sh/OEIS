@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000554",
+ "FormerIDs" -> {"M4843", "N2070"},
+ "Revision" -> 41,
+ "LastModified" -> "Mar 24 2017 00:47:48",
  "Sequence" -> {12, 60, 210, 630, 1736, 4536, 11430, 28050, 67452, 159588, 372554, 859950, 1965840, 4456176, 10026702, 22412970, 49806980, 110100060, 242220594, 530578950, 1157627352, 2516581800, 5452594550, 11777604930, 25367149836, 54492396756, 116769422490, 249644973150},
  "Name" -> "Number of labeled trees of diameter 3 with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"Vec(2*x^4*(6-24*x+33*x^2-18*x^3+4*x^4)/((1-x)^3*(1-2*x)^3) + O(x^40)) \\\\ _Colin Barker_, Sep 18 2016"}
 |>,
- "FormerIDs" -> {"M4843", "N2070", "#41", "Mar", "24", "2017", "00:47:48"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, n*(n - 1)*(2^(n - 3) - 1)],
  "LLMComment" -> "Counts labeled trees of diameter 3 with n nodes using the closed form n*(n-1)*(2^(n-3)-1), equivalent to n*(n-1)*StirlingS2[n-2,2].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

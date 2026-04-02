@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000145",
+ "FormerIDs" -> {},
+ "Revision" -> 61,
+ "LastModified" -> "Oct 04 2025 11:36:04",
  "Sequence" -> {1, 24, 264, 1760, 7944, 25872, 64416, 133056, 253704, 472760, 825264, 1297056, 1938336, 2963664, 4437312, 6091584, 8118024, 11368368, 15653352, 19822176, 24832944, 32826112, 42517728, 51425088, 61903776, 78146664, 98021616},
  "Name" -> "Number of ways of writing n as a sum of 12 squares.",
  "Comments" -> {"Apparently 8 | a(n). - _Alexander R. Povolotsky_, Oct 01 2011"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( sum( k=1, sqrtint(n), 2 * x^k^2, 1 + x * O(x^n))^12, n))}; /* _Michael Somos_, Sep 21 2005 */"},
  "Magma" -> {"A := Basis( ModularForms( Gamma0(4), 6), 25); A[1] + 24*A[2] + 264*A[3] + 1760*A[4]; /* _Michael Somos_, Aug 15 2015 */"}
 |>,
- "FormerIDs" -> {"#61", "Oct", "04", "2025", "11:36:04"},
  "CrossReferenceIDs" -> {"A000735", "A029751", "A122141", "A286815", "A319574"},
  "PureFunction" -> Function[n, SquaresR[12, n]],
  "LLMComment" -> "Counts the number of representations of n as a sum of 12 squares using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

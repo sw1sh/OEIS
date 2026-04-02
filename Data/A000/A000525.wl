@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000525",
+ "FormerIDs" -> {"M5329", "N2317"},
+ "Revision" -> 41,
+ "LastModified" -> "Mar 24 2023 09:04:37",
  "Sequence" -> {64, 625, 4016, 21256, 100407, 439646, 1823298, 7258228, 27983518, 105146732, 386812476, 1398023732, 4977320988, 17492710572, 60790051789, 209179971147, 713533304668, 2415061934763, 8117293752058, 27111950991825, 90039381031273},
  "Name" -> "Number of partially labeled rooted trees with n nodes (4 of which are labeled).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5329", "N2317", "#41", "Mar", "24", "2023", "09:04:37"},
  "CrossReferenceIDs" -> {"A008295", "A042977"},
- "LLMComment" -> "Counts partially labeled rooted trees with n nodes where 4 nodes are labeled; computed via generating functions involving the rooted tree g.f. (A000081), with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partially labeled rooted trees with n nodes (4 labeled); translated from Mathematica/Java using the rooted-tree generating function B(x) from A000081.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[With[{b = Sum[RootedTreeCount[k]*x^k, {k, 1, n - 3}]}, b^4*((64 - 79*b + 36*b^2 - 6*b^3)/(1 - b)^7)], {x, 0, n}]]
 |>

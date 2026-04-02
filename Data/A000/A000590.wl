@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000590",
+ "FormerIDs" -> {"M4908", "N2104"},
+ "Revision" -> 50,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 13, 104, 663, 3705, 19019, 92092, 427570, 1924065, 8454225, 36463440, 154969620, 650872404, 2707475148, 11173706960, 45812198536, 186803188858, 758201178306, 3065415516592, 12352414499425, 49634247352235, 198954083924505, 795816335698020, 3177498557750790},
  "Name" -> "a(n) = 13*binomial(2n,n-6)/(n+7).",
  "Comments" -> {"Number of lattice paths from (0,0) to (n,n) with steps E=(1,0) and N=(0,1) which touch but do not cross the line x-y=6. - _Herbert Kociemba_, May 24 2004", "Number of standard tableaux of shape (n+6,n-6). - _Emeric Deutsch_, May 30 2004"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = 13*binomial(2*n,n-6)/(n+7); \\\\ _Michel Marcus_, Oct 16 2017"}
 |>,
- "FormerIDs" -> {"M4908", "N2104", "#50", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000108", "A001622", "A214292"},
  "PureFunction" -> Function[n, 13*(Binomial[2*n, n - 6]/(n + 7))],
  "LLMComment" -> "Computes a(n) = 13*Binomial[2n, n-6]/(n+7), a Catalan-related ballot number sequence, using the direct closed-form binomial formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000702",
+ "FormerIDs" -> {"M2307", "N0910"},
+ "Revision" -> 60,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 1, 3, 4, 5, 7, 9, 14, 18, 24, 31, 43, 55, 72, 94, 123, 156, 200, 254, 324, 408, 513, 641, 804, 997, 1236, 1526, 1883, 2308, 2829, 3451, 4209, 5109, 6194, 7485, 9038, 10871, 13063, 15654, 18738, 22365, 26665, 31716, 37682, 44669, 52887, 62494, 73767},
  "Name" -> "a(n) is the number of conjugacy classes in the alternating group A_n.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Magma" -> {"[ NumberOfClasses(Alt(n)) : n in [1..10] ]; /* A useful example of MAGMA code, but it is better to use one of the formulas as below: */ A000702:= func< n | 2*NumberOfPartitions(n)+3*(&+[(-1)^r*NumberOfPartitions(n-2*r^2): r in [1..Isqrt(n div 2)]]) >; [1] cat [A000702(n): n in [2..48]]; // _Jason Kimberley_, Feb 01 2011"},
  "PARI" -> {"default(seriesprecision,99);\nVec((1/eta(x)+3*eta(x^2)^2/(eta(x)*eta(x^4)))/2-(2+x)) /* _Joerg Arndt_, Feb 02 2011 */"}
 |>,
- "FormerIDs" -> {"M2307", "N0910", "#60", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A073584"},
  "PureFunction" -> Function[n, If[n == 1, 1, (PartitionsP[n] + 3*SeriesCoefficient[Product[1 + x^(2*k + 1), {k, 0, n}], {x, 0, n}])/2]],
  "LLMComment" -> "Counts conjugacy classes in alternating group A_n using the Denes-Erdos-Turan formula: (p(n) + 3*Q(n))/2 where p(n) is the partition function and Q(n) counts partitions into distinct odd parts.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 48
+|>]
 |>

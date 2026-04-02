@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000335",
+ "FormerIDs" -> {"M3859", "N1581"},
+ "Revision" -> 55,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 5, 15, 45, 120, 331, 855, 2214, 5545, 13741, 33362, 80091, 189339, 442799, 1023192, 2340904, 5302061, 11902618, 26488454, 58479965, 128120214, 278680698, 602009786, 1292027222, 2755684669, 5842618668, 12317175320, 25825429276, 53865355154, 111786084504, 230867856903, 474585792077, 971209629993},
  "Name" -> "Euler transform of A000292.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=if(n<1, 0, polcoeff(exp(sum(k=1, n, x^k/(1-x^k)^4/k, x*O(x^n))), n)) /* _Joerg Arndt_, Apr 16 2010 */", "N=66; x='x+O('x^66); gf=-1 + exp(sum(k=1, N, x^k/(1-x^k)^4/k)); Vec(gf) /* _Joerg Arndt_, Jul 06 2011 */"},
  "SageMath" -> {"# uses[EulerTransform from A166861] and prepends a(0) = 1.\na = EulerTransform(lambda n: n*(n+1)*(n+2)//6)\nprint([a(n) for n in range(33)]) # _Peter Luschny_, Nov 17 2022"}
 |>,
- "FormerIDs" -> {"M3859", "N1581", "#55", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000294", "A000391", "A000417", "A000428", "A255965"},
  "PureFunction" -> Function[n, Module[{max = n + 5}, Rest[CoefficientList[Series[Product[1/(1 - x^k)^(k*(k + 1)*((k + 2)/6)), {k, 1, max}], {x, 0, max}], x]][[n]]]],
  "LLMComment" -> "Euler transform of tetrahedral numbers (A000292): a(n) is the coefficient of x^n in the product over k of 1/(1-x^k)^(k(k+1)(k+2)/6), computed via series expansion of that infinite product.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 33
+|>]
 |>

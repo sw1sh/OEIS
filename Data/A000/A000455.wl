@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000455",
+ "FormerIDs" -> {"N0413"},
+ "Revision" -> 40,
+ "LastModified" -> "Mar 23 2025 03:57:15",
  "Sequence" -> {1, 2, 4, 8, 1, 6, 3, 2, 6, 4, 1, 2, 8, 2, 5, 6, 5, 1, 2, 1, 0, 2, 4, 2, 0, 4, 8, 4, 0, 9, 6, 8, 1, 9, 2, 1, 6, 3, 8, 4, 3, 2, 7, 6, 8, 6, 5, 5, 3, 6, 1, 3, 1, 0, 7, 2, 2, 6, 2, 1, 4, 4, 5, 2, 4, 2, 8, 8, 1, 0, 4, 8, 5, 7, 6, 2, 0, 9, 7, 1, 5, 2},
  "Name" -> "Digits of powers of 2.",
  "Comments" -> {"The number 0.a(0)a(1)a(2)...=0.124816... is a rich (or disjunctive) number. - _Robert FERREOL_, Apr 01 2020", "The constant whose decimal expansion is this sequence is irrational (Mahler, 1981). - _Amiram Eldar_, Mar 23 2025"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Scala" -> {"(List.fill(32)(2: BigInt)).scanLeft(1: BigInt)(_ * _).map(_.toString.toCharArray).flatten.map(_.toInt - 48) // _Alonso del Arte_, Mar 28 2020"}
 |>,
- "FormerIDs" -> {"N0413", "#40", "Mar", "23", "2025", "03:57:15"},
  "CrossReferenceIDs" -> {"A000079", "A008564", "A008565", "A008566", "A008567", "A008568", "A008569", "A008570", "A008571", "A008572", "A008573", "A010054"},
  "PureFunction" -> Function[n, Flatten[IntegerDigits /@ (2^Range[0, n])][[n + 1]]],
  "LLMComment" -> "Returns the n-th digit in the concatenation of decimal digits of successive powers of 2 (2^0, 2^1, 2^2, ...), computed by flattening IntegerDigits of powers of 2 up to a sufficient range and indexing.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 82
+|>]
 |>

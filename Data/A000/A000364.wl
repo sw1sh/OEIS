@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000364",
+ "FormerIDs" -> {"M4019", "N1667"},
+ "Revision" -> 560,
+ "LastModified" -> "Feb 27 2026 12:10:03",
  "Sequence" -> {1, 1, 5, 61, 1385, 50521, 2702765, 199360981, 19391512145, 2404879675441, 370371188237525, 69348874393137901, 15514534163557086905, 4087072509293123892361, 1252259641403629865468285, 441543893249023104553682821, 177519391579539289436664789665},
  "Name" -> "Euler (or secant or \"Zig\") numbers: e.g.f. (even powers only) sec(x) = 1/cos(x).",
  "Comments" -> {"Inverse Gudermannian gd^(-1)(x) = log(sec(x) + tan(x)) = log(tan(Pi/4 + x/2)) = arctanh(sin(x)) = 2 * arctanh(tan(x/2)) = 2 * arctanh(csc(x) - cot(x)). - _Michael Somos_, Mar 19 2011", "a(n) is the number of downup permutations of [2n]. Example: a(2)=5 counts 4231, 4132, 3241, 3142, 2143. - _David Callan_, Nov 21 2011", "a(n) is the number of increasing full binary trees on vertices {0,1,2,...,2n} for which the leftmost leaf is labeled 2n. - _David Callan_, Nov 21 2011", "a(n) is the number of unordered increasing trees of size 2n+1 with only even degrees allowed and degree-weight generating function given by cosh(t). - _Markus Kuba_, Sep 13 2014", "a(n) is the number of standard Young tableaux of skew shape (n+1,n,n-1,...,3,2)/(n-1,n-2,...2,1). - _Ran Pan_, Apr 10 2015", "Since cos(z) has a root at z = Pi/2 and no other root in C with a smaller |z|, the radius of convergence of the e.g.f. (intended complex-valued) is Pi/2 = A019669 (see also A028296). - _Stanislav Sykora_, Oct 07 2016", "All terms are odd. - _Alois P. Heinz_, Jul 22 2018", "The sequence starting with a(1) is periodic modulo any odd prime p. The minimal period is (p-1)/2 if p == 1 mod 4 and p-1 if p == 3 mod 4 [Knuth & Buckholtz, 1967, Theorem 2]. - _Allen Stenger_, Aug 03 2020", "Conjecture: taking the sequence [a(n) : n >= 1] modulo an integer k gives a purely periodic sequence with period dividing phi(k). For example, the sequence taken modulo 21 begins [1, 5, 19, 20, 16, 2, 1, 5, 19, 20, 16, 2, 1, 5, 19, 20, 16, 2, 1, 5, 19, ...] with an apparent period of 6 = phi(21)/2. - _Peter Bala_, May 08 2023"},
@@ -20,9 +23,11 @@
  "SageMath" -> {"# Algorithm of L. Seidel (1877)\n# n -> [a(0), a(1), ..., a(n-1)] for n > 0.\ndef A000364_list(len) :\nR = []; A = {-1:0, 0:1}; k = 0; e = 1\nfor i in (0..2*len-1) :\nAm = 0; A[k + e] = 0; e = -e\nfor j in (0..i) : Am += A[k]; A[k] = Am; k += e\nif e < 0 : R.append(A[-i//2])\nreturn R\nA000364_list(17) # _Peter Luschny_, Mar 31 2012"},
  "Python" -> {"from functools import lru_cache\nfrom math import comb\n@lru_cache(maxsize=None)\ndef A000364(n): return 1 if n == 0 else (1 if n % 2 else -1)*sum((-1 if i % 2 else 1)*A000364(i)*comb(2*n,2*i) for i in range(n)) # _Chai Wah Wu_, Jan 14 2022", "# after _Mikhail Kurkov_, based on an algorithm of _Peter Bala_, cf. link in A110501.\ndef euler_list(len: int) -> list[int]:\nif len == 0: return []\nv1 = [1] + [0] * (len - 1)\nv2 = [i**2 for i in range(1, len + 1)]\nresult = [0] * len\nresult[0] = 1\nfor i in range(1, len):\nfor j in range(1, i):\nv1[j] += v2[i - j] * v1[j - 1]\nv1[i] = v1[i - 1]\nresult[i] = v1[i]\nreturn result\nprint(euler_list(1000))  # _Peter Luschny_, Aug 30 2025"}
 |>,
- "FormerIDs" -> {"M4019", "N1667", "#560", "Feb", "27", "2026", "12:10:03"},
  "CrossReferenceIDs" -> {"A000007", "A000111", "A000182", "A000281", "A000364", "A000464", "A000816", "A002105", "A002436", "A002438", "A002439", "A011248", "A013525", "A019669", "A028296", "A034947", "A060058", "A060074", "A060075", "A076552", "A079144", "A122045", "A125053", "A158690", "A160485", "A210108", "A210657", "A255881", "A272158", "A273031", "A317139"},
  "PureFunction" -> Function[n, Abs[EulerE[2*n]]],
  "LLMComment" -> "Euler secant numbers: absolute values of even-indexed Euler numbers, using Mathematica's built-in EulerE function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

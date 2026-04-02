@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000025",
+ "FormerIDs" -> {"M0433", "N0164"},
+ "Revision" -> 90,
+ "LastModified" -> "Nov 05 2025 15:35:21",
  "Sequence" -> {1, 1, -2, 3, -3, 3, -5, 7, -6, 6, -10, 12, -11, 13, -17, 20, -21, 21, -27, 34, -33, 36, -46, 51, -53, 58, -68, 78, -82, 89, -104, 118, -123, 131, -154, 171, -179, 197, -221, 245, -262, 279, -314, 349, -369, 398, -446, 486, -515, 557, -614, 671, -715, 767, -845, 920, -977, 1046, -1148, 1244},
  "Name" -> "Coefficients of the 3rd-order mock theta function f(q).",
  "Comments" -> {"a(n) = number of partitions of n with even rank minus number with odd rank. The rank of a partition is its largest part minus the number of parts."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( sum(k=1, sqrtint(n), x^k^2 / prod(i=1, k, 1 + x^i, 1 + x * O(x^(n - k^2)))^2, 1), n))}; /* _Michael Somos_, Sep 02 2007 */", "my(N=60, x='x+O('x^N)); Vec(1+1/prod(k=1, N, 1-x^k)*sum(k=1, N, (-1)^(k-1)*x^(k*(3*k-1)/2)*(1-x^k)^2/(1+x^k))) \\\\ _Seiichi Manyama_, May 23 2023"}
 |>,
- "FormerIDs" -> {"M0433", "N0164", "#90", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A000039", "A000199", "A013953", "A053250", "A053251", "A053252", "A053253", "A053254", "A053255", "A340601", "A340692"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := If[n < 0, 0, SeriesCoefficient[Sum[x^k^2/Product[1 + x^j, {j, k}]^2, {k, 0, Sqrt[n]}], {x, 0, n}]]], HoldForm[rnk[prts_] := Max[prts] - Length[prts]; mtf[n_] := Module[{pn = IntegerPartitions[n]}, Total[(If[EvenQ[rnk[#1]], 1, -1] & ) /@ pn]]; Join[{1}, Array[mtf, 60]]]},
@@ -26,5 +28,8 @@
 |>,
  "PureFunction" -> Function[n, SeriesCoefficient[Sum[q^k^2/Product[1 + q^j, {j, 1, k}]^2, {k, 0, Floor[Sqrt[n]]}], {q, 0, n}]],
  "LLMComment" -> "Coefficients of Ramanujan's 3rd-order mock theta function f(q). Equal to number of partitions of n with even rank minus those with odd rank.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 60
+|>]
 |>

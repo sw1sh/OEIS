@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000187",
+ "FormerIDs" -> {"M2153", "N0858"},
+ "Revision" -> 67,
+ "LastModified" -> "Nov 17 2024 03:19:01",
  "Sequence" -> {2, 30, 3522, 1066590, 604935042, 551609685150, 737740947722562, 1360427147514751710, 3308161927353377294082, 10256718523496425979562270, 39490468691102039103925777602, 184856411587530526077816051412830, 1033888847501229495999134528615701122},
  "Name" -> "Generalized Euler numbers, c(5,n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2153", "N0858", "#67", "Nov", "17", "2024", "03:19:01"},
  "CrossReferenceIDs" -> {"A000192", "A000320", "A000490", "A060096", "A235605", "A349264", "A349265"},
  "PureFunction" -> Function[n, (-1)^n*10^(2*n)*(EulerE[2*n, 1/10] + EulerE[2*n, 3/10])],
  "LLMComment" -> "Generalized Euler numbers c(5,n), computed via Euler polynomials evaluated at 1/10 and 3/10 with a sign and power-of-10 factor.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

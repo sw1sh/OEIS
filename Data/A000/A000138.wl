@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000138",
+ "FormerIDs" -> {"M1635", "N0638"},
+ "Revision" -> 49,
+ "LastModified" -> "Mar 04 2024 19:36:38",
  "Sequence" -> {1, 1, 2, 6, 18, 90, 540, 3780, 31500, 283500, 2835000, 31185000, 372972600, 4848643800, 67881013200, 1018215198000, 16294848570000, 277012425690000, 4986223662420000, 94738249585980000, 1894745192712372000, 39789649046959812000, 875372279033115864000},
  "Name" -> "Expansion of e.g.f. exp(-x^4/4)/(1-x).",
  "Comments" -> {"a(n) is the number of permutations in the symmetric group S_n whose cycle decomposition contains no 4-cycle."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, n! * polcoeff( exp( -(x^4/4) + x*O(x^n)) / (1 - x), n))} /* _Michael Somos_, Jul 28 2009 */"}
 |>,
- "FormerIDs" -> {"M1635", "N0638", "#49", "Mar", "04", "2024", "19:36:38"},
  "CrossReferenceIDs" -> {"A000090", "A000142", "A000266", "A060725", "A060726", "A060727"},
  "PureFunction" -> Function[n, n!*Sum[(-1)^i/(i!*4^i), {i, 0, Floor[n/4]}]],
  "LLMComment" -> "Computes a(n) = n! * Sum_{i=0..floor(n/4)} (-1)^i/(i!*4^i), the coefficients of the e.g.f. exp(-x^4/4)/(1-x), using the explicit finite sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

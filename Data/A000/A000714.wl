@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000714",
+ "FormerIDs" -> {"M2777", "N1117"},
+ "Revision" -> 39,
+ "LastModified" -> "Sep 09 2025 09:41:45",
  "Sequence" -> {1, 3, 9, 21, 47, 95, 186, 344, 620, 1078, 1835, 3045, 4967, 7947, 12534, 19470, 29879, 45285, 67924, 100820, 148301, 216199, 312690, 448738, 639464, 905024, 1272837, 1779237, 2473065, 3418655, 4701611, 6434015, 8763676},
  "Name" -> "Number of partitions of n, with three kinds of 1 and 2 and two kinds of 3,4,5,....",
  "Comments" -> {"Convolution of A000712 and A008619. - _Vaclav Kotesovec_, Aug 18 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2777", "N1117", "#39", "Sep", "09", "2025", "09:41:45"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[1/((1 - x)*(1 - x^2)*Product[(1 - x^k)^2, {k, 1, n}]), {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n with three kinds of 1 and 2 and two kinds of 3,4,5,...; computed via series coefficient of the generating function 1/((1-x)(1-x^2)*Product[(1-x^k)^2, k>=1]).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 33
+|>]
 |>

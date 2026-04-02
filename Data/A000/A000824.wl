@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000824",
+ "FormerIDs" -> {"M4917", "N2110"},
+ "Revision" -> 27,
+ "LastModified" -> "Dec 08 2023 12:06:03",
  "Sequence" -> {13, 237, 356026, 2932175712336, 412646680050205587085305856, 16346619102569481158480824333166611354489546429742186496},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Number of equivalence classes with complementation of n variables on the domain and symmetric group of 3 variables operating on the range. - _Sean A. Irvine_, Jul 11 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4917", "N2110", "#27", "Dec", "08", "2023", "12:06:03"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, With[{b = Function[{nn, r, s}, (2^(r*2^nn) + (2^nn - 1)*2^(s*2^(nn - 1)))/2^nn]}, (b[n, 3, 3] + 3*b[n, 2, 3] + 2*b[n, 1, 1])/6]],
  "LLMComment" -> "Counts switching networks using a Burnside-type formula involving powers of 2; the PureFunction directly implements the closed-form formula with helper b[n,r,s].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 6
+|>]
 |>

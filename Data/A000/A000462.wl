@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000462",
+ "FormerIDs" -> {},
+ "Revision" -> 27,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 2, 10, 11, 12, 100, 101, 102, 110, 1000, 1001, 1002, 1010, 1011, 10000, 10001, 10002, 10010, 10011, 10012, 100000, 100001, 100002, 100010, 100011, 100012, 100100, 1000000, 1000001, 1000002, 1000010, 1000011, 1000012, 1000100, 1000101, 10000000, 10000001},
  "Name" -> "Numbers written in base of triangular numbers.",
  "Comments" -> {"A003056 and A057945 give lengths and sums. - _Reinhard Zumkeller_, Mar 27 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Haskell" -> {"a000462 n = g [] n $ reverse $ takeWhile (<= n) $ tail a000217_list where\ng as 0 []     = read $ concat $ map show $ reverse as :: Integer\ng as x (t:ts) = g (a:as) r ts where (a,r) = divMod x t\n-- _Reinhard Zumkeller_, Mar 27 2011"}
 |>,
- "FormerIDs" -> {"#27", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000217", "A003056", "A057945"},
  "PureFunction" -> Function[n, Module[{A217, num, digits, k, kold}, A217[m_] := m*((m + 1)/2); num = n; digits = {}; k = Floor[(Sqrt[1 + 8*num] - 1)/2]; While[num > 0, AppendTo[digits, Floor[num/A217[k]]]; num = Mod[num, A217[k]]; kold = k; k = Floor[(Sqrt[1 + 8*num] - 1)/2]; While[k < kold - 1, AppendTo[digits, 0]; kold--]]; FromDigits[digits]]],
  "LLMComment" -> "Converts n to a base-triangular-numbers representation by greedily subtracting triangular numbers, collecting digits, and combining them into an integer.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

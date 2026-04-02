@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000762",
+ "FormerIDs" -> {"M5010", "N2157"},
+ "Revision" -> 25,
+ "LastModified" -> "Dec 19 2021 09:44:52",
  "Sequence" -> {1, 16, 144, 984, 5756, 30760, 155912, 766424, 3698848, 17648312, 83558828, 393534176, 1846227984, 8637479208, 40325165648, 187980582568, 875268197452, 4072021100336, 18931821861960, 87979249474568},
  "Name" -> "Number of n-step self-avoiding walks on cubic lattice ending at point with x=3.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5010", "N2157", "#25", "Dec", "19", "2021", "09:44:52"},
  "CrossReferenceIDs" -> {"A000759", "A000760", "A000761", "A001412", "A227338"},
  "LLMComment" -> "Counts n-step self-avoiding walks on the 3D cubic lattice ending at x=3; no closed-form formula is known, only computed values.",
  "SequenceClassification" -> "Combinatorial"

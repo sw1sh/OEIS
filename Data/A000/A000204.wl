@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000204",
+ "FormerIDs" -> {"M2341", "N0924"},
+ "Revision" -> 317,
+ "LastModified" -> "Dec 01 2025 09:36:49",
  "Sequence" -> {1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199, 322, 521, 843, 1364, 2207, 3571, 5778, 9349, 15127, 24476, 39603, 64079, 103682, 167761, 271443, 439204, 710647, 1149851, 1860498, 3010349, 4870847, 7881196, 12752043, 20633239, 33385282, 54018521, 87403803, 141422324},
  "Name" -> "Lucas numbers (beginning with 1): L(n) = L(n-1) + L(n-2) with L(1) = 1, L(2) = 3.",
  "Comments" -> {"See A000032 for the version beginning 2, 1, 3, 4, 7, ...", "Also called Schoute's accessory series (see Jean, 1984). - _N. J. A. Sloane_, Jun 08 2011", "L(n) is the number of matchings in a cycle on n vertices: L(4)=7 because the matchings in a square with edges a, b, c, d (labeled consecutively) are the empty set, a, b, c, d, ac and bd. - _Emeric Deutsch_, Jun 18 2001", "This comment covers a family of sequences which satisfy a recurrence of the form a(n) = a(n-1) + a(n-m), with a(n) = 1 for n = 1..m - 1, a(m) = m + 1. The generating function is (x + m*x^m)/(1 - x - x^m). Also a(n) = 1 + n*Sum_{i=1..n/m} binomial(n - 1 - (m - 1)*i, i - 1)/i. This gives the number of ways to cover (without overlapping) a ring lattice (or necklace) of n sites with molecules that are m sites wide. Special cases: m = 2: A000204, m = 3: A001609, m = 4: A014097, m = 5: A058368, m = 6: A058367, m = 7: A058366, m = 8: A058365, m = 9: A058364.", "L(n) is the number of points of period n in the golden mean shift. The number of orbits of length n in the golden mean shift is given by the n-th term of the sequence A006206. - _Thomas Ward_, Mar 13 2001", "Row sums of A029635 are 1, 1, 3, 4, 7, ... - _Paul Barry_, Jan 30 2005", "a(n) counts circular n-bit strings with no repeated 1's. E.g., for a(5): 00000 00001 00010 00100 00101 01000 01001 01010 10000 10010 10100. Note #{0...} = fib(n+1), #{1...} = fib(n-1), #{000..., 001..., 100...} = a(n-1), #{010..., 101...} = a(n-2). - _Len Smiley_, Oct 14 2001", "Row sums of the triangle in A182579. - _Reinhard Zumkeller_, May 07 2012", "If p is prime then L(p) == 1 (mod p). L(2^k) == -1 (mod 2^(k+1)) for k = 0,1,2,... - _Thomas Ordowski_, Sep 25 2013", "Satisfies Benford's law [Brown-Duncan, 1970; Berger-Hill, 2017]. - _N. J. A. Sloane_, Feb 08 2017"},
@@ -22,9 +25,11 @@
  "Scala" -> {"def lucas(n: BigInt): BigInt = {\nval zero = BigInt(0)\ndef fibTail(n: BigInt, a: BigInt, b: BigInt): BigInt = n match {\ncase `zero` => a\ncase _ => fibTail(n - 1, b, a + b)\n}\nfibTail(n, 2, 1)\n}\n(1 to 50).map(lucas(_)) // _Alonso del Arte_, Oct 20 2019"},
  "Python" -> {"from functools import cache\n@cache\ndef a(n): return [1, 3][n-1] if n < 3 else a(n-1) + a(n-2)\nprint([a(n) for n in range(1, 41)]) # _Michael S. Branicky_, Nov 13 2022", "[(i:=-1)+(j:=2)] + [(j:=i+j)+(i:=j-i) for _ in range(100)] # _Jwalin Bhatt_, Apr 02 2025"}
 |>,
- "FormerIDs" -> {"M2341", "N0924", "#317", "Dec", "01", "2025", "09:36:49"},
  "CrossReferenceIDs" -> {"A000032", "A000045", "A000079", "A000108", "A001609", "A003269", "A003520", "A005708", "A005709", "A005710", "A006206", "A014097", "A027960", "A061084", "A090946", "A094216", "A094638", "A099731", "A100492", "A101032", "A101033"},
  "PureFunction" -> Function[n, Round[GoldenRatio^n + (1 - GoldenRatio)^n]],
  "LLMComment" -> "Lucas numbers L(n) starting with L(1)=1, L(2)=3, computed via the closed-form Binet-style formula using the golden ratio.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 39
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000765",
+ "FormerIDs" -> {"M3663", "N1489"},
+ "Revision" -> 27,
+ "LastModified" -> "Dec 19 2021 09:45:09",
  "Sequence" -> {1, 4, 36, 308, 2764, 25404, 237164, 2237948, 21286548, 203701772, 1958748676, 18908954324, 183135542956, 1778581016076, 17314029758828, 168891863875652},
  "Name" -> "Number of n-step self-avoiding walks on f.c.c. lattice ending at point with x = 0.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3663", "N1489", "#27", "Dec", "19", "2021", "09:45:09"},
  "CrossReferenceIDs" -> {"A000766", "A000767", "A000768", "A001336", "A227511"},
  "LLMComment" -> "Counts n-step self-avoiding walks on the face-centered cubic (fcc) lattice ending at a point with x-coordinate 0; no closed form is known and values are computed by exhaustive enumeration.",
  "SequenceClassification" -> "Combinatorial"

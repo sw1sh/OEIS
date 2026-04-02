@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000837",
+ "FormerIDs" -> {},
+ "Revision" -> 92,
+ "LastModified" -> "Jul 25 2023 09:50:59",
  "Sequence" -> {1, 1, 1, 2, 3, 6, 7, 14, 17, 27, 34, 55, 63, 100, 119, 167, 209, 296, 347, 489, 582, 775, 945, 1254, 1481, 1951, 2334, 2980, 3580, 4564, 5386, 6841, 8118, 10085, 12012, 14862, 17526, 21636, 25524, 31082, 36694, 44582, 52255, 63260, 74170, 88931, 104302},
  "Name" -> "Number of partitions of n into relatively prime parts. Also aperiodic partitions.",
  "Comments" -> {"Starting (1, 1, 2, 3, 6, 7, 14, ...), = row sums of triangle A137585. - _Gary W. Adamson_, Jan 27 2008", "Triangle A168532 has aerated variants of this sequence in each column starting with offset 1, row sums = A000041. -  _Gary W. Adamson_, Nov 28 2009", "A partition is aperiodic iff its multiplicities are relatively prime, i.e., its Heinz number (A215366) is not a perfect power (A007916). - _Gus Wiseman_, Dec 19 2017", "This sequence is monotonically increasing; each partition of n-1 can have a part of size 1 added to it to get a partition counted in a(n). - _Franklin T. Adams-Watters_, Jul 24 2020"},
@@ -18,9 +21,11 @@
  "PARI" -> {"N=66; x='x+O('x^N); gf=2+sum(n=1,N, (1/eta(x^n))*moebius(n)); Vec(gf) \\\\ _Joerg Arndt_, May 11 2013", "print1(\"1, \"); for(n=1,46,my(s=0);forpart(X=n,s+=gcd(X)==1);print1(s,\", \")) \\\\ _Hugo Pfoertner_, Mar 27 2020"},
  "Python" -> {"from sympy import npartitions, mobius, divisors\ndef a(n): return 1 if n==0 else sum(mobius(n//d)*npartitions(d) for d in divisors(n)) # _Indranil Ghosh_, Apr 26 2017"}
 |>,
- "FormerIDs" -> {"#92", "Jul", "25", "2023", "09:50:59"},
  "CrossReferenceIDs" -> {"A000041", "A000740", "A007916", "A018783", "A047968", "A055892", "A100953", "A137585", "A168532", "A281116"},
  "PureFunction" -> Function[n, If[n == 0, 1, Sum[MoebiusMu[n/d]*PartitionsP[d], {d, Divisors[n]}]]],
  "LLMComment" -> "Number of partitions of n into relatively prime parts, computed via Mobius transform of the partition function PartitionsP.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 47
+|>]
 |>

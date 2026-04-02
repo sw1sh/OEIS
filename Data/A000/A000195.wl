@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000195",
+ "FormerIDs" -> {},
+ "Revision" -> 40,
+ "LastModified" -> "Aug 28 2024 04:25:28",
  "Sequence" -> {0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4},
  "Name" -> "a(n) = floor(log(n)).",
  "Comments" -> {"Equals A004233(n) - 1 for n > 1.", "Does not satisfy Benford's law [Whyman et al., 2016] - _N. J. A. Sloane_, Feb 12 2017"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=floor(log(n))"},
  "Haskell" -> {"a000195 = floor . log . fromIntegral  -- _Reinhard Zumkeller_, Mar 17 2015"}
 |>,
- "FormerIDs" -> {"#40", "Aug", "28", "2024", "04:25:28"},
  "CrossReferenceIDs" -> {"A000193", "A000523", "A004233"},
  "PureFunction" -> Function[n, Floor[Log[n]]],
  "LLMComment" -> "Computes floor of natural log of n using direct floor and log functions.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 84
+|>]
 |>

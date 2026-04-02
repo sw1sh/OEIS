@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000568",
+ "FormerIDs" -> {"M1262", "N0484"},
+ "Revision" -> 118,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 1, 2, 4, 12, 56, 456, 6880, 191536, 9733056, 903753248, 154108311168, 48542114686912, 28401423719122304, 31021002160355166848, 63530415842308265100288, 244912778438520759443245824, 1783398846284777975419600287232, 24605641171260376770598003978281472},
  "Name" -> "Number of outcomes of unlabeled n-team round-robin tournaments.",
  "Comments" -> {"Harary and Palmer give incorrect values for a(24) and a(25); the correct values are a(24) = 195692027657521876084316842660833482785173437775365039898624 and a(25) = 131326696677895002131450257709457767457170027052967027982788816896. - _Vladeta Jovovic_, Apr 08 2001", "a(n) appears to be the number of even graphs with n vertices; see comment in A334335. - _Pontus von Brömssen_, May 05 2020 [This has been proved by Royle et al. 2023. - _Pontus von Brömssen_, Apr 06 2022]"},
@@ -18,9 +21,11 @@
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(v) = {sum(i=2, #v, sum(j=1, i-1, gcd(v[i],v[j]))) + sum(i=1, #v, v[i]\\2)}\noddp(v) = {for(i=1, #v, if(bitand(v[i],1)==0, return(0)));1}\na(n) = {my(s=0); forpart(p=n, if(oddp(p), s+=permcount(p)*2^edges(p))); s/n!} \\\\ _Andrew Howroyd_, Oct 22 2017"},
  "Python" -> {"from itertools import product\nfrom math import prod, factorial, gcd\nfrom fractions import Fraction\nfrom sympy.utilities.iterables import partitions\ndef A000568(n): return int(sum(Fraction(1<<(sum(p[r]*p[s]*gcd(r,s) for r,s in product(p.keys(),repeat=2))-sum(p.values())>>1),prod(q**p[q]*factorial(p[q]) for q in p)) for p in partitions(n) if all(q&1 for q in p))) # _Chai Wah Wu_, Jul 01 2024"}
 |>,
- "FormerIDs" -> {"M1262", "N0484", "#118", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A006125", "A051337", "A334335"},
  "PureFunction" -> Function[n, Module[{permcount, edges, oddp}, permcount[v_] := Module[{m = 1, s = 0, k = 0, t}, For[i = 1, i <= Length[v], i++, t = v[[i]]; k = If[i > 1 && t == v[[i - 1]], k + 1, 1]; m *= t*k; s += t]; s!/m]; edges[v_] := Sum[Sum[GCD[v[[i]], v[[j]]], {j, 1, i - 1}], {i, 2, Length[v]}] + Sum[Quotient[v[[i]], 2], {i, 1, Length[v]}]; oddp[v_] := If[AllTrue[v, OddQ], 1, 0]; Sum[If[oddp[p] == 1, permcount[p]*2^edges[p], 0], {p, IntegerPartitions[n]}]/n!]],
  "LLMComment" -> "Counts unlabeled n-team round-robin tournaments using Burnside's lemma over odd-cycle permutations, summing over integer partitions with only odd parts, weighted by 2^(edges) divided by the partition symmetry factor times n!",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

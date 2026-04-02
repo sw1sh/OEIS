@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000297",
+ "FormerIDs" -> {"M3434", "N1393"},
+ "Revision" -> 114,
+ "LastModified" -> "Oct 25 2025 05:09:20",
  "Sequence" -> {0, 4, 12, 25, 44, 70, 104, 147, 200, 264, 340, 429, 532, 650, 784, 935, 1104, 1292, 1500, 1729, 1980, 2254, 2552, 2875, 3224, 3600, 4004, 4437, 4900, 5394, 5920, 6479, 7072, 7700, 8364, 9065, 9804, 10582, 11400, 12259, 13160, 14104, 15092, 16125, 17204},
  "Name" -> "a(n) = (n+1)*(n+3)*(n+8)/6.",
  "Comments" -> {"If Y and Z are 2-blocks of an n-set X then, for n>=4, a(n-5) is the number of (n-3)-subsets of X intersecting both Y and Z. - _Milan Janjic_, Nov 09 2007", "a(n) is the number of triangles in the Turan graph T(n, n-2) for n>3. - _Robert H Cowen_, Feb 25 2018"},
@@ -20,9 +23,11 @@
  "Magma" -> {"[(n+1)*(n+3)*(n+8)/6: n in [-1..50]]; // _Vincenzo Librandi_, Oct 31 2018"},
  "Python" -> {"def A000297_gen():  # generator of terms\na, b, c = 0, 4, 4\nwhile True:\nyield a\na, b, c = a+b, b+c, c+1\nit = A000297_gen()\nA000297_list = [next(it) for _ in range(50)]  # _Cole Dykstra_, Aug 05 2022"}
 |>,
- "FormerIDs" -> {"M3434", "N1393", "#114", "Oct", "25", "2025", "05:09:20"},
  "CrossReferenceIDs" -> {"A000292"},
  "PureFunction" -> Function[n, (n + 1)*(n + 3)*((n + 8)/6)],
  "LLMComment" -> "Computes a(n) = (n+1)(n+3)(n+8)/6 directly as a closed-form cubic polynomial, with offset -1.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 45
+|>]
 |>

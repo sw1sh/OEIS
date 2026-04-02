@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000402",
+ "FormerIDs" -> {"M4239", "N1771"},
+ "Revision" -> 30,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {0, 0, 1, 6, 41, 293, 2309, 19975, 189524, 1960041, 21993884, 266361634, 3465832370, 48245601976, 715756932697, 11277786883720, 188135296651083, 3313338641692957, 61444453534759589, 1196988740015236617, 24442368179977776766, 522124104504306695929},
  "Name" -> "Number of permutations of [n] in which the longest increasing run has length 3.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4239", "N1771", "#30", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000303", "A000434", "A000456", "A000467", "A001250", "A001251", "A001252", "A001253", "A008304", "A010026", "A211318"},
  "PureFunction" -> Function[n, Module[{b}, b[u_, o_, t_, k_] := b[u, o, t, k] = If[t == k, (u + o)!, If[Max[t, u] + o < k, 0, Sum[b[u + j - 1, o - j, t + 1, k], {j, 1, o}] + Sum[b[u - j, o + j - 1, 1, k], {j, 1, u}]]]; b[0, n, 0, 3] - b[0, n, 0, 4]]],
  "LLMComment" -> "Counts permutations of [n] where the longest increasing run has length exactly 3, computed via memoized recursion tracking up/down counts and current run length.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

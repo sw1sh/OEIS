@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000672",
+ "FormerIDs" -> {"M0326", "N0122"},
+ "Revision" -> 124,
+ "LastModified" -> "Feb 09 2026 17:27:21",
  "Sequence" -> {1, 1, 1, 1, 2, 2, 4, 6, 11, 18, 37, 66, 135, 265, 552, 1132, 2410, 5098, 11020, 23846, 52233, 114796, 254371, 565734, 1265579, 2841632, 6408674, 14502229, 32935002, 75021750, 171404424, 392658842, 901842517, 2076217086, 4790669518, 11077270335},
  "Name" -> "Number of 3-valent trees (= boron trees or binary trees) with n nodes.",
  "Comments" -> {"This can be described in 2 ways: (a) Trees with n nodes of valency <= 3, for n = 0,1,2,3,... (b) Trees with t = 2n+2 nodes of valency either 1 or 3 (implying that there are n nodes of valency 3 - the boron atoms - and n+2 nodes of valency 1 - the hydrogen atoms), for t = 2,4,6,8,...", "Essentially the same sequences arises from studying the number of unrooted, unlabeled binary tree topologies with n leaves (see A129860). - _Steven Kelk_, Jul 22 2016"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0326", "N0122", "#124", "Feb", "09", "2026", "17:27:21"},
  "CrossReferenceIDs" -> {"A000022", "A000200", "A000602", "A000672", "A000673", "A000675", "A001190", "A052120", "A129860", "A144528"},
  "PureFunction" -> Function[n, Module[{c, b, aVal}, c[0] = 0; c[1] = 1; c[(k_)?OddQ] := c[k] = Sum[c[j]*c[k - j], {j, 1, (k - 1)/2}]; c[(k_)?EvenQ] := c[k] = (1/2)*c[k/2]*(c[k/2] + 1) + Sum[c[j]*c[k - j], {j, 1, k/2 - 1}]; b[x_] := If[IntegerQ[x], c[x + 1], 0]; If[n == 0 || n == 1 || n == 2, 1, b[n/2] - (1/3)*(b[(n - 1)/3] - 1)*b[(n - 1)/3]*(b[(n - 1)/3] + 1) + 2*b[n] - b[n + 1] - Sum[(1/2)*(b[i] - 1)*b[i]*b[-2*i + n - 1], {i, 1, (n - 2)/2}] + Sum[b[i]*Sum[b[j]*b[n - i - j - 1], {j, i, (1/2)*(n - i - 1)}], {i, 1, (n - 1)/3}]]]],
  "LLMComment" -> "Counts 3-valent (boron/binary) trees with n nodes using a recursive formula based on Wedderburn-Etherington numbers (A001190), implementing the Cyvin et al. formula with memoization.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000143",
+ "FormerIDs" -> {},
+ "Revision" -> 113,
+ "LastModified" -> "Oct 04 2025 11:38:10",
  "Sequence" -> {1, 16, 112, 448, 1136, 2016, 3136, 5504, 9328, 12112, 14112, 21312, 31808, 35168, 38528, 56448, 74864, 78624, 84784, 109760, 143136, 154112, 149184, 194688, 261184, 252016, 246176, 327040, 390784, 390240, 395136, 476672, 599152, 596736, 550368, 693504, 859952},
  "Name" -> "Number of ways of writing n as a sum of 8 squares.",
  "Comments" -> {"The relevant identity for the o.g.f. is theta_3(x)^8 = 1 + 16*Sum_{j >= 1} j^3*x^j/(1 - (-1)^j*x^j). See the Hardy-Wright reference, p. 315. - _Wolfdieter Lang_, Dec 08 2016"},
@@ -17,13 +20,15 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<1, n==0, 16 * (-1)^n * sumdiv( n, d, (-1)^d * d^3))}", "{a(n) = local(A); if( n<0, 0, A = x * O(x^n); polcoeff( (eta(x^2 + A)^5 / (eta(x + A) * eta(x^4 + A))^2)^8, n))} /* _Michael Somos_, Sep 25 2005 */"},
  "SageMath" -> {"Q = DiagonalQuadraticForm(ZZ, [1]*8)\nQ.representation_number_list(60) # _Peter Luschny_, Jun 20 2014"},
- "Julia" -> {"# JacobiTheta3 is defined in A000122.\nA000143List(len) = JacobiTheta3(len, 8)\nA000143List(37) 
+ "Julia" -> {"# JacobiTheta3 is defined in A000122.\nA000143List(len) = JacobiTheta3(len, 8)\nA000143List(37) \n\n\n
 |> println # _Peter Luschny_, Mar 12 2018"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000143(n): return prod((p**(3*(e+1))-(1 if p&1 else 15))//(p**3-1) for p, e in factorint(n).items())<<4 if n else 1 # _Chai Wah Wu_, Jun 21 2024"}
 |>,
- "FormerIDs" -> {"#113", "Oct", "04", "2025", "11:38:10"},
  "CrossReferenceIDs" -> {"A000118", "A000122", "A000141", "A000700", "A004018", "A008457", "A010054", "A010815", "A035016", "A121373", "A122141", "A286815"},
  "PureFunction" -> Function[n, SquaresR[8, n]],
  "LLMComment" -> "Number of ways to write n as a sum of 8 squares; uses Mathematica's built-in SquaresR function directly.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

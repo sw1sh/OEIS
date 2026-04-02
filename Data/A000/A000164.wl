@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000164",
+ "FormerIDs" -> {},
+ "Revision" -> 44,
+ "LastModified" -> "Oct 17 2022 01:45:44",
  "Sequence" -> {1, 1, 1, 1, 1, 1, 1, 0, 1, 2, 1, 1, 1, 1, 1, 0, 1, 2, 2, 1, 1, 1, 1, 0, 1, 2, 2, 2, 0, 2, 1, 0, 1, 2, 2, 1, 2, 1, 2, 0, 1, 3, 1, 1, 1, 2, 1, 0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 1, 2, 0, 2, 2, 0, 1, 3, 3, 1, 2, 2, 1, 0, 2, 2, 3, 2, 1, 2, 1, 0, 1, 4, 2, 2, 1, 2, 3, 0, 1, 4, 3, 1, 0, 1, 2, 0, 1, 2, 3, 3, 2, 4, 2, 0, 2},
  "Name" -> "Number of partitions of n into 3 squares (allowing part zero).",
  "Comments" -> {"a(n) = number of triples of integers [ i, j, k] such that i >= j >= k >= 0 and n = i^2 + j^2 + k^2. - _Michael Somos_, Jun 05 2012"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, 0, sum( i=0, sqrtint(n), sum( j=0, i, sum( k=0, j, n == i^2 + j^2 + k^2))))}; /* _Michael Somos_, Jun 05 2012 */"},
  "Python" -> {"import collections; a = collections.Counter(i*i + j*j + k*k for i in range(100) for j in range(i+1) for k in range(j+1)) # _David Radcliffe_, Apr 15 2019"}
 |>,
- "FormerIDs" -> {"#44", "Oct", "17", "2022", "01:45:44"},
  "CrossReferenceIDs" -> {"A000161", "A000174", "A002635", "A004215", "A005875", "A016727", "A094942", "A124966"},
  "PureFunction" -> Function[n, Length[PowersRepresentations[n, 3, 2]]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 3 squares (including 0^2), using Mathematica's built-in PowersRepresentations to enumerate all such representations.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

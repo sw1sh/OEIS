@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000271",
+ "FormerIDs" -> {"M3020", "N1222"},
+ "Revision" -> 124,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {1, 0, 0, 1, 3, 16, 96, 675, 5413, 48800, 488592, 5379333, 64595975, 840192288, 11767626752, 176574062535, 2825965531593, 48052401132800, 865108807357216, 16439727718351881, 328839946389605643, 6906458590966507696},
  "Name" -> "Sums of ménage numbers.",
  "Comments" -> {"Permanent of the (0,1)-matrix having (i,j)-th entry equal to 0 iff this is on the diagonal or the first upper-diagonal. - _Simone Severini_, Oct 14 2004", "Equivalently, number of permutations p of {1,2,...,n} such that p(i)-i not in {0,1}. - _Andrew Howroyd_, Sep 19 2017", "From _Vladimir Shevelev_, Jun 21 2015: (Start)", "Let 2*n!*V(n)=A137886(n) be the number of ways of seating n married couples at 2*n chairs arranged side-by-side in a straight line, men and women in alternate positions, so that no husband is next to his wife.", "It is known [Riordan, Ch. 8, Th. 1, t=0] that, if 2*n!*U(n) is a solution of an analogous problem at a circular table, then U(n) = V(n) - V(n-1), n>=3, where U(n) = A000179(n). Thus V(n) = Sum_{i=3,...,n} A000179(i), n>=1, and comparing the initial conditions, we conclude that a(n) = V(n), n>=1. This gives a combinatorial interpretation for 2*n!*a(n).", "(End)"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[ &+[(-1)^(n-k)*Binomial(n+k, 2*k)*Factorial(k): k in [0..n]]: n in [0..21]]; // _Bruno Berselli_, Apr 11 2011"},
  "PARI" -> {"a(n) = if(n, round( 2*exp(-2)*(besselk(n+1,2) + besselk(n,2)) ), 1) \\\\ _Charles R Greathouse IV_, May 11 2016"}
 |>,
- "FormerIDs" -> {"M3020", "N1222", "#124", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {"A000179", "A000904", "A001883", "A058057", "A137886", "A292574"},
  "PureFunction" -> Function[n, Sum[(-1)^(n - k)*k!*Binomial[n + k, 2*k], {k, 0, n}]],
  "LLMComment" -> "Sums of menage numbers computed via closed-form sum: Sum_{k=0}^{n} (-1)^(n-k) * k! * Binomial[n+k, 2k]",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

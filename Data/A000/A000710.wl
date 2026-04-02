@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000710",
+ "FormerIDs" -> {"M1375", "N0535"},
+ "Revision" -> 58,
+ "LastModified" -> "May 30 2021 12:59:20",
  "Sequence" -> {1, 2, 5, 10, 20, 35, 62, 102, 167, 262, 407, 614, 919, 1345, 1952, 2788, 3950, 5524, 7671, 10540, 14388, 19470, 26190, 34968, 46439, 61275, 80455, 105047, 136541, 176593, 227460, 291673, 372605, 474085, 601105, 759380, 956249, 1200143, 1501749, 1873407},
  "Name" -> "Number of partitions of n, with two kinds of 1, 2, 3 and 4.",
  "Comments" -> {"Also number of partitions of 2*n+4 with exactly 4 odd parts. - _Vladeta Jovovic_, Jan 12 2005", "Convolution of A000041 and A001400. - _Vaclav Kotesovec_, Aug 18 2015", "Also the sum of binomial (D(p), 4) over partitions p of n+10, where D(p) is the number of different part sizes in p. - _Emily Anible_, Jun 09 2018"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1375", "N0535", "#58", "May", "30", "2021", "12:59:20"},
  "CrossReferenceIDs" -> {"A000070", "A000097", "A000098", "A000712", "A008951", "A103923"},
  "PureFunction" -> Function[n, SeriesCoefficient[(1/((1 - x)*(1 - x^2)*(1 - x^3)*(1 - x^4)))*Product[1/(1 - x^k), {k, 1, n + 10}], {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n with two kinds each of parts 1,2,3,4 and one kind of larger parts; computed via generating function coefficient extraction.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

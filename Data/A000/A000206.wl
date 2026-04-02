@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000206",
+ "FormerIDs" -> {"M2372", "N0940"},
+ "Revision" -> 34,
+ "LastModified" -> "Apr 30 2022 12:18:27",
  "Sequence" -> {1, 1, 3, 4, 12, 22, 71, 181, 618, 1957, 6966, 24367, 89010, 324766, 1204815, 4482400, 16802826, 63195016, 238711285, 904338163, 3436380192, 13089961012, 49979421837, 191221556269, 733014218506, 2814758323498, 10825986453978, 41700030726757, 160842946895004},
  "Name" -> "Even sequences with period 2n.",
  "Comments" -> {"\"Even\" orbits of binary necklaces of length 2n under group D_n X S_2."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{A000206(n)=if(n==0,1, if(n%2==0,(A000011(2*n)+A000011(n)+4^(n/2-1)-2^(n/2-1))/2, A000011(2*n)/2))} \\\\ _Randall L Rathbun_, Jan 11 2002"}
 |>,
- "FormerIDs" -> {"M2372", "N0940", "#34", "Apr", "30", "2022", "12:18:27"},
  "CrossReferenceIDs" -> {"A000011", "A000013", "A000208"},
  "PureFunction" -> Function[n, Module[{a11 = Function[m, Fold[#1 + EulerPhi[2*#2]*(2^(m/#2)/(2*m)) & , 2^Floor[m/2], Divisors[m]]/2]}, If[n == 0, 1, If[EvenQ[n], (a11[2*n] + a11[n] + 4^(n/2 - 1) - 2^(n/2 - 1))/2, a11[2*n]/2]]]],
  "LLMComment" -> "Counts even sequences with period 2n using a Burnside/Polya-style formula involving Euler's totient function and a11 (A000011, number of necklaces with n beads of 2 colors); handles n=0, even n, and odd n as separate cases.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 29
+|>]
 |>

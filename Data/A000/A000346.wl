@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000346",
+ "FormerIDs" -> {"M3920", "N1611"},
+ "Revision" -> 166,
+ "LastModified" -> "Jan 25 2026 12:30:43",
  "Sequence" -> {1, 5, 22, 93, 386, 1586, 6476, 26333, 106762, 431910, 1744436, 7036530, 28354132, 114159428, 459312152, 1846943453, 7423131482, 29822170718, 119766321572, 480832549478, 1929894318332, 7744043540348, 31067656725032, 124613686513778, 499744650202436},
  "Name" -> "a(n) = 2^(2*n+1) - binomial(2*n+1, n+1).",
  "Comments" -> {"Also a(n) = 2nd elementary symmetric function of binomial(n,0), binomial(n,1), ..., binomial(n,n).", "Also a(n) = one half the sum of the heights, over all Dyck (n+2)-paths, of the vertices that are at even height and terminate an upstep. For example with n=1, these vertices are indicated by asterisks in the 5 Dyck 3-paths: UU*UDDD, UU*DU*DD, UDUU*DD, UDUDUD, UU*DDUD, yielding a(1)=(2+4+2+0+2)/2=5. - _David Callan_, Jul 14 2006", "Hankel transform is (-1)^n*(2n+1); the Hankel transform of sum(k=0..n, C(2*n,k) ) - C(2n,n) is (-1)^n*n. - _Paul Barry_, Jan 21 2007", "Row sums of the Riordan matrix (1/(1-4x),(1-sqrt(1-4x))/2) (A187926). - _Emanuele Munarini_, Mar 16 2011", "From _Gus Wiseman_, Jul 19 2021: (Start)", "For n > 0, a(n-1) is also the number of integer compositions of 2n with nonzero alternating sum, where the alternating sum of a sequence (y_1,...,y_k) is Sum_i (-1)^(i-1) y_i. These compositions are ranked by A053754 /\\ A345921. For example, the a(3-1) = 22 compositions of 6 are:", "(6)  (1,5)  (1,1,4)  (1,1,1,3)  (1,1,1,1,2)", "(2,4)  (1,2,3)  (1,1,3,1)  (1,1,2,1,1)", "(4,2)  (1,4,1)  (1,2,1,2)  (2,1,1,1,1)", "(5,1)  (2,1,3)  (1,3,1,1)", "(2,2,2)  (2,1,2,1)", "(3,1,2)  (3,1,1,1)", "(3,2,1)", "(4,1,1)", "(End)"},
@@ -19,9 +22,11 @@
  "Maxima" -> {"makelist(2^(2*n+1)-binomial(2*n,n)*(2*n+1)/(n+1),n,0,12); /* _Emanuele Munarini_, Mar 16 2011 */"},
  "Magma" -> {"[2^(2*n+1) - Binomial(2*n+1,n+1): n in [0..30]]; // _Vincenzo Librandi_, Jun 07 2011"}
 |>,
- "FormerIDs" -> {"M3920", "N1611", "#166", "Jan", "25", "2026", "12:30:43"},
  "CrossReferenceIDs" -> {"A000070", "A000108", "A000302", "A000346", "A001700", "A001791", "A007008", "A007318", "A008549", "A011782", "A014137", "A014318", "A025047", "A027306", "A032443", "A033504", "A038806", "A045621", "A053754", "A053979", "A055217", "A058622", "A058893", "A068551", "A069731", "A086543", "A088218", "A097805", "A103919", "A114121", "A120452", "A163493", "A182616", "A239830", "A294175", "A344611", "A344612", "A345197", "A345921"},
  "PureFunction" -> Function[n, 2^(2*n + 1) - Binomial[2*n + 1, n + 1]],
  "LLMComment" -> "Computes a(n) = 2^(2n+1) - C(2n+1, n+1), the difference between a power of 2 and a central binomial coefficient, using the direct closed-form formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

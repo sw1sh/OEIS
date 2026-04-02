@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000279",
+ "FormerIDs" -> {"M3106", "N1258"},
+ "Revision" -> 46,
+ "LastModified" -> "Sep 23 2015 20:34:56",
  "Sequence" -> {3, 24, 216, 1824, 15150, 124416, 1014888, 8241792, 66724398, 538990800, 4346692680, 35009591040, 281699380560, 2264868936960, 18198009147600, 146142982814208, 1173123636533454, 9413509300965936, 75513633110271264, 605598295606296000, 4855626127979443908, 38924245740546950784},
  "Name" -> "Card matching: coefficients B[n,1] of t in the reduced hit polynomial A[n,n,n](t).",
  "Comments" -> {"Number of permutations of 3 distinct letters (ABC) each with n copies such that one (1) fixed points. E.g., if AAAAABBBBBCCCCC n=3*5 letters permutations then one fixed points n5=15150. - _Zerinvary Lajos_, Feb 02 2006", "The definition uses notations of Riordan (1958), except for use of n instead of p. - _M. F. Hasler_, Sep 22 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"A000279(n)=3*n*sum(k=0,n-1,binomial(n,k+1)*binomial(n,k)*binomial(n-1,k)) \\\\ _M. F. Hasler_, Sep 21 2015"}
 |>,
- "FormerIDs" -> {"M3106", "N1258", "#46", "Sep", "23", "2015", "20:34:56"},
  "CrossReferenceIDs" -> {"A000489", "A000535", "A033581"},
  "PureFunction" -> Function[n, With[{f = Function[m, HypergeometricPFQ[{-m, -m, -m}, {1, 1}, -1]]}, n^2*((f[n] + 4*f[n - 1])/(n + 1))]],
  "LLMComment" -> "Card matching sequence B[n,1]: computed using Franel numbers (HypergeometricPFQ with {-n,-n,-n},{1,1},-1) via the formula a(n) = n^2*(A000172(n)+4*A000172(n-1))/(n+1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

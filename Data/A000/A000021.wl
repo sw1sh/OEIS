@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000021",
+ "FormerIDs" -> {"M0357", "N0134"},
+ "Revision" -> 33,
+ "LastModified" -> "Jul 08 2023 01:18:25",
  "Sequence" -> {1, 1, 2, 2, 6, 9, 17, 30, 54, 98, 183, 341, 645, 1220, 2327, 4451, 8555, 16489, 31859, 61717, 119779, 232919, 453584, 884544, 1727213, 3376505, 6607371, 12942012, 25371540, 49777187, 97731027, 192010355, 377475336, 742512992, 1461352025, 2877572478, 5668965407},
  "Name" -> "Number of positive integers <= 2^n of form x^2 + 12 y^2.",
  "Comments" -> {},
@@ -18,12 +21,12 @@
  "PARI" -> {"a(n)=if(n<0,0,sum(k=1,2^n,0<sum(y=0,sqrtint(k\\12),issquare(k-12*y^2))))", "a(n)=local(A);if(n<0,0,A=qfrep([1,0;0,12],2^n);sum(k=1,2^n,A[k]!=0))"},
  "Haskell" -> {"a000021 n = length [() | k <- [1..2^n],\nsum [a010052 (k - 12*y^2) | y <- [0..a000196 (k `div` 12)]] > 0]\n-- _Reinhard Zumkeller_, Apr 16 2012"}
 |>,
- "FormerIDs" -> {"M0357", "N0134", "#33", "Jul", "08", "2023", "01:18:25"},
  "CrossReferenceIDs" -> {"A000196", "A010052", "A272933"},
  "FormattedWLCode" -> <|
  
 |>,
  "PureFunction" -> Function[n, Length[Union[Select[Flatten[Table[x^2 + 12*y^2, {x, 0, Floor[Sqrt[2^n]]}, {y, 0, Floor[Sqrt[2^n/12]]}]], Inequality[0, Less, #1, LessEqual, 2^n] & ]]]],
  "LLMComment" -> "Number of positive integers <= 2^n of the form x^2 + 12y^2. Counts representable integers via direct enumeration.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> $Aborted
 |>

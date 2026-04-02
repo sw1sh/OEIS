@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000234",
+ "FormerIDs" -> {"M2730", "N1095"},
+ "Revision" -> 31,
+ "LastModified" -> "Oct 02 2017 02:12:54",
  "Sequence" -> {1, 3, 8, 18, 37, 72, 136, 251, 445, 770, 1312, 2202, 3632, 5908, 9501, 15111, 23781, 37083, 57293, 87813, 133530, 201574, 302265, 450317, 666743, 981488, 1437003, 2092976, 3033253, 4375104, 6282026, 8981046, 12786327, 18131492, 25612628},
  "Name" -> "Partitions into non-integral powers (see Comments for precise definition).",
  "Comments" -> {"This sequence gives the number of solutions to the inequality Sum_{i=1,2,...} xi^(2/3) <= n with the constraint that 1 <= x1 <= x2 <= x3 <= ... is a list of at least 1 and no more than n integers. - _R. J. Mathar_, Oct 19 2007"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2730", "N1095", "#31", "Oct", "02", "2017", "02:12:54"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts partitions into non-integral powers (specifically parts of the form k^(2/3)); computed via a recursive memoized function with no known closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Partitions into non-integral powers; directly translated from the given Mathematica recursive code.",
+ "SequenceClassification" -> "Recursive",
+ "PureFunction" -> Function[n, a[Floor[n^(3/2)], n, n]]
 |>

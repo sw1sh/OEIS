@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000278",
+ "FormerIDs" -> {},
+ "Revision" -> 59,
+ "LastModified" -> "Feb 26 2026 17:13:05",
  "Sequence" -> {0, 1, 1, 2, 3, 7, 16, 65, 321, 4546, 107587, 20773703, 11595736272, 431558332068481, 134461531248108526465, 186242594112190847520182173826, 18079903385772308300945867582153787570051, 34686303861638264961101080464895364211215702792496667048327},
  "Name" -> "a(n) = a(n-1) + a(n-2)^2 for n >= 2 with a(0) = 0 and a(1) = 1.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "SageMath" -> {"def A000278():\nx, y = 0, 1\nwhile True:\nyield x\nx, y = x + y, x * x\na = A000278(); [next(a) for i in range(18)]  # _Peter Luschny_, Dec 17 2015"},
  "Magma" -> {"[n le 2 select n-1 else Self(n-1) + Self(n-2)^2: n in [1..18]]; // _Vincenzo Librandi_, Dec 17 2015"}
 |>,
- "FormerIDs" -> {"#59", "Feb", "26", "2026", "17:13:05"},
  "CrossReferenceIDs" -> {"A000283", "A058182"},
  "PureFunction" -> Function[n, Module[{a = {0, 1}}, Do[AppendTo[a, Last[a] + a[[-2]]^2], {n}]; a[[n + 1]]]],
  "LLMComment" -> "Computes a(n) = a(n-1) + a(n-2)^2 with a(0)=0, a(1)=1 using iterative recurrence; no closed form exists so the function builds the sequence up to index n.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

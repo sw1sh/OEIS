@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000196",
+ "FormerIDs" -> {},
+ "Revision" -> 204,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10},
  "Name" -> "Integer part of square root of n. Or, number of positive squares <= n. Or, n appears 2n+1 times.",
  "Comments" -> {"Also the integer part of the geometric mean of the divisors of n. - _Amarnath Murthy_, Dec 19 2001", "Number of numbers k (<= n) with an odd number of divisors. - _Benoit Cloitre_, Sep 07 2002", "Also, for n > 0, the number of digits when writing n in base where place values are squares, cf. A007961; A190321(n) <= a(n). - _Reinhard Zumkeller_, May 08 2011", "The least monotonic left inverse of squares, A000290. That is, the lexicographically least nondecreasing sequence a(n) such that a(A000290(n)) = n. - _Antti Karttunen_, Oct 06 2017"},
@@ -22,9 +25,11 @@
  "Scheme" -> {";; The following implementation uses higher order function LEFTINV-LEASTMONO-NC2NC from my IntSeq-library. It returns the least monotonic left inverse of any strictly growing function (see the comment-section for the definition) and although it does not converge as fast to the result as many specialized integer square root algorithms, at least it does not involve any floating point arithmetic. Thus with correctly implemented bignums it will produce correct results even with very large arguments, in contrast to just taking the floor of (sqrt n).\n;; Source of LEFTINV-LEASTMONO-NC2NC can be found under https://github.com/karttu/IntSeq/blob/master/src/Transforms/transforms-core.ss and the definition of A000290 is given under that entry.\n(define A000196 (LEFTINV-LEASTMONO-NC2NC 0 0 A000290)) ;; _Antti Karttunen_, Oct 06 2017"},
  "Julia" -> {"a(n) = isqrt(n) # _Paul Muljadi_, Jun 03 2024"}
 |>,
- "FormerIDs" -> {"#204", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000290", "A002162", "A003056", "A028391", "A048760", "A048766", "A074704", "A079051", "A281871"},
  "PureFunction" -> Function[n, Floor[Sqrt[n]]],
  "LLMComment" -> "Computes the integer part of the square root of n using Floor[Sqrt[n]] directly.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 102
+|>]
 |>

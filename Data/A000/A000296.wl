@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000296",
+ "FormerIDs" -> {"M3423", "N1387"},
+ "Revision" -> 351,
+ "LastModified" -> "Dec 22 2025 10:40:14",
  "Sequence" -> {1, 0, 1, 1, 4, 11, 41, 162, 715, 3425, 17722, 98253, 580317, 3633280, 24011157, 166888165, 1216070380, 9264071767, 73600798037, 608476008122, 5224266196935, 46499892038437, 428369924118314, 4078345814329009, 40073660040755337, 405885209254049952, 4232705122975949401},
  "Name" -> "Set partitions without singletons: number of partitions of an n-set into blocks of size > 1. Also number of cyclically spaced (or feasible) partitions.",
  "Comments" -> {"a(n+2) = p(n+1) where p(x) is the unique degree-n polynomial such that p(k) = A000110(k) for k = 0, 1, ..., n. - _Michael Somos_, Oct 07 2003", "Number of complete rhyming schemes.", "Whereas the Bell number B(n) (A000110(n)) is the number of terms in the polynomial that expresses the n-th moment of a probability distribution as a function of the first n cumulants, these numbers give the number of terms in the corresponding expansion of the _central_ moment as a function of the first n cumulants. - Michael Hardy (hardy(AT)math.umn.edu), Jan 26 2005", "a(n) is the number of permutations on [n] for which the left-to-right maxima coincide with the descents (entries followed by a smaller number). For example, a(4) counts 2143, 3142, 3241, 4123. - _David Callan_, Jul 20 2005", "From _Gus Wiseman_, Feb 10 2019: (Start)", "Also the number of stable partitions of an n-cycle, where a stable partition of a graph is a set partition of the vertex set such that no edge has both ends in the same block. A bijective proof is given in David Callan's article. For example, the a(5) = 11 stable partitions are:", "{{1},{2},{3},{4},{5}}", "{{1},{2},{3,5},{4}}", "{{1},{2,4},{3},{5}}", "{{1},{2,5},{3},{4}}", "{{1,3},{2},{4},{5}}", "{{1,4},{2},{3},{5}}", "{{1},{2,4},{3,5}}", "{{1,3},{2,4},{5}}", "{{1,3},{2,5},{4}}", "{{1,4},{2},{3,5}}", "{{1,4},{2,5},{3}}", "(End)", "Also number of partitions of {1, 2, ..., n-1} with singletons. E.g., a(4) = 4: {1|2|3, 12|3, 13|2, 1|23}. Also number of cyclical adjacencies partitions of {1, 2, ..., n-1}. E.g., a(4) = 4: {12|3, 13|2, 1|23, 123}. The two partitions can be mapped by a Kreweras bijection. - _Yuchun Ji_, Feb 22 2021", "Also the k-th central moment of a Poisson random variable with mean 1. a(n) = E[(X-1)^n, X~Poisson(1)]. - _Thomas Dybdahl Ahle_, Dec 14 2022"},
@@ -20,9 +23,12 @@
  "Magma" -> {"[1,0] cat [ n le 1 select 1 else Bell(n)-Self(n-1) : n in [1..40]]; // _Vincenzo Librandi_, Jun 22 2015"},
  "Python" -> {"from itertools import accumulate, islice\ndef A000296_gen():\nyield from (1,0)\nblist, a, b = (1,), 0, 1\nwhile True:\nblist = list(accumulate(blist, initial = (b:=blist[-1])))\nyield (a := b-a)\nA000296_list = list(islice(A000296_gen(),20)) # _Chai Wah Wu_, Jun 22 2022"}
 |>,
- "FormerIDs" -> {"M3423", "N1387", "#351", "Dec", "22", "2025", "10:40:14"},
  "CrossReferenceIDs" -> {"A000110", "A000126", "A001610", "A005493", "A006505", "A008299", "A057814", "A057837", "A066982", "A105794", "A106436", "A124323", "A169985", "A178866", "A216963", "A240936", "A261137", "A261139"},
  "PureFunction" -> Function[n, Sum[((-1)^k/k!)*BellB[n, 1], {k, 0, n}]],
  "LLMComment" -> "Counts set partitions of an n-set with no singleton blocks; computed via inverse binomial transform of Bell numbers using Sum[(-1)^(n-k) Binomial[n,k] BellB[k], {k,0,n}]",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 27,
+ "Errors" -> {"a(3) expected 1 got {'__type': 'Rational', 'value': '5/3'}", "a(4) expected 4 got {'__type': 'Rational', 'value': '45/8'}", "a(5) expected 11 got {'__type': 'Rational', 'value': '286/15'}", "a(6) expected 41 got {'__type': 'Rational', 'value': '10759/144'}", "a(7) expected 162 got {'__type': 'Rational', 'value': '90331/280'}", "a(8) expected 715 got {'__type': 'Rational', 'value': '48737/32'}", "a(9) expected 3425 got {'__type': 'Rational', 'value': '16803809/2160'}", "a(10) expected 17722 got {'__type': 'Rational', 'value': '76455359/1792'}", "a(11) expected 98253 got {'__type': 'Rational', 'value': '33215028883/133056'}", "a(12) expected 580317 got {'__type': 'Rational', 'value': '67499847763007/43545600'}"}
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000855",
+ "FormerIDs" -> {},
+ "Revision" -> 42,
+ "LastModified" -> "Oct 18 2025 03:04:08",
  "Sequence" -> {1, 2, 4, 8, 16, 32, 64, 28, 56, 12, 24, 48, 96, 92, 84, 68, 36, 72, 44, 88, 76, 52, 4, 8, 16, 32, 64, 28, 56, 12, 24, 48, 96, 92, 84, 68, 36, 72, 44, 88, 76, 52, 4, 8, 16, 32, 64, 28, 56, 12, 24, 48, 96, 92, 84, 68, 36, 72, 44, 88, 76, 52, 4, 8, 16, 32, 64, 28, 56, 12, 24, 48, 96, 92, 84, 68, 36, 72, 44, 88, 76, 52},
  "Name" -> "Final two digits of 2^n.",
  "Comments" -> {"Has period 20 (starting with a(2)=4)."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=lift(Mod(2,100)^n) \\\\ _Charles R Greathouse IV_, Dec 28 2012"}
 |>,
- "FormerIDs" -> {"#42", "Oct", "18", "2025", "03:04:08"},
  "CrossReferenceIDs" -> {"A000689", "A126605"},
  "PureFunction" -> Function[n, PowerMod[2, n, 100]],
  "LLMComment" -> "Computes the last two digits of 2^n as 2^n mod 100, using PowerMod for efficient modular exponentiation.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 82
+|>]
 |>

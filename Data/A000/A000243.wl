@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000243",
+ "FormerIDs" -> {"M2803", "N1128"},
+ "Revision" -> 47,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 3, 9, 26, 75, 214, 612, 1747, 4995, 14294, 40967, 117560, 337830, 972027, 2800210, 8075889, 23315775, 67380458, 194901273, 564239262, 1634763697, 4739866803, 13752309730, 39926751310, 115988095896, 337138003197},
  "Name" -> "Number of trees with n nodes, 2 of which are labeled.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2803", "N1128", "#47", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A034799"},
  "PureFunction" -> Function[n, Module[{b, s, B}, b[k_] := b[k] = If[k <= 1, k, Sum[j*b[j]*s[k - 1, j], {j, 1, k - 1}]/(k - 1)]; s[k_, m_] := s[k, m] = Sum[b[k + 1 - j*m], {j, 1, Quotient[k, m]}]; B[m_] := Sum[b[k]*x^k, {k, 1, m}]; Coefficient[Series[B[n - 1]^2/(1 - B[n - 1]), {x, 0, n + 1}], x, n]]],
  "LLMComment" -> "Counts trees with n nodes where 2 are labeled, computed via the generating function B(x)^2/(1-B(x)) where B(x) is the g.f. for rooted trees (A000081), using memoized recursion.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

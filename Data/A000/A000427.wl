@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000427",
+ "FormerIDs" -> {"M4518", "N1912"},
+ "Revision" -> 24,
+ "LastModified" -> "Sep 24 2020 11:36:46",
  "Sequence" -> {1, 8, 36, 148, 554, 2024, 7134, 24796, 84625, 285784, 953430, 3151332, 10314257, 33457972, 107557792, 342732670, 1082509680, 3389190112, 10518508294, 32361863632},
  "Name" -> "Number of 7-dimensional partitions of n.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4518", "N1912", "#24", "Sep", "24", "2020", "11:36:46"},
  "CrossReferenceIDs" -> {"A000416", "A179855"},
- "LLMComment" -> "Counts the number of 7-dimensional partitions of n; no known closed-form formula exists and computation requires specialized algorithms beyond simple recurrences.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of 7-dimensional partitions of n; no Mathematica code given, and Java references an external MultidimensionalIntegerPartition implementation not directly specified.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

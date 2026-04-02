@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000634",
+ "FormerIDs" -> {"M1604", "N0627"},
+ "Revision" -> 26,
+ "LastModified" -> "Jan 22 2018 19:26:12",
  "Sequence" -> {1, 2, 6, 14, 38, 97, 260, 688, 1856, 4994, 13550, 36791, 100302, 273824, 749316, 2053247, 5635266, 15484532, 42599485, 117312742, 323373356, 892139389, 2463252315, 6806148956, 18818714543, 52065725034, 144135111504, 399232819042, 1106385615943},
  "Name" -> "Number of glycols with n carbon atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1604", "N0627", "#26", "Jan", "22", "2018", "19:26:12"},
  "CrossReferenceIDs" -> {"A000636", "A000642"},
- "LLMComment" -> "Counts glycols (diols) with n carbon atoms; defined via a difference of related alkane-derivative sequences (A000636 - A000642), with no known simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of glycols with n carbon atoms; Mathematica code unavailable, Java shows a(n)=A000636(n)-A000642(n) but those source definitions are not provided here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

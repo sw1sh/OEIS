@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000683",
+ "FormerIDs" -> {"M4238", "N1770"},
+ "Revision" -> 44,
+ "LastModified" -> "May 11 2025 01:05:41",
  "Sequence" -> {0, 1, 6, 40, 360, 4576, 82656, 2122240, 77366400, 4002843136, 293717546496, 30558458490880, 4505780560619520, 941417163728674816, 278628902101315608576, 116805328001281573519360, 69340603828363322892779520, 58287619305053298399714082816, 69366390252412220606233109200896},
  "Name" -> "Number of colorings of labeled graphs on n nodes using exactly 2 colors, divided by 4.",
  "Comments" -> {"A coloring of a simple graph is a choice of color for each graph vertex such that no two vertices sharing the same edge have the same color. A213441 counts those colorings of labeled graphs on n vertices that use exactly two colors. This sequence is 1/4 of A213441 (1/4 of column 2 of Table 1 in Read). - _Peter Bala_, Apr 11 2013", "A047863 counts colorings of labeled graphs on n vertices that use two or fewer colors. - _Peter Bala_, Apr 11 2013"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4238", "N1770", "#44", "May", "11", "2025", "01:05:41"},
  "CrossReferenceIDs" -> {"A047863", "A058843", "A213441"},
  "PureFunction" -> Function[n, Module[{t}, t[_, 1] = 1; t[nn_, k_] := t[nn, k] = Sum[Binomial[nn, j]*2^(j*(nn - j))*(t[j, k - 1]/k), {j, 1, nn - 1}]; t[n, 2]/2]],
  "LLMComment" -> "Counts colorings of labeled graphs on n nodes using exactly 2 colors divided by 4, computed via a recursive formula involving binomial coefficients and powers of 2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

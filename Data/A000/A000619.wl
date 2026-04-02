@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000619",
+ "FormerIDs" -> {"M0121", "N0048"},
+ "Revision" -> 49,
+ "LastModified" -> "Jun 27 2025 21:47:06",
  "Sequence" -> {2, 1, 2, 5, 17, 92, 994, 28262, 2700791, 990331318},
  "Name" -> "NP-equivalence classes of threshold functions of exactly n variables.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0121", "N0048", "#49", "Jun", "27", "2025", "21:47:06"},
  "CrossReferenceIDs" -> {"A000617"},
- "LLMComment" -> "Counts NP-equivalence classes of threshold functions of exactly n variables; computed as a difference of A000617 values, but no closed form is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "NP-equivalence classes of threshold functions of exactly n variables; no Mathematica/PARI/Java code provided, only relation to A000617.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

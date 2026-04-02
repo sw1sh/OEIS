@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000735",
+ "FormerIDs" -> {"M4841", "N2069"},
+ "Revision" -> 115,
+ "LastModified" -> "Oct 02 2025 11:51:17",
  "Sequence" -> {1, -12, 54, -88, -99, 540, -418, -648, 594, 836, 1056, -4104, -209, 4104, -594, 4256, -6480, -4752, -298, 5016, 17226, -12100, -5346, -1296, -9063, -7128, 19494, 29160, -10032, -7668, -34738, 8712, -22572, 21812, 49248, -46872, 67562, 2508, -47520, -76912, -25191, 67716},
  "Name" -> "Expansion of Product_{k>=1} (1 - x^k)^12.",
  "Comments" -> {"Glaisher (1905, 1907) calls this sequence {Omega(m): m=1,3,5,7,9,11,...}. - _N. J. A. Sloane_, Nov 24 2018", "Number 9 of the 74 eta-quotients listed in Table I of Martin (1996). See g.f. B(q) below: cusp form of weight 6 and level 4.", "Grosswald uses b_n where b_{2n+1} = a(n).", "Cynk and Hulek on page 14 in \"The Example of Ahlgren\" refer to a_p of the unique normalized weight 6 level 4 cusp form. - _Michael Somos_, Aug 24 2012", "Expansion of q^(-1/2) * k(q) * k'(q)^4 * (K(q) / (Pi/2))^6 / 4 in powers of q where k(), k'(), K() are Jacobi elliptic functions. In Glaisher 1907 denoted by Omega(m) defined in section 62 on page 37. - _Michael Somos_, May 19 2013"},
@@ -18,12 +21,14 @@
  "PARI" -> {"{a(n) = if( n<0, 0, polcoeff( eta(x + x * O(x^n))^12, n))}; /* _Michael Somos_, Sep 21 2005 */"},
  "SageMath" -> {"CuspForms( Gamma0(4), 6, prec=85).0; # _Michael Somos_, May 28 2013"},
  "Magma" -> {"Basis( CuspForms( Gamma0(4), 6), 85) [1]; /* _Michael Somos_, Dec 09 2013 */"},
- "Julia" -> {"# DedekindEta is defined in A000594.\nA000735List(len) = DedekindEta(len, 12)\nA000735List(42) 
+ "Julia" -> {"# DedekindEta is defined in A000594.\nA000735List(len) = DedekindEta(len, 12)\nA000735List(42) \n\n\n
 |> println # _Peter Luschny_, Mar 10 2018"}
 |>,
- "FormerIDs" -> {"M4841", "N2069", "#115", "Oct", "02", "2025", "11:51:17"},
  "CrossReferenceIDs" -> {"A000145", "A000729", "A005758", "A029751", "A209676", "A227239"},
  "PureFunction" -> Function[n, SeriesCoefficient[QPochhammer[q]^12, {q, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of Product_{k>=1}(1-x^k)^12 (the 12th power of the Euler function / eta function); computed via QPochhammer series coefficients.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 42
+|>]
 |>

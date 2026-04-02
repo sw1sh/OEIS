@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000420",
+ "FormerIDs" -> {"M4431", "N1874"},
+ "Revision" -> 104,
+ "LastModified" -> "Jul 12 2023 12:20:37",
  "Sequence" -> {1, 7, 49, 343, 2401, 16807, 117649, 823543, 5764801, 40353607, 282475249, 1977326743, 13841287201, 96889010407, 678223072849, 4747561509943, 33232930569601, 232630513987207, 1628413597910449, 11398895185373143, 79792266297612001, 558545864083284007},
  "Name" -> "Powers of 7: a(n) = 7^n.",
  "Comments" -> {"Same as Pisot sequences E(1, 7), L(1, 7), P(1, 7), T(1, 7). Essentially same as Pisot sequences E(7, 49), L(7, 49), P(7, 49), T(7, 49). See A008776 for definitions of Pisot sequences.", "Sum of coefficients of expansion of (1+x+x^2+x^3+x^4+x^5+x^6)^n.", "a(n) is number of compositions of natural numbers into n parts < 7.", "The compositions of n in which each natural number is colored by one of p different colors are called p-colored compositions of n. For n>=1, a(n) equals the number of 7-colored compositions of n such that no adjacent parts have the same color. - _Milan Janjic_, Nov 17 2011", "Numbers n such that sigma(7n) = 7n + sigma(n). - _Jahangeer Kholdi_, Nov 23 2013", "Number of ways to assign truth values to n ternary disjunctions connected by conjunctions such that the proposition is true. For example, a(2) = 49, since for the proposition '(a v b v c) & (d v e v f)' there are 49 assignments that make the proposition true. - _Ori Milstein_, Dec 31 2022", "Equivalently, the number of length-n words over an alphabet with seven letters. - _Joerg Arndt_, Jan 01 2023"},
@@ -20,9 +23,11 @@
  "PARI" -> {"a(n)=7^n \\\\ _Charles R Greathouse IV_, Jul 28 2015"},
  "Magma" -> {"[7^n : n in [0..30]]; // _Wesley Ivan Hurt_, Sep 27 2016"}
 |>,
- "FormerIDs" -> {"M4431", "N1874", "#104", "Jul", "12", "2023", "12:20:37"},
  "CrossReferenceIDs" -> {"A000079", "A000244", "A000302", "A000351", "A000400", "A001018", "A001029", "A009964", "A009992", "A087752"},
  "PureFunction" -> Function[n, 7^n],
  "LLMComment" -> "Computes powers of 7 as 7^n using direct exponentiation.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

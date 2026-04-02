@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000109",
+ "FormerIDs" -> {"M1469", "N0580"},
+ "Revision" -> 144,
+ "LastModified" -> "Jan 22 2026 13:05:22",
  "Sequence" -> {1, 1, 1, 2, 5, 14, 50, 233, 1249, 7595, 49566, 339722, 2406841, 17490241, 129664753, 977526957, 7475907149, 57896349553, 453382272049, 3585853662949, 28615703421545},
  "Name" -> "Number of simplicial polyhedra with n vertices; simple planar graphs with n vertices and 3n-6 edges; maximal simple planar graphs with n vertices; planar triangulations with n vertices; triangulations of the sphere with n vertices; 3-connected cubic planar graphs on 2n-4 vertices.",
  "Comments" -> {"Every planar triangulation on n >= 4 vertices is 3-connected (the connectivity either 3, 4, or 5) and its dual graph is a 3-connected cubic planar graph on 2n-4 vertices. - _Manfred Scheucher_, Mar 17 2023"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1469", "N0580", "#144", "Jan", "22", "2026", "13:05:22"},
  "CrossReferenceIDs" -> {"A000944", "A005964", "A007021", "A007816", "A058378", "A111358", "A253882"},
- "LLMComment" -> "Counts simplicial polyhedra (planar triangulations) with n vertices; no closed form exists, only asymptotic estimates are known, so the function is unavailable.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Counts planar triangulations/simplicial polyhedra; Mathematica code absent and Java uses external Plantri graph generator not feasibly reimplemented here in pure WL.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

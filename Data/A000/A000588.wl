@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000588",
+ "FormerIDs" -> {"M4413", "N1866"},
+ "Revision" -> 123,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {0, 0, 0, 1, 7, 35, 154, 637, 2548, 9996, 38760, 149226, 572033, 2187185, 8351070, 31865925, 121580760, 463991880, 1771605360, 6768687870, 25880277150, 99035193894, 379300783092, 1453986335186, 5578559816632, 21422369201800, 82336410323440, 316729578421620},
  "Name" -> "a(n) = 7*binomial(2n,n-3)/(n+4).",
  "Comments" -> {"a(n-5) is the number of n-th generation vertices in the tree of sequences with unit increase labeled by 6 (cf. _Zoran Sunic_ reference). - _Benoit Cloitre_, Oct 07 2003", "Number of lattice paths from (0,0) to (n,n) with steps E=(1,0) and N=(0,1) which touch but do not cross the line x-y=3. Example: For n=3 there is only one path EEENNN. - _Herbert Kociemba_, May 24 2004", "Number of standard tableaux of shape (n+3,n-3). - _Emeric Deutsch_, May 30 2004"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"A000588(n)=7*binomial(2*n,n-3)/(n+4) \\\\ _M. F. Hasler_, Aug 25 2012", "my(x='x+O('x^50)); concat([0, 0, 0], Vec(x^3*((1-(1-4*x)^(1/2))/(2*x))^7)) \\\\ _Altug Alkan_, Nov 01 2015"}
 |>,
- "FormerIDs" -> {"M4413", "N1866", "#123", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000108", "A000245", "A000344", "A001392", "A001622", "A002057", "A003517", "A003518", "A003519", "A009766", "A026014", "A030237", "A033184", "A047072", "A059365", "A099039", "A106566", "A130020"},
  "PureFunction" -> Function[n, 7*(Binomial[2*n, n - 3]/(n + 4))],
  "LLMComment" -> "Computes a(n) = 7*Binomial(2n, n-3)/(n+4), a Catalan-related sequence, using the direct closed-form binomial formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 28
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000298",
+ "FormerIDs" -> {"M3439", "N1395"},
+ "Revision" -> 20,
+ "LastModified" -> "Jun 27 2015 17:55:46",
  "Sequence" -> {1, 4, 12, 30, 70, 159, 339, 706, 1436, 2853, 5551, 10622, 19975, 37043, 67811, 122561, 219090, 387578, 678977, 1178769, 2029115, 3465056, 5872648, 9882301, 16517284, 27430358, 45275673, 74297072, 121245153, 196810381, 317850809, 510830685, 817139589, 1301251186, 2063204707, 3257690903, 5123047561},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) is the number of solutions to the inequality sum_{i=1,2,..} x_i^(1/2)<=n for unknowns 1<=x_1<x_2<x_3<x_4<.... - _R. J. Mathar_, Jul 03 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3439", "N1395", "#20", "Jun", "27", "2015", "17:55:46"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Number of partitions of n into non-integral powers (like square roots, cube roots, etc.); no simple closed form is known and the sequence requires complex partition enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partitions into non-integral powers; translated from the provided Java backtracking code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, countA000298[n]]
 |>

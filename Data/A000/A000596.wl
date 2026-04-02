@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000596",
+ "FormerIDs" -> {"M3686", "N1505"},
+ "Revision" -> 104,
+ "LastModified" -> "Jan 13 2025 10:34:04",
  "Sequence" -> {4, 49, 273, 1023, 3003, 7462, 16422, 32946, 61446, 108031, 180895, 290745, 451269, 679644, 997084, 1429428, 2007768, 2769117, 3757117, 5022787, 6625311, 8632866, 11123490, 14185990, 17920890, 22441419, 27874539, 34362013, 42061513, 51147768, 61813752, 74271912},
  "Name" -> "Central factorial numbers: A008955(n,2).",
  "Comments" -> {"a(n) is the sum of the products of each unique pair of elements of the set {1, 4, 9, 16, ... , (n-1)^2} (a(3) = 1*4, a(4) = 1*4 + 1*9 + 4*9, a(5) = 1*4 + 1*9 + 1*16 + 4*9 + 4*16 + 9*16, etc.) - _Jeffreylee R. Snow_, Sep 23 2013"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = n*(n-1)*(n-2)*(2*n-1)*(2*n-3)*(5*n+1)/360}; \\\\ _Roudy El Haddad_, Feb 17 2022"}
 |>,
- "FormerIDs" -> {"M3686", "N1505", "#104", "Jan", "13", "2025", "10:34:04"},
  "CrossReferenceIDs" -> {"A000290", "A000330", "A000597", "A008955"},
  "PureFunction" -> Function[n, (1/360)*n*(n - 1)*(n - 2)*(2*n - 1)*(2*n - 3)*(5*n + 1)],
  "LLMComment" -> "Central factorial numbers A008955(n,2): computes the second column via the closed-form polynomial formula (1/360)*n*(n-1)*(n-2)*(2n-1)*(2n-3)*(5n+1), where n starts at 3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

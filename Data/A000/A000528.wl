@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000528",
+ "FormerIDs" -> {},
+ "Revision" -> 30,
+ "LastModified" -> "Mar 12 2022 21:40:50",
  "Sequence" -> {1, 1, 1, 2, 2, 17, 324, 842227, 57810418543, 104452188344901572, 6108088657705958932053657},
  "Name" -> "Number of types of Latin squares of order n. Equivalently, number of nonisomorphic 1-factorizations of K_{n,n}.",
  "Comments" -> {"Here \"type\" means an equivalence class of Latin squares under the operations of row permutation, column permutation, symbol permutation and transpose. In the 1-factorizations formulation, these operations are labeling of left side, labeling of right side, permuting the order in which the factors are listed and swapping the left and right sides, respectively. - _Brendan McKay_", "There are 6108088657705958932053657 isomorphism classes of one-factorizations of K_{11,11}. - Petteri Kaski (petteri.kaski(AT)cs.helsinki.fi), Sep 18 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#30", "Mar", "12", "2022", "21:40:50"},
  "CrossReferenceIDs" -> {"A000315", "A000479", "A002860", "A003090", "A040082"},
- "LLMComment" -> "Counts types (main classes) of Latin squares of order n; no closed-form formula exists and values are only known for small n from exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of types of Latin squares of order n; no Mathematica, PARI, or Java code provided to translate, and exact computation requires nontrivial isomorph-free generation not derivable here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

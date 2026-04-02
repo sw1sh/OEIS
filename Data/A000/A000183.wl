@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000183",
+ "FormerIDs" -> {"M2121", "N0838"},
+ "Revision" -> 63,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 0, 0, 1, 2, 20, 144, 1265, 12072, 126565, 1445100, 17875140, 238282730, 3407118041, 52034548064, 845569542593, 14570246018686, 265397214435860, 5095853023109484, 102877234050493609, 2178674876680100744, 48296053720501168037, 1118480911876659396600},
  "Name" -> "Number of discordant permutations of length n.",
  "Comments" -> {"Ways to reseat n diners at circular table, none in or next to original chair."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2121", "N0838", "#63", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000045", "A000338", "A000561", "A000565", "A008305", "A061702", "A061703", "A264801"},
  "PureFunction" -> Function[n, Module[{max = n + 5, f, se, coes, t}, If[n <= 3, 0, f[x_, y_] := y*((1 + 3*x - 4*x^2*y - 3*x^2*y^2 - 3*x^3*y^2 + 4*x^4*y^3)/((1 - y - 2*x*y - x*y^2 + x^3*y^3)*(1 - x*y))); se = Series[f[x, y], {x, 0, max}, {y, 0, max}]; coes = CoefficientList[se, {x, y}]; t[nn_, k_] := coes[[k,nn]]; Sum[(-1)^(k + 1)*(n - k + 1)!*t[n + 1, k], {k, 1, n + 1}]]]],
  "LLMComment" -> "Counts discordant permutations of length n; computed via a bivariate generating function series expansion and signed summation, with special cases for n<=3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

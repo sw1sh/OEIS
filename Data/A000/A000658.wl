@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000658",
+ "FormerIDs" -> {},
+ "Revision" -> 34,
+ "LastModified" -> "Feb 12 2026 18:45:10",
  "Sequence" -> {1, 4, 68, 1732, 51076, 1657904, 57793316, 2117525792, 80483121028, 3147565679824, 125937573689968, 5133632426499152, 212530848994367524, 8914634034287235856, 378138515326996979168, 16196097181014298854032, 699602751372555011868548, 30446552906718014390747536},
  "Name" -> "Strehl's sequence \"C_n^(3)\".",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=sum(k=1,n, binomial(n, k)^2 * binomial(2*k, k)^2 * binomial(2*k, n-k)) \\\\ _Charles R Greathouse IV_, Sep 19 2014"},
  "Haskell" -> {"a000658 n = sum $ map c3 [0..n] where\nc3 k = (a007318' n k)^2 * (a007318' (2*k) k)^2 * a007318' (2*k) (n-k)\n-- _Reinhard Zumkeller_, May 20 2015"}
 |>,
- "FormerIDs" -> {"#34", "Feb", "12", "2026", "18:45:10"},
  "CrossReferenceIDs" -> {"A007318", "A094424"},
  "PureFunction" -> Function[n, Sum[Binomial[n, k]^2*Binomial[2*k, k]^2*Binomial[2*k, n - k], {k, 0, n}]],
  "LLMComment" -> "Strehl's sequence C_n^(3): sum over k of C(n,k)^2 * C(2k,k)^2 * C(2k,n-k), computed directly via the summation formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000574",
+ "FormerIDs" -> {"M3011", "N1219"},
+ "Revision" -> 90,
+ "LastModified" -> "Oct 21 2025 02:40:03",
  "Sequence" -> {3, 16, 51, 126, 266, 504, 882, 1452, 2277, 3432, 5005, 7098, 9828, 13328, 17748, 23256, 30039, 38304, 48279, 60214, 74382, 91080, 110630, 133380, 159705, 190008, 224721, 264306, 309256, 360096, 417384, 481712, 553707, 634032, 723387, 822510, 932178, 1053208},
  "Name" -> "Coefficient of x^5 in expansion of (1 + x + x^2)^n.",
  "Comments" -> {"If Y is a 3-subset of an n-set X then, for n >= 7, a(n-4) is the number of 5-subsets of X having at most one element in common with Y. - _Milan Janjic_, Nov 23 2007"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[3*Binomial(n+2,5)-2*Binomial(n+1,5): n in [3..50]]; // _Vincenzo Librandi_, Jun 10 2012"},
  "PARI" -> {"my(x='x+O('x^50)); Vec(x^3*(3-2*x)/(1-x)^6) \\\\ _G. C. Greubel_, Nov 22 2017"}
 |>,
- "FormerIDs" -> {"M3011", "N1219", "#90", "Oct", "21", "2025", "02:40:03"},
  "CrossReferenceIDs" -> {"A000217", "A000389", "A005581", "A005712", "A005714", "A005715", "A005716", "A055998", "A095660", "A111808"},
  "PureFunction" -> Function[n, 3*Binomial[n + 2, 5] - 2*Binomial[n + 1, 5]],
  "LLMComment" -> "Coefficient of x^5 in (1+x+x^2)^n, computed via the closed form 3*C(n+2,5) - 2*C(n+1,5) with offset starting at n=3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

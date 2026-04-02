@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000494",
+ "FormerIDs" -> {},
+ "Revision" -> 16,
+ "LastModified" -> "Jul 11 2025 16:54:55",
  "Sequence" -> {0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1},
  "Name" -> "Nearest integer to sin(n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#16", "Jul", "11", "2025", "16:54:55"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Round[Sin[n]]],
  "LLMComment" -> "Nearest integer to sin(n) where n is in radians; computed directly using Round[Sin[n]].",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 93
+|>]
 |>

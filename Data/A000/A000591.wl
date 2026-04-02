@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000591",
+ "FormerIDs" -> {"M4752", "N2033"},
+ "Revision" -> 16,
+ "LastModified" -> "Feb 01 2022 01:03:49",
  "Sequence" -> {10, 378, 16576, 819470, 45660051, 2846339383, 196946930215, 15006717613499, 1250005718758059, 113076157328915784, 11044120989736000167, 1158658706030435109195, 129976520576914828292552},
  "Name" -> "Number of n-state 2-input 1-output automata with one initial and one terminal state.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4752", "N2033", "#16", "Feb", "01", "2022", "01:03:49"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts n-state 2-input 1-output automata with one initial and one terminal state; no simple closed form is known and the sequence likely requires Burnside/Polya enumeration with complex group actions.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No usable Mathematica code is provided, and the Java source is explicitly unimplemented/incomplete for counting n-state 2-input 1-output automata with one initial and one terminal state.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

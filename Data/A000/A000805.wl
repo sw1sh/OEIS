@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000805",
+ "FormerIDs" -> {"M5471", "N2369"},
+ "Revision" -> 35,
+ "LastModified" -> "Sep 07 2022 15:44:53",
  "Sequence" -> {1, 1, 2, 6, 24, 120, 720, 1854, 4738, 12072, 30818, 79118, 204448, 528950, 1370674, 3557408, 9244418, 24043990, 62573616, 162925614, 424377730, 1105703640, 2881483458, 7510389278, 19577689120, 51038756326, 133066443346, 346944079632, 904622495746, 2358783572710, 6150613767440, 16038217209886},
  "Name" -> "Permanent of a certain cyclic n X n (0,1) matrix.",
  "Comments" -> {"Sixth column of triangle A008305. - _Vladeta Jovovic_, Oct 03 2003"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5471", "N2369", "#35", "Sep", "07", "2022", "15:44:53"},
  "CrossReferenceIDs" -> {"A000804", "A008305"},
  "LLMComment" -> "Permanent of a cyclic n x n (0,1) matrix; no simple closed form exists, only a linear recurrence with offset 21 and no general formula for small n.",
  "SequenceClassification" -> "Combinatorial"

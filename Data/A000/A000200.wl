@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000200",
+ "FormerIDs" -> {"M2288", "N0905"},
+ "Revision" -> 40,
+ "LastModified" -> "Dec 19 2020 03:13:09",
  "Sequence" -> {0, 0, 1, 0, 1, 1, 3, 3, 9, 15, 38, 73, 174, 380, 915, 2124, 5134, 12281, 30010, 73401, 181835, 452165, 1133252, 2851710, 7215262, 18326528, 46750268, 119687146, 307528889, 792716193, 2049703887, 5314775856, 13817638615, 36012395538},
  "Name" -> "Number of bicentered hydrocarbons with n atoms.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2288", "N0905", "#40", "Dec", "19", "2020", "03:13:09"},
  "CrossReferenceIDs" -> {"A000022", "A000200", "A000602", "A010373"},
- "LLMComment" -> "Counts bicentered hydrocarbons (trees with a central edge) with n atoms; computed via a recursive cycle-index/Polya enumeration algorithm by Rains and Sloane, no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of bicentered hydrocarbons with n atoms; translated directly from the provided Mathematica code (Rains and Sloane algorithm).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{nn = 40, S3, T, z}, If[n > 40, Missing["NotAvailable"], S3[f_, h_, x_] := f[h, x]^3/6 + f[h, x]*(f[h, x^2]/2) + f[h, x^3]/3; Clear[T]; T[-1, z_] := 1; T[h_, z_] := T[h, z] = Table[z^k, {k, 0, nn}] . Take[CoefficientList[z^(nn + 1) + 1 + S3[T, h - 1, z]*z, z], nn + 1]; Sum[Take[CoefficientList[z^(nn + 1) + (T[h, z] - T[h - 1, z])^2/2 + (T[h, z^2] - T[h - 1, z^2])/2, z], nn + 1], {h, 0, Floor[nn/2]}][[n + 1]]]]]
 |>

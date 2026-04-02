@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000543",
+ "FormerIDs" -> {},
+ "Revision" -> 44,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {0, 1, 23, 333, 2916, 16725, 70911, 241913, 701968, 1798281, 4173775, 8942021, 17930628, 34009053, 61518471, 106823025, 179003456, 290715793, 459239463, 707740861, 1066780100, 1576090341, 2286660783, 3263156073, 4586706576},
  "Name" -> "Number of inequivalent ways to color vertices of a cube using at most n colors.",
  "Comments" -> {"Here inequivalent means under the action of the rotation group of the cube, of order 24, which in its action on the vertices has cycle index (x1^8 + 9*x2^4 + 6*x4^2 + 8*x1^2*x3^2)/24.", "Also the number of ways to color the faces of a regular octahedron with n colors, counting mirror images separately.", "From _Robert A. Russell_, Oct 08 2020: (Start)", "Each chiral pair is counted as two when enumerating oriented arrangements. The Schläfli symbols for the regular octahedron and cube are {3,4} and {4,3} respectively. They are mutually dual.", "There are 24 elements in the rotation group of the regular octahedron/cube. They divide into five conjugacy classes. The first formula is obtained by averaging the cube vertex (octahedron face) cycle indices after replacing x_i^j with n^j according to the Pólya enumeration theorem.", "Conjugacy Class    Count    Even Cycle Indices", "Identity              1     x_1^8", "Vertex rotation       8     x_1^2x_3^2", "Edge rotation         6     x_2^4", "Small face rotation   6     x_4^2", "Large face rotation   3     x_2^4 (End)"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(1/24)*n^2*(n^6+17*n^2+6): n in [0..30]]; // _Vincenzo Librandi_, Apr 15 2012"}
 |>,
- "FormerIDs" -> {"#44", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000545", "A006008", "A047780", "A054472", "A060530", "A128766", "A325012", "A337891", "A337896", "A337897"},
  "PureFunction" -> Function[n, (n^8 + 17*n^4 + 6*n^2)/24],
  "LLMComment" -> "Counts inequivalent colorings of cube vertices with at most n colors using Burnside's lemma; closed form is (n^8 + 17n^4 + 6n^2)/24 derived from the rotation group cycle index.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

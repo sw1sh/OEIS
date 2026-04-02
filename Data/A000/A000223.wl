@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000223",
+ "FormerIDs" -> {"M2619", "N1036"},
+ "Revision" -> 34,
+ "LastModified" -> "May 03 2022 11:06:05",
  "Sequence" -> {3, 7, 10, 19, 32, 34, 37, 51, 81, 119, 122, 134, 157, 160, 161, 174, 221, 252, 254, 294, 305, 309, 364, 371, 405, 580, 682, 734, 756, 763, 776, 959, 1028, 1105, 1120, 1170, 1205, 1550, 1570, 1576, 1851, 1930, 2028, 2404, 2411, 2565, 2675, 2895, 2905, 2940, 3133, 3211, 3240, 3428},
  "Name" -> "Let A(n) = #{(i,j,k): i^2 + j^2 + k^2 <= n}, V(n) = (4/3)Pi*n^(3/2), P(n) = A(n) - V(n); A000092 gives values of n where |P(n)| sets a new record; sequence gives (nearest integer to, I believe) P(A000092(n)).",
  "Comments" -> {"Record values of (absolute values of) A210641 = A117609-A210639. It appears that the records occur always at positive elements of that sequence. (One could add an initial a(0)=1.) - _M. F. Hasler_, Mar 26 2012"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"m=0;for(n=0,1e4, m<abs(A210641(n)) & print1(m=A210641(n)\",\")) /* This would print a negative value in case the record in absolute value occured for A117609(n)<A210639(n), which does not happen for n<10^4. */ \\\\ _M. F. Hasler_, Mar 26 2012"}
 |>,
- "FormerIDs" -> {"M2619", "N1036", "#34", "May", "03", "2022", "11:06:05"},
  "CrossReferenceIDs" -> {"A000036", "A000092", "A000099", "A000323", "A000413"},
- "LLMComment" -> "This sequence records new record values of |P(n)| where P(n) = #{(i,j,k): i^2+j^2+k^2 <= n} minus the volume (4/3)*Pi*n^(3/2); no closed form exists and it requires exhaustive search over lattice points.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Record values of the lattice-point discrepancy P(n) for sums of three squares; translated directly from the provided Mathematica code defining A000223.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{nmax = 30000, vals, rec = 0}, vals = Reap[Do[With[{pn = Sum[SquaresR[3, k], {k, 0, m}] - Round[(4/3)*Pi*m^(3/2)]}, If[Abs[pn] > rec, rec = Abs[pn]; Sow[pn]]], {m, 1, nmax}]][[2,1]]; If[1 <= n <= Length[vals], vals[[n]], Missing["NotAvailable"]]]]
 |>

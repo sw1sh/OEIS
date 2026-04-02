@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000740",
+ "FormerIDs" -> {"M2582", "N1021"},
+ "Revision" -> 172,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 3, 6, 15, 27, 63, 120, 252, 495, 1023, 2010, 4095, 8127, 16365, 32640, 65535, 130788, 262143, 523770, 1048509, 2096127, 4194303, 8386440, 16777200, 33550335, 67108608, 134209530, 268435455, 536854005, 1073741823, 2147450880},
  "Name" -> "Number of 2n-bead balanced binary necklaces of fundamental period 2n, equivalent to reversed complement; also Dirichlet convolution of b_n=2^(n-1) with mu(n); also number of components of Mandelbrot set corresponding to Julia sets with an attractive n-cycle.",
  "Comments" -> {"Also number of compositions of n into relatively prime parts (that is, the gcd of all the parts is 1). Also number of subsets of {1,2,..,n} containing n and consisting of relatively prime numbers. - _Vladeta Jovovic_, Aug 13 2003", "Also number of perfect parity patterns that have exactly n columns (see A118141). - _Don Knuth_, May 11 2006", "a(n) is odd if and only if n is squarefree (Tim Keller). - _Emeric Deutsch_, Apr 27 2007", "a(n) is a multiple of 3 for all n>=3 (see Problem 11161 link). - _Emeric Deutsch_, Aug 13 2008", "Row sums of triangle A143424. - _Gary W. Adamson_, Aug 14 2008", "a(n) is the number of monic irreducible polynomials with nonzero constant coefficient in GF(2)[x] of degree n. - _Michel Marcus_, Oct 30 2016", "a(n) is the number of aperiodic compositions of n, the number of compositions of n with relatively prime parts, and the number of compositions of n with relatively prime run-lengths. - _Gus Wiseman_, Dec 21 2017"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n) = sumdiv(n,d,moebius(n/d)*2^(d-1))"},
  "Python" -> {"from sympy import mobius, divisors\ndef a(n): return sum([mobius(n // d) * 2**(d - 1) for d in divisors(n)])\n[a(n) for n in range(1, 101)]  # _Indranil Ghosh_, Jun 28 2017"}
 |>,
- "FormerIDs" -> {"M2582", "N1021", "#172", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000837", "A003239", "A008683", "A008965", "A022553", "A027375", "A034738", "A035928", "A038199", "A051168", "A054525", "A056267", "A056278", "A059966", "A085945", "A101391", "A143325", "A143424", "A167606", "A178472", "A216954", "A228369", "A294859", "A296302"},
  "PureFunction" -> Function[n, Sum[MoebiusMu[n/d]*2^(d - 1), {d, Divisors[n]}]],
  "LLMComment" -> "Counts balanced binary necklaces of fundamental period 2n; computed via Mobius transform of 2^(n-1) using the formula Sum_{d|n} mu(n/d)*2^(d-1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

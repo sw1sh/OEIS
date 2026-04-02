@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000356",
+ "FormerIDs" -> {"M3978", "N1647"},
+ "Revision" -> 68,
+ "LastModified" -> "Feb 24 2023 02:05:46",
  "Sequence" -> {1, 5, 35, 294, 2772, 28314, 306735, 3476330, 40831076, 493684828, 6114096716, 77266057400, 993420738000, 12964140630900, 171393565105575, 2291968851019650, 30961684478686500, 422056646314726500},
  "Name" -> "Number of rooted cubic maps with 2n nodes and a distinguished Hamiltonian cycle: (2n)!(2n+1)! / (n!^2*(n+1)!(n+2)!).",
  "Comments" -> {"a(2n-1) is also the sum of the numbers of standard Young tableaux of size 2n+1 and of shapes (k+3,k+2,2^{n-2-k}), 0 <= k <= n-2. - Amitai Regev (amitai.regev(AT)weizmann.ac.il), Mar 10 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3978", "N1647", "#68", "Feb", "24", "2023", "02:05:46"},
  "CrossReferenceIDs" -> {"A000264", "A000309", "A000891", "A001700", "A005568", "A056220", "A073165", "A102539"},
  "PureFunction" -> Function[n, (2*n)!*((2*n + 1)!/(n!^2*(n + 1)!*(n + 2)!))],
  "LLMComment" -> "Counts rooted cubic maps with 2n nodes and a distinguished Hamiltonian cycle using the closed form (2n)!(2n+1)!/(n!^2*(n+1)!(n+2)!)",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

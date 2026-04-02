@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000186",
+ "FormerIDs" -> {"M2140", "N0851"},
+ "Revision" -> 106,
+ "LastModified" -> "Jan 03 2026 15:45:08",
  "Sequence" -> {1, 0, 0, 2, 24, 552, 21280, 1073760, 70299264, 5792853248, 587159944704, 71822743499520, 10435273503677440, 1776780700509416448, 350461958856515690496, 79284041282622163140608, 20392765404792755583221760, 5917934230798104348783083520, 1924427226324694427836833857536},
  "Name" -> "Number of 3 X n Latin rectangles in which the first row is in order.",
  "Comments" -> {"Or number of n X n matrices with exactly one 1 and one 2 in each row and column which are not in the main diagonal, other entries 0. - _Vladimir Shevelev_, Mar 22 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "SageMath" -> {"# after Maple code based on Riordan's Eq. (30a)\nd = [1,0]\nfor j in range(2,31):\nd.append((j - 1) * (d[-1] + d[-2]))\ndef u(n):\nif n == 0:\nreturn 1\nelse:\nreturn sum((-1)^k * (2 * n) * binomial(2 * n - k, k) * factorial(n - k) / (2 * n - k) for k in range(0, n + 1))\ndef k(n):\nreturn sum(binomial(n, k) * d[n - k] * d[k] * u(n - 2 * k) for k in range(0, floor(n / 2) + 1))\n[k(n) for n in range(0, 31)] # _William P. Orrick_, Aug 12 2020"}
 |>,
- "FormerIDs" -> {"M2140", "N0851", "#106", "Jan", "03", "2026", "15:45:08"},
  "CrossReferenceIDs" -> {"A000166", "A000179", "A000512", "A170904", "A335700"},
  "PureFunction" -> Function[n, Module[{t0 = 0}, Do[t0 = t0 + (2^j/j!)*k!*Binomial[-3*(k + 1), n - k - j], {j, 0, n}, {k, 0, n - j}]; n!*t0]],
  "LLMComment" -> "Counts 3 x n Latin rectangles with first row in order, computed via the double sum formula involving binomial coefficients with negative upper index.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

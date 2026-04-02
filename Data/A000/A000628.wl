@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000628",
+ "FormerIDs" -> {"M0732", "N0274"},
+ "Revision" -> 71,
+ "LastModified" -> "Apr 07 2025 11:59:59",
  "Sequence" -> {1, 1, 1, 1, 2, 3, 5, 11, 24, 55, 136, 345, 900, 2412, 6563, 18127, 50699, 143255, 408429, 1173770, 3396844, 9892302, 28972080, 85289390, 252260276, 749329719, 2234695030, 6688893605, 20089296554, 60526543480, 182896187256, 554188210352, 1683557607211, 5126819371356, 15647855317080, 47862049187447, 146691564302648, 450451875783866, 1385724615285949},
  "Name" -> "Number of n-node unrooted steric quartic trees; number of n-carbon alkanes C(n)H(2n+2) taking stereoisomers into account.",
  "Comments" -> {"Trees are unrooted; nodes are unlabeled and have degree <= 4.", "Regarding stereoisomers as different means that only the alternating group A_4 acts at each node, not the full symmetric group S_4. See A000602 for the analogous sequence when stereoisomers are not counted as different.", "Has also been described as steric planted trees (paraffins) with n nodes."},
@@ -17,8 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0732", "N0274", "#71", "Apr", "07", "2025", "11:59:59"},
  "CrossReferenceIDs" -> {"A000598", "A000602", "A000625", "A000626", "A000627", "A010372", "A010373", "A086194", "A086200"},
- "LLMComment" -> "Counts unrooted steric quartic trees (alkane stereoisomers); no simple closed form exists, computed via a complex recurrence involving auxiliary sequences s and q.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of n-node unrooted steric quartic trees (stereoisomeric alkanes); translated from the given Mathematica recurrence for s, q, and f[n].",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{max = n, s, q}, s = Association[0 -> 1, 1 -> 1]; Do[s[m] = (2*((m - 1)/3)*If[IntegerQ[(m - 1)/3], Lookup[s, (m - 1)/3, 0], 0] + Sum[j*Lookup[s, j, 0]*Sum[Lookup[s, k, 0]*Lookup[s, m - 1 - j - k, 0], {k, 0, m - 1 - j}], {j, 1, m - 1}])/(m - 1), {m, 2, max + 1}]; q[t_] := If[IntegerQ[t] && t >= 0, Sum[Lookup[s, i, 0]*Lookup[s, t - i, 0], {i, 0, t}], 0]; (3*Lookup[s, n, 0] + 2*If[IntegerQ[n/2], Lookup[s, n/2, 0], 0] + q[(n - 1)/2] - q[n] + 2*Sum[Lookup[s, j, 0]*Lookup[s, n - 3*j - 1, 0], {j, 0, Floor[n/3]}])/4]],
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 39
+|>]
 |>

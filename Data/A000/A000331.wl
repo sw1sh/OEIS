@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000331",
+ "FormerIDs" -> {"M3848", "N1575"},
+ "Revision" -> 36,
+ "LastModified" -> "Nov 01 2024 21:27:07",
  "Sequence" -> {5, 14, 1026, 4324, 311387, 6425694, 579783114, 4028104212, 7315072725560, 61358264615344, 9569450876916944, 1632353370882506848, 1365475358484643531856, 15211641461623992544160, 74766806258361827981250240, 936580261005146914634459520, 6083678228249789825160175706880, 1936651082361926268672618636234240, 688115696843061332335070140230720000, 10517068622936239459488783307672335360, 2913914903970372007778735454555848514846720},
  "Name" -> "Related to zeros of Bessel function.",
  "Comments" -> {"a(n) is coefficient of nu in Rayleigh polynomial of index 2n."},
@@ -17,9 +20,9 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3848", "N1575", "#36", "Nov", "01", "2024", "21:27:07"},
  "CrossReferenceIDs" -> {"A158616"},
  "PureFunction" -> Function[n, Coefficient[4^n*Product[(x + k)^Floor[n/k], {k, 1, n}]*If[True, Module[{sig2n}, sig2n[m_, nu_] := sig2n[m, nu] = If[m == 1, 1/4/(nu + 1), Sum[sig2n[k, nu]*sig2n[m - k, nu], {k, 1, m - 1}]/(nu + m)]; sig2n[n, x]], 0], x, 1]],
  "LLMComment" -> "Coefficients related to zeros of Bessel functions, computed via recursive sigma functions and Phi polynomials evaluated at specific polynomial coefficients; no simple closed form exists so the recursive Mathematica definition is used.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> $Aborted
 |>

@@ -14,7 +14,7 @@ where `x` is a single-character tag and `Annnnnn` is the A-number.
 
 | Tag | Field | Required | Description |
 |-----|-------|----------|-------------|
-| `%I` | Identification | ✓ | A-number, former IDs (M-number, N-number) |
+| `%I` | Identification | ✓ | A-number, former IDs (M-number, N-number), `#revision`, `Mon DD YYYY HH:MM:SS` |
 | `%S` | Sequence (line 1) | ✓ | Comma-separated integer terms |
 | `%T` | Sequence (line 2) | | Continuation |
 | `%U` | Sequence (line 3) | | Continuation |
@@ -98,16 +98,16 @@ Classified WL code blocks stored as `HoldForm` expressions:
 "FormattedWLCode" -> <|
   "Table" -> {HoldForm[Table[DivisorSigma[0, n], {n, 100}]]},
   "GeneratingFunction" -> {HoldForm[CoefficientList[Series[...], q]]},
-  "Memoized" -> {HoldForm[a[n_] := ...]}
+  "DownValues" -> {HoldForm[a[n_] := ...]}
 |>
 ```
 
-Classification keys: `Table`, `LinearRecurrence`, `RecurrenceTable`, `GeneratingFunction`, `PureFunction`, `Memoized`, `Other`, `Unparseable`.
+Classification keys: `Table`, `LinearRecurrence`, `RecurrenceTable`, `GeneratingFunction`, `PureFunction`, `DownValues`, `Other`, `Unparseable`.
 
 ### Enrichment Fields (LLM-generated)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `PureFunction` | String | `Function[n, ...]` computing `a(n)` |
+| `PureFunction` | HoldForm | `HoldForm[Function[n, ...]]` computing `a(n)` |
 | `LLMComment` | String | One-line explanation of what the sequence computes |
 | `SequenceClassification` | String | `Arithmetic`, `Combinatorial`, `NumberTheoretic`, `Algebraic`, `Analytic`, `Recursive`, `Other` |

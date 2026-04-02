@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000826",
+ "FormerIDs" -> {"M4731", "N2023"},
+ "Revision" -> 20,
+ "LastModified" -> "Mar 04 2015 20:54:30",
  "Sequence" -> {10, 88, 6616, 91666432, 76873231310808704, 236307200075982899871259747594698752, 11487310440209940035256956508459148560969989043872580978940882909553754112, 166267459448692920381622333807116147427859895760062485070882091322892520958706179582178218311954136674872641052328937320550635171107567787263574147072},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Number of equivalence classes with symmetric group of n variables operating on the domain and symmetric group of 2 variables operating on the range. - _Sean A. Irvine_, Jul 11 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4731", "N2023", "#20", "Mar", "04", "2015", "20:54:30"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks as defined by Harrison; the terms grow super-exponentially and no simple closed form is known, so no pure function is provided.",
  "SequenceClassification" -> "Combinatorial"

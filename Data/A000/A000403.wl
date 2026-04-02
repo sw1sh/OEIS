@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000403",
+ "FormerIDs" -> {},
+ "Revision" -> 10,
+ "LastModified" -> "Jul 08 2017 01:21:32",
  "Sequence" -> {1, 1, 2, 2, 5, 6},
  "Name" -> "Number of simple equifacetted 3-manifolds with n faces.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#10", "Jul", "08", "2017", "01:21:32"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts simple equifacetted 3-manifolds with n faces; no closed form is known for this combinatorial topology sequence.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided for A000403; unable to translate existing code.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

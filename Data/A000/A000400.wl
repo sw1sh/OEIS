@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000400",
+ "FormerIDs" -> {"M4224", "N1765"},
+ "Revision" -> 155,
+ "LastModified" -> "Jan 24 2026 09:36:07",
  "Sequence" -> {1, 6, 36, 216, 1296, 7776, 46656, 279936, 1679616, 10077696, 60466176, 362797056, 2176782336, 13060694016, 78364164096, 470184984576, 2821109907456, 16926659444736, 101559956668416, 609359740010496, 3656158440062976, 21936950640377856, 131621703842267136},
  "Name" -> "Powers of 6: a(n) = 6^n.",
  "Comments" -> {"Same as Pisot sequences E(1, 6), L(1, 6), P(1, 6), T(1, 6). Essentially same as Pisot sequences E(6, 36), L(6, 36), P(6, 36), T(6, 36). See A008776 for definitions of Pisot sequences.", "Central terms of the triangle in A036561. - _Reinhard Zumkeller_, May 14 2006", "a(n) = A169604(n)/3; a(n+1) = 2*A169604(n). - _Reinhard Zumkeller_, May 02 2010", "Number of pentagons contained within pentaflakes. - _William A. Tedeschi_, Sep 12 2010", "Sum of coefficients of expansion of (1 + x + x^2 + x^3 + x^4 + x^5)^n.", "a(n) is number of compositions of natural numbers into n parts less than 6. For example, a(2) = 36, and there are 36 compositions of natural numbers into 2 parts less than 6.", "The compositions of n in which each part is colored by one of  p different colors are called p-colored compositions of n. For n >= 1, a(n) equals the number of 5-colored compositions of n such that no adjacent parts have the same color.", "Number of words of length n over the alphabet of six letters. - _Joerg Arndt_, Sep 16 2014", "The number of ordered triples (x, y, z) of binary words of length n such that D(x,z) = D(x, y) + D(y, z) where D(a, b) is the Hamming distance from a to b. - _Geoffrey Critzer_, Mar 06 2017", "a(n) is the area of a triangle with vertices at (2^n, 3^n), (2^(n+1), 3^(n+1)), and (2^(n+2), 3^(n+2)); a(n) is also one fifth the area of a triangle with vertices at (2^n, 3^(n+2)), (2^(n+1), 3^(n+1)), and (2^(n+2), 3^n). - _J. M. Bergot_, May 07 2018", "a(n) is the number of possible outcomes of n distinguishable 6-sided dice. - _Stefano Spezia_, Jul 06 2024"},
@@ -20,9 +23,11 @@
  "Haskell" -> {"a000400 = (6 ^)\na000400_list = iterate (* 6) 1  -- _Reinhard Zumkeller_, Nov 21 2013"},
  "Scala" -> {"(List.fill(50)(6: BigInt)).scanLeft(1: BigInt)(_ * _) // _Alonso del Arte_, May 31 2019"}
 |>,
- "FormerIDs" -> {"M4224", "N1765", "#155", "Jan", "24", "2026", "09:36:07"},
  "CrossReferenceIDs" -> {"A000005", "A000290", "A003992", "A011577", "A036561", "A159991", "A169604", "A225816", "A329332"},
  "PureFunction" -> Function[n, 6^n],
  "LLMComment" -> "Computes powers of 6 using direct exponentiation 6^n.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000598",
+ "FormerIDs" -> {"M1146", "N0436", "N1341"},
+ "Revision" -> 172,
+ "LastModified" -> "Aug 19 2025 08:44:30",
  "Sequence" -> {1, 1, 1, 2, 4, 8, 17, 39, 89, 211, 507, 1238, 3057, 7639, 19241, 48865, 124906, 321198, 830219, 2156010, 5622109, 14715813, 38649152, 101821927, 269010485, 712566567, 1891993344, 5034704828, 13425117806, 35866550869, 95991365288, 257332864506, 690928354105},
  "Name" -> "Number of rooted ternary trees with n nodes; number of n-carbon alkyl radicals C(n)H(2n+1) ignoring stereoisomers.",
  "Comments" -> {"Number of unlabeled rooted trees in which each node has out-degree <= 3.", "Ignoring stereoisomers means that the children of a node are unordered. They can be permuted in any way and it is still the same tree. See A000625 for the analogous sequence with stereoisomers counted.", "In alkanes every carbon has valence exactly 4 and every hydrogen has valence exactly 1. But the trees considered here are just the carbon \"skeletons\" (with all the hydrogen atoms stripped off) so now each carbon bonds to 1 to 4 other carbons. The out-degree is then <= 3.", "Other descriptions of this sequence: quartic planted trees with n nodes; ternary rooted trees with n nodes and height at most 3.", "The number of aliphatic amino acids with n carbon atoms in the side chain, and no rings or double bonds, has the same growth as this sequence. - _Konrad Gruetzmann_, Aug 13 2012"},
@@ -18,9 +21,11 @@
  "PARI" -> {"seq(n)={my(g=O(x)); for(n=1, n, g = 1 + x*(g^3/6 + subst(g,x,x^2)*g/2 + subst(g,x,x^3)/3) + O(x^n)); Vec(g)} \\\\ _Andrew Howroyd_, May 22 2018"},
  "SageMath" -> {"def seq(n):\nB = PolynomialRing(QQ, 't', n+1);t = B.gens()\nR.<z> = B[[]]\nT = sum([t[i] * z^i for i in range(1,n+1)]) + O(z^(n+1))\nlhs, rhs = T, 1 + z/6 * (T(z)^3 + 3*T(z)*T(z^2) + 2*T(z^3))\nI = B.ideal([lhs.coefficients()[i] - rhs.coefficients()[i] for i in range(n)])\nreturn [I.reduce(t[i]) for i in range(1,n+1)]\nseq(33) # _Chris Grossack_, Mar 31 2025"}
 |>,
- "FormerIDs" -> {"M1146", "N0436", "N1341", "#172", "Aug", "19", "2025", "08:44:30"},
  "CrossReferenceIDs" -> {"A000081", "A000599", "A000600", "A000602", "A000625", "A000628", "A000678", "A001190", "A010372", "A010373", "A014591", "A032305", "A086194", "A086200", "A261340", "A292553", "A292554", "A292555", "A292556", "A295461", "A298118", "A298120", "A298204", "A298422", "A298426", "A299038"},
  "PureFunction" -> Function[n, Module[{m = n + 2, gf, z}, gf = 0; Do[gf = Normal[1 + z*(gf^3/6 + (gf /. z -> z^2)*(gf/2) + (gf /. z -> z^3)/3) + O[z]^(m + 1)], {m + 1}]; SeriesCoefficient[gf, {z, 0, n}]]],
  "LLMComment" -> "Counts rooted ternary trees (or alkyl radicals) via iterative power series expansion of the functional equation A(x) = 1 + x*(A^3 + 3*A*A(x^2) + 2*A(x^3))/6.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 33
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000351",
+ "FormerIDs" -> {"M3937", "N1620"},
+ "Revision" -> 185,
+ "LastModified" -> "Dec 13 2025 17:08:16",
  "Sequence" -> {1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125, 9765625, 48828125, 244140625, 1220703125, 6103515625, 30517578125, 152587890625, 762939453125, 3814697265625, 19073486328125, 95367431640625, 476837158203125, 2384185791015625, 11920928955078125},
  "Name" -> "Powers of 5: a(n) = 5^n.",
  "Comments" -> {"Same as Pisot sequences E(1, 5), L(1, 5), P(1, 5), T(1, 5). Essentially same as Pisot sequences E(5, 25), L(5, 25), P(5, 25), T(5, 25). See A008776 for definitions of Pisot sequences.", "a(n) has leading digit 1 if and only if n = A067497 - 1. - _Lekraj Beedassy_, Jul 09 2002", "With interpolated zeros 0, 1, 0, 5, 0, 25, ... (g.f.: x/(1 - 5*x^2)) second inverse binomial transform of Fibonacci(3n)/Fibonacci(3) (A001076). Binomial transform is A085449. - _Paul Barry_, Mar 14 2004", "Sums of rows of the triangles in A013620 and A038220. - _Reinhard Zumkeller_, May 14 2006", "Sum of coefficients of expansion of (1 + x + x^2 + x^3 + x^4)^n. a(n) is number of compositions of natural numbers into n parts less than 5. a(2) = 25 there are 25 compositions of natural numbers into 2 parts less than 5. - _Adi Dani_, Jun 22 2011", "The compositions of n in which each natural number is colored by one of p different colors are called p-colored compositions of n. For n >= 1, a(n) equals the number of 5-colored compositions of n such that no adjacent parts have the same color. - _Milan Janjic_, Nov 17 2011", "Numbers n such that sigma(5n) = 5n + sigma(n). In fact we have this theorem: p is a prime if and only if all solutions of the equation sigma(p*x) = p*x + sigma(x) are powers of p. - _Jahangeer Kholdi_, Nov 23 2013", "From _Doug Bell_, Jun 22 2015: (Start)", "Empirical observation: Where n is an odd multiple of 3, let x = (a(n) + 1)/9 and let y be the decimal expansion of x/a(n); then y*(x+1)/x + 1 = y rotated to the left.", "Example:", "a(3) = 125;", "x = (125 + 1)/9 = 14;", "y = 112, which is the decimal expansion of 14/125 = 0.112;", "112*(14 + 1)/14 + 1 = 121 = 112 rotated to the left.", "(End)", "a(n) is the number of n-digit integers that contain only odd digits (A014261). - _Bernard Schott_, Nov 12 2022", "Number of pyramids in the Sierpinski fractal square-based pyramid at the n-th step, while A279511 gives the corresponding number of vertices (see IREM link with drawings). - _Bernard Schott_, Nov 29 2022"},
@@ -22,9 +25,11 @@
  "Scala" -> {"(List.fill(50)(5: BigInt)).scanLeft(1: BigInt)(_ * _) // _Alonso del Arte_, May 31 2019"},
  "Python" -> {"def a(n): return 5**n\nprint([a(n) for n in range(24)]) # _Michael S. Branicky_, Nov 12 2022"}
 |>,
- "FormerIDs" -> {"M3937", "N1620", "#185", "Dec", "13", "2025", "17:08:16"},
  "CrossReferenceIDs" -> {"A001021", "A001076", "A003463", "A005054", "A006495", "A006496", "A008776", "A009969", "A013620", "A013710", "A014261", "A020858", "A038220", "A067497", "A085449", "A159991", "A279511"},
  "PureFunction" -> Function[n, 5^n],
  "LLMComment" -> "Computes powers of 5 using direct exponentiation 5^n.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

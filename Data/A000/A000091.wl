@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000091",
+ "FormerIDs" -> {},
+ "Revision" -> 21,
+ "LastModified" -> "Sep 18 2018 02:14:44",
  "Sequence" -> {1, 2, 2, 2, 0, 4, 2, 2, 0, 0, 0, 4, 2, 4, 0, 2, 0, 0, 2, 0, 4, 0, 0, 4, 0, 4, 0, 4, 0, 0, 2, 2, 0, 0, 0, 0, 2, 4, 4, 0, 0, 8, 2, 0, 0, 0, 0, 4, 2, 0, 0, 4, 0, 0, 0, 4, 4, 0, 0, 0, 2, 4, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 2, 4, 0, 4, 0, 8, 2, 0, 0, 0, 0, 8, 0, 4, 0, 0, 0, 0, 4, 0, 4, 0, 0, 4, 2, 4, 0, 0, 0, 0, 2, 4, 0},
  "Name" -> "Multiplicative with a(2^e) = 2 for k >= 1; a(3) = 2, a(3^e) = 0 for k >= 2; a(p^e) = 0 if p > 3 and p == -1 (mod 3); a(p^e) = 2 if p > 3 and p == 1 (mod 3).",
  "Comments" -> {},
@@ -8,9 +11,7 @@
  "Formulae" -> {},
  "Examples" -> {},
  "CrossReferences" -> {},
- "Keywords" -> {"nonn",
- "easy",
- "mult"},
+ "Keywords" -> {"nonn", "easy", "mult"},
  "Offset" -> {1, 2},
  "Author" -> "_N. J. A. Sloane_",
  "Extensions" -> {"Description corrected Mar 02 2004. (The old description defined A000086, not this sequence.)"},
@@ -19,16 +20,15 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#21",
- "Sep",
- "18",
- "2018",
- "02:14:44"},
  "CrossReferenceIDs" -> {},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a[1] = 1; a[n_] := Block[{b, d, nt, c = 1}, If[Mod[n, 2] == 0, c = c*2]; If[Mod[n, 3] == 0, c = c*2]; nt = n; While[Mod[nt, 2] == 0, nt = nt/2]; While[Mod[nt, 3] == 0, nt = nt/3]; If[Mod[n, 9] == 0, Return[0]]; b = 1; For[d = 3, d <= nt, d++, If[Mod[nt, d] == 0 && PrimeQ[d], b = b*(1 + JacobiSymbol[-3, d])]]; Return[b*c]]; Table[a[n], {n, 1, 105}]]}
 |>,
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Multiplicative function: a(2^e) = 2, a(3) = 2, a(3^e>=2) = 0, a(p^e) = 2 if p=1(mod 3), a(p^e) = 0 if p=2(mod 3).",
- "SequenceClassification" -> "NumberTheoretic"
+ "PureFunction" -> Function[n, If[n == 1, 1, Block[{b, d, nt, c = 1}, If[Mod[n, 2] == 0, c = c*2]; If[Mod[n, 3] == 0, c = c*2]; nt = n; While[Mod[nt, 2] == 0, nt = nt/2]; While[Mod[nt, 3] == 0, nt = nt/3]; If[Mod[n, 9] == 0, Return[0]]; b = 1; For[d = 3, d <= nt, d++, If[Mod[nt, d] == 0 && PrimeQ[d], b = b*(1 + JacobiSymbol[-3, d])]]; b*c]]],
+ "LLMComment" -> "Multiplicative sequence determined by prime powers modulo 3; directly translated from the provided Mathematica code a[n_].",
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 105,
+ "Errors" -> {"a(9) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(18) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(27) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(36) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(45) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(54) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(63) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(72) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(81) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}", "a(90) expected 0 got {'__type': 'Return', 'value': 'Return[0]'}"}
+|>]
 |>

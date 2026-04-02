@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000508",
+ "FormerIDs" -> {"M5324", "N2315"},
+ "Revision" -> 47,
+ "LastModified" -> "Oct 25 2024 10:05:56",
  "Sequence" -> {61, 2763, 38528, 249856, 1066590, 3487246, 9493504, 22634496, 48649086, 96448478, 179369856, 315621376, 530788622, 860061996, 1346126848, 2046820352, 3038120316, 4403100222, 6254596992, 8737505280, 11992903772},
  "Name" -> "Generalized class numbers c_(n,3).",
  "Comments" -> {"Let L_a(s) = Sum_{k>=0} (-a|2k+1) /(2k+1)^s be a Dirichlet series, where (-a|2k+1) is the Jacobi symbol. Then the c_(a,n) are defined by L_a(2n+1) = (Pi/(2a))^(2n+1)*sqrt(a)*c_(a,n)/(2n)! for n=0,1,2,..., a=1,2,3,..."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5324", "N2315", "#47", "Oct", "25", "2024", "10:05:56"},
  "CrossReferenceIDs" -> {"A000003", "A000233", "A000362", "A235605"},
- "LLMComment" -> "Generalized class numbers c(n,3) computed via Dirichlet L-functions with Jacobi symbols; no simple closed form exists, requires numerical L-series evaluation.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Generalized class numbers c_(n,3), translated from the Mathematica code c[a_/;a>1,n_,km_] with n fixed to 3 and using the Jacobi-symbol Dirichlet series.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, Module[{L}, L[s_, km_] := Sum[JacobiSymbol[-n, 2*k + 1]/(2*k + 1)^s, {k, 0, km}]; Round[6!*L[7, 4096]*((2*(n/Pi))^7/Sqrt[n])]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000496",
+ "FormerIDs" -> {"M5143", "N2231"},
+ "Revision" -> 45,
+ "LastModified" -> "Apr 13 2022 13:25:15",
  "Sequence" -> {1, 1, 2, 6, 24, 44, 80, 144, 260, 476, 872, 1600, 2940, 5404, 9936, 18272, 33604, 61804, 113672, 209072, 384540, 707276, 1300880, 2392688, 4400836, 8094396, 14887912, 27383136, 50365436, 92636476, 170385040, 313386944, 576408452, 1060180428, 1949975816, 3586564688},
  "Name" -> "Restricted permutations.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5143", "N2231", "#45", "Apr", "13", "2022", "13:25:15"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Which[n == 0, 1, n == 1, 1, n == 2, 2, n == 3, 6, n == 4, 24, True, ({8, 12, 4, 0} . MatrixPower[Table[Which[i == j - 1, 1, j == 1, {2, 0, 0, -1}[[i]], True, 0], {i, 1, 4}, {j, 1, 4}], n])[[3]]]],
  "LLMComment" -> "Counts restricted permutations with special small-case values and a matrix power recurrence for n>=5",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

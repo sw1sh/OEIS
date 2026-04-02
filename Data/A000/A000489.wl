@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000489",
+ "FormerIDs" -> {"M5025", "N2168"},
+ "Revision" -> 47,
+ "LastModified" -> "Nov 15 2023 08:04:59",
  "Sequence" -> {1, 16, 435, 7136, 99350, 1234032, 14219212, 155251840, 1628202762, 16550991200, 164111079110, 1594594348800, 15235525651840, 143518352447680, 1335670583147400, 12301278983461376, 112264111607438906, 1016361486936571680, 9136254276320346046},
  "Name" -> "Card matching: Coefficients B[n,3] of t^3 in the reduced hit polynomial A[n,n,n](t).",
  "Comments" -> {"The definition uses notations of Riordan (1958), except for use of n instead of p. - _M. F. Hasler_, Sep 22 2015"},
@@ -18,9 +21,11 @@
  "PARI" -> {"A000489(n)={3*binomial(n, 3)*sum(k=0,n-3,binomial(n, k+3)*binomial(n, k)*binomial(n-3, k))+6*n*binomial(n, 2)*sum(k=0,n-3,binomial(n, k+1)*binomial(n-1, k+2)*binomial(n-2, k))+n^3*sum(k=0,n-1,binomial(n-1, k)^3)} \\\\ _M. F. Hasler_, Sep 20 2015"},
  "Magma" -> {"[1, 16] cat [&+[3*Binomial(n, 3)*Binomial(n, k+3)*Binomial(n, k)*Binomial(n-3, k) + 6*n*Binomial(n, 2)*Binomial(n, k+1)*Binomial(n-1, k+2)*Binomial(n-2, k): k in [0..n-3]] + &+[n^3*Binomial(n-1, k)^3: k in [0..n-1]]: n in [3..20]]; // _Vincenzo Librandi_, Sep 22 2015"}
 |>,
- "FormerIDs" -> {"M5025", "N2168", "#47", "Nov", "15", "2023", "08:04:59"},
  "CrossReferenceIDs" -> {"A000279", "A000535", "A001181", "A059056", "A059071"},
  "PureFunction" -> Function[n, 3*Binomial[n, 3]*Sum[Binomial[n, k + 3]*Binomial[n, k]*Binomial[n - 3, k], {k, 0, n - 3}] + 6*n*Binomial[n, 2]*Sum[Binomial[n, k + 1]*Binomial[n - 1, k + 2]*Binomial[n - 2, k], {k, 0, n - 3}] + n^3*Sum[Binomial[n - 1, k]^3, {k, 0, n - 1}]],
  "LLMComment" -> "Computes card matching coefficients B[n,3] using a closed-form triple-sum formula involving binomial coefficients, corresponding to the coefficient of t^3 in a reduced hit polynomial.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

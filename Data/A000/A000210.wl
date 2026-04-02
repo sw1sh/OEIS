@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000210",
+ "FormerIDs" -> {"M2393", "N0950"},
+ "Revision" -> 41,
+ "LastModified" -> "Jul 02 2025 16:01:53",
  "Sequence" -> {1, 3, 5, 6, 8, 10, 12, 13, 15, 17, 18, 20, 22, 24, 25, 27, 29, 30, 32, 34, 36, 37, 39, 41, 42, 44, 46, 48, 49, 51, 53, 54, 56, 58, 60, 61, 63, 65, 67, 68, 70, 72, 73, 75, 77, 79, 80, 82, 84, 85, 87, 89, 91, 92, 94, 96, 97, 99, 101, 103, 104, 106, 108, 109, 111, 113, 115, 116},
  "Name" -> "A Beatty sequence: floor(n*(e-1)).",
  "Comments" -> {"The first 38 terms coincide with the corresponding terms of A082977, i.e., numbers that are congruent to {0, 1, 3, 5, 6, 8, 10} mod 12. - _Giovanni Resta_, Mar 24 2006"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2393", "N0950", "#41", "Jul", "02", "2025", "16:01:53"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Floor[n*(E - 1)]],
  "LLMComment" -> "Beatty sequence floor(n*(e-1)), computed directly using the closed-form floor formula.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 68
+|>]
 |>

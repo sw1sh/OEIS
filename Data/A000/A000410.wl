@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000410",
+ "FormerIDs" -> {"M4308", "N1803"},
+ "Revision" -> 28,
+ "LastModified" -> "Jun 05 2020 15:05:43",
  "Sequence" -> {0, 0, 6, 425, 65625, 27894671, 35716401889, 144866174953833},
  "Name" -> "Number of singular n X n rational (0,1)-matrices.",
  "Comments" -> {"Number of all n X n (0,1)-matrices having distinct, nonzero ordered rows and determinant 0 - compare A000409.", "a(n) is the number of singular n X n rational {0,1}-matrices with no zero rows and with all rows distinct, up to permutation of rows and so a(n) = binomial(2^n-1,n) - A088389(n). Cf. A116506, A116507, A116527, A116532. - _Vladeta Jovovic_, Apr 03 2006"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4308", "N1803", "#28", "Jun", "05", "2020", "15:05:43"},
  "CrossReferenceIDs" -> {"A000409", "A046747", "A064230", "A064231"},
- "LLMComment" -> "Counts singular n x n rational (0,1)-matrices; no simple closed form exists as it depends on counts of singular 0-1 matrices (A046747) which itself has no elementary formula.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of singular n X n rational (0,1)-matrices with distinct nonzero rows, translated from the Java enumeration of row bitmasks.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Count[Subsets[Range[2^n - 1], {n}], s /; Det[IntegerDigits[s, 2, n]] == 0]]
 |>

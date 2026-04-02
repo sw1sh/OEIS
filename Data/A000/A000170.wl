@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000170",
+ "FormerIDs" -> {"M1958", "N0775"},
+ "Revision" -> 304,
+ "LastModified" -> "Jan 25 2026 16:27:42",
  "Sequence" -> {1, 1, 0, 0, 2, 10, 4, 40, 92, 352, 724, 2680, 14200, 73712, 365596, 2279184, 14772512, 95815104, 666090624, 4968057848, 39029188884, 314666222712, 2691008701644, 24233937684440, 227514171973736, 2207893435808352, 22317699616364044, 234907967154122528},
  "Name" -> "Number of ways of placing n nonattacking queens on an n X n board.",
  "Comments" -> {"For n > 3, a(n) is the number of maximum independent vertex sets in the n X n queen graph. - _Eric W. Weisstein_, Jun 20 2017", "Number of nodes on level n of the backtrack tree for the n queens problem (a(n) = A319284(n, n)). - _Peter Luschny_, Sep 18 2018", "Number of permutations of [1...n] such that |p(j)-p(i)| != j-i for i<j. - _Xiangyu Chen_, Dec 24 2020", "M. Simkin shows that the number of ways to place n mutually nonattacking queens on an n X n chessboard is ((1 +/- o(1))*n*exp(-c))^n, where c = 1.942 +/- 0.003. These are approximately (0.143*n)^n configurations. - _Peter Luschny_, Oct 07 2021"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1958", "N0775", "#304", "Jan", "25", "2026", "16:27:42"},
  "CrossReferenceIDs" -> {"A002562", "A006717", "A036464", "A047659", "A051906", "A061994", "A065256", "A099152", "A108792", "A176186", "A260318", "A260319", "A260320", "A319284", "A348129"},
- "LLMComment" -> "Counts the number of ways to place n nonattacking queens on an n x n chessboard; no closed-form formula exists and values are computed via backtracking search.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of ways of placing n nonattacking queens on an n X n board; translated from the provided Java backtracking code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{count}, count[q_List, r_Integer] := If[r == Length[q], 1, Sum[If[And @@ Table[q[[k]] != c && Abs[q[[k]] - c] != r + 1 - k, {k, 1, r}], count[ReplacePart[q, r + 1 -> c], r + 1], 0], {c, 0, Length[q] - 1}]]; count[ConstantArray[0, n], 0]]]
 |>

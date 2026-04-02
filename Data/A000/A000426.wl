@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000426",
+ "FormerIDs" -> {"M4515", "N1910"},
+ "Revision" -> 44,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {0, 1, 1, 1, 8, 35, 211, 1459, 11584, 103605, 1030805, 11291237, 135015896, 1749915271, 24435107047, 365696282855, 5839492221440, 99096354764009, 1780930394412009, 33789956266629001, 674939337282352360, 14157377139256183723, 311135096550816014651},
  "Name" -> "Coefficients of ménage hit polynomials.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[0] cat [&+[(-1)^k*Factorial(2*n-k-1)*Factorial(n-k) / (Factorial(2*n-2*k)*Factorial(k-2)): k in [2..n]]: n in [2..25]]; // _Vincenzo Librandi_, Jun 11 2019"}
 |>,
- "FormerIDs" -> {"M4515", "N1910", "#44", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {"A000179", "A000271", "A058057"},
  "PureFunction" -> Function[n, Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}]],
  "LLMComment" -> "Computes coefficients of menage hit polynomials using the explicit sum formula involving factorials with alternating signs.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000695",
+ "FormerIDs" -> {"M3259", "N1315"},
+ "Revision" -> 332,
+ "LastModified" -> "Nov 05 2025 15:35:23",
  "Sequence" -> {0, 1, 4, 5, 16, 17, 20, 21, 64, 65, 68, 69, 80, 81, 84, 85, 256, 257, 260, 261, 272, 273, 276, 277, 320, 321, 324, 325, 336, 337, 340, 341, 1024, 1025, 1028, 1029, 1040, 1041, 1044, 1045, 1088, 1089, 1092, 1093, 1104, 1105, 1108, 1109, 1280, 1281, 1284, 1285},
  "Name" -> "Moser-de Bruijn sequence: sums of distinct powers of 4.",
  "Comments" -> {"Although this is a list, it has offset 0 for both historical and mathematical reasons.", "Numbers whose set of base-4 digits is a subset of {0,1}. - _Ray Chandler_, Aug 03 2004, corrected by _M. F. Hasler_, Oct 16 2018", "Numbers k such that the sum of the base-2 digits of k = sum of the base-4 digits of k. - _Clark Kimberling_", "Numbers having the same representation in both binary and negabinary (A039724). - _Eric W. Weisstein_", "This sequence has many other interesting and useful properties. Every term k corresponds to a unique pair i,j with k = a(i) + 2*a(j) (i=A059905(n), j=A059906(n)) -- see A126684. Every list of numbers L = [L1,L2,L3,...] can be encoded uniquely by \"recursive binary interleaving\", where f(L) = a(L1) + 2*a(f([L2,L3,...])) with f([])=0. - _Marc LeBrun_, Feb 07 2001", "This may be described concisely using the \"rebase\" notation b[n]q, which means \"replace b with q in the expansion of n\", thus \"rebasing\" n from base b into base q. The present sequence is 2[n]4. Many interesting operations (e.g., 10[n](1/10) = digit reverse, shifted) are nicely expressible this way. Note that q[n]b is (roughly) inverse to b[n]q. It's also natural to generalize the idea of \"basis\" so as to cover the likes of F[n]2, the so-called \"fibbinary\" numbers (A003714) and provide standard ready-made images of entities obeying other arithmetics, say like GF2[n]2 (e.g., primes = A014580, squares = the present sequence, etc.). - _Marc LeBrun_, Mar 24 2005", "a(n) is also equal to the product n X n formed using carryless binary multiplication (A059729, A063010). - _Henry Bottomley_, Jul 03 2001", "Numbers k such that A004117(k) is odd. - _Pontus von Brömssen_, Nov 25 2008", "Fixed point of the morphism: 0 -> 01; 1 -> 45; 2 -> 89; ...; n -> (4n)(4n+1), starting from a(0)=0. - _Philippe Deléham_, Oct 22 2011", "If n is even and present, so is n+1. - _Robert G. Wilson v_, Oct 24 2014", "Also: interleave binary digits of n with 0's. (Equivalent to the \"rebase\" interpretation above.) - _M. F. Hasler_, Oct 16 2018", "Named after the Austrian-Canadian mathematician Leo Moser (1921-1970) and the Dutch mathematician Nicolaas Govert de Bruijn (1918-2012). - _Amiram Eldar_, Jun 19 2021", "Conjecture: The sums of distinct powers of k > 2 can be constructed as the following (k-1)-ary rooted tree. For each n the tree grows and a(n) is then the total number of nodes. For n = 1, the root of the tree is added. For n > 1, if n is odd one leaf of depth n-2 grows one child. If n is even all leaves of depth >= (n - 1 - A000225(A001511(n/2))) grow the maximum number of children. An illustration is provided in the links. - _John Tyler Rascoe_, Oct 09 2022"},
@@ -20,13 +23,15 @@
  "Python" -> {"def a(n):\nn = bin(n)[2:]\nx = len(n)\nreturn sum(int(n[i]) * 4**(x - 1 - i) for i in range(x))\n[a(n) for n in range(101)] # _Indranil Ghosh_, Jun 25 2017", "def a():\nx = 0\nwhile True:\nyield x\ny = ~(x << 1)\nx = (x - y) & y # _Falk Hüffner_, Dec 21 2021", "from itertools import count, islice\ndef A000695_gen(): # generator of terms\nyield (a:=0)\nfor n in count(1):\nyield (a := a+((1<<((~n & n-1).bit_length()<<1)+1)+1)//3)\nA000695_list = list(islice(A000695_gen(),30)) # _Chai Wah Wu_, Feb 22 2023", "def A000695(n): return int(bin(n)[2:],4) # _Chai Wah Wu_, Aug 21 2023"},
  "Magma" -> {"m:=60; R<x>:=PowerSeriesRing(Integers(), m); [0] cat Coefficients(R!( (&+[4^k*x^(2^k)/(1+x^(2^k)): k in [0..20]])/(1-x) )); // _G. C. Greubel_, Dec 06 2018"},
  "SageMath" -> {"s=(sum(4^k*x^(2^k)/(1+x^(2^k)) for k in range(10))/(1-x)).series(x, 60); s.coefficients(x, sparse=False) # _G. C. Greubel_, Dec 06 2018"},
- "Julia" -> {"function a(n)\nm, r, b = n, 0, 1\nwhile m > 0\nm, q = divrem(m, 2)\nr += b * q\nb *= 4\nend\nr end; [a(n) for n in 0:51] 
+ "Julia" -> {"function a(n)\nm, r, b = n, 0, 1\nwhile m > 0\nm, q = divrem(m, 2)\nr += b * q\nb *= 4\nend\nr end; [a(n) for n in 0:51] \n\n\n
 |> println # _Peter Luschny_, Jan 03 2021"},
  "C" -> {"#include <stdint.h>\nuint32_t a_next(uint32_t a_n) { return (a_n + 0xaaaaaaab) & 0x55555555; } /* _Falk Hüffner_, Jan 24 2022 */"}
 |>,
- "FormerIDs" -> {"M3259", "N1315", "#332", "Nov", "05", "2025", "15:35:23"},
  "CrossReferenceIDs" -> {"A000012", "A000027", "A000225", "A000302", "A000695", "A001196", "A001316", "A001511", "A005836", "A007088", "A007583", "A033042", "A033052", "A039966", "A048720", "A048723", "A048883", "A059884", "A059901", "A059904", "A059905", "A059906", "A062880", "A102376", "A104257", "A117940", "A126684", "A145812", "A151665", "A151666", "A151667", "A151668", "A151669", "A151670", "A151671", "A151672", "A151673", "A151674"},
  "PureFunction" -> Function[n, FromDigits[IntegerDigits[n, 2], 4]],
  "LLMComment" -> "Moser-de Bruijn sequence: converts n's binary representation as a base-4 number, giving sums of distinct powers of 4.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 52
+|>]
 |>

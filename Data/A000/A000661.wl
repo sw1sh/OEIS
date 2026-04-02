@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000661",
+ "FormerIDs" -> {},
+ "Revision" -> 24,
+ "LastModified" -> "Feb 01 2022 01:09:28",
  "Sequence" -> {1, 0, 1, 1, 2, 6, 17, 62, 259, 1230, 6592, 39313, 258575, 1860318, 14538245, 122670593, 1111715644, 10771412394, 111125142979, 1216309735378, 14078811306851, 171837279141312, 2205768169095338, 29707098687614285},
  "Name" -> "Shifts 2 places left under boustrophedon transform.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#24", "Feb", "01", "2022", "01:09:28"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Sequence shifts 2 places left under the boustrophedon transform; coefficients satisfy a second-order linear ODE with sec+tan, no simple closed form exists so terms are computed via recursive e.g.f. expansion.",
- "SequenceClassification" -> "Recursive"
+ "LLMComment" -> "Shifts 2 places left under boustrophedon transform; translated from the Java implementation.",
+ "SequenceClassification" -> "Recursive",
+ "PureFunction" -> Function[n, If[n == 0, 1, If[n == 1, 0, Module[{a = {1, 0}, prev = {}, row, p, m}, For[m = 0, m <= n, m++, row = {}; p = a[[m + 1]]; AppendTo[row, p]; If[m >= 1, Do[p = p + prev[[m - k + 1]]; AppendTo[row, p], {k, 1, m}]]; prev = row; If[m + 1 > Length[a], AppendTo[a, prev[[m + 1]]]]]; a[[n + 1]]]]]]
 |>

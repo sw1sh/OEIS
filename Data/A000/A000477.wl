@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000477",
+ "FormerIDs" -> {"M4973", "N2135"},
+ "Revision" -> 56,
+ "LastModified" -> "Jan 04 2025 06:19:00",
  "Sequence" -> {0, 1, 15, 76, 275, 720, 1666, 3440, 6129, 11250, 17545, 28896, 41405, 65072, 85950, 128960, 162996, 238545, 286995, 404600, 482160, 662112, 756470, 1042560, 1150625, 1549730, 1732590, 2257920, 2443105, 3250800, 3421160, 4452096, 4791600, 6039522, 6296500},
  "Name" -> "a(n) = Sum_{k=1..n-1} k^2*sigma(k)*sigma(n-k).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = sum(k=1, n-1, k^2*sigma(k)*sigma(n-k)); \\\\ _Michel Marcus_, Feb 02 2014", "a(n) = my(f = factor(n)); ((n^2 - 4*n^3) * sigma(f) + 3*n^2 * sigma(f, 3)) / 24; \\\\ _Amiram Eldar_, Jan 04 2025"}
 |>,
- "FormerIDs" -> {"M4973", "N2135", "#56", "Jan", "04", "2025", "06:19:00"},
  "CrossReferenceIDs" -> {"A000203", "A000385", "A000441", "A000499", "A001158", "A259692", "A259693", "A259694", "A259695", "A259696"},
  "PureFunction" -> Function[n, (n^2/24 - n^3/6)*DivisorSigma[1, n] + (n^2/8)*DivisorSigma[3, n]],
  "LLMComment" -> "Computes a(n) = Sum_{k=1..n-1} k^2*sigma(k)*sigma(n-k) using the closed form involving DivisorSigma[1,n] and DivisorSigma[3,n] derived by Oudra.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 35
+|>]
 |>

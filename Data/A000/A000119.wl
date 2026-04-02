@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000119",
+ "FormerIDs" -> {"M0101", "N0037"},
+ "Revision" -> 145,
+ "LastModified" -> "Nov 26 2025 15:59:30",
  "Sequence" -> {1, 1, 1, 2, 1, 2, 2, 1, 3, 2, 2, 3, 1, 3, 3, 2, 4, 2, 3, 3, 1, 4, 3, 3, 5, 2, 4, 4, 2, 5, 3, 3, 4, 1, 4, 4, 3, 6, 3, 5, 5, 2, 6, 4, 4, 6, 2, 5, 5, 3, 6, 3, 4, 4, 1, 5, 4, 4, 7, 3, 6, 6, 3, 8, 5, 5, 7, 2, 6, 6, 4, 8, 4, 6, 6, 2, 7, 5, 5, 8, 3, 6, 6, 3, 7, 4, 4, 5, 1, 5, 5, 4, 8, 4, 7, 7, 3, 9, 6, 6, 9, 3, 8, 8, 5},
  "Name" -> "Number of representations of n as a sum of distinct Fibonacci numbers.",
  "Comments" -> {"Number of partitions into distinct Fibonacci parts (1 counted as single Fibonacci number).", "Inverse Euler transform of sequence has generating function Sum_{n>1} (x^F(n) - x^(2*F(n))) where F() are the Fibonacci numbers.", "a(n) = 1 if and only if n+1 is a Fibonacci number. The length of such a quasi-period (from Fib(i)-1 to Fib(i+1)-1, inclusive) is a Fibonacci number + 1. The maximum value of a(n) within each subsequent quasi-period increases by a Fibonacci number. For example, from n = 143 to n = 232, the maximum is 13. From 232 to 376, the maximum is 16, an increase of 3. From 376 to 609, 21, an increase of 5. From 609 to 986, 26, increasing by 5 again. Each two subsequent maxima seem to increase by the same increment, the next Fibonacci number. - _Kerry Mitchell_, Nov 14 2009", "The maxima of the quasi-periods are in A096748. - _Max Barrentine_, Sep 13 2015", "Stockmeyer proves that a(n) <= sqrt(n+1) with equality iff n = Fibonacci(m)^2 - 1 for some m >= 2 (cf. A080097). - _Michel Marcus_, Mar 02 2016"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=local(A,m,f); if(n<0,0,A=1+x*O(x^n); m=2; while((f=fibonacci(m))<=n,A*=1+x^f; m++); polcoeff(A,n))", "f(x,y,z)=if(x<y, 0^x, f(x-y,y+z,y)+f(x,y+z,y))\na(n)=f(n,1,1) \\\\ _Charles R Greathouse IV_, Dec 14 2015"},
  "Haskell" -> {"a000119 = p $ drop 2 a000045_list where\np _      0 = 1\np (f:fs) m = if m < f then 0 else p fs (m - f) + p fs m\n-- _Reinhard Zumkeller_, Dec 28 2012, Oct 21 2011"}
 |>,
- "FormerIDs" -> {"M0101", "N0037", "#145", "Nov", "26", "2025", "15:59:30"},
  "CrossReferenceIDs" -> {"A000121", "A003107", "A007000", "A013583", "A080097", "A096748"},
  "PureFunction" -> Function[n, Length[Select[IntegerPartitions[n + 0, All, Union[Table[Fibonacci[k], {k, 1, 25}]]], DeleteDuplicates[#1] === #1 & ]]],
  "LLMComment" -> "Counts representations of n as a sum of distinct Fibonacci numbers, using IntegerPartitions filtered to Fibonacci numbers with no repeats.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

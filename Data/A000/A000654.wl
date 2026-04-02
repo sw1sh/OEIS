@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000654",
+ "FormerIDs" -> {"M2173", "N0868"},
+ "Revision" -> 45,
+ "LastModified" -> "Jun 11 2025 17:51:46",
  "Sequence" -> {1, 2, 52, 142090700, 17844701940501123640681816160, 59757436204078657410908164193971330396709572693816353610758085074676243846093824},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of permutation and complementation of variables on domain and range. - _Sean A. Irvine_, Mar 16 2011"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2173", "N0868", "#45", "Jun", "11", "2025", "17:51:46"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts invertible (bijective) Boolean functions of n variables (functions from {0,1}^n to {0,1}^n that are bijections), which grows extremely rapidly; no simple closed-form expression is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Invertible Boolean functions of n variables; only helper Mathematica code for cycle structure/weight was provided, but no direct a[n_] computation to translate.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

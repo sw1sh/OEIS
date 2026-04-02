@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000486",
+ "FormerIDs" -> {"M5011", "N2158"},
+ "Revision" -> 33,
+ "LastModified" -> "Jan 05 2022 00:31:00",
  "Sequence" -> {16, 150, 926, 4788, 22548, 100530, 433162, 1825296, 7577120, 31130190, 126969558, 515183724, 2082553132, 8395437930, 33776903714, 135691891272, 544517772984, 2183315948550, 8748985781230, 35043081823140, 140313684667076},
  "Name" -> "One half of the number of permutations of [n] such that the differences have 4 runs with the same signs.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=([0,1,0,0,0,0; 0,0,1,0,0,0; 0,0,0,1,0,0; 0,0,0,0,1,0; 0,0,0,0,0,1; -48,172,-244,175,-67,13]^(n-5)*[16;150;926;4788;22548;100530])[1,1] \\\\ _Charles R Greathouse IV_, Jun 23 2020"}
 |>,
- "FormerIDs" -> {"M5011", "N2158", "#33", "Jan", "05", "2022", "00:31:00"},
  "CrossReferenceIDs" -> {"A008970", "A060158"},
  "PureFunction" -> Function[n, SeriesCoefficient[2*x^5*((24*x^2 - 29*x + 8)/((x - 1)^2*(2*x - 1)^2*(3*x - 1)*(4*x - 1))), {x, 0, n}]],
  "LLMComment" -> "Half the number of permutations of [n] with differences having 4 sign-runs; computed via coefficient extraction from the rational generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

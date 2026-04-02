@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000470",
+ "FormerIDs" -> {"M4901", "N2101"},
+ "Revision" -> 28,
+ "LastModified" -> "Jun 28 2015 10:30:56",
  "Sequence" -> {13, 72, 595, 4096, 39078, 379760, 4181826, 49916448, 647070333, 9035216428, 135236990388, 2159812592384, 36658601139066, 658942295734944, 12504663617290908, 249823152134646144, 5241223014084306270, 115206851288747267148, 2647678812396326064043},
  "Name" -> "Number of permutations of an n-sequence discordant with three given permutations (see reference) in n-5 places.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4901", "N2101", "#28", "Jun", "28", "2015", "10:30:56"},
  "CrossReferenceIDs" -> {"A000380", "A000388", "A000440", "A000476", "A000492", "A000500"},
- "LLMComment" -> "Counts permutations of an n-sequence discordant with three given permutations in n-5 places; computed via a complex generating function involving sigma(t,u) and coefficient extraction, no simple closed form is available.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of permutations of an n-sequence discordant with three given permutations in n-5 places; translated directly from the Mathematica code using sigma, ds, su, and f.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Coefficient[Sum[Coefficient[(D[(1 - 2*t^2*u^2 - 2*t^2*(1 + t)*u^3 + 3*t^4*u^4)/((1 - t*u)*(1 - (1 + 2*t)*u - t*u^2 + t^3*u^3)), {u, n}] /. u -> 0)/n!, t, j]*(n - j)!*(y - 1)^j, {j, 0, n}], y, 5]]
 |>

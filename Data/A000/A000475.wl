@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000475",
+ "FormerIDs" -> {"M4969", "N2132"},
+ "Revision" -> 59,
+ "LastModified" -> "Jul 06 2023 05:29:03",
  "Sequence" -> {1, 0, 15, 70, 630, 5544, 55650, 611820, 7342335, 95449640, 1336295961, 20044438050, 320711010620, 5452087178160, 98137569209940, 1864613814984984, 37292276299704525, 783137802293789040, 17229031650463366195, 396267727960657413630},
  "Name" -> "Rencontres numbers: number of permutations of [n] with exactly 4 fixed points.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"x='x+O('x^66); Vec( serlaplace(exp(-x)/(1-x)*(x^4/4!)) ) \\\\ _Joerg Arndt_, Feb 19 2014"},
  "Python" -> {"from sympy import binomial\nA000475_list, m, x = [], 1, 0\nfor n in range(4,100):\nx, m = x*n + m*binomial(n,4), -m\nA000475_list.append(x) # _Chai Wah Wu_, Nov 01 2014"}
 |>,
- "FormerIDs" -> {"M4969", "N2132", "#59", "Jul", "06", "2023", "05:29:03"},
  "CrossReferenceIDs" -> {"A008290", "A008291", "A170942"},
  "PureFunction" -> Function[n, Subfactorial[n - 4]*Binomial[n, 4]],
  "LLMComment" -> "Counts permutations of [n] with exactly 4 fixed points using Subfactorial (derangements) for the remaining n-4 elements times the binomial coefficient choosing which 4 elements are fixed.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

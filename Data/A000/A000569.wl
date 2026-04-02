@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000569",
+ "FormerIDs" -> {},
+ "Revision" -> 81,
+ "LastModified" -> "Apr 16 2025 03:03:44",
  "Sequence" -> {1, 2, 5, 9, 17, 31, 54, 90, 151, 244, 387, 607, 933, 1420, 2136, 3173, 4657, 6799, 9803, 14048, 19956, 28179, 39467, 54996, 76104, 104802, 143481, 195485, 264941, 357635, 480408, 642723, 856398, 1136715, 1503172, 1980785},
  "Name" -> "Number of graphical partitions of 2n.",
  "Comments" -> {"A partition of n is a sequence p_1, ..., p_k for some k with p_1 >= p_2 >= ... >= p_k and p_1+...+p_k=n. A partition is graphical if it is the degree sequence of a simple graph (this requires that n be even). Some authors set a(0)=1 by convention."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#81", "Apr", "16", "2025", "03:03:44"},
  "CrossReferenceIDs" -> {"A000070", "A000219", "A004250", "A004251", "A007717", "A025065", "A029889", "A095268", "A096373", "A147878", "A209816", "A320911", "A320921", "A320922"},
- "LLMComment" -> "Counts graphical partitions of 2n (partitions whose parts form a valid degree sequence of a simple graph); no simple closed form exists and computation requires checking Erdos-Gallai conditions over all partitions.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of graphical partitions of 2n; translated from the Java implementation using the Barnes-Savage recurrence.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, b[2*n, 2*n, 2*n, 0]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000597",
+ "FormerIDs" -> {"M5255", "N2287"},
+ "Revision" -> 108,
+ "LastModified" -> "Jan 13 2025 10:46:26",
  "Sequence" -> {36, 820, 7645, 44473, 191620, 669188, 1999370, 5293970, 12728936, 28285400, 58856655, 115842675, 217378200, 391367064, 679524340, 1142659012, 1867463260, 2975110060, 4631998657, 7063027565, 10567817084, 15540347900, 22492529150, 32082258390, 45146587200},
  "Name" -> "Central factorial numbers: A008955(n,3).",
  "Comments" -> {"a(n) is the sum of all products of three distinct squares of positive integers up to n, i.e., the sum of all products of three distinct elements from the set of squares {1^2, ..., (n-1)^2}. - _Roudy El Haddad_, Feb 17 2022"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = (n-1)*(n-2)*(n-3)*(n)*(2*n-1)*(2*n-3)*(2*n-5)*(35*n^2+21*n+4)/45360}; \\\\ _Roudy El Haddad_, Feb 17 2022"}
 |>,
- "FormerIDs" -> {"M5255", "N2287", "#108", "Jan", "13", "2025", "10:46:26"},
  "CrossReferenceIDs" -> {"A000290", "A000330", "A000596", "A001303", "A008955"},
  "PureFunction" -> Function[n, SeriesCoefficient[x^4*((x^5 + 75*x^4 + 603*x^3 + 1065*x^2 + 460*x + 36)/(1 - x)^10), {x, 0, n}]],
  "LLMComment" -> "Central factorial numbers A008955(n,3); computed via the generating function coefficient extraction.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

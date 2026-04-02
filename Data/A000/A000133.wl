@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000133",
+ "FormerIDs" -> {"M1547", "N0604"},
+ "Revision" -> 29,
+ "LastModified" -> "Sep 04 2020 13:49:29",
  "Sequence" -> {2, 5, 30, 2288, 67172352, 144115192303714304, 1329227995784915891206435945914040320, 226156424291633194186662080095093570364871077725232774230036394136943198208},
  "Name" -> "Number of Boolean functions of n variables.",
  "Comments" -> {"The next term (a(9)) has 152 digits. - _Harvey P. Dale_, Sep 04 2020"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1547", "N0604", "#29", "Sep", "04", "2020", "13:49:29"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (2^2^n + (2^n - 1)*2^(2^(n - 1) + 1))/2^(n + 1)],
  "LLMComment" -> "Counts Boolean functions of n variables using the closed form (2^(2^n) + (2^n-1)*2^(2^(n-1)+1))/2^(n+1), derived from symmetry considerations.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 8
+|>]
 |>

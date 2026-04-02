@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000787",
+ "FormerIDs" -> {"M4480", "N1897"},
+ "Revision" -> 49,
+ "LastModified" -> "Feb 05 2026 09:06:57",
  "Sequence" -> {0, 1, 8, 11, 69, 88, 96, 101, 111, 181, 609, 619, 689, 808, 818, 888, 906, 916, 986, 1001, 1111, 1691, 1881, 1961, 6009, 6119, 6699, 6889, 6969, 8008, 8118, 8698, 8888, 8968, 9006, 9116, 9696, 9886, 9966, 10001, 10101, 10801, 11011, 11111, 11811, 16091, 16191},
  "Name" -> "Strobogrammatic numbers: the same upside down.",
  "Comments" -> {"Strobogrammatic numbers are a kind of ambigrams that retain the same meaning when viewed upside down. - _Daniel Mondot_, Sep 27 2016", "\"Upside down\" here means rotated by 180 degrees (i.e., central symmetry), NOT \"vertically flipped\" (symmetry w.r.t. horizontal line, which are in A045574). - _M. F. Hasler_, May 04 2012"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  "Python" -> {"from itertools import count, islice, product\ndef ud(s): return s[::-1].translate({ord('6'):ord('9'), ord('9'):ord('6')})\ndef agen():\nyield from [0, 1, 8]\nfor d in count(2):\nfor start in \"1689\":\nfor rest in product(\"01689\", repeat=d//2-1):\nleft = start + \"\".join(rest)\nright = ud(left)\nfor mid in [[\"\"], [\"0\", \"1\", \"8\"]][d%2]:\nyield int(left + mid + right)\nprint(list(islice(agen(), 47))) # _Michael S. Branicky_, Mar 29 2022"}
 |>,
- "FormerIDs" -> {"M4480", "N1897", "#49", "Feb", "05", "2026", "09:06:57"},
  "CrossReferenceIDs" -> {"A007597", "A018846", "A045574", "A057770", "A111065", "A169731"},
  "LLMComment" -> "Strobogrammatic numbers look the same when rotated 180 degrees; no simple closed form exists, so enumeration via digit checking is required.",
  "SequenceClassification" -> "Combinatorial"

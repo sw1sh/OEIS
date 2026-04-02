@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000585",
+ "FormerIDs" -> {"M3337", "N1343"},
+ "Revision" -> 21,
+ "LastModified" -> "Nov 07 2020 10:05:56",
  "Sequence" -> {4, 8, 20, 92, 2744, 950998216, 2076795963681989019155896, 21651217007530946175606768762255421159692845640522169779616},
  "Name" -> "Number of equivalence classes of Boolean functions of n variables under GL(n,2).",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3337", "N1343", "#21", "Nov", "07", "2020", "10:05:56"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts equivalence classes of Boolean functions of n variables under the action of GL(n,2); grows extremely rapidly and has no known simple closed form, requiring Burnside's lemma over the general linear group.",
  "SequenceClassification" -> "Combinatorial"

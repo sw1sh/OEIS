@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000595",
+ "FormerIDs" -> {"M1980", "N0784"},
+ "Revision" -> 146,
+ "LastModified" -> "Dec 15 2025 11:49:39",
  "Sequence" -> {1, 2, 10, 104, 3044, 291968, 96928992, 112282908928, 458297100061728, 6666621572153927936, 349390545493499839161856, 66603421985078180758538636288, 46557456482586989066031126651104256, 120168591267113007604119117625289606148096, 1152050155760474157553893461743236772303142428672},
  "Name" -> "Number of binary relations on n unlabeled points.",
  "Comments" -> {"Number of orbits under the action of permutation group S(n) on n X n {0,1} matrices. The action is defined by f.M(i,j)=M(f(i),f(j)).", "Equivalently, the number of digraphs on n unlabeled nodes with loops allowed but no more than one arc with the same start and end node. - _Andrew Howroyd_, Oct 22 2017"},
@@ -19,8 +22,8 @@
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(v) = {sum(i=2, #v, sum(j=1, i-1, 2*gcd(v[i],v[j]))) + sum(i=1, #v, v[i])}\na(n) = {my(s=0); forpart(p=n, s+=permcount(p)*2^edges(p)); s/n!} \\\\ _Andrew Howroyd_, Oct 22 2017"},
  "Python" -> {"from itertools import product\nfrom math import prod, factorial, gcd\nfrom fractions import Fraction\nfrom sympy.utilities.iterables import partitions\ndef A000595(n): return int(sum(Fraction(1<<sum(p[r]*p[s]*gcd(r,s) for r,s in product(p.keys(),repeat=2)),prod(q**p[q]*factorial(p[q]) for q in p)) for p in partitions(n))) # _Chai Wah Wu_, Jul 02 2024"}
 |>,
- "FormerIDs" -> {"M1980", "N0784", "#146", "Dec", "15", "2025", "11:49:39"},
  "CrossReferenceIDs" -> {"A000088", "A000273", "A001173", "A001174", "A002416", "A002724", "A003087", "A003216"},
- "LLMComment" -> "Counts binary relations on n unlabeled points using Burnside/Polya enumeration over ordered pairs; no simple closed form exists, so Missing is returned.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of binary relations on n unlabeled points; translated from the Mathematica/PARI partition-sum code a[n_] using permcount and edges.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, Sum[(Total[p]!/Product[i^Count[p, i]*Count[p, i]!, {i, DeleteDuplicates[p]}])*2^(Total[p] + Sum[2*GCD[p[[i]], p[[j]]], {i, 2, Length[p]}, {j, 1, i - 1}]), {p, IntegerPartitions[n]}]/n!]]
 |>

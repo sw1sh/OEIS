@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000564",
+ "FormerIDs" -> {"M5099", "N2208"},
+ "Revision" -> 38,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {20, 371, 2588, 11097, 35645, 94457, 218124, 454220, 872648, 1571715, 2684936, 4388567, 6909867, 10536089, 15624200, 22611330, 32025950, 44499779, 60780420, 81744725, 108412889, 141963273, 183747956, 235309016, 298395540},
  "Name" -> "Number of discordant permutations.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[20] cat [81/80*n^6-405/16*n^5+4113/16*n^4-21267/16*n^3+140357/40*n^2 - 7587/2*n: n in [7..45]]; // _Vincenzo Librandi_, Feb 10 2016"}
 |>,
- "FormerIDs" -> {"M5099", "N2208", "#38", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Piecewise[{{20, n == 6}}, (81/80)*n^6 - (405/16)*n^5 + (4113/16)*n^4 - (21267/16)*n^3 + (140357/40)*n^2 - (7587/2)*n]],
  "LLMComment" -> "Counts discordant permutations; uses the closed-form degree-6 polynomial valid for n >= 7, with a special case for n=6 (offset).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

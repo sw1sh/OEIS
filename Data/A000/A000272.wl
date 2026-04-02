@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000272",
+ "FormerIDs" -> {"M3027", "N1227"},
+ "Revision" -> 330,
+ "LastModified" -> "Jan 20 2026 11:25:00",
  "Sequence" -> {1, 1, 1, 3, 16, 125, 1296, 16807, 262144, 4782969, 100000000, 2357947691, 61917364224, 1792160394037, 56693912375296, 1946195068359375, 72057594037927936, 2862423051509815793, 121439531096594251776, 5480386857784802185939, 262144000000000000000000, 13248496640331026125580781},
  "Name" -> "Number of trees on n labeled nodes: n^(n-2) with a(0)=1.",
  "Comments" -> {"Number of spanning trees in complete graph K_n on n labeled nodes.", "_Robert Castelo_, Jan 06 2001, observes that n^(n-2) is also the number of transitive subtree acyclic digraphs on n-1 vertices.", "a(n) is also the number of ways of expressing an n-cycle in the symmetric group S_n as a product of n-1 transpositions, see example. - Dan Fux (dan.fux(AT)OpenGaia.com or danfux(AT)OpenGaia.com), Apr 12 2001", "Also counts parking functions, critical configurations of the chip firing game, allowable pairs sorted by a priority queue [Hamel].", "The parking functions of length n can be described as all permutations of all words [d(1),d(2), ..., d(n)] where 1 <= d(k) <= k; see example. There are (n+1)^(n-1) = a(n+1) parking functions of length n. - _Joerg Arndt_, Jul 15 2014", "a(n+1) is the number of endofunctions with no cycles of length > 1; number of forests of rooted labeled trees on n vertices. - _Mitch Harris_, Jul 06 2006", "a(n) is also the number of nilpotent partial bijections (of an n-element set). Equivalently, the number of nilpotents in the partial symmetric semigroup, P sub n. - _Abdullahi Umar_, Aug 25 2008", "a(n) is also the number of edge-labeled rooted trees on n nodes. - _Nikos Apostolakis_, Nov 30 2008", "a(n+1) is the number of length n sequences on an alphabet of {1,2,...,n} that have a partial sum equal to n. For example a(4)=16 because there are 16 length 3 sequences on {1,2,3} in which the terms (beginning with the first term and proceeding sequentially) sum to 3 at some point in the sequence. {1, 1, 1}, {1, 2, 1}, {1, 2, 2}, {1, 2, 3}, {2, 1, 1}, {2, 1, 2}, {2, 1, 3}, {3, 1, 1}, {3, 1, 2}, {3, 1, 3}, {3, 2, 1}, {3, 2, 2}, {3, 2, 3}, {3, 3, 1}, {3, 3, 2}, {3, 3, 3}. - _Geoffrey Critzer_, Jul 20 2009", "a(n) is the number of acyclic functions from {1,2,...,n-1} to {1,2,...,n}. An acyclic function f satisfies the following property: for any x in the domain, there exists a positive integer k such that (f^k)(x) is not in the domain. Note that f^k denotes the k-fold composition of f with itself, e.g., (f^2)(x)=f(f(x)). - _Dennis P. Walsh_, Mar 02 2011", "a(n) is the absolute value of the discriminant of the polynomial x^{n-1}+...+x+1. More precisely, a(n) = (-1)^{(n-1)(n-2)/2} times the discriminant. - _Zach Teitler_, Jan 28 2014", "For n > 2, a(n+2) is the number of nodes in the canonical automaton for the affine Weyl group of type A_n. - _Tom Edgar_, May 12 2016", "The tree formula a(n) = n^(n-2) is due to Cayley (see the first comment). - _Jonathan Sondow_, Jan 11 2018", "a(n) is the number of topologically distinct lines of play for the game Planted Brussels Sprouts on n vertices. See Ji and Propp link. - _Caleb Ji_, May 11 2018", "a(n+1) is also the number of bases of R^n, that can be made from the n(n+1)/2 vectors of the form [0 ... 0 1 ... 1 0 ... 0]^T, where the initial or final zeros are optional, but at least one 1 has to be included. - _Nicolas Nagel_, Jul 31 2018", "Cooper et al. show that every connected k-chromatic graph contains at least k^(k-2) spanning trees. - _Michel Marcus_, May 14 2020"},
@@ -21,9 +24,11 @@
  "Haskell" -> {"a000272 0 = 1; a000272 1 = 1\na000272 n = n ^ (n - 2)  -- _Reinhard Zumkeller_, Jul 07 2013"},
  "Python" -> {"def A000272(n): return 1 if n <= 1 else n**(n-2) # _Chai Wah Wu_, Feb 03 2022"}
 |>,
- "FormerIDs" -> {"M3027", "N1227", "#330", "Jan", "20", "2026", "11:25:00"},
  "CrossReferenceIDs" -> {"A000055", "A000169", "A000254", "A000272", "A000312", "A007778", "A007830", "A008785", "A008791", "A033842", "A036361", "A036362", "A036506", "A052750", "A054581", "A058127", "A081048", "A083483", "A097170", "A105599", "A239910"},
  "PureFunction" -> Function[n, If[n == 0, 1, n^(n - 2)]],
  "LLMComment" -> "Number of labeled trees on n nodes (Cayley's formula): n^(n-2) for n>=1 and 1 for n=0, computed directly via the closed-form formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

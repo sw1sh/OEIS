@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000006",
+ "FormerIDs" -> {"M0259", "N0092"},
+ "Revision" -> 54,
+ "LastModified" -> "Jan 09 2026 23:26:10",
  "Sequence" -> {1, 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18},
  "Name" -> "Integer part of square root of n-th prime.",
  "Comments" -> {"Conjecture: No two successive terms in the sequence differ by more than 1. Proof of this would prove the converse of the theorem that every prime is surrounded by two consecutive squares, namely |sqrt(p)|^2 and (|sqrt(p)|+1)^2. - _Cino Hilliard_, Jan 22 2003", "Equals the number of squares less than prime(n). Cf. A014689. - _Zak Seidov_ Nov 04 2007", "The above conjecture is Legendre's conjecture that for n > 0 there is always a prime between n^2 and (n+1)^2. See A014085, number of primes between two consecutive squares, which is also the number of times n is repeated in the present sequence. - _Jean-Christophe Hervé_, Oct 25 2013"},
@@ -19,7 +22,6 @@
  "Haskell" -> {"a000006 = a000196 . a000040  -- _Reinhard Zumkeller_, Mar 24 2012"},
  "Python" -> {"from math import isqrt\nfrom sympy import sieve\nA000006 = lambda n: isqrt(sieve[n])\nprint([A000006(n) for n in range(1,100+1)])\n# _Albert Lahat_, Jun 25 2020"}
 |>,
- "FormerIDs" -> {"M0259", "N0092", "#54", "Jan", "09", "2026", "23:26:10"},
  "CrossReferenceIDs" -> {"A000196", "A014085", "A048766", "A263846"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := IntegerPart[Sqrt[Prime[n]]]]},
@@ -27,5 +29,8 @@
 |>,
  "PureFunction" -> Function[n, Floor[Sqrt[Prime[n]]]],
  "LLMComment" -> "Computes the floor of the square root of the n-th prime number.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 71
+|>]
 |>

@@ -1,7 +1,10 @@
 (* VerifyPureFunctions.wl — run from project root *)
 (* Usage: wolframscript -f Scripts/VerifyPureFunctions.wl *)
 
-dataDir = FileNameJoin[{Directory[], "Data"}];
+rootDir = DirectoryName[DirectoryName[$InputFileName]];
+Get[FileNameJoin[{rootDir, "Helpers", "Helpers.wl"}]];
+
+dataDir = FileNameJoin[{rootDir, "Data"}];
 files = Sort[FileNames["*.wl", FileNameJoin[{dataDir, "A000"}]]];
 
 passed = 0; failed = 0; skipped = 0; parseErr = 0;

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000246",
+ "FormerIDs" -> {"M2824", "N1137"},
+ "Revision" -> 228,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, 1, 3, 9, 45, 225, 1575, 11025, 99225, 893025, 9823275, 108056025, 1404728325, 18261468225, 273922023375, 4108830350625, 69850115960625, 1187451971330625, 22561587455281875, 428670161650355625, 9002073394657468125, 189043541287806830625},
  "Name" -> "Number of permutations in the symmetric group S_n that have odd order.",
  "Comments" -> {"Michael Reid (mreid(AT)math.umass.edu) points out that the e.g.f. for the number of permutations of odd order can be obtained from the cycle index for S_n, F(Y; X1, X2, X3, ... ) := e^(X1 Y + X2 Y^2/2 + X3 Y^3/3 + ... ) and is F(Y, 1, 0, 1, 0, 1, 0, ... ) = sqrt((1 + Y)/(1 - Y)).", "a(n) appears to be the number of permutations on [n] whose up-down signature has nonnegative partial sums. For example, the up-down signature of (2,4,5,1,3) is (+1,+1,-1,+1) with nonnegative partial sums 1,2,1,2 and a(3)=3 counts (1,2,3), (1,3,2), (2,3,1). - _David Callan_, Jul 14 2006", "This conjecture has been confirmed, see Bernardi, Duplantier, Nadeau link.", "a(n) is the number of permutations of [n] for which all left-to-right minima occur in odd locations in the permutation. For example, a(3)=3 counts 123, 132, 231. Proof: For such a permutation of length 2n, you can append 1,2,..., or 2n+1 (2n+1 choices) and increase by 1 the original entries that weakly exceed the appended entry. This gives all such permutations of length 2n+1. But if the original length is 2n-1, you cannot append 1 (for then 1 would be a left-to-right min in an even location) so you can only append 2,3,..., or 2n (2n-1 choices). This count matches the given recurrence relation a(2n)=(2n-1)a(2n-1), a(2n+1)=(2n+1)a(2n). - _David Callan_, Jul 22 2008", "a(n) is the n-th derivative of exp(arctanh(x)) at x = 0. - _Michel Lagneau_, May 11 2010", "a(n) is the absolute value of the Moebius number of the odd partition poset on a set of n+1 points, where the odd partition poset is defined to be the subposet of the partition poset consisting of only partitions using odd part size (as well as the maximum element for n even). - _Kenneth M Monks_, May 06 2012", "Number of permutations in S_n in which all cycles have odd length. - _Michael Somos_, Mar 17 2019", "a(n) is the number of unranked labeled binary trees compatible with the binary labeled perfect phylogeny that, among possible two-leaf binary labeled perfect phylogenies for a sample of size n+2, is compatible with the smallest number of unranked labeled binary trees. - _Noah A Rosenberg_, Jan 16 2025"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000246 n = a000246_list !! n\na000246_list = 1 : 1 : zipWith (+)\n(tail a000246_list) (zipWith (*) a000246_list a002378_list)\n-- _Reinhard Zumkeller_, Feb 27 2012"},
  "Magma" -> {"I:=[1,1]; [n le 2 select I[n] else Self(n-1)+(n^2-5*n+6)*Self(n-2): n in [1..30]]; // _Vincenzo Librandi_, May 02 2015"}
 |>,
- "FormerIDs" -> {"M2824", "N1137", "#228", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A001818", "A001900", "A002019", "A002867", "A049218", "A059838", "A079484", "A111594", "A262124", "A262125"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[k_] := a[k] = a[k - 1]*(k + Mod[k, 2] - 1); a[n]]],
  "LLMComment" -> "Counts permutations in S_n of odd order; uses the recurrence a(n) = a(n-1)*(n + Mod[n,2] - 1) with a(0)=1, doubling every two steps via odd factors.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

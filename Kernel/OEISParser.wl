@@ -51,9 +51,15 @@ ParseOEISSeqFile[file_String] :=
       "Extensions" -> Lookup[grouped, "E", {}],
       "MathematicaCode" -> Lookup[grouped, "t", {}],
       "MapleCode" -> Lookup[grouped, "p", {}],
-      "OtherCode" -> parseOtherCode[Lookup[grouped, "o", {}]],
-      "FormerIDs" -> parseFormerIDs[Lookup[grouped, "I", {}]]
+      "OtherCode" -> parseOtherCode[Lookup[grouped, "o", {}]]
     |>;
+    
+    (* Parse %I line for FormerIDs, Revision, LastModified *)
+    With[{idInfo = parseIdentification[Lookup[grouped, "I", {}]]},
+      result["FormerIDs"] = idInfo["FormerIDs"];
+      result["Revision"] = idInfo["Revision"];
+      result["LastModified"] = idInfo["LastModified"];
+    ];
     
     (* Add cross-reference A-numbers *)
     result["CrossReferenceIDs"] = extractANumbers[result["CrossReferences"]];
@@ -93,10 +99,50 @@ parseOffset[lines_List] :=
     Quiet[ToExpression /@ Take[parts, UpTo[2]], {ToExpression::notstrbox}]
   ];
 
-(* Former IDs from %I line *)
-parseFormerIDs[lines_List] :=
-  If[lines === {}, {},
-    DeleteCases[StringTrim /@ StringSplit[StringJoin[lines], {" ", ","}], s_String /; StringMatchQ[s, "A" ~~ DigitCharacter ..] || s === ""]
+(* Parse %I identification line: extract FormerIDs (M/N numbers), Revision (#XXX), LastModified (date) *)
+(* Format: "M0098 N0035 #326 Jan 28 2026 13:29:57" *)
+parseIdentification[lines_List] :=
+  Module[{text, tokens, formerIDs = {}, revision = Missing["NotAvailable"], lastModified = Missing["NotAvailable"], 
+          revPos, dateStr},
+    If[lines === {}, Return[<|"FormerIDs" -> {}, "Revision" -> revision, "LastModified" -> lastModified|>]];
+    text = StringJoin[Riffle[lines, " "]];
+    (* Remove A-number at start *)
+    text = StringReplace[text, RegularExpression["^A\\d+\\s*"] -> ""];
+    text = StringTrim[text];
+    If[text === "", Return[<|"FormerIDs" -> {}, "Revision" -> revision, "LastModified" -> lastModified|>]];
+    
+    (* Extract revision number #NNN *)
+    With[{revMatch = StringCases[text, RegularExpression["#(\\d+)"] :> "$1"]},
+      If[revMatch =!= {},
+        revision = ToExpression[First[revMatch]];
+        (* Everything before #NNN is FormerIDs, everything after is date *)
+        revPos = First[StringPosition[text, "#" <> First[revMatch]], None];
+        If[revPos =!= None,
+          (* FormerIDs: tokens before #NNN that match M/N number pattern *)
+          With[{before = StringTrim[StringTake[text, revPos[[1]] - 1]]},
+            If[before =!= "",
+              formerIDs = Select[
+                StringTrim /@ StringSplit[before, {" ", ","}],
+                StringMatchQ[#, ("M" | "N") ~~ DigitCharacter ..] &
+              ];
+            ];
+          ];
+          (* Date: everything after #NNN *)
+          With[{after = StringTrim[StringDrop[text, revPos[[2]]]]},
+            If[after =!= "",
+              lastModified = after;
+            ];
+          ];
+        ];
+        ,
+        (* No revision found — everything is potential FormerIDs *)
+        formerIDs = Select[
+          StringTrim /@ StringSplit[text, {" ", ","}],
+          StringMatchQ[#, ("M" | "N") ~~ DigitCharacter ..] &
+        ];
+      ];
+    ];
+    <|"FormerIDs" -> formerIDs, "Revision" -> revision, "LastModified" -> lastModified|>
   ];
 
 (* Other code: group by language tag *)

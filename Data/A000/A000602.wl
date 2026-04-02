@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000602",
+ "FormerIDs" -> {"M0718", "N0267"},
+ "Revision" -> 232,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 1, 1, 1, 2, 3, 5, 9, 18, 35, 75, 159, 355, 802, 1858, 4347, 10359, 24894, 60523, 148284, 366319, 910726, 2278658, 5731580, 14490245, 36797588, 93839412, 240215803, 617105614, 1590507121, 4111846763, 10660307791, 27711253769},
  "Name" -> "Number of n-node unrooted quartic trees; number of n-carbon alkanes C(n)H(2n+2) ignoring stereoisomers.",
  "Comments" -> {"Trees are unrooted, nodes are unlabeled. Every node has degree <= 4.", "Ignoring stereoisomers means that the children of a node are unordered. They can be permuted in any way and it is still the same tree. See A000628 for the analogous sequence with stereoisomers counted.", "In alkanes every carbon has valence exactly 4 and every hydrogen has valence exactly 1. But the trees considered here are just the carbon \"skeletons\" (with all the hydrogen atoms stripped off) so now each carbon bonds to 1 to 4 other carbons. The degree of each node is then <= 4."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0718", "N0267", "#232", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000022", "A000200", "A000598", "A000602", "A000625", "A000628", "A067608", "A067609", "A067610", "A144528"},
- "LLMComment" -> "Counts unrooted quartic trees (alkane isomers); no closed form exists, computed via recursive generating function using Polya enumeration (cycle index of S3/S4).",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of n-node unrooted quartic trees / alkanes; translated directly from the provided Mathematica Rains-Sloane algorithm.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{S3, S4, t, maxh, coeff}, S3[f_, h_, x_] := f[h, x]^3/6 + f[h, x]*(f[h, x^2]/2) + f[h, x^3]/3; S4[f_, h_, x_] := f[h, x]^4/24 + f[h, x]^2*(f[h, x^2]/4) + f[h, x]*(f[h, x^3]/3) + f[h, x^2]^2/8 + f[h, x^4]/4; Clear[t]; t[-1, z_] := 1; t[h_, z_] := t[h, z] = Table[coeff^k, {k, 0, n}] . Take[CoefficientList[coeff^(n + 1) + 1 + S3[t, h - 1, coeff]*coeff, coeff], n + 1]; maxh = Floor[n/2]; (Sum[Take[CoefficientList[coeff^(n + 1) + S4[t, h - 1, coeff]*coeff - S4[t, h - 2, coeff]*coeff - (t[h - 1, coeff] - t[h - 2, coeff])*(t[h - 1, coeff] - 1), coeff], n + 1], {h, 1, maxh}] + PadRight[{1, 1}, n + 1] + Sum[Take[CoefficientList[coeff^(n + 1) + (t[h, coeff] - t[h - 1, coeff])^2/2 + (t[h, coeff^2] - t[h - 1, coeff^2])/2, coeff], n + 1], {h, 0, maxh}])[[n + 1]]]]
 |>

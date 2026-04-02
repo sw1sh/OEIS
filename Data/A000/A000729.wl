@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000729",
+ "FormerIDs" -> {"M4076", "N1691"},
+ "Revision" -> 120,
+ "LastModified" -> "Oct 02 2025 11:50:59",
  "Sequence" -> {1, -6, 9, 10, -30, 0, 11, 42, 0, -70, 18, -54, 49, 90, 0, -22, -60, 0, -110, 0, 81, 180, -78, 0, 130, -198, 0, -182, -30, 90, 121, 84, 0, 0, 210, 0, -252, -102, -270, 170, 0, 0, -69, 330, 0, -38, 420, 0, -190, -390, 0, -108, 0, 0, 0, -300, 99, 442, 210, 0, 418, -294, 0, 0, -510, 378, -540, 138, 0},
  "Name" -> "Expansion of Product_{k >= 1} (1 - x^k)^6.",
  "Comments" -> {"This is Glaisher's function lambda(m). It appears to be defined only for odd m, and lambda(4t-1) = 0 (t >= 1), lambda(4t+1) = a(t) (t >= 0). - _N. J. A. Sloane_, Nov 25 2018", "Ramanujan theta functions: f(q) (see A121373), phi(q) (A000122), psi(q) (A010054), chi(q) (A000700).", "Number 36 of the 74 eta-quotients listed in Table I of Martin (1996).", "Dickson, v.2, p. 295 briefly states a result of Glaisher, 1883, pp 212-215. This result is that a(n) is the sum over all solutions of 16*n + 4 = x^2 + y^2 + z^2 + w^2 in nonnegative odd integers of chi(x) and is also the sum over all solutions of 8*n + 2 = x^2 + y^2 in nonnegative odd integers of chi(x) * chi(y) where chi(x) = x if x == 1 (mod 4) and -x if x == 3 (mod 4). [_Michael Somos_, Jun 18 2012]", "Denoted by g_3(q) in Cynk and Hulek on page 8 as the unique weight 3 Hecke eigenform of level 16 with complex multiplication by i. - _Michael Somos_, Aug 24 2012", "This is a member of an infinite family of integer weight modular forms. g_1 = A008441, g_2 = A002171, g_3 = A000729, g_4 = A215601, g_5 = A215472. - _Michael Somos_, Aug 24 2012"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = my(A); if( n<0, 0, A = x * O(x^n); polcoeff( eta(x + A)^6, n))};", "{a(n) = my(A, p, e, x, y, a0, a1); if( n<0, 0, n = 4*n + 1; A = factor(n); prod( k=1, matsize(A)[1], [p, e] = A[k,]; if( p==2, 0, p%4==3, if( e%2, 0, p^e), forstep( i=1, sqrtint(p), 2, if( issquare( p - i^2, &y), x=i; break)); a0=1; a1 = y = 2*(x^2 - y^2); for( i=2, e, x = y*a1 - p^2*a0; a0=a1; a1=x); a1)))}; /* _Michael Somos_, Aug 21 2006 */", "{a(n)=local(tn=(sqrtint(8*n+1)+1)\\2);polcoeff(sum(m=0,tn,(1+2*m)^2*x^(m^2+m)+x*O(x^n)) + 2*sum(m=0,tn,sum(k=1,tn,(1+4*(m^2+m-k^2))*x^(m^2+m+k^2)+x*O(x^n))),n)} /* _Paul D. Hanna_, Mar 15 2010 */"},
  "Magma" -> {"A := Basis( ModularForms( Gamma1(16), 3), 274); A[2] - 6*A[6] + 9*A[10] + 10*A[14] - 30*A[18]; /* _Michael Somos_, May 17 2015 */", "A := Basis( CuspForms( Gamma1(16), 3), 274); A[1] - 6*A[5]; /* _Michael Somos_, Jan 09 2017 */"}
 |>,
- "FormerIDs" -> {"M4076", "N1691", "#120", "Oct", "02", "2025", "11:50:59"},
  "CrossReferenceIDs" -> {"A000594", "A000727", "A000731", "A000735", "A000739", "A002107", "A010815", "A010840"},
  "PureFunction" -> Function[n, SeriesCoefficient[Product[(1 - x^k)^6, {k, 1, n + 1}], {x, 0, n}]],
  "LLMComment" -> "Coefficients of the expansion of Product_{k>=1}(1-x^k)^6; computed via truncated product series coefficient extraction.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 69
+|>]
 |>

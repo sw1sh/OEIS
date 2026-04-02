@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000771",
+ "FormerIDs" -> {"M5201", "N2263"},
+ "Revision" -> 41,
+ "LastModified" -> "Jul 25 2021 11:26:31",
  "Sequence" -> {1, 28, 462, 5880, 63987, 627396, 5715424, 49329280, 408741333, 3281882604, 25708104786, 197462483400, 1492924634839, 11143554045652, 82310957214948, 602762379967440, 4382641999117305, 31677463851804540, 227832482998716310, 1631853797991016600},
  "Name" -> "Stirling numbers of second kind, S(n,7).",
  "Comments" -> {"G.f.: x^7/product(1-k*x,k=1..7). E.g.f.: ((exp(x)-1)^7)/7!."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5201", "N2263", "#41", "Jul", "25", "2021", "11:26:31"},
  "CrossReferenceIDs" -> {"A008277"},
  "PureFunction" -> Function[n, (1/720)*(7^(n - 1) - 6^n + 3*5^n - 5*4^n + 5*3^n - 3*2^n + 1)],
  "LLMComment" -> "Stirling numbers of the second kind S(n,7), computed via the closed-form formula (1/720)*(7^(n-1)-6^n+3*5^n-5*4^n+5*3^n-3*2^n+1) valid for n>=7.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000156",
+ "FormerIDs" -> {},
+ "Revision" -> 75,
+ "LastModified" -> "Oct 02 2025 11:55:25",
  "Sequence" -> {1, 48, 1104, 16192, 170064, 1362336, 8662720, 44981376, 195082320, 721175536, 2319457632, 6631997376, 17231109824, 41469483552, 93703589760, 200343312768, 407488018512, 793229226336, 1487286966928, 2697825744960, 4744779429216},
  "Name" -> "Number of ways of writing n as a sum of 24 squares.",
  "Comments" -> {"The Carlitz paper has the wrong formula on p. 505, eq. (3). The factor in front of tau(n/2) should be -2^16 (not -2^12). The mistake appeared in the previous equation derived from eq. (2) where theta_3^(24) * 256*k^4*k'^4 was replaced by 2^8*g(q^2) which produces the factor 2^8*256 = 2^16. (One should subtract on  p. 504 the second equation in the middle from the negative of the first equation. There is also a sign mistake in the sum term of the third equation from the bottom.)  - _Wolfdieter Lang_, Sep 24 2016"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"first(n)=my(x='x); x+=O(x^(n+1)); Vec((2*sum(k=1,sqrtint(n),x^k^2) + 1)^24) \\\\ _Charles R Greathouse IV_, Jul 29 2016"}
 |>,
- "FormerIDs" -> {"#75", "Oct", "02", "2025", "11:55:25"},
  "CrossReferenceIDs" -> {"A122141", "A286815", "A319574"},
  "PureFunction" -> Function[n, SquaresR[24, n]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 24 squares, computed directly using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

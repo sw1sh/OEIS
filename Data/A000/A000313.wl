@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000313",
+ "FormerIDs" -> {"M3633", "N1477"},
+ "Revision" -> 93,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {0, 0, 0, 1, 4, 30, 220, 1855, 17304, 177996, 2002440, 24474285, 323060540, 4581585866, 69487385604, 1122488536715, 19242660629360, 348933579412440, 6673354706262864, 134252194678935321, 2834212998777523380, 62651024183503148470, 1447238658638922729580},
  "Name" -> "Number of permutations of length n with 3 consecutive ascending pairs.",
  "Comments" -> {"Temporary remark: there may be some issues with respect to the offset of this sequence in the formula and program sections. - _Joerg Arndt_, Nov 16 2014"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "SageMath" -> {"a = lambda n: (n-2)*(n-1)*sloane.A000166(n-2)/6 if n>2 else 0\n[a(n) for n in range(1,24)] # _Peter Luschny_, Nov 19 2014"}
 |>,
- "FormerIDs" -> {"M3633", "N1477", "#93", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000166", "A000255", "A000274", "A000292", "A001260", "A001261", "A010027", "A065087"},
  "PureFunction" -> Function[n, ((n - 2)*((n - 1)!/6))*Sum[(-1)^k/k!, {k, 0, n - 2}]],
  "LLMComment" -> "Counts permutations of length n with exactly 3 consecutive ascending pairs, using the closed-form formula involving subfactorials and a partial exponential sum.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

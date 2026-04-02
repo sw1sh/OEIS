@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000050",
+ "FormerIDs" -> {"M0715", "N0265"},
+ "Revision" -> 47,
+ "LastModified" -> "Jan 30 2026 06:34:37",
  "Sequence" -> {1, 2, 3, 5, 9, 16, 29, 54, 97, 180, 337, 633, 1197, 2280, 4357, 8363, 16096, 31064, 60108, 116555, 226419, 440616, 858696, 1675603, 3273643, 6402706, 12534812, 24561934, 48168461, 94534626, 185661958, 364869032, 717484560, 1411667114, 2778945873, 5473203125},
  "Name" -> "Number of positive integers <= 2^n of form x^2 + y^2.",
  "Comments" -> {},
@@ -17,12 +20,12 @@
  "OtherCode" -> <|
  "Haskell" -> {"isqrt = a000196\nissquare = a010052\na000050 n = foldl f 0 [1..2^n]\nwhere f i j = if a000050' j > 0 then i + 1 else i\na000050' k = foldl f 0 (h k)\nwhere f i y = g y + i\nwhere g y = issquare (k - y^2)\nh k = [0..isqrt k]\n-- _James Spahlinger_, Oct 09 2012"}
 |>,
- "FormerIDs" -> {"M0715", "N0265", "#47", "Jan", "30", "2026", "06:34:37"},
  "CrossReferenceIDs" -> {"A001481", "A102548"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[a[0] = 1; a[n_] := a[n] = (For[cnt = 0; k = 2^(n - 1) + 1, k <= 2^n, k++, If[SquaresR[2, k] > 0, cnt++]]; cnt + a[n - 1]); Table[Print["a(", n, ") = ", a[n]]; a[n], {n, 0, 26}]]}
 |>,
  "PureFunction" -> Function[n, Count[Range[2^n], k_ /; SquaresR[2, k] > 0]],
  "LLMComment" -> "Counts the number of positive integers k <= 2^n that can be represented as a sum of two squares using the SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> $Aborted
 |>

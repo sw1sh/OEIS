@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000498",
+ "FormerIDs" -> {"M5188", "N2255"},
+ "Revision" -> 100,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 26, 302, 2416, 15619, 88234, 455192, 2203488, 10187685, 45533450, 198410786, 848090912, 3572085255, 14875399450, 61403313100, 251732291184, 1026509354985, 4168403181210, 16871482830550, 68111623139600, 274419271461131, 1103881308184906, 4434992805213952},
  "Name" -> "Eulerian numbers (Euler's triangle: column k=4 of A008292, column k=3 of A173018).",
  "Comments" -> {"There are 2 versions of Euler's triangle:", "* A008292 Classic version of Euler's triangle used by Comtet (1974).", "* A173018 Version of Euler's triangle used by Graham, Knuth and Patashnik in Concrete Math. (1990).", "Euler's triangle rows and columns indexing conventions:", "* A008292 The rows and columns of the Eulerian triangle are both indexed starting from 1. (Classic version: used in the classic books by Riordan and Comtet.)", "* A173018 The rows and columns of the Eulerian triangle are both indexed starting from 0.(Graham et al.)", "Number of permutations of n letters with exactly 3 descents."},
@@ -19,9 +22,11 @@
  "Magma" -> {"[(6*4^n -6*(n+1)*3^n +3*n*(n+1)*2^n -(n-1)*n*(n+1))/6: n in [4..50]]; // _G. C. Greubel_, Oct 23 2017", "[EulerianNumber(n,3): n in [4..50]]; // _G. C. Greubel_, Dec 07 2024"},
  "SageMath" -> {"from sage.combinat.combinat import eulerian_number\nprint([eulerian_number(n,3) for n in range(4,61)]) # _G. C. Greubel_, Dec 07 2024"}
 |>,
- "FormerIDs" -> {"M5188", "N2255", "#100", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A008292", "A066912", "A173018"},
  "PureFunction" -> Function[n, (6*4^n - 6*(n + 1)*3^n + 3*n*(n + 1)*2^n - (n - 1)*n*(n + 1))/6],
  "LLMComment" -> "Eulerian numbers for k=4, giving the number of permutations of {1..n} with exactly 3 descents; uses the closed-form formula involving powers of 1,2,3,4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

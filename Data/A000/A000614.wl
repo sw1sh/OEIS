@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000614",
+ "FormerIDs" -> {"M0815", "N0307"},
+ "Revision" -> 36,
+ "LastModified" -> "Jun 17 2022 16:14:39",
  "Sequence" -> {2, 3, 6, 18, 206, 7888299, 8112499583888855378066, 42287533217833953489054778023401252726576585396037133766},
  "Name" -> "Number of complemented types of Boolean functions of n variables under action of AG(n,2).",
  "Comments" -> {"From Philippe Langevin's article: Let m be a positive integer. The space of Boolean functions from GF(2)^m into GF(2) is denoted by RM(k,m). This notation comes from coding theory, where it is the Reed-Muller code of order k in m variables. The affine group AG(2, m) acts on the spaces RM(k,m), and thus on RM(k,m)/RM(s,m) when s <= k. - _Jonathan Vos Post_, Feb 08 2011"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0815", "N0307", "#36", "Jun", "17", "2022", "16:14:39"},
  "CrossReferenceIDs" -> {"A000214"},
- "LLMComment" -> "Counts complemented types of Boolean functions of n variables under the affine group AG(n,2); no simple closed form is known, values grow extremely rapidly and require Burnside's lemma with group-theoretic enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of complemented types of Boolean functions of n variables under action of AG(n,2); Java code uses AffineGroupCycleIndex.cycleIndex(n), an external specialized cycle-index implementation not provided here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

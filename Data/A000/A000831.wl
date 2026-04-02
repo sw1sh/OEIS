@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000831",
+ "FormerIDs" -> {},
+ "Revision" -> 108,
+ "LastModified" -> "Sep 22 2025 16:00:14",
  "Sequence" -> {1, 2, 4, 16, 80, 512, 3904, 34816, 354560, 4063232, 51733504, 724566016, 11070525440, 183240753152, 3266330312704, 62382319599616, 1270842139934720, 27507470234550272, 630424777638805504, 15250953398036463616, 388362339077351014400, 10384044045105304174592},
  "Name" -> "Expansion of e.g.f. (1 + tan(x))/(1 - tan(x)).",
  "Comments" -> {},
@@ -20,9 +23,11 @@
  "SageMath" -> {"@CachedFunction\ndef sp(n,x) :\nif n == 0 : return 1\nreturn -add(2^(n-k)*sp(k,1/2)*binomial(n,k) for k in range(n)[::2])\nA000831 = lambda n : abs(sp(n,x))\n[A000831(n) for n in (0..21)]     # _Peter Luschny_, Jul 30 2012", "def A000831_list(prec):\nP.<x> = PowerSeriesRing(QQ, prec)\nreturn P( (1+tan(x))/(1-tan(x)) ).egf_to_ogf().list()\nA000831_list(40) # _G. C. Greubel_, Mar 21 2019; Apr 28 2023"},
  "Magma" -> {"m:=30; R<x>:=PowerSeriesRing(Rationals(), m);\nCoefficients(R!(Laplace( (1+Tan(x))/(1-Tan(x)) ))); // _G. C. Greubel_, Mar 21 2019; Apr 28 2023"}
 |>,
- "FormerIDs" -> {"#108", "Sep", "22", "2025", "16:00:14"},
  "CrossReferenceIDs" -> {"A000111", "A000182", "A002436", "A012393", "A155100", "A258880", "A258901", "A258994"},
  "PureFunction" -> Function[n, If[n == 0, 1, Round[4^n*(EulerE[n, 1/2] + EulerE[n, 1])*(-1)^((n^2 - n)/2)]]],
  "LLMComment" -> "Coefficients of the e.g.f. tan(x+Pi/4), computed via Euler polynomials evaluated at 1/2 and 1 with a sign factor.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

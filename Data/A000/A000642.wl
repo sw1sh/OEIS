@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000642",
+ "FormerIDs" -> {"M0839", "N0318"},
+ "Revision" -> 73,
+ "LastModified" -> "Nov 29 2020 08:18:48",
  "Sequence" -> {0, 1, 1, 2, 3, 7, 14, 32, 72, 171, 405, 989, 2426, 6045, 15167, 38422, 97925, 251275, 648061, 1679869, 4372872, 11428365, 29972078, 78859809, 208094977, 550603722, 1460457242, 3882682803, 10344102122, 27612603765, 73844151259, 197818389539},
  "Name" -> "a(1)=0; for n>1, a(n) = number of isomeric hydrocarbons of the acetylene series with carbon content n.",
  "Comments" -> {"The former definition was \"Number of alkyl derivatives of acetylene X^{II} C_n H_{2n+2} with n carbon atoms\" with offset 0.", "a(n+1) is the number of rooted trees with n nodes and out-degree <= 2 on the root and out-degree <= 3 on all other nodes. See illustration of initial terms. - _Washington Bomfim_, Nov 28 2020"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"\\\\ here G(n) is A000598 as g.f.\nG(n)={my(g=O(x)); for(n=1, n, g = 1 + x*(g^3/6 + subst(g, x, x^2)*g/2 + subst(g, x, x^3)/3) + O(x^n)); g}\nseq(n)={my(g=G(n)); Vec(subst(g,x,x^2) + g^2, -(n+1))/2} \\\\ _Andrew Howroyd_, Nov 28 2020"}
 |>,
- "FormerIDs" -> {"M0839", "N0318", "#73", "Nov", "29", "2020", "08:18:48"},
  "CrossReferenceIDs" -> {"A000598", "A002094"},
- "LLMComment" -> "Counts isomeric hydrocarbons of the acetylene series with n carbons; defined via a g.f. involving A000598 (rooted ternary trees) with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of isomeric hydrocarbons of the acetylene series with carbon content n; translated directly from the Mathematica generating-function iteration.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n < 1, Missing["NotAvailable"], Module[{terms = n, B, A}, B[_] = 0; Do[B[x_] = Normal[1 + (1/6)*x*(B[x]^3 + 3*B[x]*B[x^2] + 2*B[x^3]) + O[x]^terms], {terms}]; A[x_] = (1/2)*x*(B[x^2] + B[x]^2) + O[x]^terms; Coefficient[A[x], x, n - 1]]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000319",
+ "FormerIDs" -> {},
+ "Revision" -> 47,
+ "LastModified" -> "Mar 18 2025 01:39:11",
  "Sequence" -> {1, 1, 74, -1, -2, -3, 0, 1, 30, -2, -2, 29, 1, 4, -6, 0, 1, 2, -1, -1, -1, -1, -2, -9, 0, 0, 1, 2, -2, -35, -1, -1, -1, -1, -1, -1, -1, -2, -3, 0, 0, 1, 5, -2, -2, 3, 1, 1, -4, -1, -1, -1, -1, -1, -1, -1, -1, -2, -3, 1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -3, 0, 1, 2, -1, -2, -21, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
  "Name" -> "a(n) = floor(b(n)), where b(n) = tan(b(n-1)), b(0)=1.",
  "Comments" -> {"Using 3000-digit precision, interval arithmetic provides an efficient method of computing over 2000000 terms of this sequence. The iteration is stopped when an interval contains an integer. So far, no term equals 319. - _T. D. Noe_, Mar 07 2008", "The question whether 319 occurs is relevant for sequences A053169 and A053873. - _Antti Karttunen_ and _M. F. Hasler_, Mar 01 2025"},
@@ -17,9 +20,12 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#47", "Mar", "18", "2025", "01:39:11"},
  "CrossReferenceIDs" -> {"A000329", "A053169", "A053873", "A085665", "A085666", "A381230", "A381231"},
  "PureFunction" -> Function[n, Floor[Nest[Tan, 1., n]]],
  "LLMComment" -> "Computes floor(tan iterated n times starting from 1); uses Nest to repeatedly apply Tan and then takes the floor.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 103,
+ "Errors" -> {"a(14) expected -6 got -9", "a(16) expected 1 got 0", "a(17) expected 2 got 0", "a(18) expected -1 got 0", "a(19) expected -1 got 1", "a(20) expected -1 got 2", "a(23) expected -9 got -5", "a(24) expected 0 got -4", "a(26) expected 1 got 0", "a(27) expected 2 got 0"}
+|>]
 |>

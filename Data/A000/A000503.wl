@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000503",
+ "FormerIDs" -> {},
+ "Revision" -> 108,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 1, -3, -1, 1, -4, -1, 0, -7, -1, 0, -226, -1, 0, 7, -1, 0, 3, -2, 0, 2, -2, 0, 1, -3, -1, 1, -4, -1, 0, -7, -1, 0, -76, -1, 0, 7, -1, 0, 3, -2, 0, 2, -2, 0, 1, -3, -1, 1, -4, -1, 0, -7, -1, 0, -46, -1, 0, 8, -1, 0, 3, -2, 0, 2, -2, 0, 1, -3, -1, 1, -4, -1, 0, -6, -1, 0, -33, -1, 0, 9, -1, 0, 3, -2, 0, 2, -2, 0, 1, -2, -1, 1, -3, -1, 0, -6, -1, 0, -26},
  "Name" -> "a(n) = floor(tan(n)).",
  "Comments" -> {"Every integer appears infinitely often. - _Charles R Greathouse IV_, Aug 06 2012", "Does not satisfy Benford's law [Whyman et al., 2016]. - _N. J. A. Sloane_, Feb 12 2017"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=tan(n)\\1 \\\\ _Charles R Greathouse IV_, Sep 04 2014"},
  "Magma" -> {"[Floor(Tan(n)): n in [0..80]]; // _Vincenzo Librandi_, Jun 13 2015"}
 |>,
- "FormerIDs" -> {"#108", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000480", "A000484", "A000493", "A000494", "A005657", "A037448", "A088306", "A195910", "A195911", "A258024", "A293698"},
  "PureFunction" -> Function[n, Floor[Tan[n]]],
  "LLMComment" -> "Computes floor(tan(n)) for integer n using direct evaluation of the tangent function.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 100
+|>]
 |>

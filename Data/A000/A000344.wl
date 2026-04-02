@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000344",
+ "FormerIDs" -> {"M3904", "N1602"},
+ "Revision" -> 166,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 5, 20, 75, 275, 1001, 3640, 13260, 48450, 177650, 653752, 2414425, 8947575, 33266625, 124062000, 463991880, 1739969550, 6541168950, 24647883000, 93078189750, 352207870014, 1335293573130, 5071418015120, 19293438101000, 73514652074500, 280531912316292},
  "Name" -> "a(n) = 5*binomial(2n, n-2)/(n+3).",
  "Comments" -> {"a(n-3) is the number of n-th generation vertices in the tree of sequences with unit increase labeled by 4 (cf. _Zoran Sunic_ reference). - _Benoit Cloitre_, Oct 07 2003", "Number of lattice paths from (0,0) to (n,n) with steps E=(1,0) and N=(0,1) which touch but do not cross the line x-y=2. Example: For n=3 there are the 5 paths EENENN, EENNEN, EENNNE, ENEENN, NEEENN. - _Herbert Kociemba_, May 24 2004", "Number of standard tableaux of shape (n+2,n-2). - _Emeric Deutsch_, May 30 2004"},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n)=5*binomial(2*n,n-2)/(n+3) \\\\ _Charles R Greathouse IV_, Jul 25 2011"},
  "GAP" -> {"List([2..30],n->5*Binomial(2*n,n-2)/(n+3)); # _Muniru A Asiru_, Aug 09 2018"}
 |>,
- "FormerIDs" -> {"M3904", "N1602", "#166", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000108", "A000245", "A000588", "A001392", "A001622", "A002057", "A003517", "A003518", "A003519", "A009766", "A030237", "A033184", "A047072", "A059365", "A099039", "A106566", "A130020"},
  "PureFunction" -> Function[n, 5*(Binomial[2*n, n - 2]/(n + 3))],
  "LLMComment" -> "Computes a(n) = 5*Binomial(2n, n-2)/(n+3), a Catalan-related sequence, directly using the closed-form binomial formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

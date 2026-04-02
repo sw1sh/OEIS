@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000149",
+ "FormerIDs" -> {"M1751", "N0695"},
+ "Revision" -> 65,
+ "LastModified" -> "Aug 20 2025 16:19:02",
  "Sequence" -> {1, 2, 7, 20, 54, 148, 403, 1096, 2980, 8103, 22026, 59874, 162754, 442413, 1202604, 3269017, 8886110, 24154952, 65659969, 178482300, 485165195, 1318815734, 3584912846, 9744803446, 26489122129, 72004899337, 195729609428, 532048240601, 1446257064291},
  "Name" -> "a(n) = floor(e^n).",
  "Comments" -> {"A000079(n) <= a(n) <= A000244(n); for n > 0: A064780(n) = a(n+1) - a(n). - _Reinhard Zumkeller_, Mar 17 2015", "Satisfies Benford's law [Whyman et al., 2016]. - _N. J. A. Sloane_, Feb 12 2017"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000149 = floor . (exp 1 ^)\na000149_list = let e = exp 1 in map floor $ iterate (* e) 1\n-- _Reinhard Zumkeller_, Mar 17 2015"},
  "Python" -> {"from sympy import floor, E\ndef a(n):  return floor(E**n)\nprint([a(n) for n in range(29)]) # _Michael S. Branicky_, Jul 20 2021"}
 |>,
- "FormerIDs" -> {"M1751", "N0695", "#65", "Aug", "20", "2025", "16:19:02"},
  "CrossReferenceIDs" -> {"A000079", "A000227", "A000244", "A001113", "A001671", "A003619", "A064780", "A116472"},
  "PureFunction" -> Function[n, Floor[E^n]],
  "LLMComment" -> "Computes floor(e^n) directly using Mathematica's built-in E constant and Floor function.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 29
+|>]
 |>

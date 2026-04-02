@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000287",
+ "FormerIDs" -> {"M3290", "N1326"},
+ "Revision" -> 95,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 0, 4, 6, 24, 66, 214, 676, 2209, 7296, 24460, 82926, 284068, 981882, 3421318, 12007554, 42416488, 150718770, 538421590, 1932856590, 6969847486, 25237057110, 91729488354, 334589415276, 1224445617889, 4494622119424},
  "Name" -> "Number of rooted polyhedral graphs with n edges.",
  "Comments" -> {"a(n) appears to be odd if and only if n = 2^k - 2 for some integer k >= 3. - _Lewis Chen_, May 05 2019"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(N) = {\nmy(x='x+O('x^(N+5)));\nVec(x^2 - 2*x^3/(1+x) + x*(2*x^2-10*x-1+(1-4*x)^(3/2))/(2*(x+2)^3));\n};\nseq(26)\n\\\\ test: y=Ser(seq(101))*x^6; 0 == x*(x+1)^2*(x+2)*(4*x-1)*y' + 2*(x^2-11*x+1)*(x+1)^2*y + 10*x^6\n\\\\ _Gheorghe Coserea_, Sep 27 2018"}
 |>,
- "FormerIDs" -> {"M3290", "N1326", "#95", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000256"},
  "PureFunction" -> Function[n, Module[{a}, a[6] = 1; a[k_] := a[k] = ((9*(5 - 3*k)*k - 16)*a[k - 1]*(k - 1)!^2 + 2*((-1)^k*(9*k*(3*k - 17) + 160)*(k - 1)!^2 + (2*k - 2)!))/(2*(9*k*(3*k - 11) + 88)*(k - 1)!^2); a[n]]],
  "LLMComment" -> "Counts rooted polyhedral graphs with n edges using a memoized recurrence derived from the generating function, with base case a(6)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000284",
+ "FormerIDs" -> {},
+ "Revision" -> 30,
+ "LastModified" -> "May 08 2020 17:39:57",
  "Sequence" -> {0, 1, 1, 2, 9, 731, 390617900, 59601394712394173339000731, 211723599072542785377729319366442939995427829921816290889198752331804918235791},
  "Name" -> "a(n) = a(n-1)^3 + a(n-2) with a(0)=0, a(1)=1.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#30", "May", "08", "2020", "17:39:57"},
  "CrossReferenceIDs" -> {"A058182"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 0; a[1] = 1; a[k_] := a[k] = a[k - 1]^3 + a[k - 2]; a[n]]],
  "LLMComment" -> "Computes the recurrence a(n) = a(n-1)^3 + a(n-2) with a(0)=0, a(1)=1 using memoized recursion; values grow extremely rapidly.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 9
+|>]
 |>

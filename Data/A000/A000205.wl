@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000205",
+ "FormerIDs" -> {"M2350", "N0928"},
+ "Revision" -> 28,
+ "LastModified" -> "Apr 29 2022 12:15:21",
  "Sequence" -> {1, 1, 3, 4, 8, 14, 25, 45, 82, 151, 282, 531, 1003, 1907, 3645, 6993, 13456, 25978, 50248, 97446, 189291, 368338, 717804, 1400699, 2736534, 5352182, 10478044, 20531668, 40264582, 79022464, 155196838, 304997408, 599752463, 1180027022, 2322950591, 4575114295},
  "Name" -> "Number of positive integers <= 2^n of form x^2 + 3 y^2.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2350", "N0928", "#28", "Apr", "29", "2022", "12:15:21"},
  "CrossReferenceIDs" -> {"A000050", "A003136"},
- "LLMComment" -> "Counts positive integers up to 2^n representable as x^2 + 3y^2; computed recursively by checking each integer in the new range, no closed form available.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Number of positive integers <= 2^n of form x^2 + 3 y^2; translated from the given Mathematica brute-force code using an equivalent existence test over nonnegative y.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, Count[Range[2^n], k_ /; Length[Select[Range[0, Floor[Sqrt[k/3]]], IntegerQ[Sqrt[k - 3*#1^2]] & ]] > 0]]
 |>

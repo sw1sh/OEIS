@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000823",
+ "FormerIDs" -> {"M4428", "N1872"},
+ "Revision" -> 35,
+ "LastModified" -> "Dec 09 2023 12:13:40",
  "Sequence" -> {7, 46, 4336, 134281216, 288230380379570176, 2658455991569831764110243006194384896, 452312848583266388373324160190187140390789016525312000869601987902398529536},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Number of equivalence classes with complementation of n variables on the domain and symmetric group of 2 variables operating on the range. - _Sean A. Irvine_, Jul 11 2011", "Essentially the same sequence as A000231. - _Sean A. Irvine_, Jul 11 2011"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4428", "N1872", "#35", "Dec", "09", "2023", "12:13:40"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, 2^(2^(n + 1) - n - 1) + 2^2^n - 2^(2^n - n - 1)],
  "LLMComment" -> "Counts switching networks using the closed form a(n) = 2^(2^(n+1)-n-1) + 2^(2^n) - 2^(2^n-n-1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

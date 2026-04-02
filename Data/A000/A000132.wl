@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000132",
+ "FormerIDs" -> {},
+ "Revision" -> 91,
+ "LastModified" -> "Oct 04 2025 11:39:00",
  "Sequence" -> {1, 10, 40, 80, 90, 112, 240, 320, 200, 250, 560, 560, 400, 560, 800, 960, 730, 480, 1240, 1520, 752, 1120, 1840, 1600, 1200, 1210, 2000, 2240, 1600, 1680, 2720, 3200, 1480, 1440, 3680, 3040, 2250, 2800, 3280, 4160, 2800, 1920, 4320, 5040, 2800, 3472, 5920},
  "Name" -> "Number of ways of writing n as a sum of 5 squares.",
  "Comments" -> {"The units digit of a(n) is 2 if n=5*t^2 for some natural number t, and 0 otherwise. See Moreno & Wagstaff, p. 258, exercise 2. - _Ant King_, Mar 17 2013", "See A025429 for the number of partitions of n into five nonzero squares. - _M. F. Hasler_, May 30 2014", "Also, theta series of lattice Z^5. - _Sean A. Irvine_, Jul 27 2020"},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n, k=5) = if(n==0, return(1)); if(k <= 0, return(0)); if(k==1, return(issquare(n))); my(count = 0); for(v = 0, sqrtint(n), count += (2 - (v == 0))*if(k > 2, a(n - v^2, k-1), issquare(n - v^2) * (2 - (n - v^2 == 0)))); count; \\\\ _Daniel Suteu_, Aug 28 2021"},
  "Python" -> {"# uses Python code from A000118\nfrom math import isqrt\ndef A000132(n): return A000118(n)+(sum(A000118(n-k**2) for k in range(1,isqrt(n)+1))<<1) # _Chai Wah Wu_, Jun 23 2024"}
 |>,
- "FormerIDs" -> {"#91", "Oct", "04", "2025", "11:39:00"},
  "CrossReferenceIDs" -> {"A000118", "A025429", "A122141", "A286815"},
  "PureFunction" -> Function[n, SquaresR[5, n]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of 5 squares (including order and signs), using Mathematica's built-in SquaresR function.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 47
+|>]
 |>

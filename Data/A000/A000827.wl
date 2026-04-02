@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000827",
+ "FormerIDs" -> {"M5101", "N2209"},
+ "Revision" -> 20,
+ "LastModified" -> "Mar 04 2015 21:38:08",
  "Sequence" -> {20, 484, 497760, 1957701217328, 110039180295740617586514688, 1453032809117364647244136820047121806179196309892169728},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Symmetric group of n variables operating on the domain and symmetric group of 3 variables operating on the range. - _Sean A. Irvine_, Jul 11 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5101", "N2209", "#20", "Mar", "04", "2015", "21:38:08"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks per Harrison's definition; no known closed-form formula available for direct computation.",
  "SequenceClassification" -> "Combinatorial"

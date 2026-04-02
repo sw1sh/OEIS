@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000311",
+ "FormerIDs" -> {"M3613", "N1465"},
+ "Revision" -> 298,
+ "LastModified" -> "Feb 07 2026 12:56:28",
  "Sequence" -> {0, 1, 1, 4, 26, 236, 2752, 39208, 660032, 12818912, 282137824, 6939897856, 188666182784, 5617349020544, 181790703209728, 6353726042486272, 238513970965257728, 9571020586419012608, 408837905660444010496, 18522305410364986906624},
  "Name" -> "Schroeder's fourth problem; also series-reduced rooted trees with n labeled leaves; also number of total partitions of n.",
  "Comments" -> {"a(n) is the number of labeled series-reduced rooted trees with n leaves (root has degree 0 or >= 2); a(n-1) = number of labeled series-reduced trees with n leaves. Also number of series-parallel networks with n labeled edges, divided by 2.", "A total partition of n is essentially what is meant by the first part of the previous line: take the numbers 12...n, and partition them into at least two blocks. Partition each block with at least 2 elements into at least two blocks. Repeat until only blocks of size 1 remain. (See the reference to Stanley, Vol. 2.) - _N. J. A. Sloane_, Aug 03 2016", "Polynomials with coefficients in triangle A008517, evaluated at 2. - _Ralf Stephan_, Dec 13 2004", "Row sums of unsigned A134685. - _Tom Copeland_, Oct 11 2008", "Row sums of A134991, which contains an e.g.f. for this sequence and its compositional inverse. - _Tom Copeland_, Jan 24 2018", "From _Gus Wiseman_, Dec 28 2019: (Start)", "Also the number of singleton-reduced phylogenetic trees with n labels. A phylogenetic tree is a series-reduced rooted tree whose leaves are (usually disjoint) nonempty sets. It is singleton-reduced if no non-leaf node covers only singleton branches. For example, the a(4) = 26 trees are:", "{1,2,3,4}  {{1},{2},{3,4}}  {{1},{2,3,4}}", "{{1},{2,3},{4}}  {{1,2},{3,4}}", "{{1,2},{3},{4}}  {{1,2,3},{4}}", "{{1},{2,4},{3}}  {{1,2,4},{3}}", "{{1,3},{2},{4}}  {{1,3},{2,4}}", "{{1,4},{2},{3}}  {{1,3,4},{2}}", "{{1,4},{2,3}}", "{{{1},{2,3}},{4}}", "{{{1,2},{3}},{4}}", "{{1},{{2},{3,4}}}", "{{1},{{2,3},{4}}}", "{{{1},{2,4}},{3}}", "{{{1,2},{4}},{3}}", "{{1},{{2,4},{3}}}", "{{{1,3},{2}},{4}}", "{{{1},{3,4}},{2}}", "{{{1,3},{4}},{2}}", "{{{1,4},{2}},{3}}", "{{{1,4},{3}},{2}}", "(End)"},
@@ -19,9 +22,11 @@
  "Maxima" -> {"a(n):=if n=1 then 1 else sum((n+k-1)!*sum(1/(k-j)!*sum((2^i*(-1)^(i)*stirling2(n+j-i-1,j-i))/((n+j-i-1)!*i!),i,0,j),j,1,k),k,1,n-1); /* _Vladimir Kruchinin_, Jan 28 2012 */"},
  "Python" -> {"from functools import lru_cache\nfrom math import comb\n@lru_cache(maxsize=None)\ndef A000311(n): return n if n <= 1 else -(n-1)*A000311(n-1)+comb(n,m:=n+1>>1)*(0 if n&1 else A000311(m)**2) + (sum(comb(n,i)*A000311(i)*A000311(n-i) for i in range(1,m))<<1) # _Chai Wah Wu_, Nov 10 2022"}
 |>,
- "FormerIDs" -> {"M3613", "N1465", "#298", "Feb", "07", "2026", "12:56:28"},
  "CrossReferenceIDs" -> {"A000084", "A000110", "A000169", "A000311", "A000669", "A000670", "A001003", "A001678", "A002846", "A005121", "A005640", "A005804", "A005805", "A006351", "A007827", "A042977", "A048816", "A060356", "A064060", "A119649", "A133314", "A134685", "A134991", "A135494", "A141268", "A196545", "A213427", "A269939", "A316651", "A316652", "A318231", "A330626", "A330627"},
  "PureFunction" -> Function[n, If[n == 0, 0, n!*SeriesCoefficient[InverseSeries[Series[1 + 2*x - Exp[x], {x, 0, n + 1}]], n]]],
  "LLMComment" -> "Schroeder's fourth problem (series-reduced rooted trees with n labeled leaves); computed via inverse series of 1+2x-Exp[x] using the e.g.f. relation exp(A(x))=2A(x)-x+1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

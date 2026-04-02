@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000318",
+ "FormerIDs" -> {"M3713", "N1517"},
+ "Revision" -> 46,
+ "LastModified" -> "Jun 22 2022 09:25:26",
  "Sequence" -> {4, 128, 16384, 4456448, 2080374784, 1483911200768, 1501108249821184, 2044143848640217088, 3605459138582973251584, 7995891855149741436305408, 21776918737280678860353961984, 71454103701490016776039304265728, 278008871543597996197497752082448384},
  "Name" -> "Generalized tangent numbers d(4,n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3713", "N1517", "#46", "Jun", "22", "2022", "09:25:26"},
  "CrossReferenceIDs" -> {"A000182", "A000191", "A000490", "A349264"},
  "PureFunction" -> Function[n, 2^(4*n - 2)*((-1)^(n - 1)*2^(2*n)*(2^(2*n) - 1)*(BernoulliB[2*n]/(2*n)!)*(2*n - 1)!)],
  "LLMComment" -> "Generalized tangent numbers d(4,n) computed as 2^(4n-2) times the n-th tangent number A000182(n), where tangent numbers are expressed via Bernoulli numbers",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

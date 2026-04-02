@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000436",
+ "FormerIDs" -> {"M4584", "N1955"},
+ "Revision" -> 93,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {1, 8, 352, 38528, 7869952, 2583554048, 1243925143552, 825787662368768, 722906928498737152, 806875574817679474688, 1118389087843083461066752, 1884680130335630169428983808, 3794717805092151129643367268352},
  "Name" -> "Generalized Euler numbers c(3,n).",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "SageMath" -> {"from mpmath import mp, lerchphi\nmp.dps = 32; mp.pretty = True\ndef A000436(n): return abs(3^(2*n)*2^(2*n+1)*lerchphi(-1,-2*n,1/3))\n[A000436(n) for n in (0..12)]  # _Peter Luschny_, Apr 27 2013"},
  "PARI" -> {"x='x+O('x^66); v=Vec(serlaplace( cos(x) / cos(3*x) ) ); vector(#v\\2,n,v[2*n-1]) \\\\ _Joerg Arndt_, Apr 27 2013"}
 |>,
- "FormerIDs" -> {"M4584", "N1955", "#93", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000191", "A007289", "A156177", "A156178", "A210657", "A235605", "A255882", "A349264"},
  "PureFunction" -> Function[n, With[{nn = 2*n + 2}, Coefficient[Normal[Series[Cos[x]/Cos[3*x], {x, 0, nn}]], x, 2*n]*(2*n)!]],
  "LLMComment" -> "Generalized Euler numbers from e.g.f. cos(x)/cos(3x); extracts the (2n)-th Taylor coefficient scaled by (2n)! using series expansion.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

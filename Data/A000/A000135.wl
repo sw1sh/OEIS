@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000135",
+ "FormerIDs" -> {"M1595", "N0622"},
+ "Revision" -> 18,
+ "LastModified" -> "Jun 27 2015 17:54:46",
  "Sequence" -> {1, 2, 6, 13, 24, 42, 73, 125, 204, 324, 511, 801, 1228, 1856, 2780, 4135, 6084, 8873, 12847, 18481, 26416, 37473, 52871, 74216, 103596, 143841, 198839, 273654, 374987, 511735, 695559, 941932, 1271139, 1709474, 2291195, 3061385, 4078152, 5416322},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality sum_{i=1,2,..} x_i^(2/3)<=n for any number of distinct integers 1<=x_1<x_2<x_3<x_4<... - _R. J. Mathar_, Jul 03 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1595", "N0622", "#18", "Jun", "27", "2015", "17:54:46"},
  "CrossReferenceIDs" -> {"A000148", "A000158", "A000160"},
- "LLMComment" -> "Number of partitions of n into parts that are non-integral powers (like sqrt(2), sqrt(3), etc.); no simple closed form is known.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partitions into distinct non-integral powers x^(2/3); translated from the Java subset-counting algorithm.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Count[Subsets[Range[Floor[n^(3/2)]]], s_ /; Total[N[s^(2/3), 50]] <= n]]
 |>

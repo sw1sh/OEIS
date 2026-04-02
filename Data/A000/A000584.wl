@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000584",
+ "FormerIDs" -> {"M5231", "N2277"},
+ "Revision" -> 116,
+ "LastModified" -> "Oct 26 2025 17:09:08",
  "Sequence" -> {0, 1, 32, 243, 1024, 3125, 7776, 16807, 32768, 59049, 100000, 161051, 248832, 371293, 537824, 759375, 1048576, 1419857, 1889568, 2476099, 3200000, 4084101, 5153632, 6436343, 7962624, 9765625, 11881376, 14348907, 17210368, 20511149, 24300000, 28629151, 33554432},
  "Name" -> "Fifth powers: a(n) = n^5.",
  "Comments" -> {"Totally multiplicative sequence with a(p) = p^5 for prime p. - _Jaroslav Krizek_, Nov 01 2009", "The binomial transform yields A059338. The inverse binomial transform yields the (finite) 0, 1, 30, 150, 240, 120, the 5th row in A019538 and A131689. - _R. J. Mathar_, Jan 16 2013", "Equals sum of odd numbers from n^2*(n-1)+1 (A100104) to n^2*(n+1)-1 (A003777). - _Bruno Berselli_, Mar 14 2014", "a(n) mod 10 = n mod 10. - _Reinhard Zumkeller_, May 10 2014", "Numbers of the form a(n) + a(n+1) + ... + a(n+k) are nonprime for all n, k>=0; this can be proved by the method indicated in the comment in A256581. - _Vladimir Shevelev_ and _Peter J. C. Moses_, Apr 04 2015"},
@@ -20,9 +23,11 @@
  "Maxima" -> {"makelist(n^5, n, 0, 30); /* _Martin Ettl_, Nov 12 2012 */"},
  "PARI" -> {"a(n)=n^5 \\\\ _Charles R Greathouse IV_, Jul 28 2015"}
 |>,
- "FormerIDs" -> {"M5231", "N2277", "#116", "Oct", "26", "2025", "17:09:08"},
  "CrossReferenceIDs" -> {"A000012", "A000290", "A000539", "A000578", "A000583", "A001477", "A008292", "A013663", "A022521", "A062392", "A123125", "A162624", "A173018", "A267316"},
  "PureFunction" -> Function[n, n^5],
  "LLMComment" -> "Computes the fifth power of n using direct exponentiation.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 33
+|>]
 |>

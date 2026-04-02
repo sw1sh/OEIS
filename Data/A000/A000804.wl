@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000804",
+ "FormerIDs" -> {"M5375", "N2333"},
+ "Revision" -> 38,
+ "LastModified" -> "Jun 24 2023 21:48:01",
  "Sequence" -> {1, 1, 2, 6, 24, 120, 265, 579, 1265, 2783, 6208, 13909, 31337, 70985, 161545, 369024, 845825, 1944295, 4480285, 10345391, 23930320, 55435605, 128577253, 298529333, 693718721, 1613210120, 3753680073, 8738534315, 20351593033, 47413960239, 110493496000},
  "Name" -> "Permanent of a certain cyclic n X n (0,1) matrix.",
  "Comments" -> {"a(n) is the number of permutations of [ n ] allowing i->i+j (mod n), j=0..4."},
@@ -17,9 +20,12 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5375", "N2333", "#38", "Jun", "24", "2023", "21:48:01"},
  "CrossReferenceIDs" -> {"A000805", "A008305", "A260074"},
  "PureFunction" -> Function[n, Module[{coeffs = {1, 0, -3, 0, 2, 2, -4, -2, -2, 1, 1}, numer = {-1, 2, 1, 0, -10, -60, 75, 150, 158, 122, -190, -213, -113, -48, 64, 41}, terms}, If[n <= 4, n!, terms = Table[If[k <= 4, k!, 0], {k, 0, n}]; Do[terms[[i + 1]] = coeffs[[2]]*terms[[i]] + coeffs[[3]]*terms[[i - 1]] + coeffs[[4]]*terms[[i - 2]] + coeffs[[5]]*terms[[i - 3]] + coeffs[[6]]*terms[[i - 4]] + coeffs[[7]]*terms[[i - 5]] + coeffs[[8]]*terms[[i - 6]] + coeffs[[9]]*terms[[i - 7]] + coeffs[[10]]*terms[[i - 8]] + coeffs[[11]]*terms[[i - 9]], {i, 5, n}]; terms[[n + 1]]]]],
  "LLMComment" -> "Computes the permanent of a cyclic n x n (0,1) matrix; for n>=5 satisfies a linear recurrence derived from the generating function denominator, computed here via the Mathematica recurrence approach",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 31,
+ "Errors" -> {"a(5) expected 120 got {'__type': 'Plus', 'value': '-54 - 4*List'}", "a(6) expected 265 got {'__type': 'Plus', 'value': '-30 - 6*List'}", "a(7) expected 579 got {'__type': 'Plus', 'value': '-50 - 3*(10 - 4*List) - 8*List'}", "a(8) expected 1265 got {'__type': 'Plus', 'value': '48 - 3*(-70 - 2*List) + List'}", "a(9) expected 2783 got {'__type': 'Plus', 'value': '19 + 2*(-14 - 4*List) - 3*(10 - 3*(-14 - 4*List) - 2*List) + List'}", "a(10) expected 6208 got {'__type': 'Plus', 'value': '-110 + 2*(-14 - 4*List) + 2*(-70 - 2*List) - 3*(48 - 3*(-70 - 2*List) + List)'}", "a(11) expected 13909 got {'__type': 'Plus', 'value': '-57 - 4*(-14 - 4*List) + 2*(-70 - 2*List) + 2*(10 - 3*(-14 - 4*List) - 2*List) - 3*(19 + 2*(-14 - 4*List) - 3*(10 - 3*(-14 - 4*List) - 2*List) + List)'}", "a(12) expected 31337 got {'__type': 'Plus', 'value': '-40 - 2*(-14 - 4*List) - 4*(-70 - 2*List) + 2*(10 - 3*(-14 - 4*List) - 2*List) + 2*(48 - 3*(-70 - 2*List) + List) - 3*(-110 + 2*(-14 - 4*List) + 2*(-70 - 2*List) - 3*(48 - 3*(-70 - 2*List) + List))'}", "a(13) expected 70985 got {'__type': 'Plus', 'value': '30 - 2*(-14 - 4*List) - 2*(-70 - 2*List) - 4*(10 - 3*(-14 - 4*List) - 2*List) + 2*(48 - 3*(-70 - 2*List) + List) + 2*(19 + 2*(-14 - 4*List) - 3*(10 - 3*(-14 - 4*List) - 2*List) + List) - 3*(-57 - 4*(-14 - 4*List) + 2*(-70 - 2*List) + 2*(10 - 3*(-14 - 4*List) - 2*List) - 3*(19 + 2*(-14 - 4*List) - 3*(10 - 3*(-14 - 4*List) - 2*List) + List))'}", "a(14) expected 161545 got {'__type': 'Plus', 'value': '10 - 2*(-70 - 2*List) - 2*(10 - 3*(-14 - 4*List) - 2*List) - 4*List - 4*(48 - 3*(-70 - 2*List) + List) + 2*(19 + 2*(-14 - 4*List) - 3*(10 - 3*(-14 - 4*List) - 2*List) + List) + 2*(-110 + 2*(-14 - 4*List) + 2*(-70 - 2*List) - 3*(48 - 3*(-70 - 2*List) + List)) - 3*(-40 - 2*(-14 - 4*List) - 4*(-70 - 2*List) + 2*(10 - 3*(-14 - 4*List) - 2*List) + 2*(48 - 3*(-70 - 2*List) + List) - 3*(-110 + 2*(-14 - 4*List) + 2*(-70 - 2*List) - 3*(48 - 3*(-70 - 2*List) + List)))'}"}
+|>]
 |>

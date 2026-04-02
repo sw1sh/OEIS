@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000764",
+ "FormerIDs" -> {},
+ "Revision" -> 30,
+ "LastModified" -> "Jun 12 2022 12:23:09",
  "Sequence" -> {1, 2, 5, 16, 60, 258, 1247, 6686, 39371, 252688, 1756920, 13168178, 105949517, 911834394, 8367625793, 81642384468, 844718036940, 9245285569526, 106790005796627, 1298920385093126, 16602066548692623},
  "Name" -> "Boustrophedon transform of Bell numbers.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Python" -> {"from itertools import accumulate, islice\ndef A000764_gen(): # generator of terms\nblist, alist = (1,2), (1,)\nyield from blist\nwhile True:\nyield (blist := tuple(accumulate(reversed(blist),initial=(alist := list(accumulate(alist, initial=alist[-1])))[-1])))[-1]\nA000764_list = list(islice(A000764_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#30", "Jun", "12", "2022", "12:23:09"},
  "CrossReferenceIDs" -> {"A000110"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := BellB[m]; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of Bell numbers, computed via the triangular recurrence t[n,k] = t[n,k-1] + t[n-1,n-k] with t[n,0] = BellB[n], returning the diagonal t[n,n].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000601",
+ "FormerIDs" -> {"M1043", "N0392"},
+ "Revision" -> 135,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 2, 4, 7, 11, 16, 23, 31, 41, 53, 67, 83, 102, 123, 147, 174, 204, 237, 274, 314, 358, 406, 458, 514, 575, 640, 710, 785, 865, 950, 1041, 1137, 1239, 1347, 1461, 1581, 1708, 1841, 1981, 2128, 2282, 2443, 2612, 2788, 2972, 3164, 3364, 3572, 3789, 4014},
  "Name" -> "Expansion of 1/((1-x)^2*(1-x^2)*(1-x^3)).",
  "Comments" -> {"Molien series for 4-dimensional representation of S_3 [Nebe, Rains, Sloane, Chap. 7].", "From _Thomas Wieder_, Feb 11 2007: (Start)", "If P(i,k) denotes the number of integer partitions of i into k parts and if k=3, then a(n) = Sum_{i=k..n+2} P(i,k). See also A002620 = Quarter-squares, this sequence follows for k=2 as pointed out by _Rick L. Shepherd_, Feb 27 2004.", "For example, a(n=6)=16 because there are 16 integer partitions of n=3,4,...,n+2=8 with k=3 parts:", "[[1, 1, 1]],", "[[2, 1, 1]],", "[[3, 1, 1], [2, 2, 1]]", "[[4, 1, 1], [3, 2, 1], [2, 2, 2]],", "[[5, 1, 1], [4, 2, 1], [3, 3, 1], [3, 2, 2]],", "[[6, 1, 1], [5, 2, 1], [4, 3, 1], [4, 2, 2], [3, 3, 2]]. (End)", "Let P(i,k) be the number of integer partitions of n into k parts. Then if k=3 we have a(n) = Sum_{i=k..n} P(i,k=3). - _Thomas Wieder_, Feb 20 2007", "Number of equivalence classes of 3 X n binary matrices when one can permute rows, permute columns and complement columns. - _Max Alekseyev_, Feb 05 2010", "Convolution of the sequences whose n-th terms are given by 1+[n/2] and 1+[n/3], where []=floor. - _Clark Kimberling_, May 28 2012", "Number of partitions of n into two sorts of 1, and one sort each of 2 and 3. - _Joerg Arndt_, May 05 2014", "a(n-3) is the number of partitions mu of 2n of length 4 such that mu has an even number of even entries and the transpose of mu has an even number of even entries (see below example). - _John M. Campbell_, Feb 03 2016", "Number of partitions of 2n+8 into 4 parts such that the sum of the smallest two parts and the sum of the largest two parts are both odd. Also, number of partitions of 2n+4 into 4 parts such that the sum of the smallest two parts and the sum of the largest two parts are both even. - _Wesley Ivan Hurt_, Jan 19 2021"},
@@ -18,9 +21,11 @@
  "Magma" -> {"K:=Rationals(); M:=MatrixAlgebra(K,4); q1:=DiagonalMatrix(M,[1,-1,1,-1]); p1:=DiagonalMatrix(M,[1,1,-1,-1]); q2:=DiagonalMatrix(M,[1,1,1,-1]); h:=M![1,1,1,1, 1,1,-1,-1, 1,-1,1,-1, 1,-1,-1,1]/2; U:=MatrixGroup<4,K|q2,h>; G:=MatrixGroup<4,K|q1,q2,h>; H:=MatrixGroup<4,K|q1,q2,h,p1>; MolienSeries(U);"},
  "PARI" -> {"Vec(1/((1-x)^2*(1-x^2)*(1-x^3))+O(x^99)) \\\\ _Charles R Greathouse IV_, Sep 23 2012", "{a(n) = (2*n^3 + 21*n^2 + 66*n) \\ 72 + 1}; /* _Michael Somos_, May 28 2014 */"}
 |>,
- "FormerIDs" -> {"M1043", "N0392", "#135", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A002620", "A006148", "A006383"},
  "PureFunction" -> Function[n, Quotient[2*n^3 + 21*n^2 + 66*n, 72] + 1],
  "LLMComment" -> "Counts partitions into parts 1,1,2,3 (expansion of 1/((1-x)^2*(1-x^2)*(1-x^3))); uses Somos's closed-form integer quotient formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 50
+|>]
 |>

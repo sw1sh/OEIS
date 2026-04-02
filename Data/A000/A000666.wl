@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000666",
+ "FormerIDs" -> {"M1650", "N0646"},
+ "Revision" -> 140,
+ "LastModified" -> "Oct 24 2025 10:36:33",
  "Sequence" -> {1, 2, 6, 20, 90, 544, 5096, 79264, 2208612, 113743760, 10926227136, 1956363435360, 652335084592096, 405402273420996800, 470568642161119963904, 1023063423471189431054720, 4178849203082023236058229792, 32168008290073542372004082199424},
  "Name" -> "Number of symmetric relations on n nodes.",
  "Comments" -> {"Each node may or may not be related to itself.", "Also the number of rooted graphs on n+1 nodes.", "The 1-to-1 correspondence is as follows: Given a rooted graph on n+1 nodes, replace each edge joining the root node to another node with a self-loop at that node and erase the root node. The result is an undirected graph on n nodes which is the graph of the symmetric relation.", "Also the number of the graphs with n nodes whereby each node is colored or not colored. A loop can be interpreted as a colored node. - _Juergen Will_, Oct 31 2011"},
@@ -18,7 +21,6 @@
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(v) = {sum(i=2, #v, sum(j=1, i-1, gcd(v[i],v[j]))) + sum(i=1, #v, v[i]\\2 + 1)}\na(n) = {my(s=0); forpart(p=n, s+=permcount(p)*2^edges(p)); s/n!} \\\\ _Andrew Howroyd_, Oct 22 2017"},
  "Python" -> {"from itertools import combinations\nfrom math import prod, factorial, gcd\nfrom fractions import Fraction\nfrom sympy.utilities.iterables import partitions\ndef A000666(n): return int(sum(Fraction(1<<sum(p[r]*p[s]*gcd(r,s) for r,s in combinations(p.keys(),2))+sum(((q>>1)+1)*r+(q*r*(r-1)>>1) for q, r in p.items()),prod(q**r*factorial(r) for q, r in p.items())) for p in partitions(n))) # _Chai Wah Wu_, Jul 02 2024"}
 |>,
- "FormerIDs" -> {"M1650", "N0646", "#140", "Oct", "24", "2025", "10:36:33"},
  "CrossReferenceIDs" -> {"A000250", "A000595", "A001172", "A001174", "A006905", "A054921"},
  "LLMComment" -> "Counts symmetric relations on n nodes (equivalently, graphs with loops allowed on n nodes up to complementation of the diagonal); no simple closed-form exists and computation requires Polya/cycle-index methods over the pair group of the symmetric group.",
  "SequenceClassification" -> "Combinatorial"

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000506",
+ "FormerIDs" -> {"M5322", "N2313"},
+ "Revision" -> 24,
+ "LastModified" -> "Jan 05 2022 00:31:13",
  "Sequence" -> {61, 841, 7311, 51663, 325446, 1910706, 10715506, 58258210, 309958755, 1623847695, 8412276585, 43220104041, 220683627988, 1121561317408, 5679711010548, 28683869195556, 144552802373145, 727271783033445},
  "Name" -> "One half of the number of permutations of [n] such that the differences have 5 runs with the same signs.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5322", "N2313", "#24", "Jan", "05", "2022", "00:31:13"},
  "CrossReferenceIDs" -> {"A008970"},
  "PureFunction" -> Function[n, Module[{p}, p[m_, k_] := p[m, k] = Which[k < 1 || k > m, 0, m >= 2 && k == 1, 2, m >= 2 && 1 <= k <= m, k*p[m - 1, k] + 2*p[m - 1, k - 1] + (m - k)*p[m - 1, k - 2], True, 0]; p[2, 1] = 2; p[n, 5]/2]],
  "LLMComment" -> "Computes half the number of permutations of [n] with exactly 5 sign runs in differences, using a recursive formula p[n,k] for the count of such permutations with k runs.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

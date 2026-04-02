@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000632",
+ "FormerIDs" -> {"M1174", "N0451"},
+ "Revision" -> 40,
+ "LastModified" -> "Feb 05 2025 10:12:54",
  "Sequence" -> {1, 2, 4, 9, 20, 45, 105, 249, 599, 1463, 3614, 9016, 22695, 57564, 146985, 377555, 974924, 2529308, 6589734, 17234114, 45228343, 119069228, 314368027, 832193902, 2208347917, 5873364623, 15653499416, 41800070483, 111821751649},
  "Name" -> "Number of esters with n carbon atoms up to structural isomerism.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1174", "N0451", "#40", "Feb", "05", "2025", "10:12:54"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Module[{terms = n + 2, B}, B[_] = 0; Do[B[x_] = Normal[1 + (1/6)*x*(B[x]^3 + 3*B[x]*B[x^2] + 2*B[x^3]) + O[x]^(terms + 2)], {terms + 2}]; Coefficient[x*B[x]*(B[x] - 1) + O[x]^(terms + 2), x, n]]],
  "LLMComment" -> "Counts esters with n carbon atoms up to structural isomerism, computed via the generating function A(x) = x*B(x)*(B(x)-1) where B(x) is the g.f. for alkyl groups (A000598), iteratively solved.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 29
+|>]
 |>

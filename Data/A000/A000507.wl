@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000507",
+ "FormerIDs" -> {"M5323", "N2314"},
+ "Revision" -> 32,
+ "LastModified" -> "Nov 09 2024 17:00:31",
  "Sequence" -> {61, 1385, 19028, 206276, 1949762, 16889786, 137963364, 1081702420, 8236142455, 61386982075, 450403628440, 3266265481144, 23480284103492, 167687984079924, 1191656966048088, 8436830209386360, 59563995267159825, 419628657826253805},
  "Name" -> "Number of permutations of [n] with exactly 3 increasing runs of length at least 2.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(3*7^n-(6*n-9)*5^n+(6*n^2-18*n+3)*3^n-4*n^3+18*n^2-8*n-15)/192: n in [6..30]]; // _Vincenzo Librandi_, Feb 09 2016"}
 |>,
- "FormerIDs" -> {"M5323", "N2314", "#32", "Nov", "09", "2024", "17:00:31"},
  "CrossReferenceIDs" -> {"A008971", "A160486"},
  "PureFunction" -> Function[n, (3*7^n - (6*n - 9)*5^n + (6*n^2 - 18*n + 3)*3^n - 4*n^3 + 18*n^2 - 8*n - 15)/192],
  "LLMComment" -> "Counts permutations of [n] with exactly 3 increasing runs of length >= 2, computed via a closed-form formula involving powers of 7, 5, 3 and polynomial terms.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

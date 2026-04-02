@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000395",
+ "FormerIDs" -> {"M4175", "N1739"},
+ "Revision" -> 37,
+ "LastModified" -> "Jan 03 2021 04:31:33",
  "Sequence" -> {1, 6, 27, 104, 369, 1236, 3989, 12522, 38535, 116808, 350064, 1039896, 3068145, 9004182, 26314773, 76652582, 222705603, 645731148, 1869303857, 5404655358, 15611296146, 45060069406, 129989169909, 374843799786, 1080624405287},
  "Name" -> "6th power of rooted tree enumerator; number of linear forests of 6 rooted trees.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4175", "N1739", "#37", "Jan", "03", "2021", "04:31:33"},
  "CrossReferenceIDs" -> {"A000081", "A000106", "A000242", "A000300", "A000343", "A339067"},
- "LLMComment" -> "Counts linear forests of 6 rooted trees (6th power of the rooted tree enumerator A000081); computed via the g.f. B(x)^6 where B(x) enumerates rooted trees, requiring recursive tree enumeration with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "6th power of rooted tree enumerator; translated from the provided Mathematica recursion for b[n], s[n,k], and a[n].",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[Sum[b[k]*x^k, {k, 1, n - 5}]^6, {x, 0, n}] /. b -> Function[m, b[m] = If[m <= 1, m, Sum[k*b[k]*s[m - 1, k], {k, 1, m - 1}]/(m - 1)]] /. s -> Function[{nn, k}, s[nn, k] = Sum[b[nn + 1 - j*k], {j, 1, Quotient[nn, k]}]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000001",
+ "FormerIDs" -> {"M0098", "N0035"},
+ "Revision" -> 326,
+ "LastModified" -> "Jan 28 2026 13:29:57",
  "Sequence" -> {0, 1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1, 14, 1, 5, 1, 5, 2, 2, 1, 15, 2, 2, 5, 4, 1, 4, 1, 51, 1, 2, 1, 14, 1, 2, 2, 14, 1, 6, 1, 4, 2, 2, 1, 52, 2, 5, 1, 5, 1, 15, 2, 13, 2, 2, 1, 13, 1, 2, 4, 267, 1, 4, 1, 5, 1, 4, 1, 50, 1, 2, 3, 4, 1, 6, 1, 52, 15, 2, 1, 15, 1, 2, 1, 12, 1, 10, 1, 4, 2},
  "Name" -> "Number of groups of order n.",
  "Comments" -> {"Also, number of nonisomorphic subgroups of order n in symmetric group S_n. - _Lekraj Beedassy_, Dec 16 2004", "Also, number of nonisomorphic primitives (antiderivatives) of the combinatorial species Lin[n-1], or X^{n-1}; see Rajan, Summary item (i). - _Nicolae Boicu_, Apr 29 2011", "In (J. H. Conway, Heiko Dietrich and E. A. O'Brien, 2008), a(n) is called the \"group number of n\", denoted by gnu(n), and the first occurrence of k is called the \"minimal order attaining k\", denoted by moa(k) (see A046057). - _Daniel Forgues_, Feb 15 2017", "It is conjectured in (J. H. Conway, Heiko Dietrich and E. A. O'Brien, 2008) that the sequence n -> a(n) -> a(a(n)) = a^2(n) -> a(a(a(n))) = a^3(n) -> ... -> consists ultimately of 1s, where a(n), denoted by gnu(n), is called the \"group number of n\". - _Muniru A Asiru_, Nov 19 2017", "MacHale (2020) shows that there are infinitely many values of n for which there are more groups than rings of that order (cf. A027623). He gives n = 36355 as an example. It would be nice to have enough values of n to create an OEIS entry for them. - _N. J. A. Sloane_, Jan 02 2021", "I conjecture that a(i) * a(j) <= a(i*j) for all nonnegative integers i and j. - _Jorge R. F. F. Lopes_, Apr 21 2024"},
@@ -20,7 +23,6 @@
  "Python" -> {"from sympy.combinatorics.group_numbers import groups_count\ndef a(n): return 0 if n == 0 else groups_count(n)  # _Tyler Busby_, Jan 14 2026"},
  "PARI" -> {"first(nn)= vector(nn, i, if(i>1, galoisgetgroup(i-1), 0)); \\\\ depends on pari-galpol; nn <= 144 - _Ruud H.G. van Tol_, Jan 24 2026", "a(n)= galoisnbpol(n) \\\\ see links for gnu50000.gp.txt - _Ruud H.G. van Tol_, Jan 25 2026"}
 |>,
- "FormerIDs" -> {"M0098", "N0035", "#326", "Jan", "28", "2026", "13:29:57"},
  "CrossReferenceIDs" -> {"A000001", "A000019", "A000637", "A000638", "A000679", "A000688", "A001034", "A001228", "A002106", "A003277", "A005180", "A005432", "A023675", "A023676", "A027623", "A046057", "A046058", "A046059", "A051532", "A060689", "A063756"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := If[n < 1, 0, FiniteGroupCount[n]]]},
@@ -28,5 +30,8 @@
 |>,
  "PureFunction" -> Function[n, If[n < 1, 0, FiniteGroupCount[n]]],
  "LLMComment" -> "Computes the number of non-isomorphic groups of order n using the built-in FiniteGroupCount function.",
- "SequenceClassification" -> "Algebraic"
+ "SequenceClassification" -> "Algebraic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 94
+|>]
 |>

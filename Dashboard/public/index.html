@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OEIS Dashboard v2</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header id="header">
+    <div class="header-left">
+      <span class="logo">◬</span>
+      <span class="title">OEIS <b>Dashboard</b></span>
+    </div>
+    <div id="globalStats" class="header-stats"></div>
+    <div class="header-right">
+      <button class="btn btn-ghost" onclick="doKernelRestart()" title="Force-restart Wolfram kernel">⟳ Kernel</button>
+      <button class="btn btn-ghost" onclick="exportWXF()" title="Export enriched sequences as WXF">⬇ Export WXF</button>
+      <button class="btn btn-ghost" onclick="togglePromptPanel()" title="Edit prompts">⚙ Prompt</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside id="sidebar">
+      <div class="resize-handle resize-handle-right" id="sidebarResizeHandle"></div>
+      <div class="dir-picker">
+        <select id="dirSelect" onchange="switchDir(this.value)"></select>
+        <div id="dirStats" class="dir-stats"></div>
+      </div>
+      <div class="sidebar-controls">
+        <input type="text" id="search" placeholder="Search by ID or name..." oninput="debounceSearch()">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-status="all" onclick="setFilter('all')">ALL</button>
+          <button class="filter-btn" data-status="verified" onclick="setFilter('verified')">✓ PF</button>
+          <button class="filter-btn" data-status="missing" onclick="setFilter('missing')">✗ GAPS</button>
+          <button class="filter-btn" data-status="unenriched" onclick="setFilter('unenriched')">◌ NEW</button>
+          <button class="filter-btn" data-status="verifiedq" onclick="setFilter('verifiedq')">☑ VFYD</button>
+          <button class="filter-btn" data-status="failed" onclick="setFilter('failed')">✗ FAIL</button>
+          <button class="filter-btn" data-status="unverified" onclick="setFilter('unverified')">☐ UNVF</button>
+        </div>
+      </div>
+      <div id="seqList" class="seq-list"></div>
+    </aside>
+
+    <main id="mainPanel">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📊</div>
+        <p>Select a sequence to view details</p>
+      </div>
+
+      <div id="tabBar" class="tab-bar">
+        <button class="tab active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="tab" data-tab="editor" onclick="switchTab('editor')">Editor</button>
+        <button class="tab" data-tab="raw" onclick="switchTab('raw')">Raw</button>
+        <button class="tab" data-tab="fields" onclick="switchTab('fields')">Fields</button>
+        <button class="tab" data-tab="autoenrich" onclick="switchTab('autoenrich')">🤖 Auto-Enrich</button>
+        <button class="tab" data-tab="autoverify" onclick="switchTab('autoverify')">✓ Auto-Verify</button>
+      </div>
+
+      <div id="tab-overview" class="tab-content" style="display:none">
+        <div id="overviewContent"></div>
+      </div>
+
+      <div id="tab-editor" class="tab-content" style="display:none">
+        <div id="editorContent"></div>
+      </div>
+
+      <div id="tab-raw" class="tab-content" style="display:none">
+        <div class="raw-header">
+          <span id="rawPath" class="raw-path"></span>
+          <button class="btn btn-sm btn-green" onclick="saveRaw()">💾 Save</button>
+          <button class="btn btn-sm" onclick="doRebuild()">🔄 Rebuild</button>
+          <button class="btn btn-sm" onclick="doReformat()">📄 Reformat</button>
+          <button class="btn btn-sm" onclick="reloadRaw()">↻ Reload</button>
+        </div>
+        <div class="raw-container">
+          <pre id="rawHighlight" class="raw-highlight"></pre>
+          <textarea id="rawEditor" class="raw-editor" spellcheck="false" oninput="syncRawHighlight()" onscroll="syncRawScroll()"></textarea>
+        </div>
+      </div>
+
+      <div id="tab-fields" class="tab-content" style="display:none">
+        <div id="fieldsContent" class="fields-content"></div>
+      </div>
+
+      <div id="tab-autoenrich" class="tab-content" style="display:none">
+        <div class="autoenrich-controls">
+          <div class="ae-row">
+            <label>Directory:</label>
+            <select id="aeDir"></select>
+            <label>Filter:</label>
+            <select id="aeFilter">
+              <option value="missing">Missing PF</option>
+              <option value="unenriched">Unenriched</option>
+              <option value="all">All</option>
+            </select>
+            <button id="aeStartBtn" class="btn btn-green" onclick="startAutoEnrich()">▶ Start</button>
+            <button id="aeStopBtn" class="btn btn-red" onclick="stopAutoEnrich()" disabled>⏹ Stop</button>
+          </div>
+          <div id="aeProgress" class="ae-progress"></div>
+        </div>
+        <div id="aeLogs" class="ae-logs"></div>
+      </div>
+
+      <div id="tab-autoverify" class="tab-content" style="display:none">
+        <div class="autoenrich-controls">
+          <div class="ae-row">
+            <label>Directory:</label>
+            <select id="avDir"></select>
+            <label>Timeout (s):</label>
+            <input id="avTimeout" type="number" value="30" min="5" max="300" style="width:60px;background:var(--bg-alt);color:var(--fg);border:1px solid var(--border);border-radius:4px;padding:4px">
+            <button id="avStartBtn" class="btn btn-green" onclick="startAutoVerify()">▶ Start</button>
+            <button id="avStopBtn" class="btn btn-red" onclick="stopAutoVerify()" disabled>⏹ Stop</button>
+          </div>
+          <div id="avProgress" class="ae-progress"></div>
+          <div id="avStats" class="ae-progress" style="margin-top:4px"></div>
+        </div>
+        <div id="avLogs" class="ae-logs"></div>
+      </div>
+    </main>
+
+    <aside id="promptPanel" class="prompt-panel hidden">
+      <div class="resize-handle" id="resizeHandle"></div>
+      <h3>Prompt Configuration</h3>
+      <label>Model <small>(WL spec, e.g. {"Anthropic", "claude-sonnet-4-20250514"})</small></label>
+      <input id="promptModel" class="code-field" type="text" style="width:100%;font-family:monospace;padding:6px;margin-bottom:8px;background:var(--bg-alt);color:var(--fg);border:1px solid var(--border);border-radius:4px" />
+      <label>System Prompt</label>
+      <textarea id="systemPrompt" class="code-field" rows="6"></textarea>
+      <label>Enrichment Template</label>
+      <textarea id="enrichTemplate" class="code-field" rows="12"></textarea>
+      <button class="btn btn-green" onclick="savePrompt()">💾 Save Prompt</button>
+      <hr style="border-color:var(--border);margin:12px 0">
+      <label>Last Prompt Sent to LLM <small>(read-only)</small></label>
+      <textarea id="lastPromptUsed" class="code-field" rows="10" readonly style="opacity:0.8;cursor:default"></textarea>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+// ── State ──
+let currentDir = 'A000';
+let currentFilter = 'all';
+let currentSearch = '';
+let selectedSeq = null;
+let selectedData = null;
+let currentTab = 'overview';
+let dirs = [];
+let sequences = [];
+let searchTimeout = null;
+let aePolling = null;
+let verifyAbort = null;
+
+const $ = id => document.getElementById(id);
+
+async function api(path, opts = {}) {
+  const resp = await fetch(`/api${path}`, opts);
+  if (!resp.ok) throw new Error(`${resp.status}: ${await resp.text()}`);
+  return resp.json();
+}
+
+// ── Init ──
+async function init() {
+  try {
+    dirs = await api('/dirs');
+    populateDirSelect();
+    await loadGlobalStats();
+    await switchDir(currentDir);
+    loadPrompt();
+  } catch (e) {
+    toast('Init failed: ' + e.message, 'error');
+  }
+}
+
+function populateDirSelect() {
+  const sel = $('dirSelect');
+  const aeSel = $('aeDir');
+  const avSel = $('avDir');
+  sel.innerHTML = '';
+  aeSel.innerHTML = '';
+  if (avSel) avSel.innerHTML = '';
+  for (const d of dirs) {
+    const label = `${d.name} (${d.fileCount} files)`;
+    sel.innerHTML += `<option value="${d.name}"${d.name === currentDir ? ' selected' : ''}>${label}</option>`;
+    aeSel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+    if (avSel) avSel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+  }
+}
+
+async function loadGlobalStats() {
+  const st = await api('/stats');
+  $('globalStats').innerHTML = `
+    <span>Total: <b>${st.total}</b></span>
+    <span>Verified: <b class="c-green">${st.verified || 0}</b></span>
+    <span>PF: <b class="c-green">${st.hasPF}</b></span>
+    <span>Missing: <b class="c-red">${st.missingPF}</b></span>
+    <span>Unenriched: <b class="c-yellow">${st.noEnrich}</b></span>
+    <span class="c-dim">${st.indexedDirs || 0}/${st.totalDirs || 0} dirs indexed</span>
+  `;
+}
+
+async function switchDir(dir) {
+  currentDir = dir;
+  $('dirSelect').value = dir;
+  $('seqList').innerHTML = '<div class="loading">Loading sequences…</div>';
+  try {
+    await loadSequences();
+    const st = await api(`/stats?dir_name=${dir}`);
+    $('dirStats').innerHTML = `
+      <span>${st.total} seq</span> ·
+      <span class="c-green">${st.verified || 0} verified</span> ·
+      <span class="c-green">${st.hasPF} PF</span> ·
+      <span class="c-red">${st.missingPF} gaps</span> ·
+      <span class="c-yellow">${st.noEnrich} new</span>
+    `;
+    await loadGlobalStats();
+  } catch (e) {
+    toast('Load failed: ' + e.message, 'error');
+  }
+}
+
+async function loadSequences() {
+  const params = new URLSearchParams({ dir_name: currentDir, status: currentFilter, limit: '1000' });
+  if (currentSearch) params.set('search', currentSearch);
+  const data = await api(`/sequences?${params}`);
+  sequences = data.items || [];
+  renderSeqList();
+}
+
+function renderSeqList() {
+  const list = $('seqList');
+  if (!sequences.length) { list.innerHTML = '<div class="loading">No sequences found</div>'; return; }
+  list.innerHTML = sequences.map(s => {
+    const cls = s.HasPF && !s.PFMissing ? 'dot-green' : s.PFMissing ? 'dot-red' : 'dot-gray';
+    const active = selectedSeq === s.ID ? 'active' : '';
+    const vBadge = s.Verification === 'pass' ? '<span class="verified-badge" title="Verified">✓</span>'
+      : s.Verification === 'fail' ? '<span class="verified-badge fail-badge" title="Failed">✗</span>'
+      : s.Verification === 'timeout' ? '<span class="verified-badge timeout-badge" title="Timeout">⏱</span>' : '';
+    return `<div class="seq-item ${active}" onclick="selectSeq('${s.ID}')">
+      <span class="dot ${cls}"></span>
+      <span class="seq-id">${s.ID}${vBadge}</span>
+      <span class="seq-name">${s.Name || ''}</span>
+    </div>`;
+  }).join('');
+}
+
+function debounceSearch() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => { currentSearch = $('search').value.trim(); loadSequences(); }, 300);
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.status === f));
+  loadSequences();
+}
+
+async function selectSeq(id) {
+  selectedSeq = id;
+  renderSeqList();
+  $('emptyState').style.display = 'none';
+  try {
+    selectedData = await api(`/sequences/${id}`);
+    switchTab(currentTab);
+  } catch (e) { toast('Load failed: ' + e.message, 'error'); }
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+  const needsSeq = ['overview', 'editor', 'raw', 'fields'].includes(tab);
+  if (needsSeq && !selectedSeq) {
+    $('emptyState').style.display = 'flex';
+    return;
+  }
+  $('emptyState').style.display = 'none';
+  $(`tab-${tab}`).style.display = 'block';
+  renderCurrentTab();
+}
+
+function renderCurrentTab() {
+  if (currentTab === 'overview') renderOverview();
+  else if (currentTab === 'editor') renderEditor();
+  else if (currentTab === 'raw') loadRaw();
+  else if (currentTab === 'fields') renderFields();
+  else if (currentTab === 'autoenrich') refreshAutoEnrich();
+  else if (currentTab === 'autoverify') refreshAutoVerify();
+}
+
+// ── WL Syntax Highlighting ──
+function highlightWL(code) {
+  let h = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  h = h.replace(/"([^"\\]|\\.)*"/g, '<span class="wl-string">$&</span>');
+  h = h.replace(/-&gt;/g, '<span class="wl-arrow">→</span>');
+  h = h.replace(/&lt;\|/g, '<span class="wl-delim">〈|</span>');
+  h = h.replace(/\|&gt;/g, '<span class="wl-delim">|〉</span>');
+  h = h.replace(/\b(\d+)\b/g, '<span class="wl-number">$1</span>');
+  h = h.replace(/\b(Function|Missing|HoldForm|True|False|Null|None|All|List|Association|Rule|Hyperlink|Table|Module|With|Block|If|Do|Sum|Product|Part|Slot|Map|Apply|Fold|NestList|Nest|CompoundExpression|Set|SetDelayed|RuleDelayed|Pattern|Blank|Alternatives|Condition)\b/g,
+    '<span class="wl-keyword">$1</span>');
+  return h;
+}
+
+function wlCodeBlock(code) {
+  return `<pre class="code-block"><code>${highlightWL(typeof code === 'string' ? code : String(code))}</code></pre>`;
+}
+
+// ── Tab: Overview ──
+function renderOverview() {
+  if (!selectedData) return;
+  const d = selectedData;
+  const pf = extractValue(d.PureFunction);
+  const cls = d.SequenceClassification || '';
+  const terms = (d.Sequence || []).slice(0, 20);
+  const totalTerms = (d.Sequence || []).length;
+
+  $('overviewContent').innerHTML = `
+    <div class="overview-header">
+      <h2>${d.ID} ${cls ? `<span class="badge">${cls}</span>` : ''}</h2>
+      <p class="seq-desc">${d.Name || ''}</p>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-label">Terms</div><div class="stat-value">${totalTerms}</div></div>
+      <div class="stat-card"><div class="stat-label">PureFunction</div><div class="stat-value ${pf === 'Missing' ? 'c-red' : 'c-green'}">${pf === 'Missing' ? '✗' : '✓'}</div></div>
+      <div class="stat-card"><div class="stat-label">Verification</div><div class="stat-value ${d.Verification === 'pass' ? 'c-green' : d.Verification === 'fail' ? 'c-red' : d.Verification === 'timeout' ? 'c-yellow' : 'c-dim'}">${d.Verification === 'pass' ? '✓ Pass' : d.Verification === 'fail' ? '✗ Fail' : d.Verification === 'timeout' ? '⏱ Timeout' : '—'}</div></div>
+      <div class="stat-card"><div class="stat-label">Enriched</div><div class="stat-value ${d.LLMComment ? 'c-green' : 'c-red'}">${d.LLMComment ? '✓' : '✗'}</div></div>
+      <div class="stat-card"><div class="stat-label">Offset</div><div class="stat-value">${JSON.stringify(d.Offset)}</div></div>
+    </div>
+    <div class="overview-section">
+      <h3>First Terms</h3>
+      <div class="term-chips">${terms.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+    </div>
+    ${pf !== 'Missing' ? `
+    <div class="overview-section">
+      <h3>PureFunction</h3>
+      ${wlCodeBlock(pf)}
+      <div class="verify-controls">
+        <button class="btn btn-green" onclick="doVerify(0)">▶ Verify All ${totalTerms} Terms</button>
+        <button class="btn" onclick="doVerify(5)">Quick (5 terms)</button>
+        <button class="btn btn-red verifyCancel" style="display:none" onclick="cancelVerify()">⏹ Cancel</button>
+      </div>
+      <div class="verifyResults"></div>
+    </div>` : ''}
+    ${d.LLMComment ? `
+    <div class="overview-section">
+      <h3>LLM Comment</h3>
+      <p class="comment-text">${escHtml(d.LLMComment)}</p>
+    </div>` : ''}
+  `;
+}
+
+// ── Tab: Editor ──
+function renderEditor() {
+  if (!selectedData) return;
+  const d = selectedData;
+  const pf = extractValue(d.PureFunction);
+  const totalTerms = (d.Sequence || []).length;
+
+  $('editorContent').innerHTML = `
+    <div class="editor-header">
+      <h2>${d.ID} <a href="https://oeis.org/${d.ID}" target="_blank" class="oeis-link" title="Open on OEIS.org">↗ OEIS</a></h2>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="doVerify(0)">▶ Verify All</button>
+        <button class="btn" onclick="doVerify(5)">Quick (5)</button>
+        <button class="btn btn-red verifyCancel" style="display:none" onclick="cancelVerify()">⏹ Cancel</button>
+        <button class="btn btn-purple" onclick="doEnrich()">🧠 Re-enrich</button>
+        <button class="btn" onclick="doRebuild()">🔄 Rebuild</button>
+        <button class="btn btn-green" onclick="doSave()">💾 Save</button>
+      </div>
+    </div>
+    <div class="verifyResults"></div>
+    <div class="form-group">
+      <label>PureFunction</label>
+      <textarea id="editPF" class="code-field wl-input" rows="4" oninput="updatePFPreview()">${escHtml(pf === 'Missing' ? '' : pf)}</textarea>
+      <div id="pfPreview" class="code-preview"></div>
+    </div>
+    <div class="form-group">
+      <label>Initialization <small>(WL code evaluated before PureFunction — define helper functions here)</small></label>
+      <textarea id="editInit" class="code-field wl-input" rows="3">${escHtml(d.Initialization || '')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>LLM Comment</label>
+      <textarea id="editComment" class="code-field" rows="3">${escHtml(d.LLMComment || '')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Classification</label>
+      <select id="editClass" class="code-field">
+        ${['', 'Arithmetic', 'Combinatorial', 'NumberTheoretic', 'Algebraic', 'Analytic', 'Recursive', 'Other']
+          .map(c => `<option${c === (d.SequenceClassification || '') ? ' selected' : ''}>${c}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>First Terms (offset: ${JSON.stringify(d.Offset)})</label>
+      <div class="term-chips">${(d.Sequence || []).slice(0, 15).map(t => `<span class="chip">${t}</span>`).join('')}</div>
+    </div>
+    ${(d.MathematicaCode || []).length ? `
+    <div class="form-group">
+      <label>Mathematica Code (${d.MathematicaCode.length} blocks)</label>
+      ${d.MathematicaCode.map(c => wlCodeBlock(typeof c === 'string' ? c : JSON.stringify(c))).join('')}
+    </div>` : ''}
+    <div id="enrichRawOutput" class="form-group" style="display:none">
+      <label>LLM Raw Response</label>
+      <pre id="enrichRawPre" class="code-block"></pre>
+    </div>
+  `;
+  updatePFPreview();
+}
+
+function updatePFPreview() {
+  const el = $('pfPreview');
+  const pf = $('editPF');
+  if (el && pf && pf.value.trim()) {
+    el.innerHTML = highlightWL(pf.value.trim());
+  } else if (el) {
+    el.innerHTML = '';
+  }
+}
+
+// ── Tab: Raw ──
+async function loadRaw() {
+  if (!selectedSeq) return;
+  try {
+    const r = await api(`/sequences/${selectedSeq}/raw`);
+    $('rawEditor').value = r.content;
+    $('rawPath').textContent = r.path;
+    syncRawHighlight();
+  } catch (e) { toast('Load raw failed: ' + e.message, 'error'); }
+}
+
+function reloadRaw() { loadRaw(); }
+
+async function saveRaw() {
+  try {
+    await api(`/sequences/${selectedSeq}/raw`, {
+      method: 'PUT', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({content: $('rawEditor').value})
+    });
+    toast('Raw file saved');
+    selectedData = await api(`/sequences/${selectedSeq}`);
+  } catch (e) { toast('Save failed: ' + e.message, 'error'); }
+}
+
+function syncRawHighlight() {
+  $('rawHighlight').innerHTML = highlightWL($('rawEditor').value);
+}
+
+function syncRawScroll() {
+  $('rawHighlight').scrollTop = $('rawEditor').scrollTop;
+  $('rawHighlight').scrollLeft = $('rawEditor').scrollLeft;
+}
+
+// ── Tab: Fields ──
+function renderFields() {
+  if (!selectedData) return;
+  const d = selectedData;
+  const skip = new Set(['PureFunction', 'LLMComment', 'SequenceClassification', 'Sequence']);
+  let html = '<div class="fields-grid">';
+  for (const [key, val] of Object.entries(d)) {
+    if (skip.has(key)) continue;
+    html += `<div class="field-row">
+      <div class="field-key">${escHtml(key)}</div>
+      <div class="field-val">${renderFieldValue(key, val)}</div>
+    </div>`;
+  }
+  html += '</div>';
+  $('fieldsContent').innerHTML = html;
+}
+
+function renderFieldValue(key, val) {
+  if (val === null || val === undefined) return '<span class="c-dim">null</span>';
+  if (typeof val === 'object' && val.__type === 'Missing') return '<span class="c-dim">Missing</span>';
+
+  // CrossReferenceIDs — dashboard navigation links + OEIS external link
+  if (key === 'CrossReferenceIDs' && Array.isArray(val)) {
+    if (val.length === 0) return '<span class="c-dim">{}</span>';
+    return val.map(id => {
+      const seqId = typeof id === 'string' ? id : String(id);
+      return `<span class="xref-group">
+        <a href="#" class="xref-link" onclick="event.preventDefault();selectSeq('${seqId}')" title="Open ${seqId} in dashboard">${seqId}</a>
+        <a href="https://oeis.org/${seqId}" target="_blank" class="xref-ext" title="Open on OEIS.org">↗</a>
+      </span>`;
+    }).join(' ');
+  }
+
+  // FormattedWLCode — always show as raw code blocks
+  if (key === 'FormattedWLCode') {
+    if (typeof val === 'string') return wlCodeBlock(val);
+    if (typeof val === 'object' && !Array.isArray(val)) {
+      let html = '';
+      for (const [label, code] of Object.entries(val)) {
+        if (label === '__type') continue;
+        let codeStr;
+        if (Array.isArray(code)) codeStr = code.map(c => typeof c === 'string' ? c : JSON.stringify(c)).join('\n');
+        else if (typeof code === 'string') codeStr = code;
+        else if (typeof code === 'object' && code.value) codeStr = String(code.value);
+        else codeStr = JSON.stringify(code, null, 2);
+        html += `<div style="margin-bottom:8px"><span class="c-blue">${escHtml(label)}</span>${wlCodeBlock(codeStr)}</div>`;
+      }
+      return html || '<span class="c-dim">{}</span>';
+    }
+    if (Array.isArray(val)) return val.map(c => wlCodeBlock(typeof c === 'string' ? c : JSON.stringify(c))).join('');
+  }
+
+  // MathematicaCode — syntax-highlighted
+  if (key === 'MathematicaCode' && Array.isArray(val)) {
+    if (val.length === 0) return '<span class="c-dim">{}</span>';
+    return val.map(c => wlCodeBlock(typeof c === 'string' ? c : String(c))).join('');
+  }
+
+  // Generic __type objects
+  if (typeof val === 'object' && val.__type && val.__type !== 'Missing') {
+    return `<code>${escHtml(val.value || JSON.stringify(val))}</code>`;
+  }
+
+  if (Array.isArray(val)) {
+    if (val.length === 0) return '<span class="c-dim">{}</span>';
+    if (val.length <= 5 && val.every(v => typeof v !== 'object'))
+      return val.map(v => `<span class="chip-sm">${escHtml(String(v))}</span>`).join(' ');
+    return `<details><summary>► ${val.length} items</summary><pre class="code-block-sm">${escHtml(
+      val.map(v => typeof v === 'string' ? v : JSON.stringify(v)).join('\n')
+    )}</pre></details>`;
+  }
+  if (typeof val === 'object') return `<pre class="code-block-sm">${escHtml(JSON.stringify(val, null, 1))}</pre>`;
+  return `<code>${escHtml(String(val))}</code>`;
+}
+
+// ── Auto-Enrich ──
+async function startAutoEnrich() {
+  const dir = $('aeDir').value;
+  const filter = $('aeFilter').value;
+  try {
+    await api('/auto-enrich/start', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({dir_name: dir, filter}) });
+    toast('Auto-enrichment started');
+    $('aeStartBtn').disabled = true; $('aeStopBtn').disabled = false;
+    startAePolling();
+  } catch (e) { toast('Start failed: ' + e.message, 'error'); }
+}
+
+async function stopAutoEnrich() {
+  try { await api('/auto-enrich/stop', {method: 'POST'}); toast('Stopping…'); }
+  catch (e) { toast('Stop failed: ' + e.message, 'error'); }
+}
+
+function startAePolling() {
+  if (aePolling) clearInterval(aePolling);
+  aePolling = setInterval(refreshAutoEnrich, 2000);
+}
+
+async function refreshAutoEnrich() {
+  try {
+    const s = await api('/auto-enrich/status');
+    $('aeStartBtn').disabled = s.running; $('aeStopBtn').disabled = !s.running;
+    $('aeProgress').innerHTML = s.running ? `
+      <div class="ae-bar"><div class="ae-fill" style="width:${s.total ? (s.processed/s.total*100) : 0}%"></div></div>
+      <span>Processing <b>${s.current_id || '...'}</b> — ${s.processed}/${s.total} (${s.enriched} ✓, ${s.errors} ✗)</span>
+    ` : s.total > 0 ? `<span>Finished: ${s.enriched} enriched, ${s.errors} errors out of ${s.total}</span>` : '';
+    if (s.logs && s.logs.length) {
+      $('aeLogs').innerHTML = s.logs.map(l => {
+        const cls = l.includes('ERROR') ? 'log-err' : l.includes('✓') ? 'log-ok' : l.includes('WARN') ? 'log-warn' : '';
+        return `<div class="log-line ${cls}">${escHtml(l)}</div>`;
+      }).join('');
+      $('aeLogs').scrollTop = $('aeLogs').scrollHeight;
+    }
+    if (!s.running && aePolling) { clearInterval(aePolling); aePolling = null; }
+  } catch (e) { /* ignore */ }
+}
+
+// ── Auto-Verify ──
+let avPolling = null;
+
+async function startAutoVerify() {
+  const dir = $('avDir').value;
+  const timeout = parseInt($('avTimeout').value) || 30;
+  try {
+    await api(`/auto-verify/start?dir_name=${dir}&timeout=${timeout}`, { method: 'POST' });
+    toast('Auto-verify started');
+    $('avStartBtn').disabled = true; $('avStopBtn').disabled = false;
+    startAvPolling();
+  } catch (e) { toast('Start failed: ' + e.message, 'error'); }
+}
+
+async function stopAutoVerify() {
+  try { await api('/auto-verify/stop', {method: 'POST'}); toast('Stopping…'); }
+  catch (e) { toast('Stop failed: ' + e.message, 'error'); }
+}
+
+function startAvPolling() {
+  if (avPolling) clearInterval(avPolling);
+  avPolling = setInterval(refreshAutoVerify, 2000);
+}
+
+async function refreshAutoVerify() {
+  try {
+    const s = await api('/auto-verify/status');
+    $('avStartBtn').disabled = s.running; $('avStopBtn').disabled = !s.running;
+    const pct = s.total ? (s.processed / s.total * 100) : 0;
+    $('avProgress').innerHTML = s.running ? `
+      <div class="ae-bar"><div class="ae-fill" style="width:${pct}%"></div></div>
+      <span>Verifying <b>${s.current || '...'}</b> — ${s.processed}/${s.total}</span>
+    ` : s.total > 0 ? `<span>Finished: ${s.processed}/${s.total} verified</span>` : '';
+    $('avStats').innerHTML = `✓ ${s.passed} <span style="color:var(--red)">✗ ${s.failed}</span> ⏱ ${s.timeout} <span style="color:var(--text-dim)">— ${s.no_pf} skipped</span>`;
+    if (s.logs && s.logs.length) {
+      $('avLogs').innerHTML = s.logs.map(l => {
+        const cls = l.includes('✗') ? 'log-err' : l.includes('✓') ? 'log-ok' : l.includes('⏱') ? 'log-warn' : '';
+        return `<div class="log-line ${cls}">${escHtml(l)}</div>`;
+      }).join('');
+      $('avLogs').scrollTop = $('avLogs').scrollHeight;
+    }
+    if (!s.running && avPolling) { clearInterval(avPolling); avPolling = null; }
+  } catch (e) { /* ignore */ }
+}
+
+// ── Actions ──
+async function doVerify(count = 0) {
+  if (!selectedSeq) return;
+  const totalTerms = (selectedData?.Sequence || []).length;
+  const label = count === 0 ? `all ${totalTerms}` : count;
+  const cancelBtns = document.querySelectorAll('.verifyCancel');
+  cancelBtns.forEach(b => b.style.display = 'inline-flex');
+  if (verifyAbort) verifyAbort.abort();
+  verifyAbort = new AbortController();
+  const vrDivs = document.querySelectorAll('.verifyResults');
+  vrDivs.forEach(d => d.innerHTML = `<div class="loading">Verifying ${label} terms… (timeout: 30s)</div>`);
+  try {
+    const r = await api(`/sequences/${selectedSeq}/verify?count=${count}&timeout=30`, { method: 'POST', signal: verifyAbort.signal });
+    cancelBtns.forEach(b => b.style.display = 'none');
+    if (r.status === 'no_pf') { vrDivs.forEach(d => d.innerHTML = '<span class="c-dim">No PureFunction</span>'); return; }
+    if (r.status === 'timeout') { vrDivs.forEach(d => d.innerHTML = '<span class="c-red">Timeout — no terms computed in time</span>'); return; }
+    const tested = r.tested || (r.results || []).length;
+    const statusLabel = r.partial
+      ? `<span class="c-yellow">Partial — ${tested}/${totalTerms} computed before timeout</span>`
+      : r.status === 'pass' ? `<span class="c-green">✓ All ${tested} terms match</span>`
+      : `<span class="c-red">✗ Mismatch found</span>`;
+    const results = r.results || [];
+    const failures = results.filter(v => !v.ok);
+    // Show all failures (up to 50), or all passes
+    const showResults = failures.length > 0 ? failures.slice(0, 50) : results;
+    const html = `
+      <div style="margin:8px 0">${statusLabel} <span class="c-dim">(${tested} terms tested)</span></div>
+      <div class="verify-grid">${showResults.map(v => `<div class="verify-row ${v.ok ? 'ok' : 'fail'}">
+        <span>a(${v.index})</span><span>expected: ${v.expected}</span>
+        <span>got: ${typeof v.got === 'object' ? JSON.stringify(v.got) : v.got}</span>
+        <span>${v.ok ? '✓' : '✗'}</span>
+      </div>`).join('')}</div>
+      ${failures.length > 50 ? `<div class="c-dim">…and ${failures.length - 50} more failures</div>` : ''}`;
+    vrDivs.forEach(d => d.innerHTML = html);
+    // If full verify passed, refresh sidebar to show ✓ badge
+    if (r.status === 'pass' && count === 0) {
+      selectedData = await api(`/sequences/${selectedSeq}`);
+      await loadSequences();
+      renderCurrentTab();
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') vrDivs.forEach(d => d.innerHTML = '<span class="c-yellow">Verification cancelled</span>');
+    else toast('Verify failed: ' + e.message, 'error');
+    cancelBtns.forEach(b => b.style.display = 'none');
+  }
+}
+
+function cancelVerify() { if (verifyAbort) { verifyAbort.abort(); verifyAbort = null; } }
+
+async function doSave() {
+  const body = {};
+  const pf = $('editPF')?.value?.trim();
+  const comment = $('editComment')?.value?.trim();
+  const cls = $('editClass')?.value;
+  const init = $('editInit')?.value?.trim();
+  if (pf !== undefined) body.PureFunction = pf || 'Missing["NotAvailable"]';
+  if (comment !== undefined) body.LLMComment = comment;
+  if (cls !== undefined) body.SequenceClassification = cls;
+  if (init !== undefined) body.Initialization = init;
+  try {
+    await api(`/sequences/${selectedSeq}`, {
+      method: 'PATCH', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    });
+    toast('Saved ✓');
+    selectedData = await api(`/sequences/${selectedSeq}`);
+    await loadSequences();
+  } catch (e) { toast('Save failed: ' + e.message, 'error'); }
+}
+
+async function doEnrich() {
+  if (!selectedSeq) return;
+  toast('Enriching with LLM…');
+  try {
+    const r = await api(`/sequences/${selectedSeq}/enrich`, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({})
+    });
+
+    // Use server-parsed fields
+    if (r.parsed) {
+      const p = r.parsed;
+      if (p.PureFunction && p.PureFunction !== 'Missing["NotAvailable"]') {
+        const el = $('editPF');
+        if (el) { el.value = p.PureFunction; updatePFPreview(); }
+      }
+      if (p.Initialization !== undefined) {
+        const el = $('editInit');
+        if (el) el.value = p.Initialization || '';
+      }
+      if (p.LLMComment) {
+        const el = $('editComment');
+        if (el) el.value = p.LLMComment;
+      }
+      if (p.Classification) {
+        const el = $('editClass');
+        if (el) {
+          for (const opt of el.options) {
+            if (opt.value.toLowerCase() === p.Classification.toLowerCase()) { el.value = opt.value; break; }
+          }
+        }
+      }
+    }
+
+    // Show raw response
+    if (r.raw) {
+      const rawDiv = $('enrichRawOutput');
+      const rawPre = $('enrichRawPre');
+      if (rawDiv && rawPre) {
+        rawPre.innerHTML = highlightWL(r.raw);
+        rawDiv.style.display = 'block';
+      }
+    }
+    toast('Enrichment received — fields updated. Review and Save.');
+  } catch (e) { toast('Enrich failed: ' + e.message, 'error'); }
+  // Always refresh last prompt display
+  try { const lp = await api('/prompt/last'); $('lastPromptUsed').value = lp.prompt || ''; } catch(e) {}
+}
+
+async function doReformat() {
+  try {
+    await api(`/sequences/${selectedSeq}/reformat`, {method: 'POST'});
+    toast('Reformatted ✓');
+    selectedData = await api(`/sequences/${selectedSeq}`);
+    if (currentTab === 'raw') loadRaw();
+  } catch (e) { toast('Reformat failed: ' + e.message, 'error'); }
+}
+
+async function doRebuild() {
+  try {
+    await api(`/sequences/${selectedSeq}/rebuild`, {method: 'POST'});
+    toast('Rebuilt ✓');
+    selectedData = await api(`/sequences/${selectedSeq}`);
+    if (currentTab === 'raw') loadRaw();
+    renderCurrentTab();
+  } catch (e) { toast('Rebuild failed: ' + e.message, 'error'); }
+}
+
+let _kernelConfirmPending = false;
+async function doKernelRestart() {
+  if (!_kernelConfirmPending) {
+    _kernelConfirmPending = true;
+    toast('Click again to confirm kernel restart');
+    setTimeout(() => { _kernelConfirmPending = false; }, 3000);
+    return;
+  }
+  _kernelConfirmPending = false;
+  toast('Restarting kernel…');
+  try {
+    await api('/kernel/restart', {method: 'POST'});
+    toast('Kernel restarted ✓');
+    await switchDir(currentDir);
+  } catch (e) { toast('Kernel restart failed: ' + e.message, 'error'); }
+}
+
+async function exportWXF() {
+  toast('Exporting WXF…');
+  try {
+    const r = await api('/export/wxf', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({dir_name: null}) });
+    toast(`Exported ${r.count} sequences to ${r.file}`);
+    window.open(`/api/export/download/${r.file}`, '_blank');
+  } catch (e) { toast('Export failed: ' + e.message, 'error'); }
+}
+
+// ── Prompt ──
+function togglePromptPanel() { $('promptPanel').classList.toggle('hidden'); }
+
+// Resize handle for prompt panel
+(function() {
+  const handle = document.getElementById('resizeHandle');
+  const panel = document.getElementById('promptPanel');
+  if (!handle || !panel) return;
+  let dragging = false, startX, startW;
+  handle.addEventListener('mousedown', e => {
+    dragging = true; startX = e.clientX; startW = panel.offsetWidth;
+    handle.classList.add('dragging');
+    document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const w = Math.max(280, Math.min(window.innerWidth * 0.6, startW - (e.clientX - startX)));
+    panel.style.width = w + 'px';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false; handle.classList.remove('dragging');
+    document.body.style.cursor = ''; document.body.style.userSelect = '';
+  });
+})();
+
+// Resize handle for sidebar
+(function() {
+  const handle = document.getElementById('sidebarResizeHandle');
+  const sidebar = document.getElementById('sidebar');
+  const app = document.querySelector('.app');
+  if (!handle || !sidebar) return;
+  let dragging = false, startX, startW;
+  handle.addEventListener('mousedown', e => {
+    dragging = true; startX = e.clientX; startW = sidebar.offsetWidth;
+    handle.classList.add('dragging');
+    document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const w = Math.max(180, Math.min(window.innerWidth * 0.5, startW + (e.clientX - startX)));
+    sidebar.style.width = w + 'px';
+    if (app) app.style.gridTemplateColumns = w + 'px 1fr auto';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false; handle.classList.remove('dragging');
+    document.body.style.cursor = ''; document.body.style.userSelect = '';
+  });
+})();
+
+async function loadPrompt() {
+  try {
+    const cfg = await api('/prompt');
+    $('promptModel').value = cfg.model || '{"Anthropic", "claude-sonnet-4-20250514"}';
+    $('systemPrompt').value = cfg.system_prompt;
+    $('enrichTemplate').value = cfg.enrichment_template;
+  } catch(e) { /* prompt endpoint may not exist */ }
+  try {
+    const lp = await api('/prompt/last');
+    $('lastPromptUsed').value = lp.prompt || '(no prompt sent yet)';
+  } catch(e) { /* ignore */ }
+}
+
+async function savePrompt() {
+  try {
+    await api('/prompt', { method: 'PUT', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ system_prompt: $('systemPrompt').value, enrichment_template: $('enrichTemplate').value, model: $('promptModel').value }) });
+    toast('Prompt saved ✓');
+  } catch (e) { toast('Save failed: ' + e.message, 'error'); }
+}
+
+// ── Helpers ──
+function extractValue(v) {
+  if (!v) return 'Missing';
+  if (typeof v === 'string') return v;
+  if (v.__type === 'Missing') return 'Missing';
+  if (v.__type === 'Function') return v.value;
+  if (v.value) return v.value;
+  return JSON.stringify(v);
+}
+
+function escHtml(s) {
+  if (typeof s !== 'string') s = String(s ?? '');
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toast(msg, type='info') {
+  const t = $('toast'); t.textContent = msg;
+  t.className = `toast show ${type}`;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); doSave(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); doVerify(0); }
+});
+
+init();
+</script>
+</body>
+</html>

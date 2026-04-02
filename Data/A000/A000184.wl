@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000184",
+ "FormerIDs" -> {"M2128", "N0843"},
+ "Revision" -> 51,
+ "LastModified" -> "Jan 19 2025 00:34:43",
  "Sequence" -> {2, 22, 164, 1030, 5868, 31388, 160648, 795846, 3845020, 18211380, 84876152, 390331292, 1775032504, 7995075960, 35715205136, 158401506118, 698102372988, 3059470021316, 13341467466520, 57918065919924, 250419305769512, 1078769490401032, 4631680461623664, 19825379450255900, 84622558822506328, 360270317908904328, 1530148541536781488, 6484511936352543096, 27423786092731382000, 115756362341775227888},
  "Name" -> "Number of genus 0 rooted maps with 3 faces with n vertices.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Magma" -> {"[n*((n+1)*(n+2)*Catalan(n+1) - 3*4^n)/12: n in [2..30]]; // _G. C. Greubel_, Jul 18 2024"},
  "SageMath" -> {"[n*(2*(2*n+1)*binomial(2*n,n) - 3*4^n)//12 for n in range(2,30)] # _G. C. Greubel_, Jul 18 2024"}
 |>,
- "FormerIDs" -> {"M2128", "N0843", "#51", "Jan", "19", "2025", "00:34:43"},
  "CrossReferenceIDs" -> {"A000108", "A029887", "A269920", "A270407"},
  "PureFunction" -> Function[n, 4^n*(Gamma[n + 3/2]/(3*Sqrt[Pi]*Gamma[n])) - n*4^(n - 1)],
  "LLMComment" -> "Counts genus 0 rooted maps with 3 faces and n vertices using a closed form involving Gamma functions derived by van Hoeij.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

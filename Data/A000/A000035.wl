@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000035",
+ "FormerIDs" -> {"M0001"},
+ "Revision" -> 264,
+ "LastModified" -> "Feb 02 2026 04:52:06",
  "Sequence" -> {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0},
  "Name" -> "Period 2: repeat [0, 1]; a(n) = n mod 2; parity of n.",
  "Comments" -> {"Least significant bit of n, lsb(n).", "Also decimal expansion of 1/99.", "Also the binary expansion of 1/3. - _Robert G. Wilson v_, Sep 01 2015", "a(n) = A134451(n) mod 2. - _Reinhard Zumkeller_, Oct 27 2007 [Corrected by _Jianing Song_, Nov 22 2019]", "Characteristic function of odd numbers: a(A005408(n)) = 1, a(A005843(n)) = 0. - _Reinhard Zumkeller_, Sep 29 2008", "A102370(n) modulo 2. - _Philippe Deléham_, Apr 04 2009", "Base b expansion of 1/(b^2-1) for any b >= 2 is 0.0101... (A005563 has b^2-1). - _Rick L. Shepherd_, Sep 27 2009", "Let A be the Hessenberg n X n matrix defined by: A[1,j] = j mod 2, A[i,i] := 1, A[i,i-1] = -1, and A[i,j] = 0 otherwise. Then, for n >= 1, a(n) = (-1)^n*charpoly(A,1). - _Milan Janjic_, Jan 24 2010", "From _R. J. Mathar_, Jul 15 2010: (Start)", "The sequence is the principal Dirichlet character of the reduced residue system mod 2 or mod 4 or mod 8 or mod 16 ...", "Associated Dirichlet L-functions are for example L(2,chi) = Sum_{n>=1} a(n)/n^2 == A111003,", "or L(3,chi) = Sum_{n>=1} a(n)/n^3 = 1.05179979... = 7*A002117/8,", "or L(4,chi) = Sum_{n>=1} a(n)/n^4 = 1.014678... = A092425/96. (End)", "Also parity of the nonnegative integers A001477. - _Omar E. Pol_, Jan 17 2012", "a(n) = (4/n), where (k/n) is the Kronecker symbol. See the Eric Weisstein link. - _Wolfdieter Lang_, May 28 2013", "Also the inverse binomial transform of A131577. - _Paul Curtz_, Nov 16 2016 [an observation forwarded by _Jean-François Alcover_]", "The emanation sequence for the globe category. That is take the globe category, take the corresponding polynomial comonad, consider its carrier polynomial as a generating function, and take the corresponding sequence. - _David Spivak_, Sep 25 2020", "For n > 0, a(n) is the alternating sum of the product of n increasing and n decreasing odd factors. For example, a(4) = 1*7 - 3*5 + 5*3 - 7*1 and a(5) = 1*9 - 3*7 + 5*5 - 7*3 + 9*1. - _Charlie Marion_, Mar 24 2022"},
@@ -21,12 +24,14 @@
  "Scheme" -> {"(define (A000035 n) (mod n 2)) ;; For R6RS. Use modulo in older Schemes like MIT/GNU Scheme. - _Antti Karttunen_, Mar 21 2017"},
  "Python" -> {"def A000035(n): return n & 1 # _Chai Wah Wu_, May 25 2022"}
 |>,
- "FormerIDs" -> {"M0001", "#264", "Feb", "02", "2026", "04:52:06"},
  "CrossReferenceIDs" -> {"A005811", "A007877", "A053644", "A059841", "A111003", "A131577", "A135416", "A154955", "A158289", "A233091", "A260686", "A266313", "A271751", "A271832", "A279313", "A279319", "A300707"},
  "FormattedWLCode" -> <|
  "Other" -> {HoldForm[PadLeft[{}, 110, {0, 1}]]}
 |>,
  "PureFunction" -> Function[n, Mod[n, 2]],
  "LLMComment" -> "Computes the parity of n by taking n modulo 2, resulting in an alternating sequence of 0 and 1.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 105
+|>]
 |>

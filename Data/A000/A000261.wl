@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000261",
+ "FormerIDs" -> {"M2949", "N1189"},
+ "Revision" -> 63,
+ "LastModified" -> "Dec 25 2025 17:25:47",
  "Sequence" -> {0, 1, 3, 13, 71, 465, 3539, 30637, 296967, 3184129, 37401155, 477471021, 6581134823, 97388068753, 1539794649171, 25902759280525, 461904032857319, 8702813980639617, 172743930157869827, 3602826440828270029, 78768746000235327495, 1801366114380914335441},
  "Name" -> "a(n) = n*a(n-1) + (n-3)*a(n-2), with a(1) = 0, a(2) = 1.",
  "Comments" -> {"With offset 1, permanent of (0,1)-matrix of size n X (n+d) with d=3 and n zeros not on a line. This is a special case of Theorem 2.3 of Seok-Zun Song et al. Extremes of permanents of (0,1)-matrices, pp. 201-202. - _Jaap Spies_, Dec 12 2003", "a(n+2)=:b(n), n>=1, enumerates the ways to distribute n beads, labeled differently from 1 to n, over a set of (unordered) necklaces, excluding necklaces with exactly one bead, and three indistinguishable, ordered, fixed cords, each allowed to have any number of beads. Beadless necklaces as well as a beadless cords contribute each a factor 1 in the counting, e.g., b(0):= 1*1 =1. See A000255 for the description of a fixed cord with beads.", "This produces for b(n) the exponential (aka binomial) convolution of the subfactorial sequence {A000166(n)} and the sequence {A001710(n+2)}. See the necklaces and cords problem comment in A000153. Therefore also the recurrence b(n) = (n+2)*b(n-1) + (n-1)*b(n-2) with b(-1)=0 and b(0)=1 holds. This comment derives from a family of recurrences found by Malin Sjodahl for a combinatorial problem for certain quark and gluon diagrams (Feb 27 2010). - _Wolfdieter Lang_, Jun 02 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2949", "N1189", "#63", "Dec", "25", "2025", "17:25:47"},
  "CrossReferenceIDs" -> {"A000153", "A000255", "A001909", "A001910", "A055790", "A086764", "A090010", "A090012", "A090016"},
  "PureFunction" -> Function[n, If[n < 2, 0, With[{m = n - 1}, Round[Gamma[m]*(m^3 + 6*m^2 + 8*m + 1)*(Exp[-1]/6)]]]],
  "LLMComment" -> "Computes a recurrence sequence a(n) = n*a(n-1) + (n-3)*a(n-2) with a(1)=0, a(2)=1, using the closed-form approximation via the Gamma function and exp(-1) (exact for n>1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

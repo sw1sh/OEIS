@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000239",
+ "FormerIDs" -> {"M2758", "N1109"},
+ "Revision" -> 37,
+ "LastModified" -> "Feb 06 2016 09:46:27",
  "Sequence" -> {1, 1, 3, 8, 28, 143, 933, 7150, 62310, 607445, 6545935, 77232740, 989893248, 13692587323, 203271723033, 3223180454138, 54362625941818, 971708196867905, 18347779304380995, 364911199401630640, 7624625589633857940, 166977535317365068775, 3824547112283439914893, 91440772473772839055238},
  "Name" -> "One-half of number of permutations of [n] with exactly one run of adjacent symbols differing by 1.",
  "Comments" -> {"First differences seem to be in A000130. - _Ralf Stephan_, Aug 28 2003"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2758", "N1109", "#37", "Feb", "06", "2016", "09:46:27"},
  "CrossReferenceIDs" -> {"A010030"},
- "LLMComment" -> "Half the number of permutations of [n] with exactly one run of adjacent symbols differing by 1; computed via a recurrence involving a polynomial in t with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "One-half of number of permutations of [n] with exactly one run of adjacent symbols differing by 1; translated directly from the Mathematica recurrence for S[n] and accumulated coefficient extraction.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 1, 1, Total[Table[Coefficient[S[k], t, 1]/2, {k, 1, n}]]]]
 |>

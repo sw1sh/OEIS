@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000104",
+ "FormerIDs" -> {"M1424", "N0560"},
+ "Revision" -> 75,
+ "LastModified" -> "Mar 21 2024 21:03:41",
  "Sequence" -> {1, 1, 1, 2, 5, 12, 35, 107, 363, 1248, 4460, 16094, 58937, 217117, 805475, 3001127, 11230003, 42161529, 158781106, 599563893, 2269506062, 8609442688, 32725637373, 124621833354, 475368834568, 1816103345752, 6948228104703, 26618671505989, 102102788362303},
  "Name" -> "Number of n-celled free polyominoes without holes.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1424", "N0560", "#75", "Mar", "21", "2024", "21:03:41"},
  "CrossReferenceIDs" -> {"A000105", "A006724", "A006746", "A006747", "A006748", "A006749", "A018190", "A054361", "A056877", "A056878", "A056879", "A056880", "A056881", "A056882", "A070765", "A266549", "A308300", "A357647", "A357648"},
- "LLMComment" -> "Counts n-celled free polyominoes that are simply connected (no holes); no closed-form formula or simple recurrence is known.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of n-celled free polyominoes without holes; no Mathematica code provided, and the Java source relies on specialized lattice-animal enumeration/canonicalization not readily expressible here as a concise pure WL function.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

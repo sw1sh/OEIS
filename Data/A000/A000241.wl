@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000241",
+ "FormerIDs" -> {"M2772", "N1115"},
+ "Revision" -> 141,
+ "LastModified" -> "Dec 01 2025 13:27:51",
  "Sequence" -> {0, 0, 0, 0, 0, 1, 3, 9, 18, 36, 60, 100, 150, 225, 315},
  "Name" -> "Crossing number of complete graph with n nodes.",
  "Comments" -> {"It was conjectured by A. Hill in 1958 (see Guy 1960 and Harary-Hill 1963) that a(n) = floor(n/2)*floor((n-1)/2)*floor((n-2)/2)*floor((n-3)/2)/4 (see A028723). This is also sometimes referred to as Guy's conjecture. - _N. J. A. Sloane_, Jan 21 2015", "Verified for n = 11, 12 by Shengjun Pan and R. Bruce Richter, in \"The Crossing Number of K_11 is 100\", J. Graph Theory 56 (2) (2007) 128-134.", "Also the sum of the dimensions of the irreducible representations of su(3) that first occur in the (n-5)-th tensor power of the tautological representation. - James Dolan (jdolan(AT)math.ucr.edu), Jun 02 2003", "From _Paul Barry_, Oct 02 2008: (Start)", "Another version of the conjecture is that a(n)=C(floor(n/2),2)*C(floor((n-1)/2),2).", "We conjecture that this sequence is also given by one half of the third coefficient of the denominator polynomial of the n-th convergent to the g.f. of n!.", "(End)", "From the Lackenby reference: \"One of the most basic questions in knot theory remains unresolved: is crossing number additive under connected sum? In other words, does the equality c(K1#K2) = c(K1) + c(K2) always hold, where c(K) denotes the crossing number of a knot K and K1#K2 is the connected sum of two (oriented) knots K1 and K2? Theorem 1.1. Let K1, . . .,Kn be oriented knots in the 3-sphere. Then (c(K1) + . . . + c(Kn)) / 152 <= c(K1# . . . #Kn) <= c(K1) + . . . + c(Kn).\" - _Jonathan Vos Post_, Aug 26 2009", "From the Pan and Richter reference: 0.8594 Z(n) <= a(n) <= Z(n), where Z(n) is the conjectured formula (Richter and Thomassen 1997, de Klerk et al. 2007). - _Danny Rorabaugh_, Mar 12 2015", "a(n) <= A028723(n) for n = 13-21, 23, 25, 27, and 29 based on crossing numbers equal to A028723(n) found using QuickCross. - _Eric W. Weisstein_, May 02 2019"},
@@ -17,9 +20,12 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2772", "N1115", "#141", "Dec", "01", "2025", "13:27:51"},
  "CrossReferenceIDs" -> {"A007333", "A014540", "A028723", "A030179", "A121021", "A191928"},
  "PureFunction" -> Function[n, Floor[(n/2)*Floor[(n - 1)/2]*Floor[(n - 2)/2]*(Floor[(n - 3)/2]/4)]],
  "LLMComment" -> "Crossing number of complete graph K_n, given by Guy's conjectured closed form floor(n/2)*floor((n-1)/2)*floor((n-2)/2)*floor((n-3)/2)/4",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 15,
+ "Errors" -> {"a(7) expected 9 got 10", "a(9) expected 36 got 40", "a(11) expected 100 got 110", "a(13) expected 225 got 243"}
+|>]
 |>

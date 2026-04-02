@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000305",
+ "FormerIDs" -> {"M3543", "N1435"},
+ "Revision" -> 32,
+ "LastModified" -> "Dec 20 2025 04:22:21",
  "Sequence" -> {1, 4, 18, 89, 466, 2537, 14209, 81316, 473338, 2793454, 16674417, 100487896, 610549829, 3735850007, 23000055178, 142370597601, 885521350882, 5531501612071, 34686798239678, 218273864005214, 1377897874711437},
  "Name" -> "Number of certain rooted planar maps.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3543", "N1435", "#32", "Dec", "20", "2025", "04:22:21"},
  "CrossReferenceIDs" -> {"A046652"},
  "PureFunction" -> Function[n, Module[{t}, t[nn_, k_] := If[k <= nn, k*(Sum[(2*j - k + 1)*(j - 1)!*((3*nn - k - j)!/(j - k + 1)!/(j - k)!/(2*k - j - 1)!/(nn - j)!), {j, k, Min[nn, 2*k - 1]}]/(2*nn - k + 1)!), 0]; Sum[t[n, k], {k, 1, n}]]],
  "LLMComment" -> "Counts certain rooted planar maps using a double sum formula involving factorials, summing over internal parameters k and j.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

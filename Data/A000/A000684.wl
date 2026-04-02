@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000684",
+ "FormerIDs" -> {"M2954", "N1192"},
+ "Revision" -> 73,
+ "LastModified" -> "Oct 27 2023 18:25:40",
  "Sequence" -> {1, 3, 13, 81, 721, 9153, 165313, 4244481, 154732801, 8005686273, 587435092993, 61116916981761, 9011561121239041, 1882834327457349633, 557257804202631217153, 233610656002563147038721, 138681207656726645785559041},
  "Name" -> "Number of colored labeled n-node graphs with 2 interchangeable colors.",
  "Comments" -> {"a(n) = A058872(n) + 1.  This sequence counts the empty graph on n nodes which is not allowed in A058872. - _Geoffrey Critzer_, Oct 07 2012"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=polcoeff(sum(k=1,n,x^k/(1-2^k*x +x*O(x^n))^k),n) \\\\ _Paul D. Hanna_, Sep 14 2009"}
 |>,
- "FormerIDs" -> {"M2954", "N1192", "#73", "Oct", "27", "2023", "18:25:40"},
  "CrossReferenceIDs" -> {"A000683", "A058872", "A111636", "A134531"},
  "PureFunction" -> Function[n, SeriesCoefficient[Sum[x^k/(1 - 2^k*x)^k, {k, 1, n + 5}], {x, 0, n}]],
  "LLMComment" -> "Counts colored labeled n-node graphs with 2 interchangeable colors; computed via the generating function Sum x^k/(1-2^k x)^k by extracting the coefficient of x^n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

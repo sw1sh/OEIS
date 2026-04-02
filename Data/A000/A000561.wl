@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000561",
+ "FormerIDs" -> {"M4245", "N1773"},
+ "Revision" -> 48,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {6, 44, 145, 336, 644, 1096, 1719, 2540, 3586, 4884, 6461, 8344, 10560, 13136, 16099, 19476, 23294, 27580, 32361, 37664, 43516, 49944, 56975, 64636, 72954, 81956, 91669, 102120, 113336, 125344, 138171, 151844, 166390, 181836, 198209, 215536, 233844, 253160, 273511, 294924, 317426, 341044},
  "Name" -> "Number of discordant permutations.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "PARI" -> {"for(n=3, 45, print1(n*(9*n^2 - 45*n + 58)/2, \", \")) \\\\ _G. C. Greubel_, Nov 23 2018"},
  "SageMath" -> {"[n*(9*n^2 - 45*n + 58)/2 for n in (3..45)] # _G. C. Greubel_, Nov 23 2018"}
 |>,
- "FormerIDs" -> {"M4245", "N1773", "#48", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, n*((9*n^2 - 45*n + 58)/2)],
  "LLMComment" -> "Counts discordant permutations using the closed-form cubic polynomial a(n) = n*(9n^2 - 45n + 58)/2 with offset n starting at 3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 42
+|>]
 |>

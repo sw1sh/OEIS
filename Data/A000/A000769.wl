@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000769",
+ "FormerIDs" -> {"M3252", "N1313"},
+ "Revision" -> 88,
+ "LastModified" -> "Feb 03 2026 18:06:12",
  "Sequence" -> {0, 1, 1, 4, 5, 11, 22, 57, 51, 156, 158, 566, 499, 1366, 3978, 5900, 7094, 19204, 32577},
  "Name" -> "No-3-in-line problem: number of inequivalent ways of placing 2n points on an n X n grid so that no 3 are in a line.",
  "Comments" -> {"This means no three points on any line, not just lines in the X or Y directions.", "A000755 gives the total number of solutions (as opposed to the number of equivalence classes).", "It is conjectured that a(n)=0 for all sufficiently large n.", "Flammenkamp's web site reports that at least one solution is known for all n <= 60.", "From _R. K. Guy_, Oct 22 2004: (Start)", "I got the no-three-in-line problem from Heilbronn over 50 years ago. See Section F4 in UPINT.", "In Canad. Math. Bull. 11 (1968) 527-531, MR 39 #129, Guy & Kelly conjecture that, for large n, at most (c + eps)*n points can be selected, where 3*c^3 = 2*Pi^2, i.e., c ~ 1.87.", "As recently as last March, Gabor Ellmann pointed out an error in our heuristic reasoning, which, when corrected, gives 3*c^2 = Pi^2, or c ~ 1.813799. (End)"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3252", "N1313", "#88", "Feb", "03", "2026", "18:06:12"},
  "CrossReferenceIDs" -> {"A000755", "A000938", "A037185", "A037186", "A037187", "A037188", "A037189", "A047840", "A194136", "A212807", "A235453", "A272651", "A277433", "A280537"},
  "LLMComment" -> "Counts inequivalent ways to place 2n points on an n x n grid with no 3 collinear; no known closed form exists for this combinatorial geometry problem.",
  "SequenceClassification" -> "Combinatorial"

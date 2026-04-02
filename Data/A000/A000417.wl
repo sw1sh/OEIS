@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000417",
+ "FormerIDs" -> {"M4392", "N1849"},
+ "Revision" -> 34,
+ "LastModified" -> "Jul 08 2017 01:16:32",
  "Sequence" -> {1, 7, 28, 105, 357, 1232, 4067, 13301, 42357, 132845, 409262, 1243767, 3727360, 11036649, 32300795, 93538278, 268164868, 761656685, 2144259516, 5986658951, 16583102077, 45593269265, 124464561544, 337479729179, 909156910290, 2434121462871, 6478440788169},
  "Name" -> "Euler transform of A000389.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<0, 0, polcoeff(exp(sum(k=1, n, x^k/(1-x^k)^6/k, x*O(x^n))), n)) /* _Joerg Arndt_, Apr 16 2010 */"}
 |>,
- "FormerIDs" -> {"M4392", "N1849", "#34", "Jul", "08", "2017", "01:16:32"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000294", "A000335", "A000391", "A000428", "A255965"},
  "PureFunction" -> Function[n, Module[{nn = n + 10, b}, b = Table[Binomial[k, 5], {k, 5, n + 15}]; Rest[CoefficientList[Series[Product[1/(1 - x^m)^b[[m]], {m, nn}], {x, 0, nn}], x]][[n]]]],
  "LLMComment" -> "Euler transform of A000389 (binomial(n,5)); computed by extracting the n-th coefficient of the product generating function using the Mathematica code from OEIS.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

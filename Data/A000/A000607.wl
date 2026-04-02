@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000607",
+ "FormerIDs" -> {"M0265", "N0093"},
+ "Revision" -> 241,
+ "LastModified" -> "Feb 17 2026 12:40:19",
  "Sequence" -> {1, 0, 1, 1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 9, 10, 12, 14, 17, 19, 23, 26, 30, 35, 40, 46, 52, 60, 67, 77, 87, 98, 111, 124, 140, 157, 175, 197, 219, 244, 272, 302, 336, 372, 413, 456, 504, 557, 614, 677, 744, 819, 899, 987, 1083, 1186, 1298, 1420, 1552, 1695, 1850, 2018, 2198, 2394, 2605, 2833, 3079, 3344},
  "Name" -> "Number of partitions of n into prime parts.",
  "Comments" -> {"a(n) gives the number of values of k such that A001414(k) = n. - _Howard A. Landman_, Sep 25 2001", "Let W(n) = {prime p: There is at least one number m whose spf is p, and sopfr(m) = n}. Let V(n,p) = {m: sopfr(m) = n, p belongs to W(n)}. Then a(n) = sigma(|V(n,p)|). E.g.: W(10) = {2,3,5}, V(10,2) = {30,32,36}, V(10,3) = {21}, V(10,5) = {25}, so a(10) = 3+1+1 = 5. - _David James Sycamore_, Apr 14 2018", "From _Gus Wiseman_, Jan 18 2020: (Start)", "Also the number of integer partitions such that the sum of primes indexed by the parts is n. For example, the sum of primes indexed by the parts of the partition (3,2,1,1) is prime(3)+prime(2)+prime(1)+prime(1) = 12, so (3,2,1,1) is counted under a(12). The a(2) = 1 through a(14) = 10 partitions are:", "1  2  11  3   22   4    32    41    33     5      43      6       44", "21  111  31   221   222   42     322    331     51      52", "211  1111  311   321    411    421     332     431", "2111  2211   2221   2222    422     3222", "11111  3111   3211    3221    3311", "21111  22111   4111    4211", "111111  22211   22221", "31111   32111", "211111  221111", "1111111", "(End)"},
@@ -21,9 +24,11 @@
  "Python" -> {"from sympy import primefactors\nl = [1, 0]\nfor n in range(2, 101):\nl.append(sum(sum(primefactors(k)) * l[n - k] for k in range(1, n + 1)) // n)\nl  # _Indranil Ghosh_, Jul 13 2017"},
  "Magma" -> {"[1] cat [#RestrictedPartitions(n,{p:p in PrimesUpTo(n)}): n in [1..100]]; // _Marius A. Burtea_, Jan 02 2019"}
 |>,
- "FormerIDs" -> {"M0265", "N0093", "#241", "Feb", "17", "2026", "12:40:19"},
  "CrossReferenceIDs" -> {"A000040", "A000041", "A000586", "A000720", "A001414", "A004526", "A014689", "A046113", "A046675", "A046676", "A048165", "A051034", "A056768", "A070214", "A112021", "A116865", "A128515", "A192541", "A261013", "A319265", "A319266", "A330953", "A331379", "A331385", "A331387", "A331415", "A331416", "A331417"},
  "PureFunction" -> Function[n, SeriesCoefficient[1/Product[1 - x^Prime[k], {k, 1, PrimePi[n] + 1}], {x, 0, n}]],
  "LLMComment" -> "Counts partitions of n into prime parts using the generating function 1/Product(1-x^p) over primes p, extracting the n-th series coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 67
+|>]
 |>

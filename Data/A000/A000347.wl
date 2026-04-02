@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000347",
+ "FormerIDs" -> {"M3929", "N1616"},
+ "Revision" -> 22,
+ "LastModified" -> "Jul 30 2024 02:18:11",
  "Sequence" -> {1, 5, 24, 84, 251, 653, 1543, 3341, 6763, 12879, 23446, 40883, 68757, 111976, 177358, 273926, 413784, 612430, 889959, 1271709, 1789841, 2483779, 3402623, 4605954, 6166614, 8171174, 10724604, 13950011, 17994136, 23029141, 29255902, 36908235, 46257694, 57616522, 71344257, 87853381, 107612397},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality x_1^(1/2) + x_2^(1/2) + x_3^(1/2) + x_4^(1/2) <= n for any four integers 1 <= x_1 <= x_2 <= x_3 <= x_4. - _R. J. Mathar_, Jul 03 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3929", "N1616", "#22", "Jul", "30", "2024", "02:18:11"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Number of partitions into non-integral powers; no known closed form, values are tabulated only.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partitions into non-integral powers; translated from the provided Java code by counting ordered nondecreasing quadruples 1<=a<=b<=c<=d with Sqrt[a]+Sqrt[b]+Sqrt[c]+Sqrt[d] <= n.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Count[Tuples[Range[n*(n + 1)], 4], {a_, b_, c_, d_} /; a <= b <= c <= d && Sqrt[a] + Sqrt[b] + Sqrt[c] + Sqrt[d] <= n]]
 |>

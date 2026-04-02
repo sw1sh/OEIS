@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000112",
+ "FormerIDs" -> {"M1495", "N0588"},
+ "Revision" -> 197,
+ "LastModified" -> "Dec 16 2025 15:07:09",
  "Sequence" -> {1, 1, 2, 5, 16, 63, 318, 2045, 16999, 183231, 2567284, 46749427, 1104891746, 33823827452, 1338193159771, 68275077901156, 4483130665195087},
  "Name" -> "Number of partially ordered sets (\"posets\") with n unlabeled elements.",
  "Comments" -> {"Also number of fixed effects ANOVA models with n factors, which may be both crossed and nested."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1495", "N0588", "#197", "Dec", "16", "2025", "15:07:09"},
  "CrossReferenceIDs" -> {"A000608", "A000798", "A001035", "A001930", "A006057", "A065066", "A079263", "A079265", "A263859", "A316978", "A319559", "A326939", "A326943", "A326944", "A326947", "A342447"},
- "LLMComment" -> "Counts the number of non-isomorphic partially ordered sets (posets) on n unlabeled elements; no known closed form exists and values are computed by exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of unlabeled posets; Mathematica code unavailable and Java only references external PosetsSequence without explicit algorithm.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000439",
+ "FormerIDs" -> {"M4608", "N1965"},
+ "Revision" -> 50,
+ "LastModified" -> "May 15 2023 11:50:53",
  "Sequence" -> {9, 30, 69, 133, 230, 369, 560, 814, 1143, 1560, 2079, 2715, 3484, 4403, 5490, 6764, 8245, 9954, 11913, 14145, 16674, 19525, 22724, 26298, 30275, 34684, 39555, 44919, 50808, 57255, 64294, 71960, 80289, 89318, 99085, 109629, 120990, 133209, 146328, 160390, 175439, 191520, 208679},
  "Name" -> "Powers of rooted tree enumerator.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "Magma" -> {"[(n^4 + 18*n^3 + 83*n^2 + 114*n)/24: n in [1..50]]; // _Vincenzo Librandi_, Mar 18 2020"},
  "Python" -> {"def a(n): return (n**4 + 18*n**3 + 83*n**2 + 114*n)//24\nprint([a(n) for n in range(1, 44)]) # _Michael S. Branicky_, Sep 30 2021"}
 |>,
- "FormerIDs" -> {"M4608", "N1965", "#50", "May", "15", "2023", "11:50:53"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (n^4 + 18*n^3 + 83*n^2 + 114*n)/24],
  "LLMComment" -> "Computes the nth term of a polynomial sequence related to powers of the rooted tree enumerator using the closed-form formula (n^4 + 18n^3 + 83n^2 + 114n)/24.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 43
+|>]
 |>

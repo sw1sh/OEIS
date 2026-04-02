@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000806",
+ "FormerIDs" -> {"M3982", "N1651"},
+ "Revision" -> 190,
+ "LastModified" -> "Feb 06 2026 09:03:12",
  "Sequence" -> {1, 0, 1, -5, 36, -329, 3655, -47844, 721315, -12310199, 234615096, -4939227215, 113836841041, -2850860253240, 77087063678521, -2238375706930349, 69466733978519340, -2294640596998068569, 80381887628910919255, -2976424482866702081004, 116160936719430292078411},
  "Name" -> "Bessel polynomial y_n(-1).",
  "Comments" -> {"a(n) can be seen as a subset of the unordered pairings of the first 2n integers (A001147) with forbidden pairs (i,i+1) for all i in [1,2n-1] (all adjacent integers). The circular version of this constraint is A003436. - _Olivier Gérard_, Feb 08 2011", "|a(n)| is the number of perfect matchings in the complement of P_{2n} where P_{2n} is the path graph on 2n vertices. - _Andrew Howroyd_, Mar 15 2016", "The unsigned version of these numbers now has its own entry: see A278990. - _N. J. A. Sloane_, Dec 07 2016"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, n = -n-1); sum(k=0, n, (2*n-k)! / (k! * (n-k)!) * (-1/2)^(n-k) )}; /* _Michael Somos_, Apr 02 2007 */", "{a(n) = local(A); if( n<0, n = -n-1); A = sqrt(1 + 2*x + x * O(x^n)); n! * polcoeff( exp(A-1) / A, n)}; /* _Michael Somos_, Apr 02 2007 */", "{a(n) = local(A); if( n<0, n = -n-1); n+=2; -(-1)^n * n! * polcoeff( serreverse( sum(k=1, n, k^(k-2)* x^k / k!, x * O(x^n))), n)}; /* _Michael Somos_, Apr 02 2007 */", "{a(n) = if( n<0, n=-n-1); contfracpnqn( vector( 2*n, k, (-1)^(k\\2) * if( k%2, k, 1))) [1,1] }; /* _Michael Somos_, Jan 27 2014 */"},
  "Magma" -> {"I:=[0,1]; [1] cat [n le 2 select I[n] else (1-2*n)*Self(n-1)+Self(n-2): n in [1..30]]; // _Vincenzo Librandi_, Apr 19 2015"}
 |>,
- "FormerIDs" -> {"M3982", "N1651", "#190", "Feb", "06", "2026", "09:03:12"},
  "CrossReferenceIDs" -> {"A001498", "A001515", "A003436", "A101682", "A278990"},
  "PureFunction" -> Function[n, Sum[Binomial[n, i]*((2*n - i)!/2^(n - i))*((-1)^(n - i)/n!), {i, 0, n}]],
  "LLMComment" -> "Computes the Bessel polynomial y_n(-1) using a closed-form binomial sum formula.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

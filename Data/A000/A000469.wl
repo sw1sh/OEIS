@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000469",
+ "FormerIDs" -> {},
+ "Revision" -> 54,
+ "LastModified" -> "Aug 02 2024 22:37:54",
  "Sequence" -> {1, 6, 10, 14, 15, 21, 22, 26, 30, 33, 34, 35, 38, 39, 42, 46, 51, 55, 57, 58, 62, 65, 66, 69, 70, 74, 77, 78, 82, 85, 86, 87, 91, 93, 94, 95, 102, 105, 106, 110, 111, 114, 115, 118, 119, 122, 123, 129, 130, 133, 134, 138, 141, 142, 143, 145, 146, 154, 155, 158},
  "Name" -> "1 together with products of 2 or more distinct primes.",
  "Comments" -> {"Nonprime squarefree numbers.", "Except for 1, composite n such that the squarefree part of n is greater than phi(n). - _Benoit Cloitre_, Apr 06 2002"},
@@ -19,8 +22,8 @@
  "Haskell" -> {"a000469 n = a000469_list !! (n-1)\na000469_list = filter ((== 0) . a010051) a005117_list\n-- _Reinhard Zumkeller_, Mar 21 2014"},
  "Python" -> {"from math import isqrt\nfrom sympy import primepi, mobius\ndef A000469(n):\ndef f(x): return n+primepi(x)+x-sum(mobius(k)*(x//k**2) for k in range(1, isqrt(x)+1))\nm, k = n, f(n)\nwhile m != k:\nm, k = k, f(k)\nreturn m # _Chai Wah Wu_, Aug 02 2024"}
 |>,
- "FormerIDs" -> {"#54", "Aug", "02", "2024", "22:37:54"},
  "CrossReferenceIDs" -> {"A000010", "A005117", "A007913", "A010051", "A120944", "A239508", "A239509"},
- "LLMComment" -> "Numbers that are 1 or squarefree composites (squarefree but not prime); no simple closed-form formula exists for the n-th term, requiring sieving or enumeration.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "1 together with products of 2 or more distinct primes; translated from Mathematica code Select[Range[200], !PrimeQ[#] && PrimeOmega[#] == PrimeNu[#] &].",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, If[n == 1, 1, Select[Range[2, 10*n],  !PrimeQ[#1] && SquareFreeQ[#1] & ][[n - 1]]]]
 |>

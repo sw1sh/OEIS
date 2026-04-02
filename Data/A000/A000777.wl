@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000777",
+ "FormerIDs" -> {},
+ "Revision" -> 33,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {1, 2, 7, 24, 83, 293, 1055, 3860, 14299, 53481, 201551, 764217, 2912167, 11143499, 42791039, 164812364, 636438059, 2463251009, 9552773999, 37112526989, 144410649239, 562724141459, 2195581527359, 8576490341249, 33537507830423, 131272552839203, 514285886020255},
  "Name" -> "a(n) = (n+2)*Catalan(n) - 1.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n) = (n+2)*binomial(2*n,n)/(n+1) - 1; \\\\ _Michel Marcus_, Sep 11 2016"},
  "Magma" -> {"[(n+2)*Catalan(n)-1: n in [0..30]]; // _Vincenzo Librandi_, Sep 11 2016"}
 |>,
- "FormerIDs" -> {"#33", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {"A000108", "A000984", "A038665"},
  "PureFunction" -> Function[n, (n + 2)*CatalanNumber[n] - 1],
  "LLMComment" -> "Computes (n+2)*Catalan(n)-1 directly using the closed-form formula with Mathematica's built-in CatalanNumber.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

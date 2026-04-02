@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000734",
+ "FormerIDs" -> {},
+ "Revision" -> 46,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 2, 5, 15, 49, 177, 715, 3255, 16689, 95777, 609875, 4270695, 32624329, 269995377, 2406363835, 22979029335, 234062319969, 2533147494977, 29027730898595, 351112918079175, 4470508510495609, 59766296291090577},
  "Name" -> "Boustrophedon transform of 1,1,2,4,8,16,32,...",
  "Comments" -> {"Binomial transform of A062272. - _Paul Barry_, Jan 21 2005"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000734 n = sum $ zipWith (*) (a109449_row n) (1 : a000079_list)\n-- _Reinhard Zumkeller_, Nov 04 2013"},
  "Python" -> {"from itertools import count, accumulate, islice\ndef A000734_gen(): # generator of terms\nyield 1\nblist, m = (1,), 1\nwhile True:\nyield (blist := tuple(accumulate(reversed(blist),initial=m)))[-1]\nm *= 2\nA000734_list = list(islice(A000734_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#46", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000079", "A000752", "A109449"},
  "PureFunction" -> Function[n, With[{terms = CoefficientList[Series[(1 + E^(2*x))*((Sec[x] + Tan[x])/2), {x, 0, n + 1}], x]}, Round[terms[[n + 1]]*n!]]],
  "LLMComment" -> "Boustrophedon transform of powers of 2 (with initial 1); computed via the e.g.f. (1+exp(2x))(sec(x)+tan(x))/2 by extracting the n-th coefficient and multiplying by n!.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

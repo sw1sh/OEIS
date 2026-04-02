@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000526",
+ "FormerIDs" -> {"M5387", "N2340"},
+ "Revision" -> 41,
+ "LastModified" -> "Mar 24 2023 09:04:24",
  "Sequence" -> {125, 1296, 8716, 47787, 232154, 1040014, 4395772, 17781210, 69498964, 264248924, 982218072, 3582421612, 12857819052, 45515994861, 159205157535, 551049504784, 1889714853263, 6427147635062, 21698583468717},
  "Name" -> "Number of partially labeled trees with n nodes (5 of which are labeled).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5387", "N2340", "#41", "Mar", "24", "2023", "09:04:24"},
  "CrossReferenceIDs" -> {"A034799"},
- "LLMComment" -> "Counts partially labeled trees with n nodes where 5 nodes are labeled; computed via the generating function involving rooted tree g.f. B(x), no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partially labeled trees with n nodes (5 labeled), translated directly from the provided Mathematica code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[Bser[n - 4]^5*((125 - 204*Bser[n - 4] + 118*Bser[n - 4]^2 - 24*Bser[n - 4]^3)/(1 - Bser[n - 4])^7), {x, 0, n}]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000168",
+ "FormerIDs" -> {"M1940", "N0768"},
+ "Revision" -> 209,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 2, 9, 54, 378, 2916, 24057, 208494, 1876446, 17399772, 165297834, 1602117468, 15792300756, 157923007560, 1598970451545, 16365932856990, 169114639522230, 1762352559231660, 18504701871932430, 195621134074714260, 2080697516976506220, 22254416920705240440, 239234981897581334730, 2583737804493878415084},
  "Name" -> "a(n) = 2*3^n*(2*n)!/(n!*(n+2)!).",
  "Comments" -> {"Number of rooted planar maps with n edges. - _Don Knuth_, Nov 24 2013", "Number of rooted 4-regular planar maps with n vertices.", "Also, number of doodles with n crossings, irrespective of the number of loops.", "From _Karol A. Penson_, Sep 02 2010: (Start)", "Integral representation as n-th moment of a positive function on the (0,12) segment of the x axis. This representation is unique as it is the solution of the Hausdorff moment problem.", "a(n) = Integral_{x=0..12} ((x^n*(4/9)*(1 - x/12)^(3/2)) / (Pi*sqrt(x/3))).  (End)", "Also, the number of distinct underlying shapes of closed normal linear lambda terms of a given size, where the shape of a lambda term abstracts away from its variable binding. [N. Zeilberger, 2015] - _N. J. A. Sloane_, Sep 18 2016", "The September 2018 talk by Noam Zeilberger (see link to video) connects three topics (planar maps, Tamari lattices, lambda calculus) and eight sequences: A000168, A000260, A000309, A000698, A000699, A002005, A062980, A267827. - _N. J. A. Sloane_, Sep 17 2018", "Number of well-labeled trees (Bona, 2015). - _N. J. A. Sloane_, Dec 25 2018"},
@@ -18,9 +21,11 @@
  "PARI" -> {"{a(n) = if( n<0, 0, 2 * 3^n * (2*n)! / (n! * (n+2)!))}; /* _Michael Somos_, Nov 25 2013 */"},
  "Magma" -> {"[(2*Catalan(n)*3^n)/(n+2): n in [1..30]]; // _Vincenzo Librandi_, Sep 04 2014"}
 |>,
- "FormerIDs" -> {"M1940", "N0768", "#209", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000168", "A000260", "A000309", "A000698", "A000699", "A002005", "A005470", "A006300", "A006301", "A062980", "A101486", "A104742", "A215402", "A238355", "A238356", "A238357", "A238358", "A238359", "A238360", "A267827"},
  "PureFunction" -> Function[n, 2*3^n*((2*n)!/(n!*(n + 2)!))],
  "LLMComment" -> "Counts rooted planar maps with n edges; computed directly via the closed-form formula 2*3^n*(2n)!/(n!*(n+2)!).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

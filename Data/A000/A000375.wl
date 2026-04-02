@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000375",
+ "FormerIDs" -> {},
+ "Revision" -> 90,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 1, 2, 4, 7, 10, 16, 22, 30, 38, 51, 65, 80, 101, 113, 139, 159, 191, 221},
  "Name" -> "Topswops (1): start by shuffling n cards labeled 1..n. If top card is m, reverse order of top m cards, then repeat. a(n) is the maximal number of steps before top card is 1.",
  "Comments" -> {"Knuth's algorithm can be extended by considering unsorted large unmovable segments: xxx645, e.g. will never move 6, 4, or 5. - Quan T. Nguyen, William Fahle (waf013000(AT)utdallas.edu), Oct 12 2010", "For n=17, there are two longest-winded permutations (or orders of cards) that take 159 steps of \"topswopping moves\" before the top card is 1. (8 15 17 13 9 4 6 3 2 12 16 14 11 5 10 1 7) terminates at (1 6 2 4 9 3 7 8 5 10 11 12 13 14 15 16 17), and (2 10 15 11 7 14 5 16 6 4 17 13 1 3 8 9 12) terminates in sorted order, i.e., (1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17). - Quan T. Nguyen, William Fahle (tuongquan.nguyen(AT)utdallas.edu), Oct 21 2010", "Lower bounds for the next terms are a(18)>=191, a(19)>=221, a(20)>=249, a(21)>=282, a(22)>=335, a(23)>=382. - _Hugo Pfoertner_, May 21 2011; updated Oct 08 2016"},
@@ -18,8 +21,8 @@
  "PARI" -> {"a(n)=my(s,t,v);for(i=1,n!,v=numtoperm(n,i);t=0;while(v[1]>1,v=if(v[1]<n,concat(Vecrev(v[1..v[1]]),v[v[1]+1..n]),Vecrev(v));t++);s=max(s,t));s \\\\ _Charles R Greathouse IV_, Oct 14 2013"},
  "Python" -> {"from itertools import permutations as P\ndef ts(d, var=1): # algorithm VARiation\ns, m = 0, d[0]\nwhile m != 1:\nd = (d[:m])[::-1] + d[m:]\ns, m = s+1, d[0]\nif var==2: return s*(list(d)==sorted(d))\nreturn s\ndef a(n):\nreturn max(ts(d) for d in P(range(1, n+1)))\nprint([a(n) for n in range(1, 11)]) # _Michael S. Branicky_, Dec 11 2020"}
 |>,
- "FormerIDs" -> {"#90", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000376", "A123398"},
- "LLMComment" -> "Topswops sequence: maximum number of card-reversal steps over all permutations of n cards; no closed-form formula exists, computed by exhaustive search over all n! permutations.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Topswops maximum stopping time; directly translated from the given Mathematica code using permutation search.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Max[(Length[NestWhileList[Flatten[{Reverse[Take[#1, First[#1]]], Take[#1, -(Length[#1] - First[#1])]}] & , #1, First[#1] != 1 & ]] - 1 & ) /@ Permutations[Range[n]]]]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000294",
+ "FormerIDs" -> {"M3393", "N1372"},
+ "Revision" -> 126,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, 4, 10, 26, 59, 141, 310, 692, 1483, 3162, 6583, 13602, 27613, 55579, 110445, 217554, 424148, 820294, 1572647, 2992892, 5652954, 10605608, 19765082, 36609945, 67405569, 123412204, 224728451, 407119735, 733878402, 1316631730, 2351322765, 4180714647, 7401898452, 13051476707, 22922301583, 40105025130, 69909106888, 121427077241, 210179991927, 362583131144},
  "Name" -> "Expansion of g.f. Product_{k >= 1} (1 - x^k)^(-k*(k+1)/2).",
  "Comments" -> {"Number of partitions of n if there are k(k+1)/2 kinds of k (k=1,2,...). E.g., a(3)=10 because we have six kinds of 3, three kinds of 2+1 because there are three kinds of 2 and 1+1+1+1. - _Emeric Deutsch_, Mar 23 2005", "Euler transform of the triangular numbers 1,3,6,10,...", "Equals A028377: [1, 1, 3, 9, 19, 46, 100, ...] convolved with the aerated version of A000294: [1, 0, 1, 0, 4, 0, 10, 0, 26, 0, 59, ...]. - _Gary W. Adamson_, Jun 13 2009", "The formula for p3(n) in the article by S. Finch (page 2) is incomplete, terms with n^(1/2) and n^(1/4) are also needed. These terms are in the article by Mustonen and Rajesh (page 2) and agree with my results, but in both articles the multiplicative constant is marked only as C, resp. c3(m). The following is a closed form of this constant: Pi^(1/24) * exp(1/24 - Zeta(3) / (8*Pi^2) + 75*Zeta(3)^3 / (2*Pi^8)) / (A^(1/2) * 2^(157/96) * 15^(13/96)) = A255939 = 0.213595160470..., where A = A074962 is the Glaisher-Kinkelin constant and Zeta(3) = A002117. - _Vaclav Kotesovec_, Mar 11 2015 [The new version of \"Integer Partitions\" by S. Finch contains the missing terms, see pages 2 and 5. - _Vaclav Kotesovec_, May 12 2015]", "Number of solid partitions of corner-hook volume n (see arXiv:2009.00592 among links for definition). E.g., a(2) = 1 because there is only one solid partition [[[2]]] with cohook volume 2; a(3) = 4 because we have three solid partitions with two 1's (entry at (1,1,1) contributes 1, another entry at (2,1,1) or (1,2,1) or (1,1,2) contributes 2 to corner-hook volume) and one solid partition with single entry 3 (which contributes 3 to the corner-hook volume). Namely as 3D arrays [[[1],[1]]],[[[1]],[[1]]],[[[1]],[[1]]], [[[3]]]. - _Alimzhan Amanov_, Jul 13 2021"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)=if(n<0, 0, polcoeff(exp(sum(k=1, n, x^k/(1-x^k)^3/k, x*O(x^n))), n)) \\\\ _Joerg Arndt_, Apr 16 2010"},
  "SageMath" -> {"# uses[EulerTransform from A166861]\nb = EulerTransform(lambda n: binomial(n+1, 2))\nprint([b(n) for n in range(37)]) # _Peter Luschny_, Nov 11 2020"}
 |>,
- "FormerIDs" -> {"M3393", "N1372", "#126", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000293", "A000335", "A000391", "A000417", "A000428", "A007294", "A007326", "A028377", "A255939", "A255965", "A278403"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[k_] := a[k] = (1/(2*k))*Sum[(DivisorSigma[2, j] + DivisorSigma[3, j])*a[k - j], {j, 1, k}]; a[n]]],
  "LLMComment" -> "Coefficients of the generating function Product_{k>=1} (1-x^k)^(-k*(k+1)/2), computed via the recurrence a(n) = (1/(2n)) * Sum_{k=1..n} (sigma_2(k)+sigma_3(k))*a(n-k) with a(0)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 41
+|>]
 |>

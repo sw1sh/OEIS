@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000736",
+ "FormerIDs" -> {},
+ "Revision" -> 48,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 2, 4, 10, 32, 120, 513, 2455, 13040, 76440, 492231, 3465163, 26530503, 219754535, 1959181266, 18710532565, 190588702776, 2062664376064, 23636408157551, 285900639990875, 3640199365715769, 48665876423760247},
  "Name" -> "Boustrophedon transform of Catalan numbers 1, 1, 1, 2, 5, 14, ...",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000736 n = sum $ zipWith (*) (a109449_row n) (1 : a000108_list)\n-- _Reinhard Zumkeller_, Nov 05 2013"},
  "Python" -> {"from itertools import accumulate, count, islice\ndef A000736_gen(): # generator of terms\nyield 1\nblist, c = (1,), 1\nfor i in count(0):\nyield (blist := tuple(accumulate(reversed(blist),initial=c)))[-1]\nc = c*(4*i+2)//(i+2)\nA000736_list = list(islice(A000736_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#48", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000108", "A000753", "A109449"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := If[m == 0, 1, CatalanNumber[m - 1]]; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of Catalan numbers, computed via a triangular recurrence where each row is built from the previous row in alternating directions.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

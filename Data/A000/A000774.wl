@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000774",
+ "FormerIDs" -> {},
+ "Revision" -> 101,
+ "LastModified" -> "Feb 20 2026 10:48:39",
  "Sequence" -> {1, 2, 5, 17, 74, 394, 2484, 18108, 149904, 1389456, 14257440, 160460640, 1965444480, 26029779840, 370643938560, 5646837369600, 91657072281600, 1579093018675200, 28779361764249600, 553210247226470400, 11185850044938240000, 237335752951879680000},
  "Name" -> "a(n) = n!*(1 + Sum_{i=1..n} 1/i).",
  "Comments" -> {"Number of {12,12*,21}-avoiding signed permutations in the hyperoctahedral group.", "Let M be the n X n matrix with M( i, i ) = i+1, other entries = 1. Then a(n) = det(M); example: a(3) = 17 = det([2, 1, 1; 1, 3, 1; 1, 1, 4]). - _Philippe Deléham_, Jun 13 2005.", "With offset 1: number of permutations of the n-set into at most two cycles. - _Joerg Arndt_, Jun 22 2009", "A ball goes with probability 1/(k+1) from place k to a place j with j=0..k; a(n)/n! is the average number of steps from place n to place 0. - _Paul Weisenhorn_, Jun 03 2010", "a(n) is a multiple of A025527(n). - _Charles R Greathouse IV_, Oct 16 2012"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=n!*(1+sum(j=1,n, 1/j ));", "{a(n)=if(n==0, 1, polcoeff(1+x-sum(k=0, n-1, a(k)*x^k/prod(j=1, k+1, (1+j*x+x*O(x^n)) )), n))} /* _Paul D. Hanna_, Mar 01 2012 */"}
 |>,
- "FormerIDs" -> {"#101", "Feb", "20", "2026", "10:48:39"},
  "CrossReferenceIDs" -> {"A000254", "A000776", "A081046"},
  "PureFunction" -> Function[n, n!*(1 + Sum[1/i, {i, 1, n}])],
  "LLMComment" -> "Computes n!*(1 + HarmonicNumber[n]) using the closed-form formula directly; for n=0 the sum is empty so a(0)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

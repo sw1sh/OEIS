@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000273",
+ "FormerIDs" -> {"M3032", "N1229"},
+ "Revision" -> 129,
+ "LastModified" -> "Dec 15 2025 11:49:42",
  "Sequence" -> {1, 1, 3, 16, 218, 9608, 1540944, 882033440, 1793359192848, 13027956824399552, 341260431952972580352, 32522909385055886111197440, 11366745430825400574433894004224, 14669085692712929869037096075316220928, 70315656615234999521385506555979904091217920},
  "Name" -> "Number of unlabeled simple digraphs with n nodes.",
  "Comments" -> {},
@@ -18,8 +21,8 @@
  "PARI" -> {"permcount(v) = {my(m=1,s=0,k=0,t); for(i=1,#v,t=v[i]; k=if(i>1&&t==v[i-1],k+1,1); m*=t*k;s+=t); s!/m}\nedges(v) = {sum(i=2, #v, sum(j=1, i-1, 2*gcd(v[i],v[j]))) + sum(i=1, #v, v[i]-1)}\na(n) = {my(s=0); forpart(p=n, s+=permcount(p)*2^edges(p)); s/n!} \\\\ _Andrew Howroyd_, Oct 22 2017"},
  "Python" -> {"from math import gcd, factorial\nfrom sympy.utilities.iterables import partitions\ndef permcount(v):\nm, s, k = 1, 0, 0\nfor i, t in enumerate(v):\nk = k+1 if i > 0 and t == v[i-1] else 1; m *= t*k; s += t\nreturn factorial(s)//m\ndef edges(v): return sum(sum(2*gcd(v[i], v[j]) for j in range(i)) for i in range(1, len(v))) + sum(vi-1 for vi in v)\ndef a(n):\ns = 0\nfor p in partitions(n):\npvec = []\nfor i in sorted(p): pvec.extend([i]*p[i])\ns += permcount(pvec)*2**edges(pvec)\nreturn s//factorial(n)\nprint([a(n) for n in range(15)]) # _Michael S. Branicky_, Nov 14 2022 after _Andrew Howroyd_", "from itertools import combinations\nfrom math import prod, factorial, gcd\nfrom fractions import Fraction\nfrom sympy.utilities.iterables import partitions\ndef A000273(n): return int(sum(Fraction(1<<sum(p[r]*p[s]*gcd(r,s)<<1 for r,s in combinations(p.keys(),2))+sum(r*(q*r-1) for q, r in p.items()),prod(q**r*factorial(r) for q, r in p.items())) for p in partitions(n))) # _Chai Wah Wu_, Jul 05 2024"}
 |>,
- "FormerIDs" -> {"M3032", "N1229", "#129", "Dec", "15", "2025", "11:49:42"},
  "CrossReferenceIDs" -> {"A052283", "A217654"},
- "LLMComment" -> "Counts unlabeled simple digraphs (directed graphs without self-loops) with n nodes using Burnside/Polya enumeration over the symmetric group acting on ordered pairs; no closed-form formula exists, only asymptotic and computational methods via cycle index of PairGroup.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of unlabeled simple digraphs with n nodes; translated from the PARI/Mathematica partition-sum code using permcount(v) and edges(v).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n == 0, 1, Sum[(Total[p]!/Times @@ Table[i^Counts[p][i]*Counts[p][i]!, {i, Keys[Counts[p]]}])*2^(Sum[2*GCD[p[[i]], p[[j]]], {i, 2, Length[p]}, {j, 1, i - 1}] + Total[p - 1]), {p, IntegerPartitions[n]}]/n!]]
 |>

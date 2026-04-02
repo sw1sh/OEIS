@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000575",
+ "FormerIDs" -> {"M4729", "N2021"},
+ "Revision" -> 54,
+ "LastModified" -> "Jun 24 2023 21:41:23",
  "Sequence" -> {10, 80, 365, 1246, 3535, 8800, 19855, 41470, 81367, 151580, 270270, 464100, 771290, 1245488, 1960610, 3016820, 4547840, 6729800, 9791859, 14028850, 19816225, 27627600, 38055225, 51833730, 69867525, 93262260, 123360780, 161784040, 210477476, 271763360},
  "Name" -> "Tenth column of quintinomial coefficients.",
  "Comments" -> {"In the Carlitz et al. reference a(n)= Q_{5,n+2}(2), n >= 0, with a(n)=binomial(11+n,n+2)-(n+3)*binomial(n+6,n+2), (eq.(3.3), p. 356, with n=5, m->n+2,r=2). Q_{5,m}(2) is the number of sequences (i_1,i_2,...,i_m) with i_s, s=1,...,m, from {1,2,3,4,5} (repetitions allowed), with exactly 2 increases between successive elements (first position is counted as an increase)."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = polcoeff((1+x+x^2+x^3+x^4)^(n+3), 9); \\\\ _Joerg Arndt_, Aug 04 2015"}
 |>,
- "FormerIDs" -> {"M4729", "N2021", "#54", "Jun", "24", "2023", "21:41:23"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Binomial[n + 6, 6]*((n^3 + 42*n^2 + 677*n + 5040)/504)],
  "LLMComment" -> "Tenth column of quintinomial coefficients; computed via closed-form formula using a binomial coefficient times a cubic polynomial divided by 9!/6! = 504.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

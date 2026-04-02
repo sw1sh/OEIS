@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000066",
+ "FormerIDs" -> {"M1013", "N0380"},
+ "Revision" -> 58,
+ "LastModified" -> "Feb 16 2025 08:32:19",
  "Sequence" -> {4, 6, 10, 14, 24, 30, 58, 70, 112, 126},
  "Name" -> "Smallest number of vertices in trivalent graph with girth (shortest cycle) = n.",
  "Comments" -> {"Also called the order of the (3,n) cage graph.", "Recently (unpublished) McKay and Myrvold proved that the minimal graph on 112 vertices is unique. - May 20 2003", "If there are n vertices and e edges, then 3n=2e, so n is always even.", "Current lower bounds for a(13)..a(32) are 202, 258, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, 6144, 8192, 12288, 16384, 24576, 32768, 49152, 65536, 98304, 131072. - from Table 3 of the Dynamic cage survey via _Jason Kimberley_, Dec 31 2012", "Current upper bounds for a(13)..a(32) are 272, 384, 620, 960, 2176, 2560, 4324, 5376, 16028, 16206, 49326, 49608, 108906, 109200, 285852, 415104, 1141484, 1143408, 3649794, 3650304. - from Table 3 of the Dynamic cage survey via _Jason Kimberley_, Dec 31 2012"},
@@ -17,12 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1013", "N0380", "#58", "Feb", "16", "2025", "08:32:19"},
  "CrossReferenceIDs" -> {"A006787", "A037233", "A052453", "A054760", "A191595", "A218553", "A218554", "A218555"},
  "FormattedWLCode" -> <|
  
 |>,
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "The sequence values are the orders of cubic (3,g)-cages, which are determined through combinatorial search as no general closed-form formula exists.",
+ "PureFunction" -> Missing["NotAvailable"],
+ "LLMComment" -> "Smallest number of vertices in a trivalent graph of girth n; only Java exhaustive graph-generation code is given, and a faithful pure-WL implementation would require full graph enumeration machinery.",
  "SequenceClassification" -> "Combinatorial"
 |>

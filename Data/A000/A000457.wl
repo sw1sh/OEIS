@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000457",
+ "FormerIDs" -> {"M4736", "N2028"},
+ "Revision" -> 71,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {1, 10, 105, 1260, 17325, 270270, 4729725, 91891800, 1964187225, 45831035250, 1159525191825, 31623414322500, 924984868933125, 28887988983603750, 959493919812553125, 33774185977401870000, 1255977541034632040625},
  "Name" -> "Exponential generating function: (1+3*x)/(1-2*x)^(7/2).",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"for(n=0, 30, print1((2*n+3)!/(3!*n!*2^n), \", \")) \\\\ _G. C. Greubel_, May 15 2018"},
  "Magma" -> {"[Factorial(2*n+3)/(6*Factorial(n)*2^n): n in [0..30]]; // _G. C. Greubel_, May 15 2018"}
 |>,
- "FormerIDs" -> {"M4736", "N2028", "#71", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A000906", "A001497", "A130757", "A134991", "A160473", "A163939"},
  "PureFunction" -> Function[n, (2*n + 3)!/(6*n!*2^n)],
  "LLMComment" -> "Computes a(n) = (2n+3)!/(3!*n!*2^n) using the closed-form formula from the EGF (1+3x)/(1-2x)^(7/2)",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

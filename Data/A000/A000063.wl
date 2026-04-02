@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000063",
+ "FormerIDs" -> {"M0978", "N0367"},
+ "Revision" -> 49,
+ "LastModified" -> "Feb 03 2016 16:02:42",
  "Sequence" -> {1, 1, 2, 4, 5, 14, 14, 39, 42, 132, 132, 424, 429, 1428, 1430, 4848, 4862, 16796, 16796, 58739, 58786, 208012, 208012, 742768, 742900, 2674426, 2674440, 9694416, 9694845, 35357670, 35357670, 129643318, 129644790, 477638700, 477638700, 1767258328, 1767263190, 6564120288},
  "Name" -> "Symmetrical dissections of an n-gon.",
  "Comments" -> {"This sequence, S_n in Guy's 1958 paper, counts triangulations of a regular n-gon into n-2 triangles such that the only symmetries of the triangulation are the identity and a single reflection (\"symmetry of a kite\").  Triangulations related by a symmetry of the underlying n-gon do not count as distinct. - _Joseph Myers_, Jun 21 2012", "A000108 is a subsequence, see formula. - _Ralf Stephan_, Aug 19 2004 (edited, _Joerg Arndt_, Aug 31 2014)"},
@@ -17,12 +20,14 @@
  "OtherCode" -> <|
  "PARI" -> {"C(n)=if(type(n)==type(1), binomial(2*n,n)/(n+1), 0);\na(n)=C(floor(n/2)-1) - C(n/4-1) - C(n/6-1);\nvector(66,n, a(n+4))\n\\\\ _Joerg Arndt_, Aug 31 2014"}
 |>,
- "FormerIDs" -> {"M0978", "N0367", "#49", "Feb", "03", "2016", "16:02:42"},
  "CrossReferenceIDs" -> {},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[c[n_Integer] := CatalanNumber[n]; c[_] = 0; a[n_] := c[Floor[n/2] - 1] - c[n/4 - 1] - c[n/6 - 1]; Array[a, 40, 5]]}
 |>,
  "PureFunction" -> Function[n, CatalanNumber[Floor[n/2] - 1] - If[Mod[n, 4] == 0, CatalanNumber[n/4 - 1], 0] - If[Mod[n, 6] == 0, CatalanNumber[n/6 - 1], 0]],
  "LLMComment" -> "Computes the number of symmetrical dissections of an n-gon using Catalan numbers based on Guy's 1958 formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 38
+|>]
 |>

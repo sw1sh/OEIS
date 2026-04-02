@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000727",
+ "FormerIDs" -> {"M3204", "N1296"},
+ "Revision" -> 108,
+ "LastModified" -> "Oct 02 2025 11:50:45",
  "Sequence" -> {1, -4, 2, 8, -5, -4, -10, 8, 9, 0, 14, -16, -10, -4, 0, -8, 14, 20, 2, 0, -11, 20, -32, -16, 0, -4, 14, 8, -9, 20, 26, 0, 2, -28, 0, -16, 16, -28, -22, 0, 14, 16, 0, 40, 0, -28, 26, 32, -17, 0, -32, -16, -22, 0, -10, 32, -34, -8, 14, 0, 45, -4, 38, 8, 0, 0, -34, -8, 38, 0, -22, -56, 2, -28, 0, 0, -10, 20, 64, -40, -20, 44},
  "Name" -> "Expansion of Product_{k >= 1} (1 - x^k)^4.",
  "Comments" -> {"Number 51 of the 74 eta-quotients listed in Table I of Martin (1996).", "Ramanujan (see the link, pp. 155 and 157 Nr. 23.) conjectured the expansion coefficients called Psi_4(n) of eta^4(6*z) in powers of q = exp(2*Pi*i*z), Im(z) > 0, where i is the imaginary unit. In the Finch link on p. 5, multiplicity is used and Psi_4(p^r), called f(p^r), is given (see also b(p^e) formula given by Michael Somos, Aug 23 2006). Mordell proved this conjecture on pp. 121-122 based on Klein-Fricke, Theorie der elliptischen Modulfunktionen, 1892, Band II, p. 374. The product formula for the Dirichlet series, Mordell, eq. (7) for a=2,is used to find Psi_4(n), called f_2(n), from f_2(p) for primes p. The primes p = 2 and 3 do not appear in the product. - _Wolfdieter Lang_, May 03 2016"},
@@ -18,12 +21,14 @@
  "PARI" -> {"{a(n) = my(A, p, e, x, y, a0, a1); if( n<0, 0, n = 6*n + 1; A = factor(n); prod( k=1, matsize(A)[1], [p, e] = A[k,]; if( p<5, 0, p%6==5, if(e%2, 0, (-1)^(e/2) * p^(e/2)), for( y=1, sqrtint(p\\3), if( issquare( p - 3*y^2, &x), break)); a0=1; if( x%3!=1, x=-x); a1 = x = 2*x; for( i=2, e, y = x*a1 - p*a0; a0=a1; a1=y); a1)))}; /* _Michael Somos_, Aug 23 2006 */", "{a(n) = if( n<0, 0, polcoeff(eta(x + x * O(x^n))^4, n))};", "{a(n) = if( n<0, 0, ellak( ellinit( [0, 0, 0, 0, 1], 1), 6*n + 1))}; /* _Michael Somos_, Jul 01 2004 */"},
  "SageMath" -> {"ModularForms( Gamma0(36), 2, prec=493).0; # _Michael Somos_, Jun 12 2014"},
  "Magma" -> {"qEigenform( EllipticCurve( [0, 0, 0, 0, 1]), 493); /* _Michael Somos_, Jun 12 2014 */", "A := Basis( ModularForms( Gamma0(36), 2), 493); A[2] - 4*A[8]; /* _Michael Somos_, Jun 12 2014 */", "Basis( CuspForms( Gamma0(36), 2), 493)[1]; /* _Michael Somos_, May 17 2015 */", "Coefficients(&*[(1-x^m)^4:m in [1..100]])[1..100] where x is PolynomialRing(Integers()).1; // _Vincenzo Librandi_, Mar 10 2018"},
- "Julia" -> {"# DedekindEta is defined in A000594.\nL000727List(len) = DedekindEta(len, 4)\nL000727List(82) 
+ "Julia" -> {"# DedekindEta is defined in A000594.\nL000727List(len) = DedekindEta(len, 4)\nL000727List(82) \n\n\n
 |> println # _Peter Luschny_, Mar 09 2018"}
 |>,
- "FormerIDs" -> {"M3204", "N1296", "#108", "Oct", "02", "2025", "11:50:45"},
  "CrossReferenceIDs" -> {"A000594", "A000727", "A000731", "A000735", "A000739", "A002107", "A010815", "A010840", "A023003", "A187076", "A187150", "A258404", "A280328"},
  "PureFunction" -> Function[n, SeriesCoefficient[QPochhammer[x]^4, {x, 0, n}]],
  "LLMComment" -> "Coefficients of Product_{k>=1}(1-x^k)^4; computed via QPochhammer raised to the 4th power and extracting the n-th series coefficient.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 82
+|>]
 |>

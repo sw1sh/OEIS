@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000340",
+ "FormerIDs" -> {"M3882", "N1592"},
+ "Revision" -> 94,
+ "LastModified" -> "Sep 18 2025 12:16:48",
  "Sequence" -> {1, 5, 18, 58, 179, 543, 1636, 4916, 14757, 44281, 132854, 398574, 1195735, 3587219, 10761672, 32285032, 96855113, 290565357, 871696090, 2615088290, 7845264891, 23535794695, 70607384108, 211822152348, 635466457069},
  "Name" -> "a(0)=1, a(n) = 3*a(n-1) + n + 1.",
  "Comments" -> {"From _Johannes W. Meijer_, Feb 20 2009: (Start)", "Second right hand column (n-m=1) of the A156920 triangle.", "The generating function of this sequence enabled the analysis of the polynomials A156921 and A156925.", "(End)", "Partial sums of A003462, and thus the second partial sums of A000244 (3^n). Also column k=2 of A106516. - _John Keith_, Jan 04 2022"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(3^(n+2)-2*n-5)/4: n in [0..30]]; // _Vincenzo Librandi_, Aug 15 2011"}
 |>,
- "FormerIDs" -> {"M3882", "N1592", "#94", "Sep", "18", "2025", "12:16:48"},
  "CrossReferenceIDs" -> {"A000340", "A003462", "A008971", "A014915", "A106516", "A142963", "A156919", "A156920", "A156921", "A156922", "A156923", "A156924", "A156925", "A156927", "A156933"},
  "PureFunction" -> Function[n, (3^(n + 2) - 2*n - 5)/4],
  "LLMComment" -> "Computes a(n) = (3^(n+2) - 2n - 5)/4, the closed-form solution to the recurrence a(0)=1, a(n)=3*a(n-1)+n+1.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 25
+|>]
 |>

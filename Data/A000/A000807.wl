@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000807",
+ "FormerIDs" -> {"M2071", "N0819"},
+ "Revision" -> 34,
+ "LastModified" -> "May 02 2020 07:18:44",
  "Sequence" -> {1, 2, 14, 182, 3614, 99302, 3554894, 159175382, 8654995454, 558786468422, 42086200603694, 3645412584724022, 358877175474325214, 39758874175808713382, 4915216680878167372814, 673139563824188490513302, 101475126400695241802946494, 16744618803625299734467026182},
  "Name" -> "Quadratic invariants.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Python" -> {"from sympy import binomial, bell\ndef a(n): return sum(binomial(2*n, k)*(-1)**k*bell(k)*bell(2*n - k) for k in range(2*n  + 1))\nprint([a(n) for n in range(21)]) # _Indranil Ghosh_, Sep 11 2017"}
 |>,
- "FormerIDs" -> {"M2071", "N0819", "#34", "May", "02", "2020", "07:18:44"},
  "CrossReferenceIDs" -> {"A000110"},
  "PureFunction" -> Function[n, Sum[(-1)^k*Binomial[2*n, k]*BellB[k]*BellB[2*n - k], {k, 0, 2*n}]],
  "LLMComment" -> "Quadratic invariants computed via a sum involving Bell numbers (A000110) with alternating signs, derived from the e.g.f. exp(exp(x)+exp(-x)-2), where offset 0 corresponds to index n=0 giving a(0)=1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

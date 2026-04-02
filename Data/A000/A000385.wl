@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000385",
+ "FormerIDs" -> {"M4113", "N1708"},
+ "Revision" -> 75,
+ "LastModified" -> "Jan 15 2026 10:22:16",
  "Sequence" -> {1, 6, 17, 38, 70, 116, 185, 258, 384, 490, 686, 826, 1124, 1292, 1705, 1896, 2491, 2670, 3416, 3680, 4602, 4796, 6110, 6178, 7700, 7980, 9684, 9730, 12156, 11920, 14601, 14752, 17514, 17224, 21395, 20406, 24590, 24556, 28920, 27860, 34112, 32186, 38674, 37994, 43980, 42136, 51646, 47772, 56749, 55500, 64316, 60606, 73420, 67956, 80500, 77760, 88860, 83810, 102284, 92690, 108752, 105236, 120777, 112672, 135120, 123046, 145194, 138656, 157512, 146580, 177515, 159396, 185744, 179122},
  "Name" -> "Convolution of A000203 with itself.",
  "Comments" -> {"Convolution of A340793 and A024916. - _Omar E. Pol_, Feb 17 2021"},
@@ -19,9 +22,11 @@
  "PARI" -> {"a(n) = sum(k=1, n, sigma(k)*sigma(n-k+1)); \\\\ _Michel Marcus_, Nov 10 2016", "a(n) = my(f = factor(n+1)); (5 * sigma(f, 3) - (6*n + 5) * sigma(f)) / 12; \\\\ _Amiram Eldar_, Jan 04 2025"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000385(n):\nf = factorint(n+1).items()\nreturn(5*prod((p**(3*(e+1))-1)//(p**3-1) for p,e in f)-(5+6*n)*prod((p**(e+1)-1)//(p-1) for p, e in f))//12 # _Chai Wah Wu_, Jul 25 2024"}
 |>,
- "FormerIDs" -> {"M4113", "N1708", "#75", "Jan", "15", "2026", "10:22:16"},
  "CrossReferenceIDs" -> {"A000203", "A001158", "A024916", "A319083", "A340793"},
  "PureFunction" -> Function[n, Sum[DivisorSigma[1, k]*DivisorSigma[1, n - k + 1], {k, 1, n}]],
  "LLMComment" -> "Computes the convolution of the sum-of-divisors function (sigma_1) with itself: a(n) = Sum_{k=1..n} sigma(k)*sigma(n-k+1), using a direct summation approach.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 74
+|>]
 |>

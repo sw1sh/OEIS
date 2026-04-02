@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000413",
+ "FormerIDs" -> {"M4367", "N1833"},
+ "Revision" -> 39,
+ "LastModified" -> "Jul 02 2022 14:53:27",
  "Sequence" -> {1, 7, 19, 57, 81, 251, 437, 691, 739, 1743, 3695, 6619, 8217, 9771, 14771, 15155, 16831, 18805, 26745, 30551, 41755, 46297, 54339, 72359, 86407, 96969, 131059, 344859, 395231, 519963, 607141, 677397, 741509, 893019, 917217, 1288415, 1406811, 1789599, 1827927, 3085785, 3216051, 3444439, 3524869},
  "Name" -> "Let A(n) = #{(i,j,k): i^2 + j^2 + k^2 <= n}, V(n) = (4/3)*Pi*n^(3/2), P(n) = A(n) - V(n); A000092 gives values of n where |P(n)| sets a new record; sequence gives A(A000092(n)).",
  "Comments" -> {"The initial value a(0) = 1 corresponds to an initial A000092(0) = 0 which is the index of a record in the sense that the value P(0) = 0 is larger than all preceding values, because there are none. - _M. F. Hasler_, May 04 2022"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4367", "N1833", "#39", "Jul", "02", "2022", "14:53:27"},
  "CrossReferenceIDs" -> {"A000036", "A000092", "A000099", "A000223", "A000323", "A117609"},
- "LLMComment" -> "Gives A(A000092(n)) where A(n) counts lattice points in a sphere of radius sqrt(n); this requires computing record deviations of the 3D lattice point count from the sphere volume, which has no simple closed form.",
- "SequenceClassification" -> "Analytic"
+ "LLMComment" -> "Counts lattice points A(m)=Sum_{k=0}^m SquaresR[3,k] at record values of |A(m)-Round[(4/3) Pi m^(3/2)]|; translated from the given Mathematica/Java code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{target = n + 1, count = 0, record = -1., s = 0, m = 0, dev}, While[True, s += SquaresR[3, m]; dev = Abs[s - Round[(4/3)*Pi*m^(3/2)]]; If[dev > record, record = dev; count++; If[count == target, Return[s]]]; m++]]]
 |>

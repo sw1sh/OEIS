@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000789",
+ "FormerIDs" -> {"M1347", "N0516"},
+ "Revision" -> 46,
+ "LastModified" -> "Dec 19 2021 09:46:31",
  "Sequence" -> {2, 5, 8, 13, 16, 21, 26, 35, 38, 45, 48},
  "Name" -> "Maximal order of a triangle-free cyclic graph with no independent set of size n.",
  "Comments" -> {"Previous name was: Ramsey numbers.", "The sequence may be considered as consisting of a special kind of Ramsey numbers. It is related to the ordinary two-color Ramsey numbers R(3,n), given in A000791, by the relation a(n) <= A000791(n)-1 as proved by Kalbfleisch. He also calculated the first eight terms, and noted that the inequality sometimes is strict. The first n for which this happens is n=6.", "The terms a(10), a(11) and a(12) were calculated by Harborth and Krause. - _Jörgen Backelin_, Jan 07 2016"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1347", "N0516", "#46", "Dec", "19", "2021", "09:46:31"},
  "CrossReferenceIDs" -> {"A000791"},
  "LLMComment" -> "Gives the maximal order of a triangle-free cyclic graph with no independent set of size n; no known closed-form formula exists as values arise from combinatorial graph constructions.",
  "SequenceClassification" -> "Combinatorial"

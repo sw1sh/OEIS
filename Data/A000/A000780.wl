@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000780",
+ "FormerIDs" -> {},
+ "Revision" -> 30,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {1, 4, 16, 78, 456, 3120, 24480, 216720, 2136960, 23224320, 275788800, 3552595200, 49337164800, 734788454400, 11681891020800, 197458829568000, 3535951491072000, 66869236482048000, 1331693730791424000, 27856727993622528000, 610658404052336640000},
  "Name" -> "a(n) = (n+1)!/2 + (n-1)(n-1)!.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[Factorial(n+1)/2+(n-1)*Factorial(n-1): n in [1..25]]; // _Vincenzo Librandi_, Jun 07 2013"}
 |>,
- "FormerIDs" -> {"#30", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (n + 1)!/2 + (n - 1)*(n - 1)!],
  "LLMComment" -> "Computes a(n) = (n+1)!/2 + (n-1)*(n-1)!, equivalently (n-1)!*(n^2+3n-2)/2, using the direct closed-form formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

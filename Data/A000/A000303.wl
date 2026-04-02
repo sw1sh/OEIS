@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000303",
+ "FormerIDs" -> {"M3522", "N1430"},
+ "Revision" -> 39,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {0, 1, 4, 16, 69, 348, 2016, 13357, 99376, 822040, 7477161, 74207208, 797771520, 9236662345, 114579019468, 1516103040832, 21314681315997, 317288088082404, 4985505271920096, 82459612672301845, 1432064398910663704, 26054771465540507272},
  "Name" -> "Number of permutations of [n] in which the longest increasing run has length 2.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3522", "N1430", "#39", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000402", "A000434", "A000456", "A000467", "A001250", "A001251", "A001252", "A001253", "A008304", "A010026", "A049774", "A211318", "A230055"},
  "PureFunction" -> Function[n, Module[{b}, b[u_, o_, t_, k_] := b[u, o, t, k] = If[t == k, (u + o)!, If[Max[t, u] + o < k, 0, Sum[b[u + j - 1, o - j, t + 1, k], {j, 1, o}] + Sum[b[u - j, o + j - 1, 1, k], {j, 1, u}]]]; b[0, n, 0, 2] - b[0, n, 0, 3]]],
  "LLMComment" -> "Counts permutations of [n] whose longest increasing run has length exactly 2, computed via a memoized recursive function tracking up/down counts and current run length.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

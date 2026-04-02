@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000447",
+ "FormerIDs" -> {"M4697", "N2006"},
+ "Revision" -> 188,
+ "LastModified" -> "Oct 26 2025 16:51:10",
  "Sequence" -> {0, 1, 10, 35, 84, 165, 286, 455, 680, 969, 1330, 1771, 2300, 2925, 3654, 4495, 5456, 6545, 7770, 9139, 10660, 12341, 14190, 16215, 18424, 20825, 23426, 26235, 29260, 32509, 35990, 39711, 43680, 47905, 52394, 57155, 62196, 67525, 73150, 79079, 85320, 91881, 98770, 105995, 113564, 121485},
  "Name" -> "a(n) = 1^2 + 3^2 + 5^2 + 7^2 + ... + (2*n-1)^2 = n*(4*n^2 - 1)/3.",
  "Comments" -> {"4 times the variance of the area under an n-step random walk: e.g., with three steps, the area can be 9/2, 7/2, 3/2, 1/2, -1/2, -3/2, -7/2, or -9/2 each with probability 1/8, giving a variance of 35/4 or a(3)/4. - _Henry Bottomley_, Jul 14 2003", "Number of standard tableaux of shape (2n-1,1,1,1) (n>=1). - _Emeric Deutsch_, May 30 2004", "Also a(n) = (1/6)*(8*n^3-2*n), n>0: structured octagonal diamond numbers (vertex structure 9). Cf. A059722 = alternate vertex; A000447 = structured diamonds; and structured tetragonal anti-diamond numbers (vertex structure 9). Cf. A096000 = alternate vertex; A100188 = structured anti-diamonds. Cf. A100145 for more on structured numbers. - James A. Record (james.record(AT)gmail.com), Nov 07 2004", "The n-th tetrahedral (or pyramidal) number is n(n+1)(n+2)/6. This sequence contains the tetrahedral numbers of A000292 obtained for n= 1,3,5,7,... (see A015219). - _Valentin Bakoev_, Mar 03 2009", "Using three consecutive numbers u, v, w, (u+v+w)^3-(u^3+v^3+w^3) equals 18 times the numbers in this sequence. - _J. M. Bergot_, Aug 24 2011", "This sequence is related to A070893 by A070893(2*n-1) = n*a(n)-sum(i=0..n-1, a(i)). - _Bruno Berselli_, Aug 26 2011", "Number of integer solutions to 1-n <= x <= y <= z <= n-1. - _Michael Somos_, Dec 27 2011", "Partial sums of A016754. - _Reinhard Zumkeller_, Apr 02 2012", "Also the number of cubes in the n-th Haüy square pyramid. - _Eric W. Weisstein_, Sep 27 2017", "For n >= 1, a circle of radius 2*n-1 can be exactly inscribed in the space between mutually tangent circles of radius 2*n+1, a(n)*12, and a(n)*12. - _Charles L. Hohn_, Oct 21 2025"},
@@ -21,9 +24,11 @@
  "Magma" -> {"[n*(4*n^2-1)/3: n in [0..50]]; // _Vincenzo Librandi_, Jan 12 2016"},
  "Python" -> {"def A000447(n): return n*((n**2<<2)-1)//3 # _Chai Wah Wu_, Feb 12 2023"}
 |>,
- "FormerIDs" -> {"M4697", "N2006", "#188", "Oct", "26", "2025", "16:51:10"},
  "CrossReferenceIDs" -> {"A000447", "A000578", "A002412", "A002577", "A004006", "A004068", "A004126", "A004188", "A004466", "A004467", "A005900", "A006003", "A006527", "A007588", "A008956", "A008958", "A016061", "A035328", "A062025", "A063521", "A063522", "A063523", "A069072", "A190152"},
  "PureFunction" -> Function[n, n*((4*n^2 - 1)/3)],
  "LLMComment" -> "Sum of squares of first n odd numbers, computed via the closed form n*(4n^2-1)/3.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 46
+|>]
 |>

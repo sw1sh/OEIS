@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000482",
+ "FormerIDs" -> {"M4983", "N2142"},
+ "Revision" -> 58,
+ "LastModified" -> "Nov 18 2025 17:06:12",
  "Sequence" -> {1, 15, 175, 1960, 22449, 269325, 3416930, 45995730, 657206836, 9957703756, 159721605680, 2706813345600, 48366009233424, 909299905844112, 17950712280921504, 371384787345228000, 8037811822645051776, 181664979520697076096, 4280722865357147142912, 105005310755917452984576},
  "Name" -> "Unsigned Stirling numbers of first kind s(n,5).",
  "Comments" -> {"Number of permutations of n elements with exactly 5 cycles.", "Let P(n-1,X) = (X+1)(X+2)(X+3)...(X+n-1); then a(n) is the coefficient of X^4; or a(n) = P''''(n-1,0)/4! - _Benoit Cloitre_, May 09 2002 [Edited by _Petros Hadjicostas_, Jun 29 2020 to agree with the offset of 5]", "The asymptotic expansion of the higher order exponential integral E(x,m=5,n=1) ~ exp(-x)/x^5*(1 - 15/x + 175/x^2 - 1960/x^3 + 22449/x^4 - ...) leads to the sequence given above. See A163931 for E(x,m,n) information and A163932 for a Maple procedure for the asymptotic expansion. - _Johannes W. Meijer_, Oct 20 2009"},
@@ -18,9 +21,11 @@
  "PARI" -> {"for(n=4,50,print1(polcoeff(prod(i=1,n,x+i),4,x),\",\"))"},
  "SageMath" -> {"[stirling_number1(i,5) for i in range(5,22)] # _Zerinvary Lajos_, Jun 27 2008"}
 |>,
- "FormerIDs" -> {"M4983", "N2142", "#58", "Nov", "18", "2025", "17:06:12"},
  "CrossReferenceIDs" -> {"A000254", "A000399", "A000454", "A001233", "A001234", "A008275", "A243569", "A243570"},
  "PureFunction" -> Function[n, Abs[StirlingS1[n, 5]]],
  "LLMComment" -> "Computes unsigned Stirling numbers of the first kind s(n,5) using the built-in StirlingS1 function with absolute value.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000227",
+ "FormerIDs" -> {"M2678", "N1071"},
+ "Revision" -> 37,
+ "LastModified" -> "Jul 28 2025 18:13:13",
  "Sequence" -> {1, 3, 7, 20, 55, 148, 403, 1097, 2981, 8103, 22026, 59874, 162755, 442413, 1202604, 3269017, 8886111, 24154953, 65659969, 178482301, 485165195, 1318815734, 3584912846, 9744803446, 26489122130, 72004899337, 195729609429, 532048240602, 1446257064291, 3931334297144, 10686474581524},
  "Name" -> "Nearest integer to e^n.",
  "Comments" -> {"x = e^n is the location of the maximum of x^(1/x^(1/n)). One can define another sequence, c(n) as the value of the natural number k that maximizes k^(1/k^(1/n)). Empirically, despite the rounding, c(n) and a(n) match each other until at least n>24500 (see the link). - _Stanislav Sykora_, Jun 06 2014"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"apply( A000227(n)=exp(n)\\/1, [0..50]) \\\\ An error message will say so if default(realprecision) must be increased. - _M. F. Hasler_, May 27 2018"}
 |>,
- "FormerIDs" -> {"M2678", "N1071", "#37", "Jul", "28", "2025", "18:13:13"},
  "CrossReferenceIDs" -> {"A000149", "A001671", "A002160"},
  "PureFunction" -> Function[n, Round[E^n]],
  "LLMComment" -> "Nearest integer to e^n, computed directly using Round applied to the exact exponential.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

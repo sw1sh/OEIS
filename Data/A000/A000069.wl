@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000069",
+ "FormerIDs" -> {"M1031", "N0388"},
+ "Revision" -> 260,
+ "LastModified" -> "Jan 07 2026 13:23:47",
  "Sequence" -> {1, 2, 4, 7, 8, 11, 13, 14, 16, 19, 21, 22, 25, 26, 28, 31, 32, 35, 37, 38, 41, 42, 44, 47, 49, 50, 52, 55, 56, 59, 61, 62, 64, 67, 69, 70, 73, 74, 76, 79, 81, 82, 84, 87, 88, 91, 93, 94, 97, 98, 100, 103, 104, 107, 109, 110, 112, 115, 117, 118, 121, 122, 124, 127, 128},
  "Name" -> "Odious numbers: numbers with an odd number of 1's in their binary expansion.",
  "Comments" -> {"This sequence and A001969 give the unique solution to the problem of splitting the nonnegative integers into two classes in such a way that sums of pairs of distinct elements from either class occur with the same multiplicities [Lambek and Moser]. Cf. A000028, A000379.", "In French: les nombres impies.", "Has asymptotic density 1/2, since exactly 2 of the 4 numbers 4k, 4k+1, 4k+2, 4k+3 have an even sum of bits, while the other 2 have an odd sum. - _Jeffrey Shallit_, Jun 04 2002", "Nim-values for game of mock turtles played with n coins.", "A115384(n) = number of odious numbers <= n; A000120(a(n)) = A132680(n). - _Reinhard Zumkeller_, Aug 26 2007", "Indices of 1's in the Thue-Morse sequence A010060. - _Tanya Khovanova_, Dec 29 2008", "For any positive integer m, the partition of the set of the first 2^m positive integers into evil ones E and odious ones O is a fair division for any polynomial sequence p(k) of degree less than m, that is, Sum_{k in E} p(k) = Sum_{k in O} p(k) holds for any polynomial p with deg(p) < m. - _Pietro Majer_, Mar 15 2009", "For n>1 let b(n) = a(n-1). Then b(b(n)) = 2b(n). - _Benoit Cloitre_, Oct 07 2010", "Lexicographically earliest sequence of distinct nonnegative integers with no term being the binary exclusive OR of any terms. The equivalent sequence for addition or for subtraction is A005408 (the odd numbers) and for multiplication is A026424. - _Peter Munn_, Jan 14 2018", "Numbers of the form m XOR (2*m+1) for some m >= 0. - _Rémy Sigrist_, Apr 14 2022"},
@@ -20,7 +23,6 @@
  "Haskell" -> {"a000069 n = a000069_list !! (n-1)\na000069_list = [x | x <- [0..], odd $ a000120 x]\n-- _Reinhard Zumkeller_, Feb 01 2012"},
  "Python" -> {"[n for n in range(1, 201) if bin(n)[2:].count(\"1\") % 2] # _Indranil Ghosh_, May 03 2017", "def A000069(n): return ((m:=n-1)<<1)+(m.bit_count()&1^1) # _Chai Wah Wu_, Mar 03 2023"}
 |>,
- "FormerIDs" -> {"M1031", "N0388", "#260", "Jan", "07", "2026", "13:23:47"},
  "CrossReferenceIDs" -> {"A000069", "A000079", "A000120", "A000773", "A000788", "A001969", "A002042", "A002089", "A005408", "A006068", "A007413", "A010059", "A010060", "A019568", "A023416", "A026424", "A027697", "A059009", "A059015", "A083420", "A132679", "A133009", "A181155", "A230095"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := If[n < 1, 0, 2*n - 1 - Mod[Total[IntegerDigits[n - 1, 2]], 2]]]},
@@ -28,5 +30,8 @@
 |>,
  "PureFunction" -> Function[n, 2*n - 1 - Mod[DigitCount[n - 1, 2, 1], 2]],
  "LLMComment" -> "Odious numbers are integers with an odd binary weight; a(n) is calculated using the bit parity of n-1.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 65
+|>]
 |>

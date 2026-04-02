@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000696",
+ "FormerIDs" -> {"M4397", "N1853"},
+ "Revision" -> 25,
+ "LastModified" -> "Feb 02 2022 03:57:58",
  "Sequence" -> {1, 7, 31, 37, 109, 121, 127, 133, 151, 157, 403, 421, 511, 529, 631, 637, 661, 679, 1579, 1621, 1633, 1969, 1981, 2017, 2041, 2047, 2053, 2071, 2077, 2143, 2149, 2167, 2173, 2401, 2527, 2557, 2677, 6493, 6559, 6643, 6661, 6703, 6733, 6871},
  "Name" -> "Numbers k such that (1,k) is \"good\".",
  "Comments" -> {"Let S be the set of nonnegative integers whose base-4 representation does not contain the digits 2 or 3. A pair (M,N) of nonnegative integers is called \"good\" if every nonnegative integer can be represented uniquely in the form M*s_1 - N*s_2 where s_1 and s_2 are in S."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4397", "N1853", "#25", "Feb", "02", "2022", "03:57:58"},
  "CrossReferenceIDs" -> {"A000695"},
  "LLMComment" -> "Numbers k such that (1,k) is 'good' in some number-theoretic sense; no known closed form, so the sequence is returned as a lookup.",
  "SequenceClassification" -> "NumberTheoretic"

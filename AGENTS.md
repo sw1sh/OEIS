@@ -1,15 +1,35 @@
-# Wolfram Language OEIS sequence reproducibility project
+# OEIS Sequence Reproducibility — Agent Guide
 
-## Plan
+## What This Project Does
 
-- Git init
-- Fetch OEIS full data from the official public source (probably https://github.com/oeis/oeisdata)
-- Create a paclet with potential missing functions to implement used in other languages like PARI, Maple, etc.
-- For each sequence, create an EntityStore entry in a separate file with A053002.wl, A053003.wl, etc. under data/ folder
-- Each entry should have the same information as the raw dataset in a structured way, together with the Wolfram Language code to generate the sequence in multiple formats (Table, memoized definition, LinearRecurrence, etc.)
-- If data already nicely structured, prefill the data programmatically first
-- If sequence already has Wolfram Language definitions, include them with metadata and classify under appropriate definition format
-- Entry should have pure function definition
-- Use every availble resource available to you to make the prcess easier
+Wolfram Language paclet that parses all 393k OEIS sequences from raw `.seq` files into structured `.wl` Associations, then enriches them with verified `PureFunction` definitions via LLM code generation.
 
-This is a first iteration of the plan, refine it as we go.
+## Key Paths
+
+- `Kernel/OEISParser.wl` — parser and WL code classifier
+- `Scripts/LLMEnrich.wl` — LLM enrichment pipeline (Cloud Code API)
+- `Scripts/VerifyPureFunctions.wl` — PF verification against stored sequences
+- `Scripts/BuildData.wl` — batch `.seq` → `.wl` ingestion (preserves enrichment)
+- `Scripts/FindGaps.wl` / `TriageGaps.wl` — find and categorize missing PFs
+- `Helpers/Helpers.wl` — shims for PARI/Maple builtins used in OEIS code
+- `Data/A000/AXXXXXX.wl` — per-sequence data files (git-ignored, 393k total)
+- `vendor/oeisdata/seq/` — raw `.seq` source files (git-ignored)
+- `Docs/SeqFormat.md` — OEIS format reference + enriched data format
+
+## Enriched Data Format
+
+Each `.wl` file is a single Association with keys: `ID`, `Name`, `Offset`, `Sequence`, `Keywords`, `MathematicaCode`, `FormattedWLCode`, `PureFunction`, `LLMComment`, `SequenceClassification`, and raw fields (`Comments`, `Formulae`, `CrossReferences`, etc.).
+
+`PureFunction` is stored as `HoldForm[Function[n, ...]]` — use `ReleaseHold` to evaluate.
+
+## Workflows
+
+See `.agents/workflows/enrich.md` for enrichment pipeline details.
+See `.agents/workflows/research.md` for manual sequence research workflow.
+
+## Common Tasks
+
+- **Enrich more sequences**: `wolframscript -f Scripts/LLMEnrich.wl Data <startIndex>`
+- **Verify PureFunctions**: `wolframscript -f Scripts/VerifyPureFunctions.wl`
+- **Rebuild from raw data**: `wolframscript -f Scripts/BuildData.wl vendor/oeisdata/seq Data`
+- **Find gaps**: `wolframscript -f Scripts/FindGaps.wl`

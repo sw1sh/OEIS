@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000454",
+ "FormerIDs" -> {"M4730", "N2022"},
+ "Revision" -> 88,
+ "LastModified" -> "Nov 18 2025 17:05:42",
  "Sequence" -> {1, 10, 85, 735, 6769, 67284, 723680, 8409500, 105258076, 1414014888, 20313753096, 310989260400, 5056995703824, 87077748875904, 1583313975727488, 30321254007719424, 610116075740491776},
  "Name" -> "Unsigned Stirling numbers of first kind s(n,4).",
  "Comments" -> {"Number of permutations of n elements with exactly 4 cycles.", "The asymptotic expansion of the higher order exponential integral E(x, m=4, n=1) ~ exp(-x)/x^4*(1 - 10/x + 85/x^2 - 735/x^3 + 6769/x^4 - ...) leads to the sequence given above. See A163931 and A163932 for more information. - _Johannes W. Meijer_, Jun 11 2016"},
@@ -18,9 +21,11 @@
  "PARI" -> {"for(n=3,50,print1(polcoeff(prod(i=1,n,x+i),3,x),\",\"))"},
  "SageMath" -> {"[stirling_number1(i,4) for i in range(4,22)] # _Zerinvary Lajos_, Jun 27 2008"}
 |>,
- "FormerIDs" -> {"M4730", "N2022", "#88", "Nov", "18", "2025", "17:05:42"},
  "CrossReferenceIDs" -> {"A000254", "A000399", "A000482", "A001233", "A001234", "A008275", "A243569", "A243570"},
  "PureFunction" -> Function[n, Abs[StirlingS1[n, 4]]],
  "LLMComment" -> "Unsigned Stirling numbers of the first kind s(n,4), computed directly using Mathematica's built-in StirlingS1 with absolute value.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000580",
+ "FormerIDs" -> {"M4517", "N1911"},
+ "Revision" -> 166,
+ "LastModified" -> "Nov 06 2025 12:47:41",
  "Sequence" -> {1, 8, 36, 120, 330, 792, 1716, 3432, 6435, 11440, 19448, 31824, 50388, 77520, 116280, 170544, 245157, 346104, 480700, 657800, 888030, 1184040, 1560780, 2035800, 2629575, 3365856, 4272048, 5379616, 6724520, 8347680, 10295472},
  "Name" -> "a(n) = binomial coefficient C(n,7).",
  "Comments" -> {"Figurate numbers based on 7-dimensional regular simplex. According to Hyun Kwang Kim, it appears that every nonnegative integer can be represented as the sum of g = 15 of these numbers. - _Jonathan Vos Post_, Nov 28 2004", "a(n) is the number of terms in the expansion of (Sum_{i=1..8} a_i)^n. - _Sergio Falcon_, Feb 12 2007", "Product of seven consecutive numbers divided by 7!. - _Artur Jasinski_, Dec 02 2007", "In this sequence there are no primes. - _Artur Jasinski_, Dec 02 2007", "For a set of integers {1,2,...,n}, a(n) is the sum of the 2 smallest elements of each subset with 6 elements, which is 3*C(n+1,7) (for n>=6), hence a(n) = 3*C(n+1,7) = 3*A000580(n+1). - _Serhat Bulut_, Mar 13 2015", "Partial sums of A000579. In general, the iterated sums S(m, n) = Sum_{j=1..n} S(m-1, j) with input S(1, n) = A000217(n) = 1 + 2 + ... + n are S(m, n) = risefac(n, m+1)/(m+1)! = binomial(n+m, m+1) = Sum_{k = 1..n} risefac(k, m)/m!, with the rising factorials risefac(x, m):= Product_{j=0..m-1} (x+j), for m >= 1. Such iterated sums of arithmetic progressions have been considered by Narayana Pandit (see The MacTutor History of Mathematics archive link, and the Gottwald et al. reference, p. 338, where the name Narayana Daivajna is also used). - _Wolfdieter Lang_, Mar 20 2015", "a(n) = fallfac(n,7)/7! = binomial(n, 7) is also the number of independent components of an antisymmetric tensor of rank 7 and dimension n >= 7 (for n=1..6 this becomes 0). Here fallfac is the falling factorial. - _Wolfdieter Lang_, Dec 10 2015", "From _Juergen Will_, Jan 02 2016: (Start)", "Number of compositions (ordered partitions) of n+1 into exactly 8 parts.", "Number of weak compositions (ordered weak partitions) of n-7 into exactly 8 parts. (End)"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[Binomial(n,7): n in [7..40]]; // _Vincenzo Librandi_, Mar 21 2015"},
  "PARI" -> {"a(n)=binomial(n,7) \\\\ _Charles R Greathouse IV_, Sep 24 2015"}
 |>,
- "FormerIDs" -> {"M4517", "N1911", "#166", "Nov", "06", "2025", "12:47:41"},
  "CrossReferenceIDs" -> {"A000217", "A000292", "A000332", "A000389", "A000579", "A000581", "A000582", "A001787", "A053129", "A053136", "A104712", "A242091"},
  "PureFunction" -> Function[n, Binomial[n, 7]],
  "LLMComment" -> "Computes the binomial coefficient C(n,7); uses Mathematica's built-in Binomial function directly.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

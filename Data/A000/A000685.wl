@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000685",
+ "FormerIDs" -> {"M3995", "N1656"},
+ "Revision" -> 42,
+ "LastModified" -> "May 10 2025 23:14:28",
  "Sequence" -> {1, 5, 41, 545, 11681, 402305, 22207361, 1961396225, 276825510401, 62368881977345, 22413909724518401, 12840603873823473665, 11720394922432296755201, 17037597932370037286600705},
  "Name" -> "Number of 3-colored labeled graphs on n nodes, divided by 3.",
  "Comments" -> {"Sequence represents 1/3 of the number of 3-colored labeled graphs on n nodes. Indeed, on p. 413 of the Read paper, column 3 is 3, 15, 123, 1635, ...; or see A047863. - _Emeric Deutsch_, May 06 2004"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3995", "N1656", "#42", "May", "10", "2025", "23:14:28"},
  "CrossReferenceIDs" -> {"A000683", "A047863", "A191371", "A223887"},
  "PureFunction" -> Function[n, (1/3)*Sum[2^((i - j)*j + i*(n - i))*Binomial[n, i]*Binomial[i, j], {i, 0, n}, {j, 0, i}]],
  "LLMComment" -> "Counts one-third of the number of 3-colored labeled graphs on n nodes, computed via a double sum over binomial coefficients weighted by powers of 2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 14
+|>]
 |>

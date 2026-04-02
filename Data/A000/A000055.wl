@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000055",
+ "FormerIDs" -> {"M0791", "N0299"},
+ "Revision" -> 386,
+ "LastModified" -> "Jan 29 2026 15:34:37",
  "Sequence" -> {1, 1, 1, 1, 2, 3, 6, 11, 23, 47, 106, 235, 551, 1301, 3159, 7741, 19320, 48629, 123867, 317955, 823065, 2144505, 5623756, 14828074, 39299897, 104636890, 279793450, 751065460, 2023443032, 5469566585, 14830871802, 40330829030, 109972410221, 300628862480, 823779631721, 2262366343746, 6226306037178},
  "Name" -> "Number of trees with n unlabeled nodes.",
  "Comments" -> {"Also, number of unlabeled 2-gonal 2-trees with n-1 2-gons, for n>0. [Corrected by _Andrei Zabolotskii_, Jul 29 2025]", "Main diagonal of A054924.", "Left border of A157905. - _Gary W. Adamson_, Mar 08 2009", "From _Robert Munafo_, Jan 24 2010: (Start)", "Also counts classifications of n items that require exactly n-1 binary partitions; see Munafo link at A005646, also A171871 and A171872.", "The 11 trees for n = 7 are illustrated at the Munafo web link.", "Link to A171871/A171872 conjectured by _Robert Munafo_, then proved by _Andrew Weimholt_ and _Franklin T. Adams-Watters_ on Dec 29 2009. (End)", "This is also \"Number of tree perfect graphs on n nodes\" [see Hougardy]. - _N. J. A. Sloane_, Dec 04 2015", "For n > 0, a(n) is the number of ways to arrange n-1 unlabeled non-intersecting circles on a sphere. - _Vladimir Reshetnikov_, Aug 25 2016", "All trees for n=1 through n=12 are depicted in Chapter 1 of the Steinbach reference. On p. 6 appear encircled two trees (with n=10) which seem inequivalent only when considered as ordered (planar) trees. Earlier instances of such possibly (in)equivalent trees could appear from n=6 on (and from n=9 on without equivalence modulo plane symmetry) but are not drawn separately there. - _M. F. Hasler_, Aug 29 2017"},
@@ -21,12 +24,14 @@
  "Haskell" -> {"import Data.List (generic_index)\nimport Math.OEIS (getSequenceByID)\ntriangle x = (x * x + x) `div` 2\na000055 n = let {r = genericIndex (fromJust (getSequenceByID \"A000081\")); (m, nEO) = divMod n 2}\nin  r n - sum (zipWith (*) (map r [0..m]) (map r [n, n-1..]))\n+ (1-nEO) * (triangle (r m + 1))\n-- _Walt Rorie-Baety_, Jun 12 2021"},
  "Python" -> {"# uses function from A000081\ndef A000055(n): return 1 if n == 0 else A000081(n)-sum(A000081(i)*A000081(n-i) for i in range(1,n//2+1)) + (0 if n % 2 else (A000081(n//2)+1)*A000081(n//2)//2) # _Chai Wah Wu_, Feb 03 2022"}
 |>,
- "FormerIDs" -> {"M0791", "N0299", "#386", "Jan", "29", "2026", "15:34:37"},
  "CrossReferenceIDs" -> {"A000081", "A000088", "A000169", "A000272", "A000676", "A000677", "A005195", "A005646", "A008406", "A027416", "A034799", "A034853", "A036361", "A036362", "A036506", "A051491", "A054581", "A086308", "A095133", "A102011", "A157904", "A157905", "A171871", "A171872", "A212809", "A238414", "A335362"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[s[n_, k_] := s[n, k] = a[n + 1 - k] + If[n < 2*k, 0, s[n - k, k]]; a[1] = 1; a[n_] := a[n] = Sum[a[i]*s[n - 1, i]*i, {i, 1, n - 1}]/(n - 1); Table[a[i] - Sum[a[j]*a[i - j], {j, 1, i/2}] + If[OddQ[i], 0, a[i/2]*((a[i/2] + 1)/2)], {i, 1, 50}]], HoldForm[b[0] = 0; b[1] = 1; b[n_] := b[n] = Sum[d*b[d]*b[n - j], {j, 1, n - 1}, {d, Divisors[j]}]/(n - 1); a[0] = 1; a[n_] := b[n] - (Sum[b[k]*b[n - k], {k, 0, n}] - If[Mod[n, 2] == 0, b[n/2], 0])/2; Table[a[n], {n, 0, 50}]]}
 |>,
  "PureFunction" -> Function[n, If[n == 0, 1, Module[{b}, b[0] = 0; b[1] = 1; b[m_] := b[m] = Sum[DivisorSum[j, #1*b[#1] & ]*b[m - j], {j, 1, m - 1}]/(m - 1); b[n] - (Sum[b[k]*b[n - k], {k, 1, n - 1}] - If[EvenQ[n], b[n/2], 0])/2]]],
  "LLMComment" -> "Computes the number of unlabeled trees with n nodes using Otter's formula relating trees and rooted trees (A000081).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000068",
+ "FormerIDs" -> {"M1027", "N0386"},
+ "Revision" -> 69,
+ "LastModified" -> "Dec 26 2025 08:11:50",
  "Sequence" -> {1, 2, 4, 6, 16, 20, 24, 28, 34, 46, 48, 54, 56, 74, 80, 82, 88, 90, 106, 118, 132, 140, 142, 154, 160, 164, 174, 180, 194, 198, 204, 210, 220, 228, 238, 242, 248, 254, 266, 272, 276, 278, 288, 296, 312, 320, 328, 334, 340, 352, 364, 374, 414, 430, 436, 442, 466},
  "Name" -> "Numbers k such that k^4 + 1 is prime.",
  "Comments" -> {},
@@ -18,12 +21,14 @@
  "PARI" -> {"{a(n) = local(m); if( n<1, 0, for(k=1, n, until( isprime(m^4 + 1), m++)); m)};", "list(lim)=my(v=List([1])); forstep(k=2,lim,2, if(isprime(k^4+1), listput(v,k))); Vec(v) \\\\ _Charles R Greathouse IV_, Mar 31 2022"},
  "Magma" -> {"[n: n in [0..800] | IsPrime(n^4+1)]; // _Vincenzo Librandi_, Nov 18 2010"}
 |>,
- "FormerIDs" -> {"M1027", "N0386", "#69", "Dec", "26", "2025", "08:11:50"},
  "CrossReferenceIDs" -> {"A002523", "A005574", "A006313", "A006314", "A006315", "A006316", "A037896", "A056994", "A056995", "A057002", "A057465", "A088361", "A088362", "A226528", "A226529", "A226530", "A243959", "A244150", "A251597", "A253854", "A321323"},
  "FormattedWLCode" -> <|
  "PureFunction" -> {HoldForm[Select[Range[10^2*2], PrimeQ[#1^4 + 1] & ]]}
 |>,
  "LLMComment" -> "Computes the n-th integer k such that k^4 + 1 is prime using an iterative search.",
  "SequenceClassification" -> "NumberTheoretic",
- "PureFunction" -> Function[n, Module[{k = 0, count = 0}, While[count < n, k++; If[PrimeQ[k^4 + 1], count++]]; k]]
+ "PureFunction" -> Function[n, Module[{k = 0, count = 0}, While[count < n, k++; If[PrimeQ[k^4 + 1], count++]]; k]],
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 57
+|>]
 |>

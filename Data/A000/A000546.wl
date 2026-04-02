@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000546",
+ "FormerIDs" -> {},
+ "Revision" -> 14,
+ "LastModified" -> "Jun 20 2012 14:20:41",
  "Sequence" -> {1, 12, 28, 314, 98, 386, 943, 1494, 1680, 4722, 6576, 11696, 3982, 2987, 17548, 36208, 7083, 59692, 159116, 79592, 57857, 212160, 352258, 221185, 57346, 294913, 252548, 530052, 331778, 524289, 1088129, 913319, 2065786, 1541308, 1032875, 1264924, 8151894},
  "Name" -> "First occurrence of n consecutive numbers that take same number of steps to reach 1 in 3x+1 problem.",
  "Comments" -> {"Sequence is precise in the sense that n+1 consecutive numbers starting at a(n) do not take the same number of steps."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#14", "Jun", "20", "2012", "14:20:41"},
  "CrossReferenceIDs" -> {"A000547"},
- "LLMComment" -> "Gives the first occurrence of n consecutive integers all requiring the same number of steps to reach 1 in the Collatz (3x+1) process; no closed form exists, requires computational search.",
- "SequenceClassification" -> "Recursive"
+ "LLMComment" -> "First occurrence of n consecutive numbers with the same total stopping time in the 3x+1 problem; translated directly from the provided Mathematica code.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, If[n == 1, 1, Module[{target = n, t = ConstantArray[0, n], rep = 1, last = 0, k = 1, r}, t[[1]] = 1; While[Times @@ t == 0, k++; r = Length[NestWhileList[If[EvenQ[#1], #1/2, 3*#1 + 1] & , k, #1 > 1 & ]] - 1; If[r == last, rep++, If[Inequality[0, Less, rep, LessEqual, target] && t[[rep]] == 0, t[[rep]] = k - rep]; last = r; rep = 1]]; t[[n]]]]]
 |>

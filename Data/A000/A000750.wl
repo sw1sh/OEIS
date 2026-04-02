@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000750",
+ "FormerIDs" -> {"M3851", "N1576"},
+ "Revision" -> 35,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, -5, 15, -35, 70, -125, 200, -275, 275, 0, -1000, 3625, -9500, 21250, -42500, 76875, -124375, 171875, -171875, 0, 621875, -2250000, 5890625, -13171875, 26343750, -47656250, 77109375, -106562500, 106562500, 0},
  "Name" -> "Expansion of bracket function.",
  "Comments" -> {"It appears that the (unsigned) sequence is identical to its 5th-order absolute difference. - _John W. Layman_, Sep 23 2003"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"Vec(1/((1+x)^5-x^5) + O(x^40)) \\\\ _Michel Marcus_, Feb 11 2016", "{a(n) = (-1)^n*sum(k=0, n\\5, (-1)^k*binomial(n+4, 5*k+4))} \\\\ _Seiichi Manyama_, Mar 21 2019"}
 |>,
- "FormerIDs" -> {"M3851", "N1576", "#35", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000748", "A000749", "A001659", "A006090", "A049016", "A307047"},
  "PureFunction" -> Function[n, (-1)^n*Sum[(-1)^k*Binomial[n + 4, 5*k + 4], {k, 0, Floor[n/5]}]],
  "LLMComment" -> "Expansion of 1/((1+x)^5 - x^5); computed via the closed-form alternating binomial sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 30
+|>]
 |>

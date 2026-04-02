@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000258",
+ "FormerIDs" -> {"M2932", "N1178"},
+ "Revision" -> 132,
+ "LastModified" -> "Jan 03 2026 00:05:35",
  "Sequence" -> {1, 1, 3, 12, 60, 358, 2471, 19302, 167894, 1606137, 16733779, 188378402, 2276423485, 29367807524, 402577243425, 5840190914957, 89345001017415, 1436904211547895, 24227076487779802, 427187837301557598, 7859930038606521508, 150601795280158255827},
  "Name" -> "Expansion of e.g.f. exp(exp(exp(x)-1)-1).",
  "Comments" -> {"Number of 3-level labeled rooted trees with n leaves. - _Christian G. Bower_, Aug 15 1998", "Number of pairs of set partitions (d,d') of [n] such that d is finer than d'. - A. Joseph Kennedy (kennedy_2001in(AT)yahoo.co.in), Feb 05 2006", "In the Comm. Algebra paper cited, I introduce a sequence of algebras called 'class partition algebras' with this sequence as dimensions. The algebras are the centralizers of wreath product in combinatorial representation theory. - A. Joseph Kennedy (kennedy_2001in(AT)yahoo.co.in), Feb 17 2008", "a(n) is the number of ways to partition {1,2,...,n} and then partition each cell (block) into subcells."},
@@ -18,9 +21,11 @@
  "Maxima" -> {"makelist(sum(stirling2(n,k)*belln(k),k,0,n),n,0,24); /* _Emanuele Munarini_, Jul 04 2011 */"},
  "Magma" -> {"m:=25; R<x>:=PowerSeriesRing(Rationals(), m); b:=Coefficients(R!(Exp(Exp(Exp(x)-1)-1))); [Factorial(n-1)*b[n]: n in [1..m]]; // _Vincenzo Librandi_, Feb 01 2020"}
 |>,
- "FormerIDs" -> {"M2932", "N1178", "#132", "Jan", "03", "2026", "00:05:35"},
  "CrossReferenceIDs" -> {"A000110", "A000307", "A000357", "A000405", "A001669", "A039811", "A130191", "A144150"},
  "PureFunction" -> Function[n, Sum[StirlingS2[n, k]*BellB[k], {k, 0, n}]],
  "LLMComment" -> "Computes the n-th term of the triple exponential e.g.f. exp(exp(exp(x)-1)-1) using the formula a(n) = Sum of Stirling2(n,k)*Bell(k) over k from 0 to n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

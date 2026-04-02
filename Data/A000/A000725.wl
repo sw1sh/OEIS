@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000725",
+ "FormerIDs" -> {"M2181", "N0873"},
+ "Revision" -> 29,
+ "LastModified" -> "Feb 03 2022 00:46:13",
  "Sequence" -> {1, 2, 154, 2270394624, 571030462095782973206774552784, 3824475917061034074298122508414160251634847335755905881951011420229530501911521280},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of permutation of variables on the domain and permutation and complementation of the range. [_Sean A. Irvine_, Mar 16 2011]"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2181", "N0873", "#29", "Feb", "03", "2022", "00:46:13"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts invertible Boolean functions of n variables (bijections on {0,1}^n), which equals (2^n)!/2 for n>=1 adjusted by symmetry; values grow super-exponentially and no simple closed form is readily available for all n.",
  "SequenceClassification" -> "Combinatorial"

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000380",
+ "FormerIDs" -> {"M4071", "N1686"},
+ "Revision" -> 24,
+ "LastModified" -> "Jun 28 2015 10:30:05",
  "Sequence" -> {6, 8, 40, 176, 1421, 10352, 93114, 912920, 9929997, 117970704, 1521176826, 21150414880, 315400444070, 5020920314016, 84979755347122, 1523710321272384, 28851091193764023, 575253584489378040, 12047084261153160394, 264377395040950523112, 6066972656940255290199},
  "Name" -> "Number of permutations of an n-sequence discordant with three given permutations (see reference) in n-3 places.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4071", "N1686", "#24", "Jun", "28", "2015", "10:30:05"},
  "CrossReferenceIDs" -> {"A000388", "A000440", "A000470", "A000476", "A000492", "A000500"},
  "PureFunction" -> Function[n, Module[{sigma, ds, su}, sigma[t_, u_] := (1 - 2*t^2*u^2 - 2*t^2*(1 + t)*u^3 + 3*t^4*u^4)/((1 - t*u)*(1 - (1 + 2*t)*u - t*u^2 + t^3*u^3)); ds[t_, k_] := D[sigma[t, u], {u, k}] /. u -> 0; su[m_] := Sum[Coefficient[ds[t, m]/m!, t, j]*(m - j)!*(y - 1)^j, {j, 0, m}]; Coefficient[su[n], y, 3]]],
  "LLMComment" -> "Counts permutations of an n-sequence discordant with three given permutations in n-3 places; computed via coefficient extraction from a generating function involving sigma[t,u].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000529",
+ "FormerIDs" -> {"M5086", "N2202"},
+ "Revision" -> 37,
+ "LastModified" -> "Apr 13 2022 13:25:15",
  "Sequence" -> {20, 74, 186, 388, 721, 1236, 1995, 3072, 4554, 6542, 9152, 12516, 16783, 22120, 28713, 36768, 46512, 58194, 72086, 88484, 107709, 130108, 156055, 185952, 220230, 259350, 303804, 354116, 410843, 474576, 545941, 625600, 714252, 812634, 921522, 1041732, 1174121, 1319588, 1479075, 1653568, 1844098, 2051742, 2277624, 2522916, 2788839, 3076664, 3387713, 3723360, 4085032, 4474210},
  "Name" -> "Powers of rooted tree enumerator.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5086", "N2202", "#37", "Apr", "13", "2022", "13:25:15"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, ({0, -3, 0, 3, 4, 4} . MatrixPower[Table[If[i == j - 1, 1, If[j == 1, {6, -15, 20, -15, 6, -1}[[i]], 0]], {i, 1, 6}, {j, 1, 6}], n])[[1]]],
  "LLMComment" -> "Powers of rooted tree enumerator sequence computed via matrix exponentiation of a 6x6 companion matrix with characteristic polynomial related to (1-x)^6.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 50
+|>]
 |>

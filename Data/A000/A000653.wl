@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000653",
+ "FormerIDs" -> {"M1821", "N0723"},
+ "Revision" -> 56,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {2, 7, 1172, 36325278240, 18272974787063551687986348306336, 244766458691906180755079840538506099505695351680436638205950721844523539763881615360},
  "Name" -> "Invertible Boolean functions of n variables.",
  "Comments" -> {"Equivalence classes of invertible maps from {0,1}^n to {0,1}^n, under action of permutation of variables on domain and range. - _Sean A. Irvine_, Mar 16 2011"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1821", "N0723", "#56", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts invertible Boolean functions of n variables; no simple closed form exists, computed via Burnside's lemma over the symmetric group acting on truth tables.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Invertible Boolean functions of n variables; Mathematica code in prompt is truncated/incomplete and Java depends on external cycle-index code not provided.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

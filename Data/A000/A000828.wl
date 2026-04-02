@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000828",
+ "FormerIDs" -> {},
+ "Revision" -> 109,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 1, 2, 8, 40, 256, 1952, 17408, 177280, 2031616, 25866752, 362283008, 5535262720, 91620376576, 1633165156352, 31191159799808, 635421069967360, 13753735117275136, 315212388819402752, 7625476699018231808},
  "Name" -> "E.g.f. cos(x)/(cos(x) - sin(x)).",
  "Comments" -> {"For a refinement of these numbers see A185896.", "A signed permutation is a sequence (x_1,x_2,...,x_n) of integers such that {|x_1|,|x_2|,...|x_n|} = {1,2...,n}. Let x_1,...,x_n be a signed permutation. Then we say 0,x_1,...,x_n,0 is a snake of type S(n;0,0) when 0 < x_1 > x_2 < ... 0. For example, 0 4 -3 -1 -2 0 is a snake of type S(4;0,0). Then a(n) equals the cardinality of S(n;0,0) [Verges]. An example is given below. - _Peter Bala_, Sep 02 2011", "Original name was: E.g.f. cos(x)*(cos(x)+sin(x)) /cos(2*x). - _Arkadiusz Wesolowski_, Jul 25 2012", "Number of plane (that is, ordered) increasing 0-1-2 trees on n vertices where the vertices of outdegree 1 or 2 come in two colors. An example is given below. - _Peter Bala_, Oct 10 2012"},
@@ -18,9 +21,11 @@
  "Maxima" -> {"a(n):=sum(if evenp(n+k) then (-1)^((n+k)/2)*sum(j!/n!*stirling2(n,j)*2^(n-j)*(-1)^(n+j-k)*binomial(j-1,k-1),j,k,n),k,1,n); /* _Vladimir Kruchinin_, Aug 18 2010 */"},
  "PARI" -> {"my(x='x + O('x^30)); Vec(serlaplace(cos(x)/(cos(x)-sin(x)))) \\\\ _Michel Marcus_, Nov 21 2020"}
 |>,
- "FormerIDs" -> {"#109", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000111", "A000464", "A000825", "A185896", "A235131", "A235132"},
  "PureFunction" -> Function[n, (-1)^((n - 1)*(n/2))*4^n*((EulerE[n, 1/2] + EulerE[n, 1])/2)],
  "LLMComment" -> "Coefficients of e.g.f. 1/(1-tan(x)), computed using Euler polynomials evaluated at 1/2 and 1.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

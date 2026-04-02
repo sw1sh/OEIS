@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000266",
+ "FormerIDs" -> {"M2991", "N1211"},
+ "Revision" -> 75,
+ "LastModified" -> "Aug 06 2022 07:25:17",
  "Sequence" -> {1, 1, 1, 3, 15, 75, 435, 3045, 24465, 220185, 2200905, 24209955, 290529855, 3776888115, 52876298475, 793144477125, 12690313661025, 215735332237425, 3883235945814225, 73781482970470275, 1475629660064134575, 30988222861346826075, 681740902935880863075},
  "Name" -> "Expansion of e.g.f. exp(-x^2/2) / (1-x).",
  "Comments" -> {"a(n) is the number of permutations in the symmetric group S_n whose cycle decomposition contains no transposition."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<0, 0, n! * polcoeff( exp(-(x^2/2)+x*O(x^n)) / (1 - x), n))} /* _Michael Somos_, Jul 28 2009 */"}
 |>,
- "FormerIDs" -> {"M2991", "N1211", "#75", "Aug", "06", "2022", "07:25:17"},
  "CrossReferenceIDs" -> {"A000090", "A000138", "A027616", "A130905", "A193385"},
  "PureFunction" -> Function[n, n!*Sum[(-1)^i/(i!*2^i), {i, 0, Floor[n/2]}]],
  "LLMComment" -> "Computes a(n) = n! * Sum_{i=0..floor(n/2)} (-1)^i/(i! * 2^i), which counts permutations weighted by the e.g.f. exp(-x^2/2)/(1-x); uses the closed-form partial sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

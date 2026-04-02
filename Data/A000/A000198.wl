@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000198",
+ "FormerIDs" -> {"M2280", "N0902"},
+ "Revision" -> 59,
+ "LastModified" -> "Jul 01 2024 14:55:37",
  "Sequence" -> {1, 1, 3, 3, 5, 9, 21, 21, 81, 81, 81, 243, 243, 441, 1215, 1701, 1701, 6561, 6561, 6561, 45927, 45927, 45927, 137781, 137781, 229635, 1594323, 1594323, 1594323, 4782969, 4782969, 7971615, 14348907, 33480783, 33480783, 129140163, 129140163, 129140163},
  "Name" -> "Largest order of automorphism group of a tournament with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,8 @@
  "OtherCode" -> <|
  "Python" -> {"from functools import lru_cache\n@lru_cache(maxsize=None)\ndef A000198(n):\nif n <= 7: return (1, 1, 3, 3, 5, 9, 21)[n-1]\nif (r:=n%9) in {0,3,6}:\nreturn 3**(m:=n//3)*A000198(m)\nelif r in {1,2,4}:\nreturn A000198(n-1)\nelif r == 5:\nreturn max(A000198(n-2),5*A000198(n-5),21*A000198(n-7))\nelif r == 7:\nreturn 21*A000198(n-7)\nelif r == 8:\nreturn max(A000198(n-1),5*A000198(n-5)) # _Chai Wah Wu_, Jul 01 2024"}
 |>,
- "FormerIDs" -> {"M2280", "N0902", "#59", "Jul", "01", "2024", "14:55:37"},
  "CrossReferenceIDs" -> {"A000568", "A374164"},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Computes the largest order of the automorphism group of a tournament on n nodes using a recursive formula based on divisibility by 3, 5, 7 and residues mod 9, following Alspach and Berggren (1973).",
+ "PureFunction" -> Function[n, a[n]],
+ "LLMComment" -> "Largest order of automorphism group of a tournament with n nodes; translated directly from the provided Mathematica memoized recurrence.",
  "SequenceClassification" -> "Combinatorial"
 |>

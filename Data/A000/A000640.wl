@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000640",
+ "FormerIDs" -> {"M3466", "N1410"},
+ "Revision" -> 27,
+ "LastModified" -> "Dec 19 2021 09:41:06",
  "Sequence" -> {0, 1, 4, 13, 42, 131, 402, 1218, 3657, 10899, 32298, 95257, 279844, 819390, 2392392, 6967956, 20250974, 58744089, 170118980, 491913999, 1420493862, 4096940530, 11803172152, 33970257473, 97678027311, 280624328431, 805587723862},
  "Name" -> "Number of paraffins C_n H_{2n-1} XYZ with n carbon atoms.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3466", "N1410", "#27", "Dec", "19", "2021", "09:41:06"},
  "CrossReferenceIDs" -> {"A000598", "A000642"},
  "LLMComment" -> "Counts paraffin isomers C_n H_{2n-1} XYZ with n carbons; computed via generating functions involving A000598 and A000642 with no simple closed form.",
  "SequenceClassification" -> "Combinatorial"

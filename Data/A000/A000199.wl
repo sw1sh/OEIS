@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000199",
+ "FormerIDs" -> {"M2285", "N0904"},
+ "Revision" -> 31,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 3, 3, 7, 6, 12, 13, 20, 21, 34, 36, 51, 58, 78, 89, 118, 131, 171, 197, 245, 279, 349, 398, 486, 557, 671, 767, 920, 1046, 1244, 1421, 1667, 1898, 2225, 2525, 2937, 3333, 3856, 4367, 5034, 5683, 6521, 7365, 8409, 9473, 10795, 12133, 13775, 15466},
  "Name" -> "Coefficient of q^(2n-1) in the series expansion of Ramanujan's mock theta function f(q).",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<1,0,polcoeff(1+sum(k=1,sqrtint(2*n-1),x^k^2/prod(i=1,k,1+x^i,1+O(x^(2*n-1)))^2),2*n-1))"}
 |>,
- "FormerIDs" -> {"M2285", "N0904", "#31", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A000025", "A000039"},
- "LLMComment" -> "Coefficients of q^(2n-1) in Ramanujan's mock theta function f(q) = Sum_{n>=0} q^(n^2)/Product_{k=1}^{n}(1+q^k)^2; no simple closed form exists, requires series expansion computation.",
- "SequenceClassification" -> "Analytic"
+ "LLMComment" -> "Coefficient of q^(2n-1) in Ramanujan's mock theta function f(q); translated from the provided Mathematica/PARI code.",
+ "SequenceClassification" -> "Analytic",
+ "PureFunction" -> Function[n, Coefficient[1 + Sum[q^k^2/Product[(1 + q^i)^2, {i, 1, k}], {k, 1, Floor[Sqrt[2*n - 1]]}], q, 2*n - 1]]
 |>

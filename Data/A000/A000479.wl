@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000479",
+ "FormerIDs" -> {},
+ "Revision" -> 52,
+ "LastModified" -> "Jan 25 2026 04:00:25",
  "Sequence" -> {1, 1, 1, 2, 24, 1344, 1128960, 12198297600, 2697818265354240, 15224734061278915461120, 2750892211809148994633229926400, 19464657391668924966616671344752852992000},
  "Name" -> "Number of 1-factorizations of K_{n,n}.",
  "Comments" -> {"Also, number of Latin squares of order n with first row 1,2,...,n.", "Also number of fixed diagonal Latin squares of order n. - _Eric W. Weisstein_, Dec 18 2005", "Also maximum number of Latin squares of order n such that no two of them have all the same rows (respectively, columns). - _Rick L. Shepherd_, Mar 01 2008"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#52", "Jan", "25", "2026", "04:00:25"},
  "CrossReferenceIDs" -> {"A000315", "A000528", "A002860", "A040082", "A264603"},
- "LLMComment" -> "Number of 1-factorizations of the complete bipartite graph K_{n,n}; no simple closed form exists, related to Latin squares and permanent computations.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "A000479: number of 1-factorizations of K_{n,n}; Java says a(n)=A000315(n)*(n-1)!, but A000315 code is not provided here so direct WL translation is not possible from the available source alone.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

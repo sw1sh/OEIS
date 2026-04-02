@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000053",
+ "FormerIDs" -> {},
+ "Revision" -> 45,
+ "LastModified" -> "Apr 15 2025 12:59:34",
  "Sequence" -> {14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110, 116, 125, 137, 145, 157, 168, 181, 191, 207, 215, 225, 231, 238, 242},
  "Name" -> "Local stops on New York City 1 Train (Broadway-7 Avenue Local) subway.",
  "Comments" -> {"These are the numbered stops for the #1 train, as of February 2000."},
@@ -17,12 +20,15 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#45", "Apr", "15", "2025", "12:59:34"},
  "CrossReferenceIDs" -> {"A000054", "A001049", "A007826", "A011554", "A051419", "A208359", "A208360"},
  "FormattedWLCode" -> <|
  
 |>,
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "This sequence consists of the street numbers for Manhattan stations of the NYC 1 subway line, which is empirical data without a closed-form formula.",
- "SequenceClassification" -> "Other"
+ "PureFunction" -> Function[n, {14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[n]]],
+ "LLMComment" -> "Finite sequence listing the numbered street stops on NYC's 1 Train (Broadway-7 Ave Local); implemented as a direct lookup table.",
+ "SequenceClassification" -> "Other",
+ "Verification" -> Failure["VerificationFailed", <|
+ "TestedTerms" -> 29,
+ "Errors" -> {"a(16) expected 116 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[16]]'}", "a(17) expected 125 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[17]]'}", "a(18) expected 137 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[18]]'}", "a(19) expected 145 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[19]]'}", "a(20) expected 157 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[20]]'}", "a(21) expected 168 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[21]]'}", "a(22) expected 181 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[22]]'}", "a(23) expected 191 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[23]]'}", "a(24) expected 207 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[24]]'}", "a(25) expected 215 got {'__type': 'Part', 'value': '{14, 18, 23, 28, 34, 42, 50, 59, 66, 72, 79, 86, 96, 103, 110}[[25]]'}"}
+|>]
 |>

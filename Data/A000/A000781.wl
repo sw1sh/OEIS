@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000781",
+ "FormerIDs" -> {},
+ "Revision" -> 26,
+ "LastModified" -> "Feb 02 2022 03:56:59",
  "Sequence" -> {1, 4, 12, 36, 111, 353, 1154, 3860, 13155, 45525, 159561, 565249, 2020687, 7280419, 26410094, 96378164, 353576699, 1303271309, 4824150869, 17925098069, 66834680639, 249981423899, 937696277309, 3526652828321, 13295935057031, 50240112815003},
  "Name" -> "a(n) = 3*Catalan(n) - Catalan(n-1) - 1.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#26", "Feb", "02", "2022", "03:56:59"},
  "CrossReferenceIDs" -> {"A000108", "A000782"},
  "PureFunction" -> Function[n, 3*CatalanNumber[n] - CatalanNumber[n - 1] - 1],
  "LLMComment" -> "Computes 3*Catalan(n) - Catalan(n-1) - 1 directly using Wolfram's built-in CatalanNumber function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

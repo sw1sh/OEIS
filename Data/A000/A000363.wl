@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000363",
+ "FormerIDs" -> {"M4018", "N1666"},
+ "Revision" -> 33,
+ "LastModified" -> "Nov 09 2024 17:01:01",
  "Sequence" -> {5, 61, 479, 3111, 18270, 101166, 540242, 2819266, 14494859, 73802835, 373398489, 1881341265, 9453340172, 47417364268, 237571096820, 1189405165908, 5951965440609, 29775517732665, 148927275340835, 744793282001995},
  "Name" -> "Number of permutations of [n] with exactly 2 increasing runs of length at least 2.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(5^n-(2*n-1)*3^n+2*n^2-2*n-2)/16: n in [4..30]]; // _Vincenzo Librandi_, May 03 2013"}
 |>,
- "FormerIDs" -> {"M4018", "N1666", "#33", "Nov", "09", "2024", "17:01:01"},
  "CrossReferenceIDs" -> {"A008971", "A160486"},
  "PureFunction" -> Function[n, (5^n - (2*n - 1)*3^n + 2*n^2 - 2*n - 2)/16],
  "LLMComment" -> "Counts permutations of [n] with exactly 2 increasing runs of length >= 2, using the closed form (5^n - (2n-1)*3^n + 2n^2 - 2n - 2)/16 (offset: n=4 gives first term).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

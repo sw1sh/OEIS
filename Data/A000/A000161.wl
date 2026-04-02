@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000161",
+ "FormerIDs" -> {},
+ "Revision" -> 95,
+ "LastModified" -> "Jan 15 2026 16:43:52",
  "Sequence" -> {1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 2, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 2, 1, 0, 0, 1, 0, 1, 0},
  "Name" -> "Number of partitions of n into 2 squares.",
  "Comments" -> {"Number of ways of writing n as a sum of 2 (possibly zero) squares when order does not matter.", "Number of similar sublattices of square lattice with index n.", "Let Pk = the number of partitions of n into k nonzero squares. Then we have A000161 = P0 + P1 + P2, A002635 = P0 + P1 + P2 + P3 + P4, A010052 = P1, A025426 = P2, A025427 = P3, A025428 = P4. - _Charles R Greathouse IV_, Mar 08 2010, amended by _M. F. Hasler_, Jan 25 2013", "a(A022544(n))=0; a(A001481(n))>0; a(A125022(n))=1; a(A118882(n))>1. - _Reinhard Zumkeller_, Aug 16 2011", "Number of occurrences of n in the triangle A069011. - _Flávio V. Fernandes_, Jan 09 2026"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000161 n =\nsum $ map (a010052 . (n -)) $ takeWhile (<= n `div` 2) a000290_list\na000161_list = map a000161 [0..]\n-- _Reinhard Zumkeller_, Aug 16 2011"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000161(n):\nf = factorint(n)\nreturn int(not any(e&1 for e in f.values())) + (((m:=prod(1 if p==2 else (e+1 if p&3==1 else (e+1)&1) for p, e in f.items()))+((((~n & n-1).bit_length()&1)<<1)-1 if m&1 else 0))>>1) if n else 1 # _Chai Wah Wu_, Sep 08 2022"}
 |>,
- "FormerIDs" -> {"#95", "Jan", "15", "2026", "16:43:52"},
  "CrossReferenceIDs" -> {"A000164", "A000174", "A000290", "A000925", "A001481", "A002635", "A002654", "A010052", "A025426", "A025427", "A025428", "A063725", "A069011", "A247367"},
  "PureFunction" -> Function[n, Length[PowersRepresentations[n, 2, 2]]],
  "LLMComment" -> "Counts the number of ways to write n as an unordered sum of two squares (including 0), using Mathematica's built-in PowersRepresentations.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 108
+|>]
 |>

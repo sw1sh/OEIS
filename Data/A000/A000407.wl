@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000407",
+ "FormerIDs" -> {"M4270", "N1784"},
+ "Revision" -> 175,
+ "LastModified" -> "Jun 07 2025 08:33:47",
  "Sequence" -> {1, 6, 60, 840, 15120, 332640, 8648640, 259459200, 8821612800, 335221286400, 14079294028800, 647647525324800, 32382376266240000, 1748648318376960000, 101421602465863680000, 6288139352883548160000, 415017197290314178560000},
  "Name" -> "a(n) = (2*n+1)! / n!.",
  "Comments" -> {"The e.g.f. of 1/a(n) = n!/(2*n+1)! is (exp(sqrt(x)) - exp(-sqrt(x)))/(2*sqrt(x)). - _Wolfdieter Lang_, Jan 09 2012", "Product of the larger parts of the partitions of 2n+2 into exactly two parts. - _Wesley Ivan Hurt_, Jun 15 2013", "For n > 0, a(n-1) = (2n-1)!/(n-1)!, the number of ways n people can line up in n labeled queues. The derivation is straightforward. Person 1 has (2n-1) choices - be first in line in one of the queues or get behind one of the other people. Person 2 has (2n-2) choices - choose one of the n queues or get behind one of the remaining n-2 people. Continuing in this fashion, we finally find that person n has to choose one of the n queues. - _Dennis P. Walsh_, Mar 24 2016", "For n > 0, a(n-1) is the number of functions f:[n]->[2n] that are acyclic and injective. Note that f is acyclic if, for all x in [n], x is not a member of the set {f(x),f(f(x)), f(f(f(x))), ...}. - _Dennis P. Walsh_, Mar 25 2016", "a(n) is the number of labeled maximal outerplanar graphs with n-3 vertices. - _Allan Bickle_, Feb 19 2024"},
@@ -19,9 +22,11 @@
  "Maxima" -> {"A000407(n):=(2*n+1)!/n!$\nmakelist(A000407(n),n,0,30); /* _Martin Ettl_, Nov 05 2012 */"},
  "Magma" -> {"[Factorial(2*n+1) / Factorial(n): n in [0..20]]; // _Vincenzo Librandi_, Jun 16 2015"}
 |>,
- "FormerIDs" -> {"M4270", "N1784", "#175", "Jun", "07", "2025", "08:33:47"},
  "CrossReferenceIDs" -> {"A001761", "A001763", "A007696", "A024199", "A073010", "A100622", "A292219"},
  "PureFunction" -> Function[n, (2*n + 1)!/n!],
  "LLMComment" -> "Computes (2n+1)!/n! using the direct closed-form ratio of factorials.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

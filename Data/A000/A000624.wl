@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000624",
+ "FormerIDs" -> {"M2355", "N0932"},
+ "Revision" -> 23,
+ "LastModified" -> "Feb 01 2022 01:06:00",
  "Sequence" -> {0, 0, 0, 1, 1, 3, 4, 9, 13, 26, 40, 74, 118, 210, 342, 595, 981, 1684, 2798, 4763, 7951, 13469, 22548, 38082, 63862, 107666, 180740, 304382, 511292, 860504, 1445998, 2432665, 4088805, 6877172, 11560684, 19441791, 32684789, 54961955, 92404472, 155377371, 261235027},
  "Name" -> "Number of monosubstituted alkanes C(n)H(2n+1)-X of the form shown in the Comments lines that are not stereoisomers.",
  "Comments" -> {"....X", "....|", "R-C-R' (tertiary)", "....|", "....R\"", "Then Ps (and As) = A000620, Pn (and An, Sn) = A000621, Ss = A000622, Ts = A000623, Tn = this sequence, T = A000625. Recurrences generating these sequences are given in the Maple program in A000620."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2355", "N0932", "#23", "Feb", "01", "2022", "01:06:00"},
  "CrossReferenceIDs" -> {"A000620", "A000625", "A239804", "A239809"},
- "LLMComment" -> "Counts monosubstituted alkanes (a chemical graph enumeration problem); no simple closed form exists, only asymptotic behavior is known.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of monosubstituted alkanes of tertiary form; Mathematica code absent and Java only delegates to superclass A000620 without giving computable formula here.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000717",
+ "FormerIDs" -> {"M2599", "N1027"},
+ "Revision" -> 37,
+ "LastModified" -> "Apr 24 2024 13:15:25",
  "Sequence" -> {1, 1, 1, 3, 6, 24, 148, 1646, 34040, 1358852, 106321628, 16006173014, 4525920859198, 2404130854745735, 2426376196165902704, 4648429222263945620900, 16788801124652327714275292, 114722035311851620271616102401},
  "Name" -> "Number of graphs with n nodes and floor(n(n-1)/4) edges.",
  "Comments" -> {"This is the largest number of graphs with n vertices that all have the same number of edges. a(n) <= A371161(n). - _Allan Bickle_, Apr 18 2024"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2599", "N1027", "#37", "Apr", "24", "2024", "13:15:25"},
  "CrossReferenceIDs" -> {"A008406", "A371161"},
  "LLMComment" -> "Counts graphs on n nodes with floor(n(n-1)/4) edges; no known closed form exists, computed via Polya enumeration or direct graph enumeration.",
  "SequenceClassification" -> "Combinatorial"

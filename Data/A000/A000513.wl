@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000513",
+ "FormerIDs" -> {},
+ "Revision" -> 31,
+ "LastModified" -> "Apr 02 2020 11:45:37",
  "Sequence" -> {0, 0, 0, 1, 1, 4, 16, 194, 3529, 121790, 5582612, 317579783, 21543414506, 1711281449485, 157117486414656, 16502328443493967, 1965612709107379155, 263512349078757245789, 39497131936385398782814, 6579940884199010139737829, 1211896874083479131415289345, 245593008009270037388205883048},
  "Name" -> "Number of equivalence classes of n X n matrices over {0,1} with rows and columns summing to 4, where equivalence is defined by row and column permutations. Also number of isomorphism classes of bicolored quartic bipartite graphs, where isomorphism cannot exchange the colors.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#31", "Apr", "02", "2020", "11:45:37"},
  "CrossReferenceIDs" -> {"A000512", "A133687"},
- "LLMComment" -> "Counts equivalence classes of n x n 0-1 matrices with row and column sums equal to 4 under row and column permutations; no closed-form formula is known and values are computed via Burnside's lemma or other combinatorial enumeration methods.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "A000513 is column k=4 of A133687; only Java wrapper get(n,4) is provided and the underlying algorithm is not present, so no direct Wolfram translation is available from the supplied code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

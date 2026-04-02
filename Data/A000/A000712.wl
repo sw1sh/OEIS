@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000712",
+ "FormerIDs" -> {"M1376", "N0536"},
+ "Revision" -> 333,
+ "LastModified" -> "Feb 24 2026 16:07:24",
  "Sequence" -> {1, 2, 5, 10, 20, 36, 65, 110, 185, 300, 481, 752, 1165, 1770, 2665, 3956, 5822, 8470, 12230, 17490, 24842, 35002, 49010, 68150, 94235, 129512, 177087, 240840, 326015, 439190, 589128, 786814, 1046705, 1386930, 1831065, 2408658, 3157789, 4126070, 5374390},
  "Name" -> "a(n) = number of partitions of n into parts of 2 kinds.",
  "Comments" -> {"For n >= 1, a(n) is also the number of conjugacy classes in the automorphism group of the n-dimensional hypercube. This automorphism group is the wreath product of the cyclic group C_2 and the symmetric group S_n, its order is in sequence A000165. - Dan Fux (dan.fux(AT)OpenGaia.com or danfux(AT)OpenGaia.com), Nov 04 2001", "Also, number of noncongruent matrices in GL_n(Z): each Jordan block can only have +1 or -1 on the diagonal. - Michele Dondi (blazar(AT)lcm.mi.infn.it), Jun 15 2004", "a(n) = Sum (k(1)+1)*(k(2)+1)*...*(k(n)+1), where the sum is taken over all (k(1),k(2),...,k(n)) such that k(1)+2*k(2)+...+n*k(n) = n, k(i)>=0, i=1..n, cf. A104510, A077285. - _Vladeta Jovovic_, Apr 21 2005", "Convolution of partition numbers (A000041) with itself. - _Graeme McRae_, Jun 07 2006", "Number of one-to-one partial endofunctions on n unlabeled points. Connected components are either cycles or \"lines\", hence two for each size. - _Franklin T. Adams-Watters_, Dec 28 2006", "Equals A000716: (1, 3, 9, 22, 561, 108, ...) convolved with A010815. A000716 = the number of partitions of n into parts of 3 kinds = the Euler transform of [3,3,3,...]. - _Gary W. Adamson_, Oct 26 2008", "Paraphrasing the g.f.: 1 + 2x + 5x^2 + ... = s(x) * s(x^2) * s(x^3) * s(x^4) * ...; where s(x) = 1 + 2x + 3x^2 + 4x^3 + ... is (up to a factor x) the g.f. of A000027. - _Gary W. Adamson_, Apr 01 2010", "Also equals number of partitions of 2n in which the odd parts appear as many times in even as in odd positions. - _Wouter Meeussen_, Apr 17 2013", "Also number of ordered pairs (R,S) with R a partition of r, S a partition of s, and r+s=n; see example.  This corresponds to the formula a(n) = sum(r+s==n, p(r)*p(s) ) = Sum_{k=0..n} p(k)*p(n-k). - _Joerg Arndt_, Apr 29 2013", "Also the number of all multi-graphs with exactly n-edges and with vertex degrees 1 or 2. - _Ebrahim Ghorbani_, Dec 02 2013", "If one decomposes k-permutations into cycles and so-called paths, the number of different type of decompositions equals to a(k); see the paper by Chen, Ghorbani, and Wong. - _Ebrahim Ghorbani_, Dec 02 2013", "Let T(n,k) be the number of partitions of n having parts 1 through k of two kinds, with T(n,0) = A000041(n), the number of partitions of n. Then a(n) = T(n,0) + T(n-1,1) + T(n-2,2) + T(n-3,3) + ... - _Gregory L. Simay_, May 18 2019", "Also the number of orbits of projections in the partition monoid P_n under conjugation by permutations. - _James East_, Jul 21 2020", "Also the number of partitions of 2n whose Ferrers diagrams are domino-tileable (follows from formulas given in the comments to A304710). - _Jonas Karlsson_, Dec 09 2025"},
@@ -17,14 +20,16 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = my(A); if( n<0, 0, A = x * O(x^n); polcoeff( 1 / eta(x + A)^2, n))}; /* _Michael Somos_, Nov 14 2002 */", "Vec(1/eta('x+O('x^66))^2) /* _Joerg Arndt_, Jun 25 2011 */"},
  "Haskell" -> {"a000712 = p a008619_list where\np _          0 = 1\np ks'@(k:ks) m = if m < k then 0 else p ks' (m - k) + p ks m\n-- _Reinhard Zumkeller_, Nov 06 2012"},
- "Julia" -> {"# DedekindEta is defined in A000594.\nA000712List(len) = DedekindEta(len, -2)\nA000712List(39) 
+ "Julia" -> {"# DedekindEta is defined in A000594.\nA000712List(len) = DedekindEta(len, -2)\nA000712List(39) \n\n\n
 |> println # _Peter Luschny_, Mar 09 2018"},
  "SageMath" -> {"# uses[EulerTransform from A166861]\na = BinaryRecurrenceSequence(0, 1, 2, 2)\nb = EulerTransform(a)\nprint([b(n) for n in range(40)]) # _Peter Luschny_, Nov 11 2020"},
  "Python" -> {"from sympy import npartitions\ndef A000712(n): return (sum(npartitions(k)*npartitions(n-k) for k in range(n+1>>1))<<1) + (0 if n&1 else npartitions(n>>1)**2) # _Chai Wah Wu_, Sep 25 2023"}
 |>,
- "FormerIDs" -> {"M1376", "N0536", "#333", "Feb", "24", "2026", "16:07:24"},
  "CrossReferenceIDs" -> {"A000041", "A000070", "A000165", "A000716", "A000990", "A002107", "A002720", "A008619", "A010815", "A144064", "A175012", "A285217", "A304045", "A304710"},
  "PureFunction" -> Function[n, Sum[PartitionsP[k]*PartitionsP[n - k], {k, 0, n}]],
  "LLMComment" -> "Counts partitions of n into parts of 2 kinds, computed as the convolution of the partition function with itself.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 39
+|>]
 |>

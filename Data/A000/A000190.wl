@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000190",
+ "FormerIDs" -> {},
+ "Revision" -> 39,
+ "LastModified" -> "Dec 18 2023 01:45:57",
  "Sequence" -> {1, 1, 1, 2, 1, 1, 1, 4, 3, 1, 1, 2, 1, 1, 1, 8, 1, 3, 1, 2, 1, 1, 1, 4, 5, 1, 9, 2, 1, 1, 1, 8, 1, 1, 1, 6, 1, 1, 1, 4, 1, 1, 1, 2, 3, 1, 1, 8, 7, 5, 1, 2, 1, 9, 1, 4, 1, 1, 1, 2, 1, 1, 3, 16, 1, 1, 1, 2, 1, 1, 1, 12, 1, 1, 5, 2, 1, 1, 1, 8, 27, 1, 1, 2, 1, 1, 1, 4, 1, 3},
  "Name" -> "Number of solutions to x^4 == 0 (mod n).",
  "Comments" -> {"Shadow transform of fourth powers A000583. - _Michel Marcus_, Jun 06 2013"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=my(f=factor(n));prod(i=1,#f[,1],f[i,1]^(3*f[i,2]\\4)) \\\\ _Charles R Greathouse IV_, Jun 07 2013"}
 |>,
- "FormerIDs" -> {"#39", "Dec", "18", "2023", "01:45:57"},
  "CrossReferenceIDs" -> {"A000583"},
  "PureFunction" -> Function[n, If[n == 1, 1, Times @@ Function[{p, e}, p^Floor[3*(e/4)]] @@@ FactorInteger[n]]],
  "LLMComment" -> "Counts solutions to x^4 == 0 (mod n) using the multiplicative formula a(p^e) = p^Floor[3e/4] applied via prime factorization.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 90
+|>]
 |>

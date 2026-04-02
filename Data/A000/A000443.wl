@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000443",
+ "FormerIDs" -> {},
+ "Revision" -> 15,
+ "LastModified" -> "Jun 02 2017 10:39:02",
  "Sequence" -> {325, 425, 625, 650, 725, 845, 850, 925, 1025, 1250, 1300, 1325, 1445, 1450, 1525, 1690, 1700, 1825, 1850, 2050, 2225, 2425, 2500, 2525, 2600, 2650, 2725, 2825, 2873, 2890, 2900, 2925, 3050, 3125, 3380, 3400, 3425, 3650, 3700, 3725, 3757, 3825, 3925, 4100},
  "Name" -> "Numbers that are the sum of 2 squares in exactly 3 ways.",
  "Comments" -> {},
@@ -17,9 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#15", "Jun", "02", "2017", "10:39:02"},
  "CrossReferenceIDs" -> {},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Returns the n-th number that can be expressed as a sum of two squares in exactly 3 ways, computed by filtering integers using PowersRepresentations.",
+ "PureFunction" -> Function[n, Select[Range[5000], Length[PowersRepresentations[#1, 2, 2]] == 3 & ][[n]]],
+ "LLMComment" -> "Numbers that are the sum of 2 squares in exactly 3 ways; translated from the provided Mathematica code using PowersRepresentations.",
  "SequenceClassification" -> "NumberTheoretic"
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000004",
+ "FormerIDs" -> {"M0000"},
+ "Revision" -> 129,
+ "LastModified" -> "Nov 05 2025 15:21:36",
  "Sequence" -> {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
  "Name" -> "The zero sequence.",
  "Comments" -> {},
@@ -21,7 +24,6 @@
  "Haskell" -> {"a000004 = const 0\na000004_list = repeat 0  -- _Reinhard Zumkeller_, May 07 2012"},
  "Python" -> {"print([0 for n in range(102)]) # _Michael S. Branicky_, Apr 04 2022"}
 |>,
- "FormerIDs" -> {"M0000", "#129", "Nov", "05", "2025", "15:21:36"},
  "CrossReferenceIDs" -> {"A000007", "A000012", "A007395", "A010701"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[a[n_] := 0]},
@@ -30,5 +32,8 @@
 |>,
  "PureFunction" -> Function[n, 0],
  "LLMComment" -> "The sequence returns 0 for all values of n.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 102
+|>]
 |>

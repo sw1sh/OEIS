@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000317",
+ "FormerIDs" -> {},
+ "Revision" -> 35,
+ "LastModified" -> "Feb 28 2025 10:23:02",
  "Sequence" -> {1, 2, 3, 7, 37, 1159, 1301767, 1693089917617, 2866551265129451657751739, 8217116155610406522540626640615749228405055996847},
  "Name" -> "a(n+1) = a(n)^2 - a(n)*a(n-1) + a(n-1)^2.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"I:=[1,2]; [n le 2 select I[n]  else  Self(n-1)^2 - Self(n-1)*Self(n-2) + Self(n-2)^2: n in [1..11]]; // _Vincenzo Librandi_, Jul 18 2015"}
 |>,
- "FormerIDs" -> {"#35", "Feb", "28", "2025", "10:23:02"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Module[{seq = {1, 2}}, Do[AppendTo[seq, seq[[-1]]^2 - seq[[-1]]*seq[[-2]] + seq[[-2]]^2], {n}]; seq[[n]]]],
  "LLMComment" -> "Sequence defined by the recurrence a(n+1) = a(n)^2 - a(n)*a(n-1) + a(n-1)^2 with a(1)=1, a(2)=2; computed by iteratively building the sequence up to the n-th term.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 10
+|>]
 |>

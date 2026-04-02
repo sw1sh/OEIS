@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000229",
+ "FormerIDs" -> {"M2684", "N1074"},
+ "Revision" -> 78,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {3, 7, 23, 71, 311, 479, 1559, 5711, 10559, 18191, 31391, 422231, 701399, 366791, 3818929, 9257329, 22000801, 36415991, 48473881, 175244281, 120293879, 427733329, 131486759, 3389934071, 2929911599, 7979490791, 36504256799, 23616331489, 89206899239, 121560956039},
  "Name" -> "a(n) is the least number m such that the n-th prime is the least quadratic nonresidue modulo m.",
  "Comments" -> {"Note that a(n) is always a prime q > prime(n).", "For n > 1, a(n) = prime(k), where k is the smallest number such that A053760(k) = prime(n).", "One could make a case for setting a(1) = 2, but a(1) = 3 seems more in keeping with the spirit of the sequence.", "a(n) is the smallest odd prime q such that prime(n)^((q-1)/2) == -1 (mod q) and b^((q-1)/2) == 1 (mod q) for every natural base b < prime(n). - _Thomas Ordowski_, May 02 2019"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2684", "N1074", "#78", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A002223", "A020649", "A025021", "A045535", "A053760", "A133435", "A307809"},
- "LLMComment" -> "a(n) is the least prime m such that Prime[n] is the smallest quadratic nonresidue mod m; no closed form exists, computed by searching primes and checking Jacobi symbols.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "Least prime q such that the n-th prime is the least quadratic nonresidue modulo q; translated directly from the given Mathematica code.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Function[n, If[n == 1, 3, Module[{pn = Prime[n], k = 1, an, leastNonRes}, leastNonRes[p_] := Module[{q = 2}, While[JacobiSymbol[q, p] == 1, q = NextPrime[q]]; q]; While[True, an = Prime[k]; If[pn == leastNonRes[an], Return[an]]; k++]]]]
 |>

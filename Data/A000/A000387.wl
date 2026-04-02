@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000387",
+ "FormerIDs" -> {"M4138", "N1716"},
+ "Revision" -> 115,
+ "LastModified" -> "Jan 15 2026 10:22:24",
  "Sequence" -> {0, 0, 1, 0, 6, 20, 135, 924, 7420, 66744, 667485, 7342280, 88107426, 1145396460, 16035550531, 240533257860, 3848532125880, 65425046139824, 1177650830516985, 22375365779822544, 447507315596451070, 9397653627525472260, 206748379805560389951},
  "Name" -> "Rencontres numbers: number of permutations of [n] with exactly two fixed points.",
  "Comments" -> {"Also: odd permutations of length n with no fixed points. - Martin Wohlgemuth (mail(AT)matroid.com), May 31 2003", "Also number of cycles of length 2 in all derangements of [n]. Example: a(4)=6 because in the derangements of [4], namely (1432), (1342), (13)(24), (1423), (12)(34), (1243), (1234), (1324), and (14)(23), we have altogether 6 cycles of length 2. - _Emeric Deutsch_, Mar 31 2009"},
@@ -18,9 +21,11 @@
  "Python" -> {"A000387_list, m, x = [], 1, 0\nfor n in range(201):\nx, m = x*n + m*(n*(n-1)//2), -m\nA000387_list.append(x) # _Chai Wah Wu_, Sep 23 2014"},
  "PARI" -> {"my(x='x+O('x^33)); concat([0,0], Vec( serlaplace(exp(-x)/(1-x)*(x^2/2!)) ) ) \\\\ _Joerg Arndt_, Feb 19 2014", "a(n) = ( n!*sum(r=2, n, (-1)^r/r!) - (-1)^(n-1)*(n-1))/2; \\\\ _Michel Marcus_, Apr 22 2016"}
 |>,
- "FormerIDs" -> {"M4138", "N1716", "#115", "Jan", "15", "2026", "10:22:24"},
  "CrossReferenceIDs" -> {"A003221", "A008290", "A008291", "A170942"},
  "PureFunction" -> Function[n, Subfactorial[n - 2]*Binomial[n, 2]],
  "LLMComment" -> "Counts permutations of [n] with exactly 2 fixed points: choose 2 fixed points in C(n,2) ways, then derange the remaining n-2 elements using the subfactorial.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

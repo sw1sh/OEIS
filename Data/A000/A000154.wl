@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000154",
+ "FormerIDs" -> {"M1798"},
+ "Revision" -> 16,
+ "LastModified" -> "Oct 23 2017 18:00:48",
  "Sequence" -> {1, 1, 2, 7, 35, 228, 1834, 17382, 195866, 2487832, 35499576, 562356672, 9794156448, 186025364016, 3826961710272, 84775065603888, 2011929826983504},
  "Name" -> "Erroneous version of A003713.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1798", "#16", "Oct", "23", "2017", "18:00:48"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Erroneous version of A003713 (connected graphs by edges); no closed form is available and the sequence is marked as erroneous.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Dead sequence: A000154 is an erroneous version of A003713; no Mathematica/PARI formula provided, only Java DeadSequence stub.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

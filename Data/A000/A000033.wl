@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000033",
+ "FormerIDs" -> {"M0602", "N0216"},
+ "Revision" -> 56,
+ "LastModified" -> "Jul 14 2025 06:17:52",
  "Sequence" -> {0, 2, 3, 4, 40, 210, 1477, 11672, 104256, 1036050, 11338855, 135494844, 1755206648, 24498813794, 366526605705, 5851140525680, 99271367764480, 1783734385752162, 33837677493828171, 675799125332580020, 14173726082929399560, 311462297063636041906},
  "Name" -> "Coefficients of ménage hit polynomials.",
  "Comments" -> {},
@@ -19,12 +22,14 @@
  "Magma" -> {"[0] cat [&+[(-1)^k*n*Factorial(2*n-k-1)*Factorial(n-k)/(Factorial(2*n-2*k)*Factorial(k-2)): k in [2..n]]: n in [2..25]]; // _Vincenzo Librandi_, Jun 11 2019"},
  "SageMath" -> {"def A000033(n): return n*sum((-1)^k*(2*n-3-2*k)*factorial(n-k-2)*binomial(2*n-k-3, k) for k in range(n-1)) # _G. C. Greubel_, Jul 10 2025"}
 |>,
- "FormerIDs" -> {"M0602", "N0216", "#56", "Jul", "14", "2025", "06:17:52"},
  "CrossReferenceIDs" -> {"A000159", "A000179", "A000425", "A058087"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[n*Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}], {n, 1, 20}]]}
 |>,
  "PureFunction" -> Function[n, n*Sum[(-1)^k*(2*n - k - 1)!*((n - k)!/((2*n - 2*k)!*(k - 2)!)), {k, 2, n}]],
  "LLMComment" -> "Coefficients of menage hit polynomials. Related to probleme des menages (married couples seating).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

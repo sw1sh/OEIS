@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000293",
+ "FormerIDs" -> {"M3392", "N1371"},
+ "Revision" -> 103,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {1, 1, 4, 10, 26, 59, 140, 307, 684, 1464, 3122, 6500, 13426, 27248, 54804, 108802, 214071, 416849, 805124, 1541637, 2930329, 5528733, 10362312, 19295226, 35713454, 65715094, 120256653, 218893580, 396418699, 714399381, 1281403841, 2287986987, 4067428375, 7200210523, 12693890803, 22290727268, 38993410516, 67959010130, 118016656268, 204233654229, 352245710866, 605538866862, 1037668522922, 1772700955975, 3019333854177, 5127694484375, 8683676638832, 14665233966068, 24700752691832, 41495176877972, 69531305679518},
  "Name" -> "a(n) = number of solid (i.e., three-dimensional) partitions of n.",
  "Comments" -> {"An ordinary partition is a row of numbers in nondecreasing order whose sum is n. Here the numbers are in a three-dimensional pile, nondecreasing in the x-, y- and z-directions.", "Finding a g.f. for this sequence is an unsolved problem. At first it was thought that it was given by A000294.", "Equals A000041 convolved with A002836: [1, 0, 2, 5, 12, 24, 56, 113, ...] and row sums of the convolution triangle A161564. - _Gary W. Adamson_, Jun 13 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3392", "N1371", "#103", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000041", "A000219", "A000294", "A000334", "A000390", "A000416", "A000427", "A001970", "A002835", "A002836", "A002974", "A003293", "A005980", "A007326", "A007713", "A037452", "A080207", "A114736", "A117433", "A161564", "A179855", "A323657"},
- "LLMComment" -> "Counts three-dimensional (solid) partitions of n; no simple closed form exists and computation requires exhaustive enumeration of 3D Young diagrams.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of solid (3-dimensional) partitions; translated from the Java recurrence using A002836 coefficients (plane partition differences).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n < 0, 0, PartitionsP[n] + Sum[PartitionsP[k]*(SeriesCoefficient[Product[(1 - x^m)^(-m), {m, 1, n - k}], {x, 0, n - k}] - If[n - k - 1 >= 0, SeriesCoefficient[Product[(1 - x^m)^(-m), {m, 1, n - k - 1}], {x, 0, n - k - 1}], 0]), {k, 0, n - 1}]]]
 |>

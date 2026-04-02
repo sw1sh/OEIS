@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000754",
+ "FormerIDs" -> {},
+ "Revision" -> 48,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 4, 12, 33, 96, 317, 1218, 5425, 27608, 158129, 1006574, 7048657, 53847420, 445643681, 3971876930, 37928628529, 386337833232, 4181155148673, 47912508680086, 579538956964241, 7378919177090244, 98648882783190305},
  "Name" -> "Boustrophedon transform of odd numbers.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "Haskell" -> {"a000754 n = sum $ zipWith (*) (a109449_row n) [1, 3 ..]\n-- _Reinhard Zumkeller_, Nov 02 2013"},
  "Python" -> {"from itertools import accumulate, count, islice\ndef A000754_gen(): # generator of terms\nblist = tuple()\nfor i in count(1,2):\nyield (blist := tuple(accumulate(reversed(blist),initial=i)))[-1]\nA000754_list = list(islice(A000754_gen(),40)) # _Chai Wah Wu_, Jun 12 2022"}
 |>,
- "FormerIDs" -> {"#48", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A005408"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := 2*m + 1; t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of odd numbers (2n+1), computed via the standard boustrophedon triangle recurrence starting with t[n,0]=2n+1.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

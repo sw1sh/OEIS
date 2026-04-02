@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000322",
+ "FormerIDs" -> {"M3786", "N1542"},
+ "Revision" -> 87,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 1, 1, 1, 5, 9, 17, 33, 65, 129, 253, 497, 977, 1921, 3777, 7425, 14597, 28697, 56417, 110913, 218049, 428673, 842749, 1656801, 3257185, 6403457, 12588865, 24749057, 48655365, 95653929, 188050673, 369697889, 726806913, 1428864769},
  "Name" -> "Pentanacci numbers: a(n) = a(n-1) + a(n-2) + a(n-3) + a(n-4) + a(n-5) with a(0) = a(1) = a(2) = a(3) = a(4) = 1.",
  "Comments" -> {"For n>=0: a(n+2) is the number of length-n words with letters {0,1,2,3,4} where the letter x is followed by at least x zeros, see fxtbook link below. - _Joerg Arndt_, Apr 08 2011", "Satisfies Benford's law [see A186192] - _N. J. A. Sloane_, Feb 09 2017"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[ n le 5 select 1 else Self(n-1)+Self(n-2)+Self(n-3)+Self(n-4)+Self(n-5): n in [1..40] ];"},
  "PARI" -> {"Vec((1-x^2-2*x^3-3*x^4)/(1-x-x^2-x^3-x^4-x^5)+O(x^99)) \\\\ _Charles R Greathouse IV_, Jul 01 2013"}
 |>,
- "FormerIDs" -> {"M3786", "N1542", "#87", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000045", "A000288", "A000383", "A001591", "A060455", "A186192"},
  "PureFunction" -> Function[n, LinearRecurrence[{1, 1, 1, 1, 1}, {1, 1, 1, 1, 1}, {n + 1}][[-1]]],
  "LLMComment" -> "Pentanacci numbers defined by 5-term linear recurrence with all initial values 1, computed via LinearRecurrence.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 35
+|>]
 |>

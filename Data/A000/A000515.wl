@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000515",
+ "FormerIDs" -> {"M4874", "N2087"},
+ "Revision" -> 87,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 12, 180, 2800, 44100, 698544, 11099088, 176679360, 2815827300, 44914183600, 716830370256, 11445589052352, 182811491808400, 2920656969720000, 46670906271240000, 745904795339462400, 11922821963004219300, 190600129650794094000, 3047248986392325330000},
  "Name" -> "a(n) = (2n)!(2n+1)!/n!^4, or equally (2n+1)*binomial(2n,n)^2.",
  "Comments" -> {"a(n) is also the (n,n)-th entry in the inverse of the n-th Hilbert matrix. - _Asher Auel_, May 20 2001", "a(n) is also the ratio of the determinants of the n-th Hilbert matrix to the (n+1)-th Hilbert matrix (see A005249), for n>0. Thus the determinant of the inverse of the n-th Hilbert matrix is the product of a(i) for i from 1 to n. (Claimed by _Jud McCranie_ without proof, Jul 17 2000)", "a(n) is the right side of the binomial sum: 2^(4*n) * Sum_{i=0..n} binomial(-1/2, i)*binomial(1/2, i). - Yong Kong (ykong(AT)curagen.com), Dec 26 2000", "Right-hand side of Sum_{i=0..n} Sum_{j=0..n} binomial(i+j,j)^2 * binomial(4n-2i-2j,2n-2j)."},
@@ -18,9 +21,11 @@
  "Magma" -> {"[(2*n+1)*Binomial(2*n,n)^2: n in [0..25]]; // _Vincenzo Librandi_, Oct 08 2015"},
  "PARI" -> {"vector(100, n, n--; (2*n+1)*binomial(2*n,n)^2) \\\\ _Altug Alkan_, Oct 08 2015"}
 |>,
- "FormerIDs" -> {"M4874", "N2087", "#87", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000108", "A000515", "A000894", "A002457", "A002894", "A005249", "A024492", "A039598", "A228329", "A228330", "A228331", "A228332", "A228333"},
  "PureFunction" -> Function[n, (2*n + 1)*Binomial[2*n, n]^2],
  "LLMComment" -> "Computes (2n+1)*C(2n,n)^2 using the closed-form formula involving the central binomial coefficient squared.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000794",
+ "FormerIDs" -> {"M2143", "N2248"},
+ "Revision" -> 46,
+ "LastModified" -> "Nov 16 2025 10:19:24",
  "Sequence" -> {1, 2, 24, 3852, 18534400, 4598378639550, 0},
  "Name" -> "Permanent of the Desarguesian projective plane PG(2,n), or 0 if such plane does not exist.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2143", "N2248", "#46", "Nov", "16", "2025", "10:19:24"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Permanent of the incidence matrix of the Desarguesian projective plane PG(2,n); only defined for prime power n, otherwise 0. No closed-form formula is known.",
  "SequenceClassification" -> "Combinatorial"

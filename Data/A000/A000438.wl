@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000438",
+ "FormerIDs" -> {},
+ "Revision" -> 57,
+ "LastModified" -> "Dec 20 2025 11:10:53",
  "Sequence" -> {1, 1, 6, 6240, 1225566720, 252282619805368320, 98758655816833727741338583040},
  "Name" -> "Number of 1-factorizations of complete graph K_{2n}.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"#57", "Dec", "20", "2025", "11:10:53"},
  "CrossReferenceIDs" -> {"A000474", "A003191", "A035481", "A035483", "A036981"},
- "LLMComment" -> "Counts the number of 1-factorizations of the complete graph K_{2n}; no known closed-form formula exists and values are computed by exhaustive enumeration.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided for A000438; number of 1-factorizations of complete graph K_{2n} requires nontrivial graph enumeration not derivable directly from the supplied entry.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

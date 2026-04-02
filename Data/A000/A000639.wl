@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000639",
+ "FormerIDs" -> {"M3341", "N1344"},
+ "Revision" -> 43,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {0, 0, 0, 0, 0, 1, 1, 4, 8, 22, 51, 136, 335, 871, 2217, 5749, 14837, 38636, 100622, 263381, 690709, 1817544, 4793449, 12675741, 33592349, 89223734, 237455566, 633176939, 1691377956, 4525792533, 12129365576, 32556355947, 87508275471, 235529797422},
  "Name" -> "Number of alkyl benzenes with n carbon atoms: C(n)H(2n-6).",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3341", "N1344", "#43", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000598"},
  "LLMComment" -> "Counts alkyl benzenes with n carbon atoms; computed via a generating function involving the g.f. of rooted ternary trees (A000598), with no simple closed form available.",
  "SequenceClassification" -> "Combinatorial"

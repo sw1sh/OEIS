@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000542",
+ "FormerIDs" -> {"M5427", "N2358"},
+ "Revision" -> 77,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {0, 1, 257, 6818, 72354, 462979, 2142595, 7907396, 24684612, 67731333, 167731333, 382090214, 812071910, 1627802631, 3103591687, 5666482312, 9961449608, 16937207049, 27957167625, 44940730666, 70540730666, 108363590027, 163239463563, 241550448844},
  "Name" -> "Sum of 8th powers: 1^8 + 2^8 + ... + n^8.",
  "Comments" -> {},
@@ -19,9 +22,11 @@
  "Python" -> {"A000542_list, m = [0], [40320, -141120, 191520, -126000, 40824, -5796, 254, -1, 0, 0]\nfor _ in range(24):\nfor i in range(9):\nm[i+1] += m[i]\nA000542_list.append(m[-1])\nprint(A000542_list) # _Chai Wah Wu_, Nov 05 2014"},
  "PARI" -> {"a(n)=n*(n+1)*(2*n+1)*(5*n^6+15*n^5+5*n^4-15*n^3-n^2+9*n-3)/90 \\\\ _Charles R Greathouse IV_, Sep 28 2015"}
 |>,
- "FormerIDs" -> {"M5427", "N2358", "#77", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A069093", "A103438"},
  "PureFunction" -> Function[n, n*(n + 1)*(2*n + 1)*((5*n^6 + 15*n^5 + 5*n^4 - 15*n^3 - n^2 + 9*n - 3)/90)],
  "LLMComment" -> "Computes the sum of 8th powers 1^8+2^8+...+n^8 using the closed-form polynomial formula.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 24
+|>]
 |>

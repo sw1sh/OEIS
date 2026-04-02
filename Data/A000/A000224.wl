@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000224",
+ "FormerIDs" -> {},
+ "Revision" -> 106,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 2, 2, 2, 3, 4, 4, 3, 4, 6, 6, 4, 7, 8, 6, 4, 9, 8, 10, 6, 8, 12, 12, 6, 11, 14, 11, 8, 15, 12, 16, 7, 12, 18, 12, 8, 19, 20, 14, 9, 21, 16, 22, 12, 12, 24, 24, 8, 22, 22, 18, 14, 27, 22, 18, 12, 20, 30, 30, 12, 31, 32, 16, 12, 21, 24, 34, 18, 24, 24, 36, 12},
  "Name" -> "Number of squares mod n.",
  "Comments" -> {"For any n > 2, there are quadratic nonresidues mod n, so a(n) < n. - _Charles R Greathouse IV_, Oct 28 2022", "Conjecture: n^2 == 1 (mod a(n)*(a(n)-1)) if and only if n is an odd prime. - _Thomas Ordowski_, Apr 13 2025", "This conjecture holds at least up to n = 10^8. - _Michel Marcus_, Apr 13 2025"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000224 n = product $ zipWith f (a027748_row n) (a124010_row n) where\nf 2 e = 2 ^ e `div` 6 + 2\nf p e = p ^ (e + 1) `div` (2 * p + 2) + 1\n-- _Reinhard Zumkeller_, Aug 01 2012"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef A000224(n): return prod((p**(e+1)//((p+1)*(q:=1+(p==2)))>>1)+q for p, e in factorint(n).items()) # _Chai Wah Wu_, Oct 07 2024"}
 |>,
- "FormerIDs" -> {"#106", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A046530", "A052273", "A052274", "A052275", "A085310", "A085311", "A085312", "A085313", "A085314", "A095972", "A228849"},
  "PureFunction" -> Function[n, Length[Union[(Mod[#1^2, n] & ) /@ Range[0, n - 1]]]],
  "LLMComment" -> "Counts the number of distinct quadratic residues mod n (including 0) by computing all squares mod n and taking the count of unique values.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 72
+|>]
 |>

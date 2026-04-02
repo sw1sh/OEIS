@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000817",
+ "FormerIDs" -> {"M5003", "N2153"},
+ "Revision" -> 24,
+ "LastModified" -> "Feb 01 2025 19:55:12",
  "Sequence" -> {16, 80, 1056, 320416, 1858620869536, 16880173675357998942609488800, 706695723125809149019144715477884710572926078237246360174451424},
  "Name" -> "Number of switching networks under action of GL_n(Z_2) acting on 2 variables.",
  "Comments" -> {"See Harrison reference for precise definition.", "Next term has 136 digits. - _Sean A. Irvine_, Jan 19 2012"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5003", "N2153", "#24", "Feb", "01", "2025", "19:55:12"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks (Boolean functions on 2 outputs) under the action of GL_n(Z_2); requires Burnside's lemma over the general linear group and has no simple closed form implemented here.",
  "SequenceClassification" -> "Combinatorial"

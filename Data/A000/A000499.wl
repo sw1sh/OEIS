@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000499",
+ "FormerIDs" -> {"M5193", "N2257"},
+ "Revision" -> 49,
+ "LastModified" -> "Jan 04 2025 06:18:45",
  "Sequence" -> {0, 1, 27, 184, 875, 2700, 7546, 17600, 35721, 72750, 126445, 223776, 353717, 595448, 843750, 1349120, 1827636, 2808837, 3600975, 5306000, 6667920, 9599172, 11509982, 16416000, 19015625, 26605670, 30902310, 41686848, 46948825, 64233000, 70306760, 94089216},
  "Name" -> "a(n) = Sum_{k=1..n-1} k^3*sigma(k)*sigma(n-k).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = sum(k=1, n-1, k^3*sigma(k)*sigma(n-k)); \\\\ _Michel Marcus_, Feb 02 2014", "a(n) = my(f = factor(n)); ((n^3 - 3*n^4) * sigma(f) + 2*n^3 * sigma(f, 3)) / 24; \\\\ _Amiram Eldar_, Jan 04 2025"}
 |>,
- "FormerIDs" -> {"M5193", "N2257", "#49", "Jan", "04", "2025", "06:18:45"},
  "CrossReferenceIDs" -> {"A000203", "A000385", "A000441", "A000477", "A001158", "A259692", "A259693", "A259694", "A259695", "A259696"},
  "PureFunction" -> Function[n, (n^3/24 - n^4/8)*DivisorSigma[1, n] + (n^3/12)*DivisorSigma[3, n]],
  "LLMComment" -> "Computes the convolution sum of k^3*sigma(k)*sigma(n-k) using the closed form involving sigma_1 and sigma_3 evaluated at n.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

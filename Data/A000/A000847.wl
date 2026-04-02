@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000847",
+ "FormerIDs" -> {"M3572", "N1448"},
+ "Revision" -> 17,
+ "LastModified" -> "Feb 02 2022 00:06:01",
  "Sequence" -> {4, 20, 264, 80104, 464655217384, 4220043418839499735652372200, 176673930781452287254786178869471177643231519559311590043612856},
  "Name" -> "Number of n-input 2-output switching networks under action of GL(n,2) on the inputs and complementing group C(2,2) on the outputs.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3572", "N1448", "#17", "Feb", "02", "2022", "00:06:01"},
  "CrossReferenceIDs" -> {"A000848"},
  "LLMComment" -> "Counts n-input 2-output switching networks under GL(n,2) on inputs and complementing group C(2,2) on outputs; no closed-form formula is available due to the complexity of the Burnside/Polya enumeration over GL(n,2).",
  "SequenceClassification" -> "Combinatorial"

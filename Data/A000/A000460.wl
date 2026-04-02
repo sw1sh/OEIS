@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000460",
+ "FormerIDs" -> {"M4795", "N2047"},
+ "Revision" -> 124,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 11, 66, 302, 1191, 4293, 14608, 47840, 152637, 478271, 1479726, 4537314, 13824739, 41932745, 126781020, 382439924, 1151775897, 3464764515, 10414216090, 31284590870, 93941852511, 282010106381, 846416194536, 2540053889352, 7621839388981, 22869007827143},
  "Name" -> "Eulerian numbers (Euler's triangle: column k=3 of A008292, column k=2 of A173018).",
  "Comments" -> {"There are 2 versions of Euler's triangle:", "* A008292 Classic version of Euler's triangle used by Comtet (1974).", "* A173018 Version of Euler's triangle used by Graham, Knuth and Patashnik in Concrete Math. (1990).", "Euler's triangle rows and columns indexing conventions:", "* A008292 The rows and columns of the Eulerian triangle are both indexed starting from 1. (Classic version: used in the classic books by Riordan and Comtet.)", "* A173018 The rows and columns of the Eulerian triangle are both indexed starting from 0. (Graham et al.)", "Number of permutations of [n] with exactly 2 descents. - _Mike Zabrocki_, Nov 10 2004"},
@@ -19,9 +22,11 @@
  "Magma" -> {"[3^n-(n+1)*2^n+(1/2)*n*(n+1): n in [3..30]]; // _Vincenzo Librandi_, Apr 18 2017", "[EulerianNumber(n, 2): n in [3..40]]; // _G. C. Greubel_, Oct 02 2024"},
  "SageMath" -> {"def A000460(n): return 3^n - (n+1)*2^n + binomial(n+1,2)\n[A000460(n) for n in range(3,31)] # _G. C. Greubel_, Oct 02 2024"}
 |>,
- "FormerIDs" -> {"M4795", "N2047", "#124", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000295", "A008292", "A173018"},
  "PureFunction" -> Function[n, 3^n - (n + 1)*2^n + (1/2)*n*(n + 1)],
  "LLMComment" -> "Eulerian numbers <n,2> (column k=3), computed via closed form: 3^n - (n+1)*2^n + n*(n+1)/2, with offset n starting at 3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 26
+|>]
 |>

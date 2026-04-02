@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000625",
+ "FormerIDs" -> {"M1402", "N0546"},
+ "Revision" -> 73,
+ "LastModified" -> "Feb 17 2019 20:45:45",
  "Sequence" -> {1, 1, 1, 2, 5, 11, 28, 74, 199, 551, 1553, 4436, 12832, 37496, 110500, 328092, 980491, 2946889, 8901891, 27012286, 82300275, 251670563, 772160922, 2376294040, 7333282754, 22688455980, 70361242924, 218679264772, 681018679604, 2124842137550, 6641338630714, 20792003301836},
  "Name" -> "Number of n-node steric rooted ternary trees; number of n carbon alkyl radicals C(n)H(2n+1) taking stereoisomers into account.",
  "Comments" -> {"Nodes are unlabeled, each node has out-degree <= 3.", "Steric, or including stereoisomers, means that the children of a node are taken in a certain cyclic order. If the children are rotated it is still the same tree, but any other permutation yields a different tree. See A000598 for the analogous sequence with stereoisomers not counted.", "Other descriptions of this sequence: steric planted trees with n nodes; total number of monosubstituted alkanes C(n)H(2n+1)-X with n carbon atoms.", "Let the entries in the nine columns of Blair and Henze's Table I (JACS 54 (1932), p. 1098) be denoted by Ps(n), Pn(n), Ss(n), Sn(n), Ts(n), Tn(n), As(n), An(n), T(n) respectively (here P = Primary, S = Secondary, T = Tertiary, s = stereoisomers, n = non-stereoisomers and the last column T(n) gives total).", "Then Ps (and As) = A000620, Pn (and An, Sn) = A000621, Ss = A000622, Ts = A000623, Tn = A000624, T = this sequence. Recurrences generating these sequences are given in the Maple program in A000620."},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = if(n, my(v=vector(n+1)); v[1]=1; v[2]=1; for(k=1, n-1, v[k+2] = sum(j=1, k, j*v[j+1]*(sum(i=0, k-j, v[i+1]*v[k-j-i+1])))/k + (2/3)*if(k%3, 0, v[k/3+1])); v[n+1], 1) \\\\ _Jianing Song_, Feb 17 2019"}
 |>,
- "FormerIDs" -> {"M1402", "N0546", "#73", "Feb", "17", "2019", "20:45:45"},
  "CrossReferenceIDs" -> {"A000598", "A000602", "A000620", "A000624", "A000628", "A010732", "A010733", "A086194", "A086200", "A239803", "A239810"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[1] = 1; a[k_Integer] := a[k] = (Sum[j*a[j]*Sum[a[i]*a[k - i - j - 1], {i, 0, k - j - 1}], {j, 1, k - 1}] + (2/3)*(k - 1)*a[(k - 1)/3])/(k - 1); a[_] = 0; a[n]]],
  "LLMComment" -> "Counts steric rooted ternary trees (alkyl radicals with stereoisomers), computed via a recursive formula derived from the functional equation A(x) = 1 + x*(A(x)^3 + 2*A(x^3))/3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000741",
+ "FormerIDs" -> {"M2531", "N0999"},
+ "Revision" -> 53,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {0, 0, 1, 3, 6, 9, 15, 18, 27, 30, 45, 42, 66, 63, 84, 84, 120, 99, 153, 132, 174, 165, 231, 180, 270, 234, 297, 270, 378, 276, 435, 360, 450, 408, 540, 414, 630, 513, 636, 552, 780, 558, 861, 690, 828, 759, 1035, 744, 1113, 870, 1104, 972, 1326, 945, 1380, 1116, 1386, 1218},
  "Name" -> "Number of compositions of n into 3 ordered relatively prime parts.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2531", "N0999", "#53", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000010", "A000217", "A000740", "A000742", "A000837", "A001399", "A007997", "A014311", "A023022", "A023023", "A078374", "A101271", "A101391", "A284825", "A291166", "A337450", "A337451", "A337461", "A337602", "A337603", "A337604"},
  "PureFunction" -> Function[n, Sum[MoebiusMu[n/d]*(d - 2)*((d - 1)/2), {d, Divisors[n]}]],
  "LLMComment" -> "Counts compositions of n into 3 ordered relatively prime parts using the Mobius transform of triangular numbers T(n-2) = (n-2)(n-1)/2.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 58
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000026",
+ "FormerIDs" -> {"M0467", "N0171"},
+ "Revision" -> 69,
+ "LastModified" -> "Nov 05 2025 15:35:21",
  "Sequence" -> {1, 2, 3, 4, 5, 6, 7, 6, 6, 10, 11, 12, 13, 14, 15, 8, 17, 12, 19, 20, 21, 22, 23, 18, 10, 26, 9, 28, 29, 30, 31, 10, 33, 34, 35, 24, 37, 38, 39, 30, 41, 42, 43, 44, 30, 46, 47, 24, 14, 20, 51, 52, 53, 18, 55, 42, 57, 58, 59, 60, 61, 62, 42, 12, 65, 66, 67, 68, 69, 70, 71, 36},
  "Name" -> "Mosaic numbers or multiplicative projection of n: if n = Product (p_j^k_j) then a(n) = Product (p_j * k_j).",
  "Comments" -> {"a(n) = n if n is squarefree.", "a(2n) = 2n if and only if n is squarefree. - _Peter Munn_, Feb 05 2017"},
@@ -19,12 +22,14 @@
  "Haskell" -> {"a000026 n = f a000040_list n 1 (0^(n-1)) 1 where\nf _  1 q e y  = y * e * q\nf ps'@(p:ps) x q e y\n| m == 0    = f ps' x' p (e+1) y\n| e > 0     = f ps x q 0 (y * e * q)\n| x < p * p = f ps' 1 x 1 y\n| otherwise = f ps x 1 0 y\nwhere (x', m) = divMod x p\na000026_list = map a000026 [1..]\n-- _Reinhard Zumkeller_, Aug 27 2011"},
  "Python" -> {"from math import prod\nfrom sympy import factorint\ndef a(n): f = factorint(n); return prod(p*f[p] for p in f)\nprint([a(n) for n in range(1, 73)]) # _Michael S. Branicky_, May 27 2021"}
 |>,
- "FormerIDs" -> {"M0467", "N0171", "#69", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A005117", "A005361", "A007947", "A008474", "A013661", "A193551"},
  "FormattedWLCode" -> <|
  "PureFunction" -> {HoldForm[Array[Times @@ Flatten[FactorInteger[#1]] & , 100]]}
 |>,
  "PureFunction" -> Function[n, Times @@ Flatten[FactorInteger[n]]],
  "LLMComment" -> "Computes the product of prime factors and their exponents in the prime factorization of n.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 72
+|>]
 |>

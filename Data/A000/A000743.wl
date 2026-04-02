@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000743",
+ "FormerIDs" -> {"M3852", "N1577"},
+ "Revision" -> 42,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 5, 15, 35, 70, 125, 210, 325, 495, 700, 1000, 1330, 1820, 2305, 3060, 3750, 4830, 5775, 7315, 8490, 10625, 12155, 14880, 16835, 20475, 22620, 27405, 30100, 35750, 39100, 46360, 49655, 58905, 62985, 73320, 78340, 91390, 95720, 111930, 117425},
  "Name" -> "Number of compositions of n into 5 ordered relatively prime parts.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[&+[MoebiusMu(n div d)*Binomial(d-1, 4):d in Divisors(n)]:n in[5..44]]; // _Marius A. Burtea_, Feb 08 2020"}
 |>,
- "FormerIDs" -> {"M3852", "N1577", "#42", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000741", "A000742", "A023031", "A023032", "A023033", "A023034", "A023035"},
  "PureFunction" -> Function[n, Sum[If[Divisible[n, k], MoebiusMu[n/k]*Binomial[k - 1, 4], 0], {k, 1, n}]],
  "LLMComment" -> "Counts compositions of n into 5 ordered relatively prime parts using the Mobius transform of binomial(n-1,4), summing over divisors of n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

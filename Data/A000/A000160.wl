@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000160",
+ "FormerIDs" -> {"M1835", "N0729"},
+ "Revision" -> 15,
+ "LastModified" -> "Jun 27 2015 17:50:57",
  "Sequence" -> {1, 2, 8, 21, 48, 99, 186, 330, 556, 895, 1397, 2107, 3097, 4459, 6264, 8644, 11760, 15742, 20790, 27128, 34993, 44664, 56473, 70784, 87995, 108564, 132970, 161828, 195686, 235274, 281349, 334682, 396202, 466849, 547712, 639935, 744716, 863443},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality x_1^(2/3)+x_2^(2/3)+x_3^(2/3)+x_4^(2/3)<=n for any four integers 1<=x_1<=x_2<=x_3<=x_4. - _R. J. Mathar_, Jul 03 2009"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1835", "N0729", "#15", "Jun", "27", "2015", "17:50:57"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts partitions of n into parts that are non-integral powers (like 2^(1/2), 3^(1/2), etc.); no simple closed form is known.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partitions into non-integral powers; translated from the provided Java implementation using exact high-precision cube-root comparison.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{max = Floor[n^(3/2)], x, hp, base}, x = Table[k^(2/3), {k, 1, max}]; hp[k_] := Floor[(3^729*k)^2^(1/3)]; base = Floor[((3^729)^2)^(1/3)]; Count[Flatten[Table[If[x[[a]] + x[[b]] + x[[c]] + x[[d]] <= n && hp[a] + hp[b] + hp[c] + hp[d] <= base*n, 1, 0], {a, 1, max}, {b, a, max}, {c, b, max}, {d, c, max}], 3], 1]]]
 |>

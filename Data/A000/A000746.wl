@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000746",
+ "FormerIDs" -> {},
+ "Revision" -> 50,
+ "LastModified" -> "Nov 10 2025 21:50:37",
  "Sequence" -> {1, 4, 13, 39, 120, 407, 1578, 7042, 35840, 205253, 1306454, 9148392, 69887664, 578392583, 5155022894, 49226836114, 501420422112, 5426640606697, 62184720675718, 752172431553308, 9576956842743904, 128034481788227195},
  "Name" -> "Boustrophedon transform of triangular numbers.",
  "Comments" -> {},
@@ -20,9 +23,11 @@
  "Magma" -> {"R<x>:=PowerSeriesRing(Rationals(), 30);\nCoefficients(R!(Laplace( (Sec(x)+Tan(x))*Exp(x)*(x^2+4*x+2)/2 ))); // _G. C. Greubel_, Jul 10 2025"},
  "SageMath" -> {"@CachedFunction\ndef f(n, k):\nif (k==0): return binomial(n+2,2)\nelse: return f(n, k-1) + f(n-1, n-k)\ndef A000746(n): return f(n,n)\n[A000746(n) for n in range(31)] # _G. C. Greubel_, Jul 10 2025"}
 |>,
- "FormerIDs" -> {"#50", "Nov", "10", "2025", "21:50:37"},
  "CrossReferenceIDs" -> {"A000217", "A000718", "A109449"},
  "PureFunction" -> Function[n, Module[{t}, t[m_, 0] := (m + 1)*((m + 2)/2); t[m_, k_] := t[m, k] = t[m, k - 1] + t[m - 1, m - k]; t[n, n]]],
  "LLMComment" -> "Boustrophedon transform of triangular numbers T(n)=(n+1)(n+2)/2, computed via the boustrophedon triangle recurrence where each row starts with a triangular number and each subsequent entry adds the previous entry in the same row plus an entry from the previous row.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

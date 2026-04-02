@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000397",
+ "FormerIDs" -> {"M4212", "N1757"},
+ "Revision" -> 27,
+ "LastModified" -> "Jul 30 2024 02:50:12",
  "Sequence" -> {6, 32, 109, 288, 654, 1337, 2506, 4414, 7379, 11822, 18273, 27356, 39938, 56974, 79607, 109267, 147523, 196295, 257715, 334407, 429086, 545034, 685917, 855886, 1059360, 1301776, 1588321, 1925620, 2320544, 2780468, 3314007, 3930001, 4638319, 5449943, 6376505, 7430471, 8625369, 9976540, 11498855, 13210238, 15128487, 17272896, 19664754, 22326319, 25280987, 28554486, 32173404, 36166409, 40563607, 45397395, 50701682, 56512012, 62866699, 69805531, 77370606, 85607286, 94560129, 104280410, 114819255, 126229853, 138570284, 151899428, 166278945, 181775849, 198456941, 216394746, 235661505, 256338017, 278503009, 302242623, 327644632, 354799834, 383805368, 414759214, 447764499, 482931051},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) counts the solutions to the inequality x_1^(1/2)+x_2^(1/2)+x_3^(1/2)<=n for any three distinct integers 1<=x_1<x_2<x_3. - _R. J. Mathar_, Jul 03 2009"},
@@ -17,9 +20,9 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4212", "N1757", "#27", "Jul", "30", "2024", "02:50:12"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, Module[{a, x1, x2, x3}, a = 0; For[x1 = 1, x1 <= n^2, x1++, For[x2 = x1 + 1, x2 <= Floor[(n - x1^(1/2))^2], x2++, x3 = (n - x1^(1/2) - x2^(1/2))^2; If[Floor[x3] >= x2 + 1, a = a + Floor[x3 - x2]]]]; a]],
  "LLMComment" -> "Counts the number of ways to write n as a sum of exactly three square roots of distinct positive integers (partitions into non-integral powers), using a triple nested loop over integer pairs and computing the third term as a range count.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> $Aborted
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000844",
+ "FormerIDs" -> {"M3559", "N1441"},
+ "Revision" -> 29,
+ "LastModified" -> "Oct 21 2025 08:56:41",
  "Sequence" -> {4, 19, 556, 2945786, 1201330980739424, 1846150007042109336331740689419264, 44872306407070078313805671235110493948692333391216774983943586135973888},
  "Name" -> "Number of switching networks (see Harrison reference for precise definition).",
  "Comments" -> {"Number of equivalence classes with permutation and complementation of n variables on the domain and complementation of 2 variables on the range. - _Sean A. Irvine_, Aug 07 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3559", "N1441", "#29", "Oct", "21", "2025", "08:56:41"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Counts switching networks per Harrison's definition; the values grow super-exponentially and no simple closed-form formula is known, so no pure function is provided.",
  "SequenceClassification" -> "Combinatorial"

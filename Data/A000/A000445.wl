@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000445",
+ "FormerIDs" -> {"M4652", "N1991"},
+ "Revision" -> 61,
+ "LastModified" -> "Oct 17 2025 20:11:31",
  "Sequence" -> {9, 77, 1224, 7888, 202124, 1649375},
  "Name" -> "Latest possible occurrence of the first consecutive pair of n-th power residues, modulo any prime.",
  "Comments" -> {"The paper by Adolf Hildebrand proves that a(n) is finite for all n. - _Christopher E. Thompson_, Dec 05 2019", "_Don Reble_ has reported computations proving that 1499876 <= a(8) <= 1508324, which improves on the references below. Note also that it shows a(8) < a(7). - _Christopher E. Thompson_, Jan 14 2020"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4652", "N1991", "#61", "Oct", "17", "2025", "20:11:31"},
  "CrossReferenceIDs" -> {"A000236"},
- "LLMComment" -> "Latest possible occurrence of the first consecutive pair of n-th power residues modulo any prime; no known closed form.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided; sequence concerns extremal n-th power residues modulo primes and cannot be reliably derived from given data alone.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

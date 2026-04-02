@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000481",
+ "FormerIDs" -> {"M4981", "N2141"},
+ "Revision" -> 76,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 15, 140, 1050, 6951, 42525, 246730, 1379400, 7508501, 40075035, 210766920, 1096190550, 5652751651, 28958095545, 147589284710, 749206090500, 3791262568401, 19137821912055, 96416888184100, 485000783495250, 2436684974110751, 12230196160292565, 61338207158409090},
  "Name" -> "Stirling numbers of the second kind, S(n,5).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4981", "N2141", "#76", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A008277"},
  "PureFunction" -> Function[n, StirlingS2[n, 5]],
  "LLMComment" -> "Stirling numbers of the second kind S(n,5), computed directly using Mathematica's built-in StirlingS2 function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 23
+|>]
 |>

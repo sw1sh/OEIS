@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000102",
+ "FormerIDs" -> {"M1409", "N0551"},
+ "Revision" -> 74,
+ "LastModified" -> "Feb 27 2026 14:24:58",
  "Sequence" -> {0, 0, 0, 0, 1, 2, 5, 12, 27, 59, 127, 269, 563, 1167, 2400, 4903, 9960, 20135, 40534, 81300, 162538, 324020, 644282, 1278152, 2530407, 5000178, 9863763, 19427976, 38211861, 75059535, 147263905, 288609341, 565047233, 1105229439, 2159947998, 4217784107, 8230006378},
  "Name" -> "a(n) = number of compositions of n in which the maximum part size is 4.",
  "Comments" -> {"a(n) is also the number of binary sequences of length n-1 in which the longest run of consecutive 0's is exactly three. - _Geoffrey Critzer_, Nov 06 2008"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1409", "N0551", "#74", "Feb", "27", "2026", "14:24:58"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, SeriesCoefficient[x^4/((1 - x - x^2 - x^3)*(1 - x - x^2 - x^3 - x^4)), {x, 0, n}]],
  "LLMComment" -> "Number of compositions of n with maximum part size 4, computed from the difference of generating functions for compositions with parts up to 4 and up to 3.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 37
+|>]
 |>

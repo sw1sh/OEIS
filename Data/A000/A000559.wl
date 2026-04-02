@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000559",
+ "FormerIDs" -> {"M4858", "N2076"},
+ "Revision" -> 41,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 12, 110, 945, 8092, 70756, 638423, 5971350, 57996774, 585092607, 6128147610, 66579524648, 749542556193, 8733648533696, 105203108066962, 1308549777461505, 16787682400875456, 221901108871482760, 3018891886411332135, 42230736603244134242},
  "Name" -> "Generalized Stirling numbers of second kind.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4858", "N2076", "#41", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000558", "A046817", "A130191"},
  "PureFunction" -> Function[n, Sum[StirlingS2[n, k]*StirlingS2[k, 3], {k, 0, n}]],
  "LLMComment" -> "Generalized Stirling numbers of the second kind: a(n) = sum over k of S(n,k)*S(k,3), computed directly via the double sum formula.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

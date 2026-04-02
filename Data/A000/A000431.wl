@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000431",
+ "FormerIDs" -> {"M2089", "N0824"},
+ "Revision" -> 108,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {0, 0, 0, 2, 16, 88, 416, 1824, 7680, 31616, 128512, 518656, 2084864, 8361984, 33497088, 134094848, 536608768, 2146926592, 8588754944, 34357248000, 137433710592, 549744803840, 2199000186880, 8796044787712, 35184271425536, 140737278640128, 562949517213696},
  "Name" -> "Expansion of 2*x^3/((1-2*x)^2*(1-4*x)).",
  "Comments" -> {"Number of permutations of length n with exactly one valley. Also (for n>0), the number of ways to pick two of the 2^(n-1) vertices of an n-1 cube that are not connected by an edge. - _Aaron Meyerowitz_, Apr 21 2014", "a(n+1), n >= 1: Number of independent vertex pairs for Q_n, n >= 1: 2^(n-1) * (2^n - (n+1)) = T_(2^n - 1) - n * 2^(n-1) = L_n - E_n = A006516(n) - A001787(n), where L_n is the number of vertex pairs and E_n is the number of vertex pairs yielding edges. (Cf. A027624.) - _Daniel Forgues_, Feb 19 2015", "From _Petros Hadjicostas_, Aug 08 2019: (Start)", "Apparently, by saying \"valley\" of a permutation of [n], _Aaron Meyerowitz_ indirectly assumes that a \"valley\" is an interior minimum of a permutation (i.e., we ignore possible minima at the endpoints). Since the complement of a permutation b_1 b_2 ... b_n (using one-line notation, not cycle notation) is (n+1-b_1) (n+1-b_2) ... (n+1-b_n), the current sequence is also the number of permutations of [n] with exactly one peak (that is, exactly one interior maximum).", "Comtet (pp. 260-261 in his book) calls these peaks \"intermediary peaks\" to distinguish them from \"left peaks\" and \"right peaks\" (i.e., maxima at the endpoints).", "(End)"},
@@ -18,9 +21,11 @@
  "Magma" -> {"[0] cat [(4^n - n*2^(n+1))/8: n in [1..30]]; // _Vincenzo Librandi_, Feb 18 2015"},
  "PARI" -> {"concat(vector(3), Vec(2*x^3/((1-2*x)^2*(1-4*x)) + O(x^40))) \\\\ _Michel Marcus_, Jan 31 2016"}
 |>,
- "FormerIDs" -> {"M2089", "N0824", "#108", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000487", "A000517", "A008303", "A027624"},
  "PureFunction" -> Function[n, If[n == 0, 0, (4^n - n*2^(n + 1))/8]],
  "LLMComment" -> "Expansion of 2x^3/((1-2x)^2*(1-4x)); computed via closed form (4^n - n*2^(n+1))/8 for n>=1, with a(0)=0.",
- "SequenceClassification" -> "Algebraic"
+ "SequenceClassification" -> "Algebraic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 27
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000147",
+ "FormerIDs" -> {"M1741", "N0690"},
+ "Revision" -> 32,
+ "LastModified" -> "Apr 03 2017 04:22:36",
  "Sequence" -> {0, 0, 0, 0, 0, 1, 2, 7, 14, 32, 58, 110, 187, 322, 519, 839, 1302, 2015, 3032, 4542, 6668, 9738, 14006, 20036, 28324, 39830, 55473, 76875, 105692, 144629, 196585, 266038, 357952, 479664, 639519, 849425, 1123191, 1479972, 1942284, 2540674, 3311415},
  "Name" -> "Number of trees of diameter 5.",
  "Comments" -> {"A tree of diameter 5 is formed from two rooted trees of height 2, with their roots joined. - _Franklin T. Adams-Watters_, Jan 13 2006"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1741", "N0690", "#32", "Apr", "03", "2017", "04:22:36"},
  "CrossReferenceIDs" -> {"A000251", "A034853"},
  "PureFunction" -> Function[n, Module[{b, g}, b[m_, i_, k_] := b[m, i, k] = If[m == 0, 1, If[i < 1 || k < 1, 0, Sum[Binomial[b[i - 1, i - 1, k - 1] + j - 1, j]*b[m - i*j, i - 1, k], {j, 0, m/i}]]]; g[m_] := b[m - 1, m - 1, 2] - b[m - 1, m - 1, 1]; (Sum[g[i]*g[n - i], {i, 0, n}] + If[EvenQ[n], g[n/2], 0])/2]],
  "LLMComment" -> "Counts trees of diameter 5 using a recursive partition-based approach where g counts rooted trees of height exactly 2, and the formula combines convolutions with a correction for even n.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 41
+|>]
 |>

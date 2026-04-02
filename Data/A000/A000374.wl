@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000374",
+ "FormerIDs" -> {},
+ "Revision" -> 46,
+ "LastModified" -> "Apr 25 2025 03:06:11",
  "Sequence" -> {1, 1, 2, 1, 2, 2, 3, 1, 3, 2, 2, 2, 2, 3, 5, 1, 3, 3, 2, 2, 6, 2, 3, 2, 3, 2, 4, 3, 2, 5, 7, 1, 5, 3, 6, 3, 2, 2, 5, 2, 3, 6, 4, 2, 8, 3, 3, 2, 5, 3, 8, 2, 2, 4, 5, 3, 5, 2, 2, 5, 2, 7, 13, 1, 7, 5, 2, 3, 6, 6, 3, 3, 9, 2, 8, 2, 6, 5, 3, 2, 5, 3, 2, 6, 12, 4, 5, 2, 9, 8, 10, 3, 14, 3, 5, 2, 3, 5, 8, 3},
  "Name" -> "Number of cycles (mod n) under doubling map.",
  "Comments" -> {"Number of cycles of the function f(x) = 2x mod n. Number of irreducible factors in the factorization of the polynomial x^n-1 over GF(2). - _T. D. Noe_, Apr 16 2003"},
@@ -18,9 +21,11 @@
  "PARI" -> {"a(n)={sumdiv(n >> valuation(n,2), d, eulerphi(d)/znorder(Mod(2,d)));}\nvector(100,n,a(n)) \\\\ _Andrew Howroyd_, Nov 12 2018"},
  "Python" -> {"from sympy import totient, n_order, divisors\ndef A000374(n): return sum(totient(d)//n_order(2,d) for d in divisors(n>>(~n & n-1).bit_length(),generator=True) if d>1)+1 # _Chai Wah Wu_, Apr 09 2024"}
 |>,
- "FormerIDs" -> {"#46", "Apr", "25", "2025", "03:06:11"},
  "CrossReferenceIDs" -> {"A000005", "A023135", "A023142", "A037226", "A081844"},
  "PureFunction" -> Function[n, Module[{m = n/2^IntegerExponent[n, 2]}, If[m == 1, 1, Sum[EulerPhi[d]/MultiplicativeOrder[2, d], {d, Divisors[m]}]]]],
  "LLMComment" -> "Counts cycles under the doubling map mod n by summing Euler's phi(d)/ord(2,d) over divisors of n with all factors of 2 removed.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 100
+|>]
 |>

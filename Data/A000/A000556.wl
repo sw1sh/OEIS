@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000556",
+ "FormerIDs" -> {"M3966", "N1638"},
+ "Revision" -> 91,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 1, 5, 31, 257, 2671, 33305, 484471, 8054177, 150635551, 3130337705, 71556251911, 1784401334897, 48205833997231, 1402462784186105, 43716593539939351, 1453550100421124417, 51350258701767067711, 1920785418183176050505, 75839622064482770570791},
  "Name" -> "Expansion of exp(-x) / (1 - exp(x) + exp(-x)).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = sum(k=0, n, k!*fibonacci(k+1)*stirling(n, k, 2)); \\\\ _Michel Marcus_, Oct 30 2015"}
 |>,
- "FormerIDs" -> {"M3966", "N1638", "#91", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A005923", "A216794"},
  "PureFunction" -> Function[n, Sum[k!*Fibonacci[k + 1]*StirlingS2[n, k], {k, 0, n}]],
  "LLMComment" -> "Computes coefficients of exp(-x)/(1-exp(x)+exp(-x)) using the explicit sum formula involving Fibonacci numbers and Stirling numbers of the second kind.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

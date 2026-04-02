@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000226",
+ "FormerIDs" -> {"M2668", "N1066"},
+ "Revision" -> 83,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 1, 3, 7, 18, 44, 117, 299, 793, 2095, 5607, 15047, 40708, 110499, 301541, 825784, 2270211, 6260800, 17319689, 48042494, 133606943, 372430476, 1040426154, 2912415527, 8167992598, 22947778342, 64577555147, 182009003773, 513729375064, 1452007713130},
  "Name" -> "Number of n-node unlabeled connected graphs with one cycle of length 3.",
  "Comments" -> {"Number of rooted trees on n+1 nodes where root has degree 3. - _Christian G. Bower_", "Third column of A033185. - _Michael Somos_, Aug 20 2018", "From _Washington Bomfim_, Dec 22 2020: (Start)", "Number of forests of 3 rooted trees with a total of n nodes.", "Number of unicyclic graphs with a cycle of length 3 and a total of n nodes.", "(End)"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(max_n) = {my(a = f = vector(max_n), s, D); f[1]=1;\nfor(j=1, max_n - 1, f[j+1] = 1/j * sum(k=1, j, sumdiv(k,d, d * f[d]) * f[j-k+1]));\nfor(n=3,max_n,s=0;forpart(P=n,D=Set(P);if(#D==3,s+=f[P[1]]*f[P[2]]*f[P[3]];next());\nif(#D==1, s+= binomial(f[P[1]]+2, 3); next());\nif(P[1] == P[2], s += binomial(f[P[1]]+1, 2) * f[P[3]],\ns += binomial(f[P[2]]+1, 2) * f[P[1]]),[1,n],[3,3]); a[n] = s ); a[3..max_n] }; \\\\ _Washington Bomfim_, Dec 22 2020"}
 |>,
- "FormerIDs" -> {"M2668", "N1066", "#83", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A000081", "A001429", "A033185", "A058879", "A217781"},
- "LLMComment" -> "Counts unlabeled connected graphs with exactly one triangle (3-cycle), computed via generating functions involving rooted trees (A000081); no simple closed form exists.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of n-node unlabeled connected graphs with one cycle of length 3; translated from the Mathematica generating-function code using the rooted-tree series r(x).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, SeriesCoefficient[(r[x]^3 + 3*r[x^2]*r[x] + 2*r[x^3])/6, {x, 0, n}]]
 |>

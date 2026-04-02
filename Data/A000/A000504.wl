@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000504",
+ "FormerIDs" -> {"M5315", "N2309"},
+ "Revision" -> 34,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {1, 56, 1918, 56980, 1636635, 47507460, 1422280860, 44346982680, 1446733012725, 49473074851200, 1774073543492250, 66681131440423500, 2624634287988087375, 108060337458000427500, 4647703259223579555000, 208548093035794902390000, 9749651260035434678555625},
  "Name" -> "S2(j,2j+3) where S2(n,k) is a 2-associated Stirling number of the second kind.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5315", "N2309", "#34", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000497", "A008299"},
  "PureFunction" -> Function[n, n*(n + 1)*(10*n^2 + 15*n + 2)*((2*n + 3)!!/810)],
  "LLMComment" -> "Computes 2-associated Stirling numbers of the second kind S2(j,2j+3) using the closed form a(n) = n(n+1)(10n^2+15n+2)(2n+3)!!/810 derived by van Hoeij.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000126",
+ "FormerIDs" -> {"M1103", "N0421"},
+ "Revision" -> 193,
+ "LastModified" -> "Feb 24 2026 08:21:01",
  "Sequence" -> {1, 2, 4, 8, 15, 27, 47, 80, 134, 222, 365, 597, 973, 1582, 2568, 4164, 6747, 10927, 17691, 28636, 46346, 75002, 121369, 196393, 317785, 514202, 832012, 1346240, 2178279, 3524547, 5702855, 9227432, 14930318, 24157782, 39088133, 63245949},
  "Name" -> "A nonlinear binomial sum.",
  "Comments" -> {"a(n)-1 counts ternary numbers with no 0 digit (A007931) and at least one 2 digit, where the total of ternary digits is <= n. E.g., a(4)-1 = 7: 2 12 21 22 112 121 211. - _Frank Ellermann_, Dec 02 2001", "A107909(a(n-1)) = A000079(n-1) = 2^(n-1). - _Reinhard Zumkeller_, May 28 2005", "a(n) is the permanent of the n X n 0-1 matrix whose (i,j) entry is 1 iff i=1 or j=n or |i-j|<=1. For example, a(5)=15 is per([[1, 1, 1, 1, 1], [1, 1, 1, 0, 1], [0, 1, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 1, 1]]). - _David Callan_, Jun 07 2006", "Conjecture. Let S(1)={1} and, for n>1, let S(n) be the smallest set containing x+1 and 2x+1 for each element x in S(n-1). Then a(n) is the number of the elements in S(n). (See A122554 for a sequence defined in this way.) - _John W. Layman_, Nov 21 2007 [edited by _Sela Fried_, Feb 18 2026].", "a(n+1) indexes the corner blocks on the Fibonacci spiral built from blocks of unit area (using F(1) and F(2) as the sides of the first block). - _Paul Barry_, Mar 06 2008", "The number of length n binary words with fewer than 2 0-digits between any pair of consecutive 1-digits. - _Jeffrey Liese_, Dec 23 2010", "If b(n) = a(n+1) then b(0) = 1 and 2*b(n) >= b(n+1) for all n > 1 which is sufficient for b(n) to be a complete sequence. - _Frank M Jackson_, Mar 17 2013", "From _Gus Wiseman_, Feb 10 2019: (Start)", "Also the number of non-singleton subsets of {1, ..., n + 1} with no successive elements. For example, the a(5) = 15 subsets are:", "{},", "{1,3}, {1,4}, {1,5}, {1,6}, {2,4}, {2,5}, {2,6}, {3,5}, {3,6}, {4,6},", "{1,3,5}, {1,3,6}, {1,4,6}, {2,4,6}.", "Also the number of binary sequences with all zeros or at least 2 ones and no adjacent ones. For example, the a(1) = 1 through a(4) = 8 sequences are:", "(00)  (000)  (0000)  (00000)", "(101)  (0101)  (00101)", "(1001)  (01001)", "(1010)  (01010)", "(10001)", "(10010)", "(10100)", "(10101)", "(End)", "Layman's conjecture is true (see Fried link). - _Sela Fried_, Feb 18 2026"},
@@ -21,9 +24,11 @@
  "SageMath" -> {"[fibonacci(n+3)-(n+1) for n in (1..40)] # _G. C. Greubel_, Jul 09 2019"},
  "GAP" -> {"List([1..40], n-> Fibonacci(n+3)-(n+1)); # _G. C. Greubel_, Jul 09 2019"}
 |>,
- "FormerIDs" -> {"M1103", "N0421", "#193", "Feb", "24", "2026", "08:21:01"},
  "CrossReferenceIDs" -> {"A000045", "A000071", "A001924", "A005251", "A007931", "A065220", "A066067", "A066982", "A122554", "A169985"},
  "PureFunction" -> Function[n, Fibonacci[n + 3] - (n + 1)],
  "LLMComment" -> "Computes a(n) = Fibonacci(n+3) - (n+1), a nonlinear binomial sum equal to the (n+3)th Fibonacci number minus (n+1).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 36
+|>]
 |>

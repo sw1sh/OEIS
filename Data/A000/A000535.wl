@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000535",
+ "FormerIDs" -> {"M5194", "N2258"},
+ "Revision" -> 30,
+ "LastModified" -> "Feb 03 2022 02:30:45",
  "Sequence" -> {0, 27, 378, 4536, 48600, 489780, 4738104, 44535456, 409752432, 3708359550, 33125746500, 292779558720, 2565087894720, 22307854940280, 192788833482000, 1657111548654720, 14176605442521312, 120779466450505758, 1025230099571720676, 8674221270307971600},
  "Name" -> "Card matching: coefficients B[n,2] of t^2 in the reduced hit polynomial A[n,n,n](t).",
  "Comments" -> {"Number of permutations of 3 distinct letters (ABC) each with n copies such that two (2) fixed points. E.g., if AAAAABBBBBCCCCC n=3*5 letters permutations then two fixed points n5=48600. - _Zerinvary Lajos_, Feb 02 2006", "The definition uses notations of Riordan (1958), except for use of n instead of p. - _M. F. Hasler_, Sep 22 2015"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"A000535(n)=3*binomial(n,2)*sum(k=0,n-2,binomial(n,k+2)*binomial(n,k)*binomial(n-2,k))+3*n^2*sum(k=0,n-2,binomial(n,k+1)*binomial(n-1,k+1)*binomial(n-1,k)) \\\\ _M. F. Hasler_, Sep 30 2015"}
 |>,
- "FormerIDs" -> {"M5194", "N2258", "#30", "Feb", "03", "2022", "02:30:45"},
  "CrossReferenceIDs" -> {"A000279", "A000489", "A033581"},
  "PureFunction" -> Function[n, 3*Binomial[n, 2]*Sum[Binomial[n, k + 2]*Binomial[n, k]*Binomial[n - 2, k], {k, 0, n - 2}] + 3*n^2*Sum[Binomial[n, k + 1]*Binomial[n - 1, k + 1]*Binomial[n - 1, k], {k, 0, n - 2}]],
  "LLMComment" -> "Card matching coefficients B[n,2] computed via two binomial double sums involving combinatorial terms.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

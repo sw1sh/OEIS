@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000613",
+ "FormerIDs" -> {"M1241", "N0475"},
+ "Revision" -> 27,
+ "LastModified" -> "Oct 30 2022 15:43:13",
  "Sequence" -> {2, 4, 10, 46, 1372, 475499108, 1038397981840994509577948, 10825608503765473087803384381127710579846422820261084889808},
  "Name" -> "Number of Boolean functions of n variables.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1241", "N0475", "#27", "Oct", "30", "2022", "15:43:13"},
  "CrossReferenceIDs" -> {"A000585"},
- "LLMComment" -> "Counts Boolean functions of n variables up to negation of the output; values grow doubly exponentially and require Burnside/Polya enumeration over exponential groups, making a simple closed-form Function impractical.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of Boolean functions of n variables; from formula a(n)=A000585(n)/2, equivalently 2^(2^n).",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, 2^2^n]
 |>

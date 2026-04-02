@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000539",
+ "FormerIDs" -> {"M5241", "N2280"},
+ "Revision" -> 154,
+ "LastModified" -> "Aug 21 2025 20:51:44",
  "Sequence" -> {0, 1, 33, 276, 1300, 4425, 12201, 29008, 61776, 120825, 220825, 381876, 630708, 1002001, 1539825, 2299200, 3347776, 4767633, 6657201, 9133300, 12333300, 16417401, 21571033, 28007376, 35970000, 45735625, 57617001, 71965908, 89176276, 109687425, 133987425, 162616576},
  "Name" -> "Sum of 5th powers: 0^5 + 1^5 + 2^5 + ... + n^5.",
  "Comments" -> {"This sequence is related to A000538 by a(n) = n*A000538(n) - Sum_{i=0..n-1} A000538(i). - _Bruno Berselli_, Apr 26 2010", "See comment in A008292 for a formula for r-th successive summation of Sum_{k=1..n} k^j. - _Gary Detlefs_, Jan 02 2014"},
@@ -20,9 +23,11 @@
  "Magma" -> {"[n^2*(n+1)^2*(2*n^2+2*n-1)/12: n in [0..30]]; // _Vincenzo Librandi_, Apr 04 2015"},
  "Python" -> {"A000539_list, m = [0], [120, -240, 150, -30, 1, 0, 0]\nfor _ in range(10**2):\nfor i in range(6):\nm[i+1] += m[i]\nA000539_list.append(m[-1]) # _Chai Wah Wu_, Nov 05 2014", "def A000539(n): return n**2*(n**2*(n*(n+3<<1)+5)-1)//12 # _Chai Wah Wu_, Oct 03 2024"}
 |>,
- "FormerIDs" -> {"M5241", "N2280", "#154", "Aug", "21", "2025", "20:51:44"},
  "CrossReferenceIDs" -> {"A000217", "A000537", "A000538", "A000584", "A006542", "A008292", "A059378", "A101092", "A103438"},
  "PureFunction" -> Function[n, n^2*(n + 1)^2*((2*n^2 + 2*n - 1)/12)],
  "LLMComment" -> "Sum of fifth powers 0^5+1^5+...+n^5, computed via the closed-form polynomial formula n^2*(n+1)^2*(2*n^2+2*n-1)/12.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

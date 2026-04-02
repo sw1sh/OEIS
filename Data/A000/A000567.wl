@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000567",
+ "FormerIDs" -> {"M4493", "N1901"},
+ "Revision" -> 356,
+ "LastModified" -> "Nov 26 2025 15:59:42",
  "Sequence" -> {0, 1, 8, 21, 40, 65, 96, 133, 176, 225, 280, 341, 408, 481, 560, 645, 736, 833, 936, 1045, 1160, 1281, 1408, 1541, 1680, 1825, 1976, 2133, 2296, 2465, 2640, 2821, 3008, 3201, 3400, 3605, 3816, 4033, 4256, 4485, 4720, 4961, 5208, 5461},
  "Name" -> "Octagonal numbers: n*(3*n-2). Also called star numbers.",
  "Comments" -> {"From _Floor van Lamoen_, Jul 21 2001: (Start)", "Write 1,2,3,4,... in a hexagonal spiral around 0; then a(n) is the sequence found by reading the line from 0 in the direction 0,1,....", "The spiral begins:", ".", "85--84--83--82--81--80", "/                     \\", "86  56--55--54--53--52  79", "/   /                 \\   \\", "87  57  33--32--31--30  51  78", "/   /   /             \\   \\   \\", "88  58  34  16--15--14  29  50  77", "/   /   /   /         \\   \\   \\   \\", "89  59  35  17   5---4  13  28  49  76", "/   /   /   /   /     \\   \\   \\   \\   \\", "90  60  36  18   6   0   3  12  27  48  75", "/   /   /   /   /   /   /   /   /   /   /", "91  61  37  19   7   1---2  11  26  47  74", "\\   \\   \\   \\   \\ .       /   /   /   /", "92  62  38  20   8---9--10  25  46  73", "\\   \\   \\   \\ .           /   /   /", "93  63  39  21--22--23--24  45  72", "\\   \\   \\ .               /   /", "94  64  40--41--42--43--44  71", "\\   \\ .                   /", "95  65--66--67--68--69--70", "\\ .", "96", ".", "(End)", "From _Lekraj Beedassy_, Oct 02 2003: (Start)", "Also the number of distinct three-cell blocks that may be removed out of A000217(n+1) square cells arranged in a stepping triangular array of side (n+1). A 5-layer triangular array of square cells, for instance, has vertices outlined thus:", "x x", "x x x", "x x x x", "x x x x x", "x x x x x x", "x x x x x x  (End)", "First derivative at n of A045991. - _Ross La Haye_, Oct 23 2004", "Starting from n=1, the sequence corresponds to the Wiener index of K_{n,n} (the complete bipartite graph wherein each independent set has n vertices). - Kailasam Viswanathan Iyer, Mar 11 2009", "Number of divisors of 24^(n-1) for n > 0 (cf A009968). - _J. Lowell_, Aug 30 2008", "a(n) = A001399(6n-5), number of partitions of 6*n - 5 into parts < 4. For example a(2)=8 and partitions of 6*2 - 5 = 7 into parts < 4 are: [1,1,1,1,1,1,1], [1,1,1,1,1,2],[1,1,1,1,3], [1,1,1,2,2], [1,1,2,3], [1,2,2,2], [1,3,3], [2,2,3]. - _Adi Dani_, Jun 07 2011", "Also, sequence found by reading the line from 0 in the direction 0, 8, ..., and the parallel line from 1 in the direction 1, 21, ..., in the square spiral whose vertices are the generalized octagonal numbers A001082. - _Omar E. Pol_, Sep 10 2011", "Partial sums give A002414. - _Omar E. Pol_, Jan 12 2013", "Generate a Pythagorean triple using Euclid's formula with (n, n-1) to give A,B,C. a(n) = B + (A + C)/2. - _J. M. Bergot_, Jul 13 2013", "The number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by \"Rule 773\", based on the 5-celled von Neumann neighborhood. - _Robert Price_, May 23 2016", "For n >= 1, the continued fraction expansion of sqrt(27*a(n)) is [9n-4; {1, 2n-2, 3, 2n-2, 1, 18n-8}]. For n=1, this collapses to [5; {5, 10}]. - _Magus K. Chu_, Oct 10 2022", "a(n)*a(n+1) + 1 = (3n^2 + n - 1)^2. In general, a(n)*a(n+k) + k^2 = (3n^2 + (3k-2)n - k)^2. - _Charlie Marion_, May 23 2023"},
@@ -22,9 +25,11 @@
  "Python" -> {"# Intended to compute the initial segment of the sequence, not isolated terms.\ndef aList():\nx, y = 1, 1\nyield 0\nwhile True:\nyield x\nx, y = x + y + 6, y + 6\nA000567 = aList()\nprint([next(A000567) for i in range(49)]) # _Peter Luschny_, Aug 04 2019", "[n*(3*n-2) for n in range(50)] # _Gennady Eremin_, Mar 10 2022"},
  "Magma" -> {"[n*(3*n-2) : n in [0..50]]; // _Wesley Ivan Hurt_, Oct 10 2021"}
 |>,
- "FormerIDs" -> {"M4493", "N1901", "#356", "Nov", "26", "2025", "15:59:42"},
  "CrossReferenceIDs" -> {"A000217", "A000290", "A000384", "A001835", "A002378", "A003154", "A005408", "A014641", "A014642", "A014793", "A014794", "A016777", "A016921", "A045944", "A046092", "A093563"},
  "PureFunction" -> Function[n, n*(3*n - 2)],
  "LLMComment" -> "Octagonal numbers given by the closed form n*(3n-2), directly applied as a polynomial in n.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 44
+|>]
 |>

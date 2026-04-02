@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000114",
+ "FormerIDs" -> {},
+ "Revision" -> 34,
+ "LastModified" -> "Jan 13 2026 13:59:33",
  "Sequence" -> {3, 4, 6, 12, 12, 24, 24, 36, 36, 60, 48, 84, 72, 96, 96, 144, 108, 180, 144, 192, 180, 264, 192, 300, 252, 324, 288, 420, 288, 480, 384, 480, 432, 576, 432, 684, 540, 672, 576, 840, 576, 924, 720, 864, 792, 1104, 768, 1176, 900, 1152, 1008, 1404, 972, 1440},
  "Name" -> "Number of cusps of principal congruence subgroup Gamma^{hat}(n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = if (n==2, 3, my(f=factor(n)); prod(k=1, #f~, 1-1/f[k,1]^2)*n^2/2); \\\\ _Michel Marcus_, Oct 23 2019"}
 |>,
- "FormerIDs" -> {"#34", "Jan", "13", "2026", "13:59:33"},
  "CrossReferenceIDs" -> {"A001766", "A002117", "A007434"},
  "PureFunction" -> Function[n, If[n == 2, 3, (n^2/2)*Times @@ (1 - 1/#1^2 & ) /@ Select[Divisors[n], PrimeQ]]],
  "LLMComment" -> "Number of cusps of the principal congruence subgroup Gamma-hat(n); uses the formula (n^2/2)*Product_{p|n, p prime}(1-1/p^2) with special case a(2)=3.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 54
+|>]
 |>

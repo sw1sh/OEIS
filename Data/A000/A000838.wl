@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000838",
+ "FormerIDs" -> {"M3629", "N1474"},
+ "Revision" -> 42,
+ "LastModified" -> "Feb 02 2022 04:51:27",
  "Sequence" -> {4, 28, 2272, 67170304, 144115192236605440, 1329227995784915891062320757838184448, 226156424291633194186662080095093570363541849729447858357132587076662853632},
  "Name" -> "Number of n-input 2-output switching networks under action of complementing group on the inputs and outputs.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = if( n<1, 0, 2^(2^(n+1) - 2 - n) + 2^(2^n) - 2^(2^n - n))}; /* _Michael Somos_, Sep 07 2013 */"}
 |>,
- "FormerIDs" -> {"M3629", "N1474", "#42", "Feb", "02", "2022", "04:51:27"},
  "CrossReferenceIDs" -> {"A000133", "A000839"},
  "PureFunction" -> Function[n, 2^(2^(n + 1) - 2 - n) + 2^2^n - 2^(2^n - n)],
  "LLMComment" -> "Counts n-input 2-output switching networks under complementing group action on inputs and outputs, computed via closed-form formula using powers of 2.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

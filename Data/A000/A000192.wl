@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000192",
+ "FormerIDs" -> {"M2167", "N0865"},
+ "Revision" -> 56,
+ "LastModified" -> "Sep 22 2025 16:00:13",
  "Sequence" -> {2, 46, 7970, 3487246, 2849229890, 3741386059246, 7205584123783010, 19133892392367261646, 67000387673723462963330, 299131045427247559446422446, 1658470810032820740402966226850, 11179247066648898992009055586869646, 90035623994788132387893239340761189570},
  "Name" -> "Generalized Euler numbers c(6,n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "SageMath" -> {"t = PowerSeriesRing(QQ, 't', default_prec=24).gen()\nf = 2 * cos(3 * t) / (2 * cos(4 * t) - 1)\nf.egf_to_ogf().list()[::2] # _F. Chapoton_, Oct 06 2020"}
 |>,
- "FormerIDs" -> {"M2167", "N0865", "#56", "Sep", "22", "2025", "16:00:13"},
  "CrossReferenceIDs" -> {"A000187", "A000191", "A000411", "A001587", "A235605", "A349264"},
  "PureFunction" -> Function[n, (2*n)!*SeriesCoefficient[Sec[6*x]*(Cos[x] + Cos[5*x]), {x, 0, 2*n}]],
  "LLMComment" -> "Generalized Euler numbers c(6,n), computed via the formula a(n) = (2n)! * [x^(2n)](sec(6x)*(cos(x)+cos(5x))) using series expansion.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 13
+|>]
 |>

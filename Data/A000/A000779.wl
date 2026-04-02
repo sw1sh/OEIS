@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000779",
+ "FormerIDs" -> {},
+ "Revision" -> 29,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {1, 4, 22, 162, 1506, 16950, 224190, 3408930, 58596930, 1123663590, 23782729950, 550718680050, 13849716607650, 375904338960150, 10952237584237950, 340947694234397250, 11294123783425733250, 396665528378000631750},
  "Name" -> "a(n) = 2*(2n-1)!!-(n-1)!*2^(n-1), where (2n-1)!! is A001147(n).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"A001147:=func< n | n eq 0 select 1 else &*[ k: k in [1..2*n-1 by 2] ] >; [ 2*A001147(n)-Factorial(n-1)*2^(n-1): n in [1..20] ]; // _Klaus Brockhaus_, Jun 22 2011"}
 |>,
- "FormerIDs" -> {"#29", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {"A001147"},
  "PureFunction" -> Function[n, 2*(2*n - 1)!! - (n - 1)!*2^(n - 1)],
  "LLMComment" -> "Computes a(n) = 2*(2n-1)!! - (n-1)!*2^(n-1) using the double factorial and standard factorial directly.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 18
+|>]
 |>

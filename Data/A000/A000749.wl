@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000749",
+ "FormerIDs" -> {"M3383", "N1364"},
+ "Revision" -> 143,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {0, 0, 0, 1, 4, 10, 20, 36, 64, 120, 240, 496, 1024, 2080, 4160, 8256, 16384, 32640, 65280, 130816, 262144, 524800, 1049600, 2098176, 4194304, 8386560, 16773120, 33550336, 67108864, 134225920, 268451840, 536887296, 1073741824, 2147450880},
  "Name" -> "a(n) = 4*a(n-1) - 6*a(n-2) + 4*a(n-3), n > 3, with a(0)=a(1)=a(2)=0, a(3)=1.",
  "Comments" -> {"Number of strings over Z_2 of length n with trace 1 and subtrace 1.", "Same as number of strings over GF(2) of length n with trace 1 and subtrace 1.", "Also expansion of bracket function.", "a(n) is also the number of induced subgraphs with odd number of edges in the complete graph K(n-1). - Alessandro Cosentino (cosenal(AT)gmail.com), Feb 02 2009", "From _Gary W. Adamson_, Mar 13 2009: (Start)", "M^n * [1,0,0,0] = [A038503(n), a(n), A038505(n), A038504(n)];", "where M = the 4 X 4 matrix [1,1,0,0; 0,1,1,0; 0,0,1,1; 1,0,0,1].", "Sum of the 4 terms = 2^n.", "Example; M^6 * [1,0,0,0] = [16, 20, 16, 12] sum = 64 = 2^6. (End)", "Binomial transform of the period 4 repeat: [0,0,0,1], which is the same as A011765 with offset 0. - _Wesley Ivan Hurt_, Dec 30 2015", "{A038503, A038504, A038505, A000749} is the difference analog of the hyperbolic functions of order 4, {h_1(x), h_2(x), h_3(x), h_4(x)}. For a definition see the reference \"Higher Transcendental Functions\" and the Shevelev link. - _Vladimir Shevelev_, Jun 14 2017", "This is the p-INVERT of (1,1,1,1,1,...) for p(S) = 1 - S^4; see A291000.  - _Clark Kimberling_, Aug 24 2017"},
@@ -20,9 +23,11 @@
  "Magma" -> {"I:=[0,0,0,1]; [n le 4 select I[n] else 4*Self(n-1)-6*Self(n-2)+4*Self(n-3): n in [1..40]]; // _Vincenzo Librandi_, Dec 31 2015"},
  "SageMath" -> {"@CachedFunction\ndef a(n): # a = A000749\nif (n<4): return (n//3)\nelse: return 4*a(n-1) -6*a(n-2) +4*a(n-3)\n[a(n) for n in range(41)] # _G. C. Greubel_, Apr 11 2023"}
 |>,
- "FormerIDs" -> {"M3383", "N1364", "#143", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000079", "A000748", "A000750", "A001659", "A006090", "A007877", "A009545", "A011765", "A021913", "A024495", "A038503", "A038504", "A038505", "A049016", "A049017", "A133209", "A133212", "A192080", "A290995", "A291000", "A306939"},
  "PureFunction" -> Function[n, Sum[Binomial[n, 4*k + 3], {k, 0, n}]],
  "LLMComment" -> "Computes a(n) as the sum of binomial(n, 4k+3) over k>=0, giving a closed-form expression for this linear recurrence sequence.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 34
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000599",
+ "FormerIDs" -> {"M2585", "N1023"},
+ "Revision" -> 32,
+ "LastModified" -> "Jul 05 2019 15:37:10",
  "Sequence" -> {0, 0, 1, 1, 3, 6, 15, 33, 82, 194, 482, 1188, 2988, 7528, 19181, 49060, 126369, 326863, 849650, 2216862, 5806256, 15256265, 40210657, 106273050, 281593237, 747890675, 1990689459, 5309397294, 14187485959, 37977600390, 101827024251},
  "Name" -> "Number of secondary alcohols (alkanols or alkyl alcohols C_n H_{2n+1} OH) with n carbon atoms.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2585", "N1023", "#32", "Jul", "05", "2019", "15:37:10"},
  "CrossReferenceIDs" -> {"A000598", "A000600"},
  "LLMComment" -> "Counts secondary alcohols (alkanols) with n carbon atoms; defined by a recurrence involving the cycle index of S2 applied to rooted tree generating functions, with no simple closed form available.",
  "SequenceClassification" -> "Combinatorial"

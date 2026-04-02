@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000418",
+ "FormerIDs" -> {"M4408", "N1862"},
+ "Revision" -> 27,
+ "LastModified" -> "Jul 08 2017 01:15:48",
  "Sequence" -> {0, 0, 0, 0, 0, 0, 0, 1, 7, 34, 136, 487, 1615, 5079, 15349, 45009, 128899, 362266, 1002681, 2740448, 7411408, 19865445, 52840977, 139624510, 366803313, 958696860, 2494322662, 6463281890, 16686206047, 42935345688, 110142163940, 281763465941},
  "Name" -> "Number of n-node rooted trees of height 7.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4408", "N1862", "#27", "Jul", "08", "2017", "01:15:48"},
  "CrossReferenceIDs" -> {"A034781"},
  "PureFunction" -> Function[n, Module[{b}, b[n_, i_, k_] := b[n, i, k] = If[n == 0, 1, If[i < 1 || k < 1, 0, Sum[Binomial[b[i - 1, i - 1, k - 1] + j - 1, j]*b[n - i*j, i - 1, k], {j, 0, n/i}]]]; b[n - 1, n - 1, 7] - b[n - 1, n - 1, 6]]],
  "LLMComment" -> "Counts rooted trees on n nodes with height exactly 7, computed as the difference between height-at-most-7 and height-at-most-6 rooted tree counts using a memoized recursive partition function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

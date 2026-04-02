@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000620",
+ "FormerIDs" -> {"M1642", "N0642"},
+ "Revision" -> 29,
+ "LastModified" -> "Jul 18 2022 11:24:24",
  "Sequence" -> {0, 0, 0, 0, 2, 6, 20, 60, 176, 512, 1488, 4326, 12648, 37186, 109980, 327216, 979020, 2944414, 8897732, 27005290, 82288516, 251650788, 772127678, 2376238138, 7333188770, 22688297950, 70360977228, 218678818026, 681017928476, 2124840874610, 6641336507270, 20791999731518},
  "Name" -> "Number of monosubstituted alkanes C(n-1)H(2n-1)-X with n-1 carbon atoms that are stereoisomers.",
  "Comments" -> {"Also number of monosubstituted alkanes C(n)H(2n+1)-X of the form R-CH2-X (primary) that are stereoisomers.", "Let the entries in the nine columns of Blair and Henze's Table I (JACS 54 (1932), p. 1098) be denoted by Ps(n), Pn(n), Ss(n), Sn(n), Ts(n), Tn(n), As(n), An(n), T(n) respectively (here P = Primary, S = Secondary, T = Tertiary, s = stereoisomers, n = non-stereoisomers and the last column T(n) gives total).", "Then Ps (and As) = this sequence, Pn (and An, Sn) = A000621, Ss = A000622, Ts = A000623, Tn = A000624, T = A000625. Recurrences generating these sequences are given in the Maple program in A000620."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1642", "N0642", "#29", "Jul", "18", "2022", "11:24:24"},
  "CrossReferenceIDs" -> {"A000621", "A000622", "A000623", "A000624", "A000625", "A239803", "A239805"},
- "LLMComment" -> "Counts monosubstituted alkane stereoisomers with n-1 carbons; no simple closed form exists, computed via recursive/generating function methods.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of monosubstituted alkanes that are stereoisomers; translated from the provided Java recurrence implementation.",
+ "SequenceClassification" -> "Recursive",
+ "PureFunction" -> Function[n, ps[n]]
 |>

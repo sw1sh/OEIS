@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000466",
+ "FormerIDs" -> {},
+ "Revision" -> 193,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {-1, 3, 15, 35, 63, 99, 143, 195, 255, 323, 399, 483, 575, 675, 783, 899, 1023, 1155, 1295, 1443, 1599, 1763, 1935, 2115, 2303, 2499, 2703, 2915, 3135, 3363, 3599, 3843, 4095, 4355, 4623, 4899, 5183, 5475, 5775, 6083, 6399, 6723, 7055, 7395},
  "Name" -> "a(n) = 4*n^2 - 1.",
  "Comments" -> {"Sum_{n>=1} (-1)^n*a(n)/n! = 1 - 1/e = A068996. - _Gerald McGarvey_, Nov 06 2007", "Sequence arises from reading the line from -1, in the direction -1, 15, ... and the same line from 3, in the direction 3, 35, ..., in the square spiral whose nonnegative vertices are the squares A000290. - _Omar E. Pol_, May 24 2008", "a(n) is the product of the consecutive odd integers 2n-1 and 2n+1 (cf. A005408). - _Doug Bell_, Mar 08 2009", "For n>0: a(n) = A176271(2*n,n); cf. A016754, A053755. - _Reinhard Zumkeller_, Apr 13 2010", "a(n+1) gives the curvature c(n) of the n-th circle touching the two equal semicircles of the symmetric arbelos (1/2, 1/2) and the (n-1)-st circle, with input c(0) = 3 =  A059100(1) (referring to the second circle of the Pappus chain), for n >= 0. - _Wolfdieter Lang_ and _Kival Ngaokrajang_, Jul 03 2015", "After 3, a(n) is pseudoprime to base 2n. For example: (2*2)^(a(2)-1) == 1 (mod a(2)), in fact 4^14 = 15*17895697+1. - _Bruno Berselli_, Sep 24 2015", "Numbers m such that m+1 and (m+1)/4 are squares. - _Bruno Berselli_, Mar 03 2016", "After -1, the least common multiple of 2*m+1 and 2*m-1. - _Colin Barker_, Feb 11 2017", "This sequence contains all products of the twin prime pairs (see A037074). - _Charles Kusniec_, Oct 03 2019"},
@@ -20,9 +23,11 @@
  "Maxima" -> {"makelist(4*n^2-1, n, 0, 50); /* _Martin Ettl_, Nov 12 2012 */"},
  "SageMath" -> {"[4*n^2-1 for n in (0..50)] # _Bruno Berselli_, Sep 24 2015"}
 |>,
- "FormerIDs" -> {"#193", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000290", "A001539", "A016286", "A016742", "A037074", "A059100", "A160466"},
  "PureFunction" -> Function[n, 4*n^2 - 1],
  "LLMComment" -> "Computes 4n^2 - 1 directly using the closed-form polynomial expression.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 44
+|>]
 |>

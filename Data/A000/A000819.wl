@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000819",
+ "FormerIDs" -> {},
+ "Revision" -> 31,
+ "LastModified" -> "Dec 30 2017 14:33:34",
  "Sequence" -> {1, 2, 40, 1952, 177280, 25866752, 5535262720, 1633165156352, 635421069967360, 315212388819402752, 194181169538675507200, 145435130631317935357952, 130145345400688287667978240, 137139396592145493713802493952},
  "Name" -> "E.g.f.: cos(x)^2 / cos(2x) = Sum_{n >= 0} a(n) * x^(2n) / (2n)!.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = my(m); if( n<0, 0, m = 2*n; m! * polcoeff( 1 / (1 - tan(x + x * O(x^m))^2), m))}; /* _Michael Somos_, Apr 04 2017 */"}
 |>,
- "FormerIDs" -> {"#31", "Dec", "30", "2017", "14:33:34"},
  "CrossReferenceIDs" -> {"A000364", "A000816", "A002436", "A103905"},
  "PureFunction" -> Function[n, With[{m = 2*n}, m!*SeriesCoefficient[1/(1 - Tan[x]^2), {x, 0, m}]]],
  "LLMComment" -> "Coefficients of x^(2n)/(2n)! in the e.g.f. cos(x)^2/cos(2x) = 1/(1-tan(x)^2), computed via series expansion.",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 14
+|>]
 |>

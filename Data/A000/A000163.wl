@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000163",
+ "FormerIDs" -> {"M1852", "N0732"},
+ "Revision" -> 19,
+ "LastModified" -> "Feb 09 2016 07:39:08",
  "Sequence" -> {2, 8, 34, 136, 538, 2080, 7970, 30224, 113874, 426520, 1590338, 5906640, 21866794, 80725280, 297292610, 1092539736, 4007553922, 14675748416, 53663197698, 195962433328, 714734393378, 2603994002280, 9477643739746, 34463730424720},
  "Name" -> "Series-parallel numbers.",
  "Comments" -> {},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1852", "N0732", "#19", "Feb", "09", "2016", "07:39:08"},
  "CrossReferenceIDs" -> {},
  "LLMComment" -> "Series-parallel numbers defined via a g.f. involving A000084 (series-parallel networks); no simple closed form exists as it requires iterative computation of a generating function.",
  "SequenceClassification" -> "Combinatorial"

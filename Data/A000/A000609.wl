@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000609",
+ "FormerIDs" -> {"M1285", "N0492"},
+ "Revision" -> 94,
+ "LastModified" -> "Jun 27 2025 21:47:26",
  "Sequence" -> {2, 4, 14, 104, 1882, 94572, 15028134, 8378070864, 17561539552946, 144130531453121108},
  "Name" -> "Number of threshold functions of n or fewer variables.",
  "Comments" -> {"a(n) is also equal to the number of self-dual threshold functions of n+1 or fewer variables. - Alastair D. King, Mar 17 2023."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1285", "N0492", "#94", "Jun", "27", "2025", "21:47:26"},
  "CrossReferenceIDs" -> {"A000615", "A002077", "A002080", "A109456", "A116986"},
- "LLMComment" -> "Counts threshold functions of n or fewer variables; no closed-form formula is known, only values computed by exhaustive enumeration or complex combinatorial summations over other hard-to-compute sequences.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided for A000609; sequence counts threshold functions of n or fewer variables.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

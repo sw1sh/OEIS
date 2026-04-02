@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000414",
+ "FormerIDs" -> {},
+ "Revision" -> 40,
+ "LastModified" -> "Jan 09 2026 23:25:57",
  "Sequence" -> {4, 7, 10, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81},
  "Name" -> "Numbers that are the sum of 4 nonzero squares.",
  "Comments" -> {"As the order of addition doesn't matter we can assume terms are in increasing order. - _David A. Corneth_, Aug 01 2020"},
@@ -18,9 +21,8 @@
  "PARI" -> {"is(n)=my(k=if(n,n/4^valuation(n,4),2)); k!=2 && k!=6 && k!=14 && !setsearch([0, 1, 3, 5, 9, 11, 17, 29, 41], n) \\\\ _Charles R Greathouse IV_, Sep 03 2014"},
  "Python" -> {"limit = 10026 # 10000th term in b-file\nfrom functools import lru_cache\nfrom math import isqrt\nnzs = [k*k for k in range(1, isqrt(limit)+2) if k*k + 3 <= limit]\nnzss = set(nzs)\n@lru_cache(maxsize=None)\ndef ok(n, m): return n in nzss if m == 1 else any(ok(n-s, m-1) for s in nzs)\nprint([n for n in range(4, limit+1) if ok(n, 4)]) # _Michael S. Branicky_, Apr 07 2021", "from itertools import count, islice\ndef A000414_gen(startvalue=0): # generator of terms >= startvalue\nreturn filter(lambda n:not(n in {0, 1, 3, 5, 9, 11, 17, 29, 41} or n>>((~n&n-1).bit_length()&-2) in {2,6,14}),count(max(startvalue,0)))\nA000414_list = list(islice(A000414_gen(),30)) # _Chai Wah Wu_, Jul 09 2022"}
 |>,
- "FormerIDs" -> {"#40", "Jan", "09", "2026", "23:25:57"},
  "CrossReferenceIDs" -> {"A000404", "A000408", "A000414", "A000534", "A003072", "A003325", "A003327", "A003328", "A003329", "A003330", "A003331", "A003332", "A003333", "A003334", "A003335", "A003336", "A003337", "A003338", "A003339", "A003340", "A003341", "A003342", "A003343", "A003344", "A003345", "A003346", "A003347", "A003348", "A003349", "A003350", "A003351", "A003352", "A003353", "A003354", "A003355", "A003356", "A003357", "A003358", "A003359", "A003360", "A003361", "A003362", "A003363", "A003364", "A003365", "A003366", "A003367", "A003368", "A003369", "A003370", "A003371", "A003372", "A003373", "A003374", "A003375", "A003376", "A003377", "A003378", "A003379", "A003380", "A003381", "A003382", "A003383", "A003384", "A003385", "A003387", "A003388", "A003389", "A003390", "A003391", "A003392", "A003393", "A003394", "A003395", "A003396", "A003397", "A003398", "A003399", "A004800", "A004801", "A004802", "A004803", "A004804", "A004805", "A004806", "A004807", "A004808", "A004809", "A004810", "A004811", "A004812", "A004813", "A004814", "A004815", "A004816", "A004817", "A004818", "A004819", "A004820", "A004821", "A004822", "A004823", "A047700"},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Returns the n-th number expressible as the sum of 4 nonzero squares, computed by filtering integers and checking all 4-tuples of nonzero squares.",
+ "PureFunction" -> Function[n, Module[{k = n, count = 0, x = 3}, While[True, If[ !MemberQ[{0, 1, 3, 5, 9, 11, 17, 29, 41}, x] && Module[{t = x}, While[Mod[t, 4] == 0, t = Quotient[t, 4]]; t =!= 2 && t =!= 6 && t =!= 14], count++; If[count == n, Return[x]]]; x++]]],
+ "LLMComment" -> "Numbers that are the sum of 4 nonzero squares; implemented from the PARI membership test and enumerated to the n-th term.",
  "SequenceClassification" -> "NumberTheoretic"
 |>

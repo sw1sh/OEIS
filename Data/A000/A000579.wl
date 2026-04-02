@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000579",
+ "FormerIDs" -> {"M4390", "N1847"},
+ "Revision" -> 240,
+ "LastModified" -> "Feb 27 2026 09:44:20",
  "Sequence" -> {0, 0, 0, 0, 0, 0, 1, 7, 28, 84, 210, 462, 924, 1716, 3003, 5005, 8008, 12376, 18564, 27132, 38760, 54264, 74613, 100947, 134596, 177100, 230230, 296010, 376740, 475020, 593775, 736281, 906192, 1107568, 1344904, 1623160, 1947792, 2324784, 2760681, 3262623},
  "Name" -> "Figurate numbers or binomial coefficients C(n,6).",
  "Comments" -> {"Number of triangles (all of whose vertices lie inside the circle) formed when n points in general position on a circle are joined by straight lines - Antreas P. Hatzipolakis (xpolakis(AT)otenet.gr), May 25 2000", "Figurate numbers based on 6-dimensional regular simplex. According to Hyun Kwang Kim, it appears that every nonnegative integer can be represented as the sum of g = 13 of these numbers. - _Jonathan Vos Post_, Nov 28 2004", "a(n) = A110555(n+1,6). - _Reinhard Zumkeller_, Jul 27 2005", "a(n) is the number of terms in the expansion of (a_1 + a_2 + a_3 + a_4 + a_5 + a_6 + a_7)^n. - _Sergio Falcon_, Feb 12 2007", "Only prime in this sequence is 7. - _Artur Jasinski_, Dec 02 2007", "6-dimensional triangular numbers, sixth partial sums of binomial transform of [1, 0, 0, 0, ...]. - Borislav St. Borisov (b.st.borisov(AT)abv.bg), Mar 05 2009, _R. J. Mathar_, Jul 07 2009", "The number of n-digit numbers the binary expansion of which contains 3 runs of 0's. Generally, the number of n-digit numbers with k runs of 0's is Sum_{i = k..n-k} binomial(i-1, k-1)*binomial(n-i, k) = C(n,2*k) = A034839(n,k) - _Vladimir Shevelev_, Jul 30 2010", "The dimension of the space spanned by a 6-form that couples to M5-brane worldsheets wrapping 6-cycles inside tori (ref. Green,Miller,Vanhove eq. 3.10). - _Stephen Crowley_, Jan 09 2012", "For a set of integers {1,2,...,n}, A253943(n) is the sum of the 2 smallest elements of each subset with 5 elements, which is 3*C(n+1,6) (for n>=5), hence A253943(n) = 3*a(n+1). - _Serhat Bulut_, Oktay Erkan Temizkan, Mar 13 2015", "a(n) = fallfac(n, 6)/6! is also the number of independent components of an antisymmetric tensor of rank 6 and dimension n >= 1. Here fallfac is the falling factorial. - _Wolfdieter Lang_, Dec 10 2015", "Number of orbits of Aut(Z^7) as function of the infinity norm n of the representative integer lattice point of the orbit, when the cardinality of the orbit is equal to 645120. - _Philippe A.J.G. Chevalier_, Dec 28 2015", "Coordination sequence for 6-dimensional cyclotomic lattice Z[zeta_7]."},
@@ -19,9 +22,11 @@
  "Magma" -> {"[Binomial(n,6) : n in [0..50]]; // _Wesley Ivan Hurt_, Jul 13 2014"},
  "Python" -> {"A000579_list, m = [], [1, -5, 10, -10, 5, -1, 0]\nfor _ in range(10**2):\nA000579_list.append(m[-1])\nfor i in range(6):\nm[i+1] += m[i] # _Chai Wah Wu_, Jan 24 2016"}
 |>,
- "FormerIDs" -> {"M4390", "N1847", "#240", "Feb", "27", "2026", "09:44:20"},
  "CrossReferenceIDs" -> {"A000217", "A000292", "A000332", "A000389", "A000580", "A000581", "A000582", "A053128", "A053135", "A104712"},
  "PureFunction" -> Function[n, Binomial[n, 6]],
  "LLMComment" -> "Computes binomial coefficient C(n,6), the number of ways to choose 6 items from n, using Mathematica's built-in Binomial function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 40
+|>]
 |>

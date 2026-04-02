@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000449",
+ "FormerIDs" -> {"M4700", "N2009"},
+ "Revision" -> 64,
+ "LastModified" -> "Feb 19 2026 17:48:25",
  "Sequence" -> {1, 0, 10, 40, 315, 2464, 22260, 222480, 2447445, 29369120, 381798846, 5345183480, 80177752655, 1282844041920, 21808348713320, 392550276838944, 7458455259940905, 149169105198816960, 3132551209175157490, 68916126601853463240},
  "Name" -> "Rencontres numbers: number of permutations of [n] with exactly 3 fixed points.",
  "Comments" -> {},
@@ -18,9 +21,11 @@
  "PARI" -> {"my(x='x+O('x^66)); Vec( serlaplace(exp(-x)/(1-x)*(x^3/3!)) ) \\\\ _Joerg Arndt_, Feb 19 2014"},
  "Python" -> {"A000449_list, m, x = [], 1, 0\nfor n in range(3,21):\nx, m = x*n + m*(n*(n-1)*(n-2)//6), -m\nA000449_list.append(x) # _Chai Wah Wu_, Sep 23 2014"}
 |>,
- "FormerIDs" -> {"M4700", "N2009", "#64", "Feb", "19", "2026", "17:48:25"},
  "CrossReferenceIDs" -> {"A008290", "A008291", "A170942"},
  "PureFunction" -> Function[n, Subfactorial[n - 3]*Binomial[n, 3]],
  "LLMComment" -> "Counts permutations of [n] with exactly 3 fixed points using C(n,3)*D(n-3), where D is the subfactorial (number of derangements).",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000194",
+ "FormerIDs" -> {},
+ "Revision" -> 136,
+ "LastModified" -> "Nov 12 2025 11:09:31",
  "Sequence" -> {0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10},
  "Name" -> "n appears 2n times, for n >= 1; also nearest integer to square root of n.",
  "Comments" -> {"Define the oblong root obrt(x) to be the (larger) solution of y * (y+1) = x; i.e., obrt(x) = sqrt(x+1/4) - 1/2. So obrt(x) is an integer iff x is an oblong number (A002378). Then a(n) = ceiling(obrt(n)). - _Franklin T. Adams-Watters_, Jun 24 2015", "From _Wolfdieter Lang_, Mar 12 2019: (Start)", "The general Pell equation is related to the non-reduced form F(n) = Xvec^T A(n) Xvec = x^2 - D(n)*y^2 with D(n) = A000037(n) (D not a square), Xvec = (x,y)^T (T for transposed) and A(n) = matrix[[1,0], [0,-D(n)]]. The discriminant of F(n) = [1, 0, -D(n)] is 4*D(n).", "The first reduced form appears after two applications of an equivalence transformation A' = R^T A R obtained with R = R(t) = matrix([0, -1], [1, t]), namely first with t = 0, leading to the still not reduced form [-D, 0, 1], and then with t = ceiling(f(4*D(n))/2 - 1), where f(4*D(n)) = ceiling(2*sqrt(D(n))). This can be shown to be a(n), which is also D(n) - n, for n >= 1 (see a formula below).", "This leads to the reduced form FR(n) = [1, 2*a(n), -(D(n) - a(n)^2)] = [1, 2*a(n), -(n - a(n)*(a(n) - 1))]. Example: n = 5, a(5) = 2: D(5) = 7 and FR(5) = [1, 4, -3].  (End)"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000194 n = a000194_list !! (n-1)\na000194_list = concat $ zipWith ($) (map replicate [2,4..]) [1..]\n-- _Reinhard Zumkeller_, Mar 18 2011"},
  "Python" -> {"from math import isqrt\ndef A000194(n): return (m:=isqrt(n))+int(n-m*(m+1)>=1) # _Chai Wah Wu_, Jul 30 2022"}
 |>,
- "FormerIDs" -> {"#136", "Nov", "12", "2025", "11:09:31"},
  "CrossReferenceIDs" -> {"A000037", "A000196", "A002024", "A002061", "A002378", "A003059", "A005369", "A053187", "A105209", "A259351"},
  "PureFunction" -> Function[n, Floor[(1 + Sqrt[4*n - 3])/2]],
  "LLMComment" -> "Nearest integer to square root of n (with n appearing 2n times); computed via closed-form floor formula Floor[(1+Sqrt[4n-3])/2].",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 99
+|>]
 |>

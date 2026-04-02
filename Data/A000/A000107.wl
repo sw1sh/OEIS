@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000107",
+ "FormerIDs" -> {"M1442", "N0570"},
+ "Revision" -> 70,
+ "LastModified" -> "Nov 05 2025 15:21:38",
  "Sequence" -> {0, 1, 2, 5, 13, 35, 95, 262, 727, 2033, 5714, 16136, 45733, 130046, 370803, 1059838, 3035591, 8710736, 25036934, 72069134, 207727501, 599461094, 1731818878, 5008149658, 14496034714, 41993925955, 121747732406, 353221737526, 1025471857282, 2978995353959, 8658997820084},
  "Name" -> "Number of rooted trees with n nodes and a single labeled node; pointed rooted trees; vertebrates.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1442", "N0570", "#70", "Nov", "05", "2025", "15:21:38"},
  "CrossReferenceIDs" -> {"A000081", "A008295", "A339067"},
  "PureFunction" -> Function[n, Module[{b, a}, b[0] = 0; b[1] = 1; b[k_] := b[k] = Sum[Sum[d*b[d], {d, Divisors[j]}]*b[k - j], {j, 1, k - 1}]/(k - 1); a[0] = 0; a[k_] := a[k] = b[k] + Sum[a[k - i]*b[i], {i, 1, k - 1}]; a[n]]],
  "LLMComment" -> "Counts rooted trees with n nodes and one labeled node (vertebrates), computed via a recursive formula using the rooted tree generating function A000081 and its convolution.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 31
+|>]
 |>

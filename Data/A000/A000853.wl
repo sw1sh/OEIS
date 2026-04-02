@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000853",
+ "FormerIDs" -> {"M3054", "N1238"},
+ "Revision" -> 35,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {3, 18, 1200, 33601536, 72057597192044544, 664613997892457950142846397346480128, 113078212145816597093331040047546785266841516594958545044409945396273479680},
  "Name" -> "Number of n-input 2-output switching networks under action of complementing group C(2,n) on inputs and S(2) and C(2,2) on outputs.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[(4^(2^n)+6*(2^n-1)*4^(2^(n-1))+2^(2^n+1))/2^(n+3): n in [1..12]]; // _Vincenzo Librandi_, Aug 11 2011"}
 |>,
- "FormerIDs" -> {"M3054", "N1238", "#35", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, (4^2^n + 6*(2^n - 1)*4^2^(n - 1) + 2^(2^n + 1))/2^(n + 3)],
  "LLMComment" -> "Counts n-input 2-output switching networks under complementing/symmetric group actions; uses the closed-form formula involving powers of 2 and 4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 7
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000370",
+ "FormerIDs" -> {"M1287", "N0494"},
+ "Revision" -> 74,
+ "LastModified" -> "Jan 12 2025 09:17:29",
  "Sequence" -> {1, 2, 4, 14, 222, 616126, 200253952527184, 263735716028826576482466871188128, 5609038300883759793482640992086670939164957990135057216103303119630336},
  "Name" -> "Number of NPN-equivalence classes of Boolean functions of n or fewer variables.",
  "Comments" -> {"Number of Boolean functions distinct under complementation/permutation."},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "Python" -> {"def partition_lin(n, d, depth=0):\nif d == depth:\nif n==0: yield ()\nelse: yield from (item + (i,) for i in range(n+1) for item in partition_lin(n-i*(depth+1), d, depth=depth+1))\ndef get_num_equiv_bool_func(n, sc=False):\nimport math, operator, functools\nfrom sympy import mobius\ndef e(k): return sum((1<<d)*mobius(k//d) for d in range(1, k+1) if k % d == 0)//k\ndef g(two_k): return sum((1<<(d//2))*mobius(two_k//d) for d in range(1, two_k+1) if two_k % d == 0 and two_k//2 % d != 0)//two_k\nreturn sum(math.factorial(n)*(1<<n)//functools.reduce(operator.mul, (math.factorial(ji)*(2*(n-i))**ji for i, ji in enumerate(j)), 1)*sum(functools.reduce(operator.mul, (0 if sc and d&1 else 1<<x for d, x in a), 1) for a in ([[(1,1)]] if n==0 else functools.reduce(lambda x, y: [[(math.lcm(p, q), math.gcd(p, q)*ip*jq) for p, ip in a for q, jq in b] for a in x for b in y], ([[(d, e(d)) for d in range(1, i+1) if i % d ==0], [(d, g(d)) for d in range(1, 2*i+1) if 2*i % d == 0 and i % d != 0]] for i in range(1, n+1) for _ in range(j[n-i]))))) for j in partition_lin(n, n))//(math.factorial(n)*(1<<n))\n[(get_num_equiv_bool_func(n)+get_num_equiv_bool_func(n,True))//2 for n in range(0,10)] # _Gregory Morse_, Dec 23 2024"}
 |>,
- "FormerIDs" -> {"M1287", "N0494", "#74", "Jan", "12", "2025", "09:17:29"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Counts NPN-equivalence classes of Boolean functions of n or fewer variables; no closed-form formula is available, only asymptotic and recursive relations involving other complex sequences.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of NPN-equivalence classes of Boolean functions of n or fewer variables; translated from the provided Python code.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n < 0, Missing["NotAvailable"], Module[{partitionLin, e, g, parts, total, scTerm}, partitionLin[m_, d_] := Module[{rec}, rec[rem_, depth_] := If[d == depth, If[rem == 0, {{}}, {}], Flatten[Table[(Prepend[#1, i] & ) /@ rec[rem - i*(depth + 1), depth + 1], {i, 0, Quotient[rem, depth + 1]}], 1]]; rec[m, 0]]; e[k_] := Sum[2^d*MoebiusMu[k/d], {d, Divisors[k]}]/k; g[twoK_] := Sum[2^(d/2)*MoebiusMu[twoK/d], {d, Select[Divisors[twoK], Mod[Quotient[twoK, #1], 2] == 1 & ]}]/twoK; parts = partitionLin[n, n]; total[sc_] := Sum[Module[{j = Reverse[part], lists, combos, inner}, lists = Flatten[Table[ConstantArray[{Select[Divisors[i], Mod[i, #1] == 0 & ] /. d_ :> {d, e[d]}, Select[Divisors[2*i], Mod[2*i, #1] == 0 && Mod[i, #1] != 0 & ] /. d_ :> {d, g[d]}}, j[[i]]], {i, 1, n}], 1]; combos = If[n == 0, {{{1, 1}}}, Fold[Flatten[Table[{{Lcm[p[[1]], q[[1]]], GCD[p[[1]], q[[1]]]*p[[2]]*q[[2]]}}, {p, a}, {q, b}], 1] & , First[lists], Rest[lists]]]; inner = Total[(Times @@ (If[sc && OddQ[#1[[1]]], 0, 2^#1[[2]]] & ) /@ #1 & ) /@ combos]; ((n!*2^n)/Times @@ Table[j[[i]]!*(2*i)^j[[i]], {i, 1, n}])*inner], {part, parts}]; (total[False] + total[True])/2]]]
 |>

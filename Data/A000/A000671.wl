@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000671",
+ "FormerIDs" -> {"M1083", "N0411"},
+ "Revision" -> 54,
+ "LastModified" -> "May 23 2023 21:00:24",
  "Sequence" -> {0, 1, 1, 2, 4, 7, 14, 29, 60, 127, 275, 598, 1320, 2936, 6584, 14858, 33744, 76999, 176557, 406456, 939241, 2177573, 5064150, 11809632, 27610937, 64705623, 151966597, 357623905, 843176524, 1991439229, 4711115672, 11162025770, 26484061667, 62923251955},
  "Name" -> "Number of boron trees with n nodes, i.e. n-node rooted trees with degree <= 3 at root and out-degree <= 2 elsewhere.",
  "Comments" -> {"The subsequence of primes begins: 2, 7, 29, 127, 176557, 2177573, 151966597."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1083", "N0411", "#54", "May", "23", "2023", "21:00:24"},
  "CrossReferenceIDs" -> {"A001190", "A036657", "A036658"},
  "LLMComment" -> "Counts boron trees (rooted trees with degree <=3 at root and out-degree <=2 elsewhere); computed via g.f. involving A001190 (Wedderburn-Etherington), no simple closed form exists.",
  "SequenceClassification" -> "Combinatorial"

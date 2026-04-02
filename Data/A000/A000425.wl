@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000425",
+ "FormerIDs" -> {"M4507", "N1908"},
+ "Revision" -> 34,
+ "LastModified" -> "May 09 2020 15:12:15",
  "Sequence" -> {2, 0, 0, 8, 30, 192, 1344, 10800, 97434, 976000, 10749024, 129103992, 1679495350, 23525384064, 353028802560, 5650370001120, 96082828074162, 1729886440780800, 32874134679574208, 657589108734075240, 13811277748363437006, 303884178002526338624},
  "Name" -> "Coefficients of ménage hit polynomials.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4507", "N1908", "#34", "May", "09", "2020", "15:12:15"},
  "CrossReferenceIDs" -> {"A000179", "A058087"},
  "PureFunction" -> Function[n, CoefficientList[Sum[2*(n/(2*n - k))*Binomial[2*n - k, k]*(n - k)!*(x - 1)^k, {k, 0, n}], x][[2]]],
  "LLMComment" -> "Coefficients of menage hit polynomials; computes the second coefficient of the menage polynomial for n using the explicit sum formula from Mathematica code.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 22
+|>]
 |>

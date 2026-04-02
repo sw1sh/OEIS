@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000770",
+ "FormerIDs" -> {"M5112", "N2215"},
+ "Revision" -> 59,
+ "LastModified" -> "Nov 01 2025 15:37:38",
  "Sequence" -> {1, 21, 266, 2646, 22827, 179487, 1323652, 9321312, 63436373, 420693273, 2734926558, 17505749898, 110687251039, 693081601779, 4306078895384, 26585679462804, 163305339345225, 998969857983405, 6090236036084530, 37026417000002430, 224595186974125331},
  "Name" -> "Stirling numbers of the second kind, S(n,6).",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5112", "N2215", "#59", "Nov", "01", "2025", "15:37:38"},
  "CrossReferenceIDs" -> {"A008277"},
  "PureFunction" -> Function[n, (6^n - 6*5^n + 15*4^n - 20*3^n + 15*2^n - 6)/720],
  "LLMComment" -> "Stirling numbers of the second kind S(n,6), computed via the closed-form inclusion-exclusion formula (6^n - 6*5^n + 15*4^n - 20*3^n + 15*2^n - 6)/720.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

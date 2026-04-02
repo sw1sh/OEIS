@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000360",
+ "FormerIDs" -> {},
+ "Revision" -> 131,
+ "LastModified" -> "Sep 13 2025 23:25:45",
  "Sequence" -> {1, 0, 1, 1, 1, 1, 2, 0, 2, 2, 2, 1, 3, 1, 2, 1, 2, 2, 4, 1, 4, 3, 3, 1, 4, 2, 4, 2, 3, 2, 3, 0, 3, 3, 4, 2, 6, 3, 5, 2, 5, 4, 7, 2, 6, 4, 4, 1, 5, 3, 6, 3, 6, 4, 6, 1, 5, 4, 5, 2, 5, 2, 3, 1, 3, 3, 6, 2, 7, 5, 6, 2, 8, 5, 9, 4, 8, 5, 7, 1, 7, 6, 9, 4, 11, 6, 9, 3, 8, 6, 10, 3, 8, 5, 5, 1, 6, 4, 8, 4, 9, 6, 9, 2},
  "Name" -> "Distribution of nonempty triangles inside a fractal rep-4-tile.",
  "Comments" -> {"a(n) = Running count of congruent nonempty triangles along lines perpendicular to the base of the Gosper-Lafitte triangle.", "Also, a(n) = Sum of the coefficients of the terms with an even exponent in the Stern polynomial B(n+1,t), or in other words, the sum of the even-indexed terms (the leftmost is at index 0) of the irregular triangle A125184, starting from its second row. - _Antti Karttunen_, Apr 20 2017", "Back in May 1995, it was proved that a(n) = modulo 3 mapping, (+1,-1,+0)/2, of the Stern-Brocot sequence A002487, dropping its 1st term. - _M. Jeremie Lafitte (Levitas)_, Apr 23 2017"},
@@ -19,9 +22,11 @@
  "Scheme" -> {";; With memoization-macro definec:\n(define (A000360 n) (A000360with_prep_0 (+ 1 n)))\n(definec (A000360with_prep_0 n) (cond ((<= n 1) n) ((even? n) (A284556 (/ n 2))) (else (+ (A000360with_prep_0 (/ (- n 1) 2)) (A000360with_prep_0 (/ (+ n 1) 2))))))\n(definec (A284556 n) (cond ((<= n 1) 0) ((even? n) (A000360with_prep_0 (/ n 2))) (else (+ (A284556 (/ (- n 1) 2)) (A284556 (/ (+ n 1) 2))))))\n;; _Antti Karttunen_, Apr 07 2017"},
  "PARI" -> {"a(n) = if(n==0, 1, if(n%2, a((n - 1)/2) - ((n - 1)/2 - 1)%3 + 1, a(n/2) + a(n/2 - 1))); \\\\ _Indranil Ghosh_, Apr 20 2017"}
 |>,
- "FormerIDs" -> {"#131", "Sep", "13", "2025", "23:25:45"},
  "CrossReferenceIDs" -> {"A000361", "A000876", "A001222", "A002487", "A057078", "A125184", "A284553", "A284556", "A284565", "A287729", "A287730"},
  "PureFunction" -> Function[n, Module[{a}, a[0] = 1; a[(k_)?EvenQ] := a[k] = a[k/2] + a[k/2 - 1]; a[(k_)?OddQ] := a[k] = a[(k - 1)/2] - Mod[(k - 1)/2 - 1, 3] + 1; a[n]]],
  "LLMComment" -> "Counts nonempty triangles in a fractal rep-4-tile; computed via a recursive formula related to the Stern-Brocot sequence with even/odd cases.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 104
+|>]
 |>

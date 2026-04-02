@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000463",
+ "FormerIDs" -> {},
+ "Revision" -> 55,
+ "LastModified" -> "Sep 08 2022 08:44:28",
  "Sequence" -> {1, 1, 2, 4, 3, 9, 4, 16, 5, 25, 6, 36, 7, 49, 8, 64, 9, 81, 10, 100, 11, 121, 12, 144, 13, 169, 14, 196, 15, 225, 16, 256, 17, 289, 18, 324, 19, 361, 20, 400, 21, 441, 22, 484, 23, 529, 24, 576, 25, 625, 26, 676, 27, 729, 28, 784, 29, 841, 30, 900, 31, 961, 32, 1024, 33, 1089, 34, 1156, 35, 1225, 36, 1296},
  "Name" -> "n followed by n^2.",
  "Comments" -> {"Eigensequence of a triangle with nonnegative integers interlaced with zeros (1, 0, 2, 0, 3, ...) as the right and left borders, with the rest zeros. - _Gary W. Adamson_, Aug 01 2016"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000463 n = a000463_list !! (n-1)\na000463_list = concatMap (\\x -> [x,x^2]) [1..]\n-- _Reinhard Zumkeller_, Apr 13 2011"},
  "PARI" -> {"{a(n) = if( n%2, (n + 1) / 2, n^2 / 4)}; /* _Michael Somos_, May 28 2014 */"}
 |>,
- "FormerIDs" -> {"#55", "Sep", "08", "2022", "08:44:28"},
  "CrossReferenceIDs" -> {"A000290", "A159693", "A188652", "A188653"},
  "PureFunction" -> Function[n, If[OddQ[n], (n + 1)/2, (n/2)^2]],
  "LLMComment" -> "Interleaves n and n^2: odd-indexed terms give k, even-indexed terms give k^2, computed via a closed-form parity check.",
- "SequenceClassification" -> "Arithmetic"
+ "SequenceClassification" -> "Arithmetic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 72
+|>]
 |>

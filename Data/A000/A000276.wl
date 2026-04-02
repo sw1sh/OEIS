@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000276",
+ "FormerIDs" -> {"M3075", "N1248"},
+ "Revision" -> 58,
+ "LastModified" -> "Nov 18 2025 17:03:51",
  "Sequence" -> {3, 20, 130, 924, 7308, 64224, 623376, 6636960, 76998240, 967524480, 13096736640, 190060335360, 2944310342400, 48503818137600, 846795372595200, 15618926924697600, 303517672703078400, 6198400928176128000, 132720966600284160000, 2973385109386137600000},
  "Name" -> "Associated Stirling numbers.",
  "Comments" -> {"a(n) is also the number of permutations of n elements, without any fixed point, with exactly two cycles. - _Shanzhen Gao_, Sep 15 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n) = (n-1)!*sum(i=2, n-2, 1/i); \\\\ _Michel Marcus_, Feb 06 2016"}
 |>,
- "FormerIDs" -> {"M3075", "N1248", "#58", "Nov", "18", "2025", "17:03:51"},
  "CrossReferenceIDs" -> {"A008306", "A052518", "A052881", "A259456"},
  "PureFunction" -> Function[n, (n - 1)!*(HarmonicNumber[n - 2] - 1)],
  "LLMComment" -> "Associated Stirling numbers computed as (n-1)! * (H(n-2) - 1) where H is the harmonic number; offset is 4.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 20
+|>]
 |>

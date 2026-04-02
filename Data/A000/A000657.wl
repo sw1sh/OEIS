@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000657",
+ "FormerIDs" -> {},
+ "Revision" -> 101,
+ "LastModified" -> "Sep 24 2025 06:13:44",
  "Sequence" -> {1, 1, 4, 46, 1024, 36976, 1965664, 144361456, 13997185024, 1731678144256, 266182076161024, 49763143319190016, 11118629668610842624, 2925890822304510631936, 895658946905031792553984, 315558279782214450517374976, 126780706777739389745128013824},
  "Name" -> "Median Euler numbers (the middle numbers of Arnold's shuttle triangle).",
  "Comments" -> {"Also central terms of the triangle in A008280. - _Reinhard Zumkeller_, Nov 01 2013", "Conjecture: taking the sequence modulo an integer k gives an eventually purely periodic sequence with period dividing phi(k). For example, the sequence taken modulo 9 begins [1, 1, 4, 1, 7, 4, 1, 7, 4, 1, 7, ...] with an apparent period [4, 1, 7] of length 3 = phi(9)/2 beginning at a(2). - _Peter Bala_, May 08 2023"},
@@ -19,9 +22,11 @@
  "Haskell" -> {"a000657 n = a008280 (2 * n) n  -- _Reinhard Zumkeller_, Nov 01 2013"},
  "Maxima" -> {"a(n):=(-1)^(n)*sum(binomial(n,k)*euler(n+k),k,0,n); /* _Vladimir Kruchinin_, Apr 06 2015 */"}
 |>,
- "FormerIDs" -> {"#101", "Sep", "24", "2025", "06:13:44"},
  "CrossReferenceIDs" -> {"A002832", "A005799", "A084938", "A098277", "A099023", "A323834"},
  "PureFunction" -> Function[n, Module[{T}, T[m_, 0] := KroneckerDelta[m, 0]; T[m_, k_] := T[m, k] = T[m, k - 1] + T[m - 1, m - k]; T[2*n, n]]],
  "LLMComment" -> "Computes the median Euler numbers (middle of Arnold's shuttle triangle) as T[2n,n] where T[n,k] = T[n,k-1] + T[n-1,n-k] with T[n,0] = KroneckerDelta[n,0], using memoized recursion.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

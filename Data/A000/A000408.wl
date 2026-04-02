@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000408",
+ "FormerIDs" -> {},
+ "Revision" -> 116,
+ "LastModified" -> "Jan 09 2026 23:26:05",
  "Sequence" -> {3, 6, 9, 11, 12, 14, 17, 18, 19, 21, 22, 24, 26, 27, 29, 30, 33, 34, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 53, 54, 56, 57, 59, 61, 62, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 81, 82, 83, 84, 86, 88, 89, 90, 91, 93, 94, 96, 97, 98, 99, 101, 102, 104},
  "Name" -> "Numbers that are the sum of three nonzero squares.",
  "Comments" -> {"a(n) !== 7 (mod 8). - _Boris Putievskiy_, May 05 2013", "A025427(a(n)) > 0. - _Reinhard Zumkeller_, Feb 26 2015", "According to Halter-Koch (below), a number n is a sum of 3 squares, but not a sum of 3 nonzero squares (i.e., is in A000378 but not A000408), if and only if it is of the form 4^j*s, where j >= 0 and s in {1,2,5,10,13,25,37,58,85,130,?}, where ? denotes at most one unknown number that, if it exists, is > 5*10^10. - _Jeffrey Shallit_, Jan 15 2017"},
@@ -19,9 +22,8 @@
  "Haskell" -> {"a000408 n = a000408_list !! (n-1)\na000408_list = filter ((> 0) . a025427) [1..]\n-- _Reinhard Zumkeller_, Feb 26 2015"},
  "Python" -> {"from math import isqrt\ndef aupto(lim):\nsquares = [k*k for k in range(1, isqrt(lim)+2) if k*k <= lim]\nsum2sqs = set(a+b for i, a in enumerate(squares) for b in squares[i:])\nsum3sqs = set(a+b for a in sum2sqs for b in squares)\nreturn sorted(set(range(lim+1)) & sum3sqs)\nprint(aupto(104)) # _Michael S. Branicky_, Mar 06 2021"}
 |>,
- "FormerIDs" -> {"#116", "Jan", "09", "2026", "23:26:05"},
  "CrossReferenceIDs" -> {"A000378", "A000404", "A000414", "A003072", "A004214", "A024795", "A024796", "A025321", "A025427"},
- "PureFunction" -> Missing["ParseFailed"],
- "LLMComment" -> "Returns the n-th positive integer expressible as a sum of three nonzero squares, by checking PowersRepresentations for each candidate integer and filtering those with at least one valid representation containing no zeros.",
+ "PureFunction" -> Function[n, Flatten[Position[Take[Rest[CoefficientList[Sum[x^i^2, {i, n}]^3, x]], n^2], _?Positive]][[n]]],
+ "LLMComment" -> "Numbers that are the sum of three nonzero squares; translated from Mathematica code f[n_] and taking its nth listed value.",
  "SequenceClassification" -> "NumberTheoretic"
 |>

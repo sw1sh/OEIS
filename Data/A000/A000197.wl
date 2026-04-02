@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000197",
+ "FormerIDs" -> {"M2187", "N0874"},
+ "Revision" -> 52,
+ "LastModified" -> "Feb 16 2025 08:32:20",
  "Sequence" -> {1, 1, 2, 720, 620448401733239439360000},
  "Name" -> "a(n) = (n!)!.",
  "Comments" -> {"The sequence 1, 2, 720!, 4!!!!, ... ,n!!...! (n times) grows too rapidly to have its own entry. See Hofstadter.", "a(n) is divisible by 2^A245087(n) but not by 2^(A245087(n)+1), A245087 being the number of trailing zeros in its binary expansion. Also, for n>1, the largest prime divisor of a(n) is the largest prime <= n!, which is listed in A006990(n). - _Stanislav Sykora_, Jul 14 2014", "See b-file for a(5), which has 199 digits and is too large to include. - _Jianing Song_, Jun 28 2018"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[Factorial(Factorial(n)) : n in [0..5]]; // _Wesley Ivan Hurt_, Jul 14 2014"}
 |>,
- "FormerIDs" -> {"M2187", "N0874", "#52", "Feb", "16", "2025", "08:32:20"},
  "CrossReferenceIDs" -> {"A000142", "A006990", "A063979", "A152168", "A245087"},
  "PureFunction" -> Function[n, (n!)!],
  "LLMComment" -> "Computes (n!)!, the factorial of the factorial of n, using direct nested factorial application.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 5
+|>]
 |>

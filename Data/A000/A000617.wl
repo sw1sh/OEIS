@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000617",
+ "FormerIDs" -> {"M0727", "N0272"},
+ "Revision" -> 55,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {2, 3, 5, 10, 27, 119, 1113, 29375, 2730166, 989913346},
  "Name" -> "Number of NP-equivalence classes of threshold functions of n or fewer variables.",
  "Comments" -> {"From _Fabián Riquelme_, Jun 01 2012: (Start)", "NP-equivalence classes of threshold functions are equivalent to weighted games, in simple game theory.", "The number for n=9 was first documented in Tautenhahn's thesis. (End)"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0727", "N0272", "#55", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A000619"},
- "LLMComment" -> "Counts NP-equivalence classes of threshold functions of n or fewer variables; no closed-form formula is known, only defined as cumulative sums of A000619 values.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of NP-equivalence classes of threshold functions of n or fewer variables; no Mathematica/PARI/Java code provided, only formula a(n)=Sum_{k=0..n} A000619(k), which depends on another sequence without computable code here.",
+ "SequenceClassification" -> "Other",
+ "PureFunction" -> Function[n, Missing["NotAvailable"]]
 |>

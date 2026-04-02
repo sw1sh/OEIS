@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000694",
+ "FormerIDs" -> {"M1021", "N0384"},
+ "Revision" -> 22,
+ "LastModified" -> "Mar 15 2014 05:14:52",
  "Sequence" -> {1, 2, 4, 6, 11, 19, 34, 63, 117, 218, 411, 780, 1487, 2849, 5477, 10562, 20419, 39563, 76805, 149360, 290896, 567321, 1107775, 2165487, 4237384, 8299283, 16268639, 31915437, 62656158, 123088460, 241958676, 475901501, 936544684},
  "Name" -> "Related to population of numbers of form x^2 + y^2.",
  "Comments" -> {"Shanks' paper gives erroneous value a(16)=10555. - _Sean A. Irvine_, Feb 25 2011"},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M1021", "N0384", "#22", "Mar", "15", "2014", "05:14:52"},
  "CrossReferenceIDs" -> {"A000691"},
  "LLMComment" -> "Counts numbers expressible as sum of two squares up to some bound; no simple closed form is known, so this returns Missing.",
  "SequenceClassification" -> "NumberTheoretic"

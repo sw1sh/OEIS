@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000705",
+ "FormerIDs" -> {"M0423", "N0162"},
+ "Revision" -> 31,
+ "LastModified" -> "Feb 16 2025 08:32:21",
  "Sequence" -> {2, 3, 2, 5, 2, 3, 7, 2, 11, 13, 2, 3, 5, 17, 19, 2, 23, 7, 29, 3, 31, 2, 37, 41, 43, 47, 5, 53, 59, 2, 11, 61, 3, 67, 71, 73, 79, 13, 83, 89, 2, 97, 101, 103, 107, 7, 109, 113, 17, 127, 131, 137, 139, 3, 5, 149, 151, 19, 2, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199},
  "Name" -> "n-th superior highly composite number A002201(n) is product of first n terms of this sequence.",
  "Comments" -> {"The Mathematica program uses the fact that the ratio of consecutive superior highly composite numbers is a prime, which was proved by Ramanujan. Ramanujan computed the first 50 terms of this sequence. Related sequences are A004490 and A073751, having to do with colossally abundant numbers."},
@@ -17,7 +20,6 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M0423", "N0162", "#31", "Feb", "16", "2025", "08:32:21"},
  "CrossReferenceIDs" -> {"A004490", "A073751"},
  "LLMComment" -> "Each term is the prime factor added when constructing the n-th superior highly composite number; computed via a greedy algorithm comparing log((k+2)/(k+1))/log(p) for candidate primes, with no known closed form.",
  "SequenceClassification" -> "NumberTheoretic"

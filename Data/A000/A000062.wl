@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000062",
+ "FormerIDs" -> {"M0948", "N0355"},
+ "Revision" -> 42,
+ "LastModified" -> "Nov 05 2025 15:35:21",
  "Sequence" -> {1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 18, 19, 20, 22, 23, 25, 26, 27, 29, 30, 32, 33, 34, 36, 37, 38, 40, 41, 43, 44, 45, 47, 48, 50, 51, 52, 54, 55, 57, 58, 59, 61, 62, 64, 65, 66, 68, 69, 71, 72, 73, 75, 76, 77, 79, 80, 82, 83, 84, 86, 87, 89, 90, 91, 93, 94, 96, 97, 98},
  "Name" -> "A Beatty sequence: a(n) = floor(n/(e-2)).",
  "Comments" -> {},
@@ -18,12 +21,14 @@
  "PARI" -> {"a(n)=floor( n/(exp(1)-2) ) \\\\ Hauke Worpel (thebigh(AT)outgun.com), Jun 11 2008"},
  "Magma" -> {"[Floor( n/(Exp(1)-2) ): n in [1..80]]; // _Vincenzo Librandi_, Mar 27 2015"}
 |>,
- "FormerIDs" -> {"M0948", "N0355", "#42", "Nov", "05", "2025", "15:35:21"},
  "CrossReferenceIDs" -> {"A194807"},
  "FormattedWLCode" -> <|
  "Table" -> {HoldForm[Table[Floor[n/(E - 2)], {n, 100}]]}
 |>,
  "PureFunction" -> Function[n, Floor[n/(E - 2)]],
  "LLMComment" -> "Computes the Beatty sequence terms using the floor of n divided by (e - 2).",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 71
+|>]
 |>

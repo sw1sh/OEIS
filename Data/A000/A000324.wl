@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000324",
+ "FormerIDs" -> {"M3789", "N1544"},
+ "Revision" -> 70,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 5, 9, 49, 2209, 4870849, 23725150497409, 562882766124611619513723649, 316837008400094222150776738483768236006420971486980609},
  "Name" -> "A nonlinear recurrence: a(0) = 1, a(1) = 5, a(n) = a(n-1)^2 - 4*a(n-1) + 4 for n>1.",
  "Comments" -> {"An infinite coprime sequence defined by recursion. - _Michael Somos_, Mar 14 2004", "This is the special case k=4 of sequences with exact mutual k-residues. In general, a(1)=k+1 and a(n)=min{m | m>a(n-1), mod(m,a(i))=k, i=1,...,n-1}. k=1 gives Sylvester's sequence A000058 and k=2 Fermat sequence A000215. - _Seppo Mustonen_, Sep 04 2005", "A000058, A000215, A000289 and this sequence here can be represented as values of polynomials defined via P_0(z)= 1+z, P_{n+1}(z) = z+ prod_{i=0..n} P_i(z), with recurrences P_{n+1}(z) = (P_n(z))^2 -z*P_n(z) +z, n>=0. - _Vladimir Shevelev_, Dec 08 2010"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"a(n)=if(n<2,max(0,1+4*n),a(n-1)^2-4*a(n-1)+4)", "a(n)=if(n<1,n==0,n=2^n;fibonacci(n+1)+fibonacci(n-1)+2)"}
 |>,
- "FormerIDs" -> {"M3789", "N1544", "#70", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000032", "A000058", "A000215", "A000289", "A001566"},
  "PureFunction" -> Function[n, If[n == 0, 1, LucasL[2^n] + 2]],
  "LLMComment" -> "Computes a(n) = LucasL(2^n) + 2 for n >= 1 and a(0) = 1, based on the nonlinear recurrence a(n) = a(n-1)^2 - 4*a(n-1) + 4.",
- "SequenceClassification" -> "Recursive"
+ "SequenceClassification" -> "Recursive",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 9
+|>]
 |>

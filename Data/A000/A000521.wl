@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000521",
+ "FormerIDs" -> {"M5477", "N2372"},
+ "Revision" -> 264,
+ "LastModified" -> "Nov 05 2025 15:21:39",
  "Sequence" -> {1, 744, 196884, 21493760, 864299970, 20245856256, 333202640600, 4252023300096, 44656994071935, 401490886656000, 3176440229784420, 22567393309593600, 146211911499519294, 874313719685775360, 4872010111798142520, 25497827389410525184, 126142916465781843075},
  "Name" -> "Coefficients of modular function j as power series in q = e^(2 Pi i t). Another name is the elliptic modular invariant J(tau).",
  "Comments" -> {"\"The most natural normalization [of the j function] is to set the constant term equal to 24, the number given by Rademacher's infinite series for coefficients of the j function\". [Borcherds]", "Changing the term 744 to 24 gives A007240, the McKay-Thompson series of class 1A for Monster simple group.", "sigma_3(n) is the sum of the cubes of the divisors of n (A001158).", "Klein's absolute invariant J=j/1728 is Gamma-modular.", "(n+1)*A000521(n)/24 yields integral values - see A161395. - _Alexander R. Povolotsky_, Jun 09 2009", "The Mathematica implementation of KleinInvariantJ[] (versions 6 to 8) had bugs giving wrong value for a[7], a[9], a[11] and other values. - _Michael Somos_, Mar 07 2012", "It is an open question if there are infinitely many k such that a(k) is prime. The known such indices are listed in A339429. See the paper by Fredrik Johansson. - _Peter Luschny_, May 05 2021", "Conjecture: a(n) with n >= 0 can never be a perfect power. Also, the sequence (a(n+1)/a(n))_{n>=0} is strictly decreasing (to the limit 1). - _Zhi-Wei Sun_, Dec 27 2024"},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"{a(n) = my(A); if( n<-1, 0, A = x^(2*n + 2) * O(x); A = x * (eta(x + A) * eta(x^4 + A)^2 / eta(x^2 + A)^3)^8; polcoeff( subst( 256 * (1 - x + x^2)^3 / (x - x^2)^2, x, 16*A), 2*n))}; /* _Michael Somos_, Apr 30 2004 */", "{a(n) = my(A); if( n<-1, 0, A = x^(5*n + 5) * O(x); A = (eta(x + A) / eta(x^5 + A))^6 / x; polcoeff( subst( (x^2 + 10*x + 5)^3 / x, x, A), 5*n))}; /* _Michael Somos_, Apr 30 2004 */", "{a(n) = my(A); if( n<-1, 0, A = x^2 * O(x^n); A = x * (eta(x^2 + A) / eta(x + A))^24; polcoeff( (1 + 256*A)^3 / A, n))}; /* _Michael Somos_, Jul 13 2004 */", "q='q+O('q^66); Vec(ellj(q)) \\\\ _Joerg Arndt_, Apr 24 2016", "{a(n) = if( n<-1, 0, polcoeff( ellj(x + x^3 * O(x^n)), n))}; /* _Michael Somos_, Dec 25 2016 */"}
 |>,
- "FormerIDs" -> {"M5477", "N2372", "#264", "Nov", "05", "2025", "15:21:39"},
  "CrossReferenceIDs" -> {"A005798", "A007240", "A007245", "A014708", "A027652", "A066395", "A066396", "A078906", "A091406", "A106205", "A115977", "A161361", "A161362", "A161395", "A178451", "A290403", "A290404", "A339429"},
  "PureFunction" -> Function[n, With[{tau = Log[q]/(2*Pi*I)}, SeriesCoefficient[Series[1728*KleinInvariantJ[tau], {q, 0, n}], {q, 0, n}]] /. q -> E^(2*Pi*I*tau)],
  "LLMComment" -> "Coefficients of the j-invariant (Klein's elliptic modular function) expanded as a Laurent series in q=e^(2*Pi*i*tau); computed via Mathematica's KleinInvariantJ with offset -1 (so a(n) is the coefficient of q^(n+1) in the q-expansion starting at q^{-1})",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 17
+|>]
 |>

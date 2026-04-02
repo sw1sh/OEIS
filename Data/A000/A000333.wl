@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000333",
+ "FormerIDs" -> {"M3856", "N1579"},
+ "Revision" -> 20,
+ "LastModified" -> "Feb 03 2022 22:42:15",
  "Sequence" -> {1, 5, 15, 40, 98, 237, 534, 1185, 2554, 5391, 11117, 22556, 44858, 88000, 170107, 324547, 611755, 1140382, 2103554, 3842826, 6955918, 12483075, 22220002, 39248230, 68819781, 119839422, 207304370, 356356801, 608901907, 1034452712, 1747764522, 2937370605, 4911675955, 8173032301},
  "Name" -> "Number of partitions into non-integral powers.",
  "Comments" -> {"a(n) is the number of solutions to the inequality sum_{i=1,2,3...} x_i^(1/2)<=n under the constraint that x_i are integers where 1<=x_1<=x_2<=x_3<=x_4<=... [From _R. J. Mathar_, Jul 03 2009]"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M3856", "N1579", "#20", "Feb", "03", "2022", "22:42:15"},
  "CrossReferenceIDs" -> {},
- "LLMComment" -> "Number of partitions of n into non-integral powers (like square roots, cube roots, etc.); no simple closed form is known and it requires specialized partition counting algorithms.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of partitions into non-integral powers; translated from the provided Java recursive count method using sqrt parts.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, If[n < 1, 0, count333[{Floor[n^2]}, n]]]
 |>

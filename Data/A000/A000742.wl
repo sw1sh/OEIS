@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000742",
+ "FormerIDs" -> {"M3381", "N1362"},
+ "Revision" -> 35,
+ "LastModified" -> "Nov 26 2025 15:59:31",
  "Sequence" -> {1, 4, 10, 20, 34, 56, 80, 120, 154, 220, 266, 360, 420, 560, 614, 816, 884, 1120, 1210, 1540, 1572, 2020, 2080, 2544, 2638, 3276, 3200, 4060, 4040, 4840, 4896, 5960, 5710, 7140, 6954, 8216, 8136, 9880, 9244, 11480, 11010, 12824, 12650, 15180, 14024, 17276},
  "Name" -> "Number of compositions of n into 4 ordered relatively prime parts.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "Magma" -> {"[&+[MoebiusMu(n div d)*Binomial(d-1, 3):d in Divisors(n)]:n in[4..49]]; // _Marius A. Burtea_, Feb 08 2020"}
 |>,
- "FormerIDs" -> {"M3381", "N1362", "#35", "Nov", "26", "2025", "15:59:31"},
  "CrossReferenceIDs" -> {"A000741", "A000743", "A023031", "A023032", "A023033", "A023034", "A023035"},
  "PureFunction" -> Function[n, Sum[If[Divisible[n, k], MoebiusMu[n/k]*Binomial[k - 1, 3], 0], {k, 1, n}]],
  "LLMComment" -> "Counts compositions of n into 4 ordered relatively prime parts using the Mobius transform of C(n-1,3); implements the Dirichlet convolution with MoebiusMu directly.",
- "SequenceClassification" -> "NumberTheoretic"
+ "SequenceClassification" -> "NumberTheoretic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 46
+|>]
 |>

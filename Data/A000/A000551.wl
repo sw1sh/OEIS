@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000551",
+ "FormerIDs" -> {"M4220", "N1764"},
+ "Revision" -> 41,
+ "LastModified" -> "Apr 17 2017 14:46:36",
  "Sequence" -> {6, 36, 200, 1170, 7392, 50568, 372528, 2936070, 24617120, 218521116, 2045278248, 20112821274, 207162957120, 2228888801040, 24989309310944, 291322555295886, 3524580202643136, 44176839081266340, 572725044269255640},
  "Name" -> "Number of labeled rooted trees of height 2 with n nodes.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M4220", "N1764", "#41", "Apr", "17", "2017", "14:46:36"},
  "CrossReferenceIDs" -> {},
  "PureFunction" -> Function[n, n*(n - 1)*Sum[k^(n - 2 - k)*Binomial[n - 2, k - 1], {k, 1, n - 2}]],
  "LLMComment" -> "Counts labeled rooted trees of height exactly 2 with n nodes; computed via a closed-form sum using n*(n-1)*Sum[k^(n-2-k)*Binomial[n-2,k-1], {k,1,n-2}].",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 19
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000236",
+ "FormerIDs" -> {"M2737", "N1099"},
+ "Revision" -> 37,
+ "LastModified" -> "Oct 19 2017 10:48:40",
  "Sequence" -> {3, 8, 20, 44, 80, 343, 288, 608, 1023, 2848, 4095, 40959, 16383, 32768, 11375, 655360, 262143, 3670016, 1048575, 2097151},
  "Name" -> "Maximum m such that there are no two adjacent elements belonging to the same n-th power residue class modulo some prime p in the sequence 1,2,...,m (equivalently, there is no n-th power residue modulo p in the sequence 1/2,2/3,...,(m-1)/m).",
  "Comments" -> {"Rabung and Jordan (1970) incorrectly computed a(8) as 399: their placement of residues supporting a(8)=399 fails since 80 and 81 fall into the same 8th-power residue class. - _Max Alekseyev_, Aug 10 2005", "_Don Reble_ pointed out that for even n, the n-th residue class placement of prime factors q of n must obey the quadratic reciprocity law: q must be in an even class whenever n*(q-1) is a multiple of 8. - _Max Alekseyev_, Sep 04 2017"},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2737", "N1099", "#37", "Oct", "19", "2017", "10:48:40"},
  "CrossReferenceIDs" -> {"A000445", "A111931"},
- "LLMComment" -> "Maximum m such that no two adjacent elements in 1..m belong to the same n-th power residue class mod some prime; no closed form exists, requires deep number-theoretic computation.",
- "SequenceClassification" -> "NumberTheoretic"
+ "LLMComment" -> "No Mathematica, PARI, or Java code provided for A000236; sequence depends on a nontrivial extremal search over n-th power residue classes modulo primes.",
+ "SequenceClassification" -> "NumberTheoretic",
+ "PureFunction" -> Missing["NotAvailable"]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000365",
+ "FormerIDs" -> {"M4022", "N1669"},
+ "Revision" -> 33,
+ "LastModified" -> "Mar 27 2021 23:02:35",
  "Sequence" -> {5, 93, 1030, 8885, 65954, 442610, 2762412, 16322085, 92400330, 505403910, 2687477780, 13957496098, 71053094420, 355548314180, 1752827693528, 8529176056965, 41026491589722, 195327793313790, 921451498774660, 4311086414580022, 20019238138410940},
  "Name" -> "Number of genus 0 rooted planar maps with 4 faces and n vertices.",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  "PARI" -> {"seq(n)={my(g=sqrt(1-4*x + O(x*x^n))); Vec((1-g)*(7+4*x-2*g)/(2*(1-4*x)^4))} \\\\ _Andrew Howroyd_, Mar 27 2021"}
 |>,
- "FormerIDs" -> {"M4022", "N1669", "#33", "Mar", "27", "2021", "23:02:35"},
  "CrossReferenceIDs" -> {"A269920", "A270408"},
  "PureFunction" -> Function[n, SeriesCoefficient[x^2*(1 - Sqrt[1 - 4*x])*((7 + 4*x - 2*Sqrt[1 - 4*x])/(2*(4*x - 1)^4)), {x, 0, n}]],
  "LLMComment" -> "Counts genus-0 rooted planar maps with 4 faces and n vertices; computed via coefficient extraction from the generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 21
+|>]
 |>

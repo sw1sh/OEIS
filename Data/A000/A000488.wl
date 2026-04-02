@@ -1,13 +1,13 @@
 <|
  "ID" -> "A000488",
+ "FormerIDs" -> {"M5024", "N2167"},
+ "Revision" -> 31,
+ "LastModified" -> "May 07 2018 22:21:26",
  "Sequence" -> {16, 361, 3362, 16384, 55744, 152166, 355688, 739328, 1415232, 2529614, 4261454, 6885376, 10708160, 16054580, 23494584, 33554432, 46698624, 64037790, 86342918, 114163712, 149518720, 193356526, 246232840, 311635968, 390600000},
  "Name" -> "Generalized tangent numbers d_(n,3).",
  "Comments" -> {},
- "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).",
- "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
- "Links" -> {"Lars Blomberg, <a href=\"/A000488/b000488.txt\">Table of n, a(n) for n = 1..1000</a>",
- "D. Shanks, <a href=\"http://dx.doi.org/10.1090/S0025-5718-1967-0223295-5\">Generalized Euler and class numbers</a>. Math. Comp. 21 (1967) 689-694.",
- "D. Shanks, <a href=\"http://dx.doi.org/10.1090/S0025-5718-1968-0227093-9\">Corrigenda to: \"Generalized Euler and class numbers\"</a>, Math. Comp. 22 (1968), 699"},
+ "References" -> {"N. J. A. Sloane, A Handbook of Integer Sequences, Academic Press, 1973 (includes this sequence).", "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."},
+ "Links" -> {"Lars Blomberg, <a href=\"/A000488/b000488.txt\">Table of n, a(n) for n = 1..1000</a>", "D. Shanks, <a href=\"http://dx.doi.org/10.1090/S0025-5718-1967-0223295-5\">Generalized Euler and class numbers</a>. Math. Comp. 21 (1967) 689-694.", "D. Shanks, <a href=\"http://dx.doi.org/10.1090/S0025-5718-1968-0227093-9\">Corrigenda to: \"Generalized Euler and class numbers\"</a>, Math. Comp. 22 (1968), 699"},
  "Formulae" -> {},
  "Examples" -> {},
  "CrossReferences" -> {"Cf. A000061, A000176, A000518."},
@@ -20,17 +20,8 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M5024",
- "N2167",
- "#31",
- "May",
- "07",
- "2018",
- "22:21:26"},
- "CrossReferenceIDs" -> {"A000061",
- "A000176",
- "A000518"},
- "PureFunction" -> Missing["NotAvailable"],
- "LLMComment" -> "Generalized Euler numbers. Complex formula.",
- "SequenceClassification" -> "Analytic"
+ "CrossReferenceIDs" -> {"A000061", "A000176", "A000518"},
+ "PureFunction" -> Function[n, Round[If[n == 1, 2, 1/Sqrt[n]]*(2*3 - 1)!*Sum[JacobiSymbol[-n, 2*k + 1]/(2*k + 1)^(2*3), {k, 0, 2000}]*(2*(n/Pi))^(2*3)]],
+ "LLMComment" -> "Generalized tangent numbers d_(n,3), translated from the Mathematica code d[a,3,km] with a sufficiently large truncation for the L-series sum.",
+ "SequenceClassification" -> "NumberTheoretic"
 |>

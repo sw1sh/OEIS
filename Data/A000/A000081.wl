@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000081",
+ "FormerIDs" -> {"M1180", "N0454"},
+ "Revision" -> 381,
+ "LastModified" -> "Feb 02 2026 15:17:32",
  "Sequence" -> {0, 1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842, 4766, 12486, 32973, 87811, 235381, 634847, 1721159, 4688676, 12826228, 35221832, 97055181, 268282855, 743724984, 2067174645, 5759636510, 16083734329, 45007066269, 126186554308, 354426847597, 997171512998},
  "Name" -> "Number of unlabeled rooted trees with n nodes (or connected functions with a fixed point).",
  "Comments" -> {"Also, number of ways of arranging n-1 nonoverlapping circles: e.g., there are 4 ways to arrange 3 circles, as represented by ((O)), (OO), (O)O, OOO, also see example. (Of course the rules here are different from the usual counting parentheses problems - compare A000108, A001190, A001699.) See Sloane's link for a proof and Vogeler's link for illustration of a(7) as arrangement of 6 circles.", "Take a string of n x's and insert n-1 ^'s and n-1 pairs of parentheses in all possible legal ways (cf. A003018). Sequence gives number of distinct functions. The single node tree is \"x\". Making a node f2 a child of f1 represents f1^f2. Since (f1^f2)^f3 is just f1^(f2*f3) we can think of it as f1 raised to both f2 and f3, that is, f1 with f2 and f3 as children. E.g., for n=4 the distinct functions are ((x^x)^x)^x; (x^(x^x))^x; x^((x^x)^x); x^(x^(x^x)). - _W. Edwin Clark_ and _Russ Cox_, Apr 29 2003; corrected by _Keith Briggs_, Nov 14 2005", "Also, number of connected multigraphs of order n without cycles except for one loop. - _Washington Bomfim_, Sep 04 2010", "Also, number of planted trees with n+1 nodes.", "Also called \"Polya trees\" by Genitrini (2016). - _N. J. A. Sloane_, Mar 24 2017"},
@@ -22,7 +25,6 @@
  "SageMath" -> {"@CachedFunction\ndef a(n):\nif n < 2: return n\nreturn add(add(d*a(d) for d in divisors(j))*a(n-j) for j in (1..n-1))/(n-1)\n[a(n) for n in range(31)] # _Peter Luschny_, Jul 18 2014 after _Alois P. Heinz_", "[0]+[RootedTrees(n).cardinality() for n in range(1,31)] # _Freddy Barrera_, Apr 07 2019"},
  "Python" -> {"from functools import lru_cache\nfrom sympy import divisors\n@lru_cache(maxsize=None)\ndef divisor_tuple(n): # cached unordered tuple of divisors\nreturn tuple(divisors(n,generator=True))\n@lru_cache(maxsize=None)\ndef A000081(n): return n if n <= 1 else sum(sum(d*A000081(d) for d in divisor_tuple(k))*A000081(n-k) for k in range(1,n))//(n-1) # _Chai Wah Wu_, Jan 14 2022"}
 |>,
- "FormerIDs" -> {"M1180", "N0454", "#381", "Feb", "02", "2026", "15:17:32"},
  "CrossReferenceIDs" -> {"A000041", "A000055", "A000106", "A000169", "A001858", "A002861", "A005200", "A008295", "A027750", "A033185", "A034799", "A051491", "A051492", "A087803", "A093637", "A144963", "A187770", "A199812", "A209397", "A255170"},
  "FormattedWLCode" -> <|
  "DownValues" -> {HoldForm[terms = 31; A[_] = 0; Do[A[x_] = Normal[x*Exp[Sum[A[x^k]/k, {k, 1, j}]] + O[x]^j], {j, 1, terms}]; CoefficientList[A[x], x]]},
@@ -31,5 +33,8 @@
 |>,
  "PureFunction" -> Function[n, If[n == 0, 0, If[n == 1, 1, Block[{a}, a[1] = 1; a[m_] := a[m] = Sum[a[m - j]*DivisorSum[j, Function[d, d*a[d]]], {j, m - 1}]/(m - 1); a[n]]]]],
  "LLMComment" -> "Computes the number of unlabeled rooted trees using a recurrence relation derived from the Polya enumeration theorem and its generating function.",
- "SequenceClassification" -> "Combinatorial"
+ "SequenceClassification" -> "Combinatorial",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 32
+|>]
 |>

@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000237",
+ "FormerIDs" -> {"M2754", "N1107"},
+ "Revision" -> 28,
+ "LastModified" -> "Nov 05 2025 15:35:22",
  "Sequence" -> {0, 1, 1, 3, 8, 26, 84, 297, 1066, 3976, 15093, 58426, 229189, 910127, 3649165, 14756491, 60103220, 246357081, 1015406251, 4205873378, 17497745509, 73084575666, 306352303774, 1288328048865, 5433980577776, 22982025183983},
  "Name" -> "Number of mixed Husimi trees with n nodes; or rooted polygonal cacti with bridges.",
  "Comments" -> {},
@@ -17,8 +20,8 @@
  "OtherCode" -> <|
  "PARI" -> {"BIK(p)={(1/(1-p) + (1+p)/subst(1-p, x, x^2))/2}\nEulerT(v)={Vec(exp(x*Ser(dirmul(v,vector(#v,n,1/n))))-1, -#v)}\nseq(n)={my(v=[0]); for(n=1, n, v=concat([0,1], EulerT(Vec(BIK(Ser(v))-1)))); v} \\\\ _Andrew Howroyd_, Aug 30 2018"}
 |>,
- "FormerIDs" -> {"M2754", "N1107", "#28", "Nov", "05", "2025", "15:35:22"},
  "CrossReferenceIDs" -> {"A000083", "A000314", "A035082", "A035349", "A035357"},
- "LLMComment" -> "Counts mixed Husimi trees (rooted polygonal cacti with bridges) with n nodes; defined by a complex recursive transform (EULER of BIK) with no simple closed form.",
- "SequenceClassification" -> "Combinatorial"
+ "LLMComment" -> "Number of mixed Husimi trees with n nodes; translated from the PARI iterative definition using BIK and Euler transform.",
+ "SequenceClassification" -> "Combinatorial",
+ "PureFunction" -> Function[n, Module[{v = {0}, bik, eulerT, m}, bik[p_] := Module[{c = CoefficientList[p, x], a, res}, m = Length[c] - 1; a[j_] := If[1 <= j <= m, c[[j + 1]], 0]; res = Table[(a[k] + If[EvenQ[k], Sum[a[j], {j, 1, k/2}], 0] + If[k == 1, 1, 0])/2, {k, 1, m}]; res]; eulerT[w_List] := Module[{u, M, a}, M = Length[w]; u = Table[Sum[If[Divisible[k, d], w[[k/d]], 0]/d, {d, 1, k}], {k, 1, M}]; a = ConstantArray[0, M]; Do[a[[k]] = (u[[k]] + Sum[j*a[[j]]*u[[k - j]], {j, 1, k - 1}])/k, {k, 1, M}]; a]; Do[v = Join[{0, 1}, eulerT[bik[Sum[v[[k + 1]]*x^k, {k, 0, Length[v] - 1}]]]], {n}]; v[[n + 1]]]]
 |>

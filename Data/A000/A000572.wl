@@ -1,5 +1,8 @@
 <|
  "ID" -> "A000572",
+ "FormerIDs" -> {"M2621", "N1037"},
+ "Revision" -> 27,
+ "LastModified" -> "Sep 12 2025 13:31:55",
  "Sequence" -> {3, 7, 11, 14, 18, 22, 26, 29, 33, 37, 40, 44, 48, 52, 55, 59, 63, 66, 70, 74, 78, 81, 85, 89, 92, 96, 100, 104, 107, 111, 115, 118, 122, 126, 130, 133, 137, 141, 145, 148, 152, 156, 159, 163, 167, 171, 174, 178, 182, 185, 189, 193, 197, 200, 204, 208, 211, 215, 219},
  "Name" -> "A Beatty sequence: [ n(e+1) ].",
  "Comments" -> {},
@@ -17,9 +20,11 @@
  "OtherCode" -> <|
  
 |>,
- "FormerIDs" -> {"M2621", "N1037", "#27", "Sep", "12", "2025", "13:31:55"},
  "CrossReferenceIDs" -> {"A006594"},
  "PureFunction" -> Function[n, Floor[n*(E + 1)]],
  "LLMComment" -> "Beatty sequence floor(n*(e+1)), computed directly using the floor of n times (e+1).",
- "SequenceClassification" -> "Analytic"
+ "SequenceClassification" -> "Analytic",
+ "Verification" -> Success["Verified", <|
+ "TestedTerms" -> 59
+|>]
 |>
