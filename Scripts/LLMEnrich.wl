@@ -1,7 +1,8 @@
 (* ::Script:: *)
-(* LLMEnrich.wl — Batch enrichment via Gemini (AG Cloud Code API) *)
-(* Usage: wolframscript -f Scripts/LLMEnrich.wl [dataDir] [startIndex] [--lenient] *)
+(* LLMEnrich.wl — Batch enrichment via Wolfram LLMSynthesize *)
+(* Usage: wolframscript -f Scripts/LLMEnrich.wl [dataDir] [startIndex] [--lenient] [--model "spec"] *)
 (* Default: strict mode (exit on first failure). Use --lenient to skip failures. *)
+(* Model: any WL LLMSynthesize model spec, e.g. {"Anthropic","claude-sonnet-4-20250514"} *)
 
 $rootDir = DirectoryName[DirectoryName[$InputFileName]];
 
@@ -11,172 +12,60 @@ $startIndex = If[Length[$ScriptCommandLine] >= 3 && StringMatchQ[$ScriptCommandL
   ToExpression[$ScriptCommandLine[[3]]], 1];
 $strictMode = !MemberQ[$ScriptCommandLine, "--lenient"];
 $maxRetries = 3;
-$rateLimit = 0.2; (* seconds between requests *)
+$rateLimit = 0.5; (* seconds between requests *)
+
+(* Parse --model flag *)
+$modelSpec = Automatic;
+Module[{pos},
+  pos = Position[$ScriptCommandLine, "--model"];
+  If[pos =!= {} && pos[[1, 1]] + 1 <= Length[$ScriptCommandLine],
+    $modelSpec = ToExpression[$ScriptCommandLine[[pos[[1, 1]] + 1]]];
+  ];
+];
 
 Print["OEIS LLM Enrichment"];
 Print["  Data dir:  ", $dataDir];
 Print["  Start at:  ", $startIndex];
 Print["  Mode:      ", If[$strictMode, "STRICT (exit on first failure)", "LENIENT (skip failures)"]];
+Print["  Model:     ", $modelSpec];
 
-(* ===== Auth: Extract token from AG SQLite DB ===== *)
+(* ===== Load helpers ===== *)
 
-$agDBPath = FileNameJoin[{$HomeDirectory, 
-  "Library", "Application Support", "Antigravity", "User", "globalStorage", "state.vscdb"}];
+Get[FileNameJoin[{$rootDir, "Kernel", "Helpers.wl"}]];
 
-getAGToken[] := Module[{db, row, auth},
-  Needs["DatabaseLink`"];
-  db = OpenSQLConnection[
-    JDBC["SQLite", $agDBPath]
+(* ===== System prompt ===== *)
+
+$systemPrompt = "You are a Wolfram Language expert that converts existing code into PureFunction expressions.
+Your ONLY output is a single raw Wolfram Language Association. No markdown, no code fences, no explanation.
+Output format: <|\"PureFunction\" -> Function[n, ...], \"LLMComment\" -> \"...\", \"Classification\" -> \"...\"|>
+
+CRITICAL RULES:
+- ALWAYS translate the existing Mathematica code if available — do NOT invent your own formula.
+- If the Mathematica code defines a[n_] := ..., convert it directly to Function[n, ...].
+- If no Mathematica code exists, translate PARI or Java code to Wolfram Language.
+- Only derive a formula from scratch as an absolute last resort.
+- The PureFunction MUST match the first terms given. If you are unsure, return Missing[\"NotAvailable\"].
+- Use ONLY real built-in Wolfram Language functions. Do NOT invent functions.";
+
+(* ===== LLM call via LLMSynthesize ===== *)
+
+callLLM[prompt_String] := Module[{result},
+  result = Quiet[
+    LLMSynthesize[
+      {<|"Role" -> "System", "Content" -> $systemPrompt|>,
+       <|"Role" -> "User", "Content" -> prompt|>},
+      LLMEvaluator -> <|"Model" -> $modelSpec, "MaxTokens" -> 2048|>
+    ]
   ];
-  If[!DatabaseLink`ValidSQLConnectionQ[db],
-    (* Fallback: use sqlite3 CLI *)
-    Return[getAGTokenCLI[]];
-  ];
-  row = SQLExecute[db, 
-    "SELECT value FROM ItemTable WHERE key = 'antigravityAuthStatus'"];
-  CloseSQLConnection[db];
-  If[row === {} || row === $Failed, Return[$Failed]];
-  auth = Quiet[ImportString[row[[1, 1]], "RawJSON"]];
-  If[!AssociationQ[auth] || !KeyExistsQ[auth, "apiKey"], Return[$Failed]];
-  auth["apiKey"]
-];
-
-(* Fallback: use sqlite3 CLI *)
-getAGTokenCLI[] := Module[{result, auth},
-  result = RunProcess[{"sqlite3", $agDBPath, 
-    "SELECT value FROM ItemTable WHERE key = 'antigravityAuthStatus'"}, "StandardOutput"];
-  If[result === "" || result === $Failed, Return[$Failed]];
-  auth = Quiet[ImportString[StringTrim[result], "RawJSON"]];
-  If[!AssociationQ[auth] || !KeyExistsQ[auth, "apiKey"], Return[$Failed]];
-  auth["apiKey"]
-];
-
-Print["  Fetching AG auth token..."];
-$token = getAGTokenCLI[];
-If[$token === $Failed,
-  Print["  ERROR: Could not extract auth token from AG database."];
-  Print["  Ensure Antigravity is running and authenticated."];
-  Exit[1];
-];
-Print["  Token obtained (", StringLength[$token], " chars)"];
-
-(* ===== Cloud Code API ===== *)
-
-$cloudCodeEndpoint = "https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent";
-$model = "claude-sonnet-4-6";
-$defaultProjectId = "rising-fact-p41fc";
-
-(* Discover real project ID via loadCodeAssist *)
-discoverProjectId[token_String] := Module[{headers, resp, data, pid},
-  headers = {
-    "Authorization" -> "Bearer " <> token,
-    "Content-Type" -> "application/json",
-    "User-Agent" -> "antigravity/1.11.5 darwin/arm64",
-    "X-Goog-Api-Client" -> "google-cloud-sdk vscode_cloudshelleditor/0.1"
-  };
-  Catch[
-    Do[
-      resp = Quiet@URLRead[HTTPRequest[ep <> "/v1internal:loadCodeAssist",
-        <|Method -> "POST", "Headers" -> headers,
-          "Body" -> ExportString[<|"metadata" -> <|
-            "ideType" -> "IDE_UNSPECIFIED", "platform" -> "PLATFORM_UNSPECIFIED",
-            "pluginType" -> "GEMINI", "duetProject" -> $defaultProjectId
-          |>|>, "RawJSON"]
-        |>], ProgressReporting -> False];
-      If[resp["StatusCode"] === 200,
-        data = Quiet[ImportString[resp["Body"], "RawJSON"]];
-        pid = data["cloudaicompanionProject"];
-        If[StringQ[pid], Print["  Discovered project: ", pid]; Throw[pid]];
-      ];
-    , {ep, {"https://daily-cloudcode-pa.googleapis.com", "https://cloudcode-pa.googleapis.com"}}];
-    Print["  Using default project: ", $defaultProjectId];
-    $defaultProjectId
+  If[StringQ[result],
+    <|"Text" -> StringTrim[result]|>,
+    <|"Error" -> ToString[result]|>
   ]
-];
-
-Print["  Discovering project ID..."];
-$projectId = discoverProjectId[$token];
-
-callGemini[prompt_String] := Module[{payload, headers, response, body, candidate, text},
-  payload = ExportString[<|
-    "project" -> $projectId,
-    "model" -> $model,
-    "request" -> <|
-      "contents" -> {<|
-        "role" -> "user",
-        "parts" -> {<|"text" -> prompt|>}
-      |>},
-      "systemInstruction" -> <|
-        "role" -> "user",
-        "parts" -> {<|"text" -> "You are a Wolfram Language expert. Output ONLY a single raw Wolfram Language Association expression. No markdown, no code fences, no bullets, no explanation, no thinking. Just output: <|\"PureFunction\" -> \"...\", \"LLMComment\" -> \"...\", \"Classification\" -> \"...\"|>"|>}
-      |>,
-      "generationConfig" -> <|
-        "maxOutputTokens" -> 2048
-      |>
-    |>,
-    "userAgent" -> "oeis-enrichment",
-    "requestType" -> "agent"
-  |>, "RawJSON"];
-  
-  headers = {
-    "Authorization" -> "Bearer " <> $token,
-    "Content-Type" -> "application/json",
-    "User-Agent" -> "antigravity/1.11.5 darwin/arm64",
-    "X-Goog-Api-Client" -> "google-cloud-sdk vscode_cloudshelleditor/0.1",
-    "Client-Metadata" -> ExportString[<|
-      "ideType" -> "IDE_UNSPECIFIED",
-      "platform" -> "PLATFORM_UNSPECIFIED",
-      "pluginType" -> "GEMINI"
-    |>, "RawJSON"]
-  };
-  
-  (* Try both endpoints *)
-  Module[{endpoints = {
-    "https://daily-cloudcode-pa.googleapis.com/v1internal:generateContent",
-    "https://cloudcode-pa.googleapis.com/v1internal:generateContent"
-  }},
-    Do[
-      response = URLRead[
-        HTTPRequest[ep, <|
-          Method -> "POST",
-          "Headers" -> headers,
-          "Body" -> payload
-        |>],
-        ProgressReporting -> False
-      ];
-      If[response["StatusCode"] === 200, Break[]];
-    , {ep, endpoints}];
-  ];
-  
-  If[response["StatusCode"] =!= 200,
-    If[$firstError === True,
-      Print["  First error body: ", StringTake[response["Body"], UpTo[300]]];
-      $firstError = False;
-    ];
-    Return[<|"Error" -> response["StatusCode"], "Body" -> StringTake[response["Body"], UpTo[200]]|>]
-  ];
-  
-  body = ImportString[response["Body"], "RawJSON"];
-  
-  (* Extract text from response *)
-  candidate = body[["response", "candidates", 1]] // Quiet;
-  If[!AssociationQ[candidate], Return[<|"Error" -> "NoCandidateInResponse"|>]];
-  
-  text = "";
-  Scan[
-    If[KeyExistsQ[#, "text"] && !TrueQ[#["thought"]], text = text <> #["text"]]&,
-    candidate[["content", "parts"]]
-  ];
-
-  <|"Text" -> StringTrim[text], 
-    "InputTokens" -> body[["response", "usageMetadata", "promptTokenCount"]] // Quiet,
-    "OutputTokens" -> body[["response", "usageMetadata", "candidatesTokenCount"]] // Quiet
-  |>
 ];
 
 (* ===== Enrichment prompt builder ===== *)
 
-buildPrompt[data_Association] := 
+buildPrompt[data_Association] :=
   StringJoin[
     "Given this OEIS sequence data, return a Wolfram Association with three keys:\n",
     "1. \"PureFunction\" -> a Function[n, ...] that computes a(n), or Missing[\"NotAvailable\"] if no closed form exists\n",
@@ -204,7 +93,7 @@ writeFormattedData[file_String, data_Association] :=
     str = ToString[data, InputForm];
     str = StringReplace[str, "<|" -> "<|\n "];
     str = StringReplace[str, "|>" -> "\n|>"];
-    str = StringReplace[str, 
+    str = StringReplace[str,
       RegularExpression[",\\s*(\"\\w+\"\\s*->)"] :> ",\n $1"];
     Export[file, str, "Text"];
   ];
@@ -215,8 +104,8 @@ writeFormattedData[file_String, data_Association] :=
 $allDirs = Sort[FileNames["A*", $dataDir, {1}]];
 $allFiles = {};
 Do[
-  $allFiles = Join[$allFiles, 
-    Sort[Select[FileNames["A*.wl", dir], 
+  $allFiles = Join[$allFiles,
+    Sort[Select[FileNames["A*.wl", dir],
       StringMatchQ[FileNameTake[#], "A" ~~ DigitCharacter .. ~~ ".wl"]&]]
   ],
   {dir, $allDirs}
@@ -226,26 +115,24 @@ Do[
 $allFiles = Drop[$allFiles, $startIndex - 1];
 Print["  Files to process: ", Length[$allFiles]];
 
-$firstError = True;
 $stats = <|
-  "Processed" -> 0, "Enriched" -> 0, "Skipped" -> 0,
-  "Errors" -> 0, "TotalInputTokens" -> 0, "TotalOutputTokens" -> 0
+  "Processed" -> 0, "Enriched" -> 0, "Skipped" -> 0, "Errors" -> 0
 |>;
 
 Do[
   Module[{data, prompt, response, enrichment, parsed},
     data = Quiet[Get[file]];
-    If[!AssociationQ[data], 
+    If[!AssociationQ[data],
       $stats["Errors"]++; Continue[]
     ];
-    
+
     (* Skip if already has LLM enrichment *)
     If[KeyExistsQ[data, "LLMComment"] && data["LLMComment"] =!= "" &&
        KeyExistsQ[data, "PureFunction"] && !MissingQ[data["PureFunction"]],
       $stats["Skipped"]++;
       Continue[];
     ];
-    
+
     (* Check for Unparseable code — halt to improve parser *)
     If[KeyExistsQ[data, "FormattedWLCode"] && KeyExistsQ[data["FormattedWLCode"], "Unparseable"],
       Print["  ", data["ID"], ": HAS UNPARSEABLE CODE - improve parser first"];
@@ -257,36 +144,32 @@ Do[
       ];
       Continue[];
     ];
-    
+
     (* Build and send prompt with up to $maxRetries attempts *)
     prompt = buildPrompt[data];
     parsed = None;
-    
+
     Do[
-      response = callGemini[prompt];
-      
+      response = callLLM[prompt];
+
       If[KeyExistsQ[response, "Error"],
         Print["  ", data["ID"], " attempt ", attempt, ": API error ", response["Error"]];
-        If[response["Error"] === 429, Pause[30], Pause[2]];
+        Pause[5];
         Continue[];
       ];
-      
-      (* Track tokens *)
-      $stats["TotalInputTokens"] += response["InputTokens"] /. _Missing -> 0;
-      $stats["TotalOutputTokens"] += response["OutputTokens"] /. _Missing -> 0;
-      
+
       (* Parse LLM response *)
       Module[{cleanText = response["Text"]},
         (* Strip markdown code fences *)
-        cleanText = StringReplace[cleanText, 
+        cleanText = StringReplace[cleanText,
           RegularExpression["(?s)```(?:wolfram|wl|mathematica)?\\s*\\n?(.*?)\\n?```"] :> "$1"];
         (* Strip markdown bullets and leading whitespace *)
         cleanText = StringReplace[cleanText,
-          RegularExpression["(?m)^[\\s*\\-•]+"] :> ""];
+          RegularExpression["(?m)^[\\s*\\-]+"] :> ""];
         (* Strip backtick-wrapped inline code *)
         cleanText = StringReplace[cleanText, "`" -> ""];
         (* Try to extract <|...|> pattern *)
-        With[{assocMatch = StringCases[cleanText, 
+        With[{assocMatch = StringCases[cleanText,
           RegularExpression["(?s)(<\\|.*\\|>)"] :> "$1"]},
           If[assocMatch =!= {},
             parsed = Quiet[ToExpression[First[assocMatch]]],
@@ -302,14 +185,14 @@ Do[
           ];
         ];
       ];
-      
+
       If[AssociationQ[parsed], Break[]];
-      
+
       Print["  ", data["ID"], " attempt ", attempt, "/", $maxRetries, ": parse failed, retrying..."];
       parsed = None;
       Pause[1];
     , {attempt, $maxRetries}];
-    
+
     If[AssociationQ[parsed],
       (* Merge enrichment into data *)
       If[KeyExistsQ[parsed, "PureFunction"] && parsed["PureFunction"] =!= Missing["NotAvailable"],
@@ -330,12 +213,12 @@ Do[
       If[KeyExistsQ[parsed, "Classification"],
         data["SequenceClassification"] = parsed["Classification"];
       ];
-      
+
       writeFormattedData[file, data];
       $stats["Enriched"]++;
       Print["  ", data["ID"], ": enriched (",
         If[KeyExistsQ[parsed, "PureFunction"] && parsed["PureFunction"] =!= Missing["NotAvailable"],
-          "PF ✓", "PF ✗"], ", ",
+          "PF ok", "PF missing"], ", ",
         Lookup[parsed, "Classification", "?"], ")"];
     ,
       Print["  ", data["ID"], ": FAILED after ", $maxRetries, " attempts"];
@@ -348,9 +231,9 @@ Do[
         Break[];
       ];
     ];
-    
+
     $stats["Processed"]++;
-    
+
     (* Rate limit *)
     Pause[$rateLimit];
   ],
@@ -362,5 +245,3 @@ Print["  Processed:     ", $stats["Processed"]];
 Print["  Enriched:      ", $stats["Enriched"]];
 Print["  Skipped:       ", $stats["Skipped"]];
 Print["  Errors:        ", $stats["Errors"]];
-Print["  Input tokens:  ", $stats["TotalInputTokens"]];
-Print["  Output tokens: ", $stats["TotalOutputTokens"]];

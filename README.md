@@ -7,7 +7,7 @@ A Wolfram Language paclet that ingests the full [OEIS](https://oeis.org/) datase
 - **393,452** sequences parsed from raw `.seq` files into structured `.wl` Associations
 - **~860** sequences enriched with LLM-generated `PureFunction`, `LLMComment`, and `SequenceClassification`
 - **552** PureFunctions verified against stored sequence data with 0 failures
-- Enrichment ongoing via `Scripts/LLMEnrich.wl` (Claude Sonnet 4.6 / Gemini Flash)
+- Enrichment ongoing via `Scripts/LLMEnrich.wl` (any LLM via Wolfram `LLMSynthesize`)
 
 ## Project Structure
 
@@ -16,7 +16,8 @@ OEIS/
 ├── PacletInfo.wl                # Paclet manifest
 ├── Kernel/
 │   ├── OEIS.wl                  # Main package (public API)
-│   └── OEISParser.wl            # .seq file parser + WL code classifier
+│   ├── OEISParser.wl            # .seq file parser + WL code classifier
+│   └── Helpers.wl               # PARI/Maple shims (QFBClassNo, Core, etc.)
 ├── Data/                        # Per-sequence .wl files (393k, git-ignored, rebuilt)
 │   ├── A000/A000045.wl          # One Association per sequence
 │   ├── A001/ ... A393/
@@ -34,8 +35,8 @@ OEIS/
 │   ├── FixEasyGaps.wl           # Auto-fix common PF issues
 │   ├── GenerateReport.wl        # Cloud-deployed enrichment report
 │   └── ReparseIdentification.wl # Re-parse %I fields
-├── Helpers/
-│   └── Helpers.wl               # Shims for PARI/Maple builtins
+├── skills/
+│   └── ENRICH.md                # Enrichment & research workflow guide
 ├── Dashboard/                   # FastAPI web dashboard + wolframclient
 │   ├── server.py
 │   └── public/
@@ -124,11 +125,12 @@ Enrichment generates a `PureFunction` (a standalone `Function[n, ...]` that comp
 ### Via CLI (batch)
 
 ```bash
-wolframscript -f Scripts/LLMEnrich.wl Data 1         # enrich from index 1
-wolframscript -f Scripts/LLMEnrich.wl Data 500 --lenient  # skip failures
+wolframscript -f Scripts/LLMEnrich.wl Data 1                          # enrich from index 1
+wolframscript -f Scripts/LLMEnrich.wl Data 500 --lenient               # skip failures
+wolframscript -f Scripts/LLMEnrich.wl Data 1 --model '{"Anthropic","claude-sonnet-4-20250514"}'
 ```
 
-`LLMEnrich.wl` uses the Google Cloud Code API (Gemini) by default, authenticating via a local Antigravity token.
+`LLMEnrich.wl` uses Wolfram's `LLMSynthesize`, which routes to whichever LLM provider is configured. Pass `--model` to override (default: `Automatic`).
 
 ### LLM provider configuration
 
@@ -156,7 +158,7 @@ export OPENAI_API_KEY="sk-..."
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-**CLI (`LLMEnrich.wl`)** — currently hardcoded to Google Cloud Code API via Antigravity auth. To use a different provider, edit `$model` and the API call in `Scripts/LLMEnrich.wl`.
+**CLI (`LLMEnrich.wl`)** — also uses `LLMSynthesize`. Pass `--model '{"Anthropic","claude-sonnet-4-20250514"}'` or any WL model spec. Defaults to `Automatic`.
 
 ### Prompt customization
 
@@ -166,6 +168,24 @@ The enrichment prompt has two parts, both editable in the dashboard's **Prompt**
 - **Enrichment template** — the per-sequence prompt with `{{ID}}`, `{{Name}}`, `{{Sequence}}`, `{{Formulae}}`, `{{MathematicaCode}}`, `{{OtherCode}}`, and other placeholders filled from the sequence data
 
 Prompts are saved to `Dashboard/prompt.json` and persist across restarts.
+
+### Via coding agent (manual)
+
+For sequences that automated enrichment can't handle, use an LLM coding agent (Claude Code, Cursor, etc.):
+
+1. Read the sequence data file and the OEIS `/internal` page for raw formulas
+2. Write and test a `Function[n, ...]` against the stored terms
+3. Save the enrichment to `Diff/A000/AXXXXXX.wl` as a plain Association
+
+See [skills/ENRICH.md](skills/ENRICH.md) for the full workflow, formula patterns, and common pitfalls.
+
+### Helpers
+
+`Kernel/Helpers.wl` provides non-trivial PARI/Maple shims with no direct WL built-in equivalent: `QFBClassNo` (quadratic form class number), `Core` (squarefree core), `SumDigits` (digit sum with base arg), `HammingWeight` (popcount). These are auto-loaded by the Dashboard and verification scripts. Standard PARI functions (`isprime`, `sigma`, `eulerphi`, etc.) map directly to WL built-ins — see the table in [skills/ENRICH.md](skills/ENRICH.md).
+
+### Research
+
+The `Research/` directory contains manual derivations for sequences that lack closed forms. Each subdirectory (e.g. `Research/A000191/`) has a `notes.md` with the mathematical context, verified formula, and verification results. Use `Scripts/FindGaps.wl` and `Scripts/TriageGaps.wl` to identify candidates.
 
 ### Verification
 

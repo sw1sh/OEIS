@@ -2,7 +2,7 @@
 (* Usage: wolframscript -f Scripts/VerifyPureFunctions.wl *)
 
 rootDir = DirectoryName[DirectoryName[$InputFileName]];
-Get[FileNameJoin[{rootDir, "Helpers", "Helpers.wl"}]];
+Get[FileNameJoin[{rootDir, "Kernel", "Helpers.wl"}]];
 
 dataDir = FileNameJoin[{rootDir, "Data"}];
 files = Sort[FileNames["*.wl", FileNameJoin[{dataDir, "A000"}]]];

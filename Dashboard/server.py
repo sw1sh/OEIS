@@ -78,7 +78,7 @@ def get_session():
         helpers_path = str(Path(__file__).resolve().parent / "dashboard_helpers.wl")
         _session.evaluate(wlexpr(f'Get["{helpers_path}"]'))
         # Load PARI/Maple helper shims (QFBClassNo, etc.)
-        oeis_helpers_path = str(Path(PROJECT_ROOT) / "Helpers" / "Helpers.wl")
+        oeis_helpers_path = str(Path(PROJECT_ROOT) / "Kernel" / "Helpers.wl")
         _session.evaluate(wlexpr(f'Get["{oeis_helpers_path}"]'))
         print("  WL helpers loaded.")
     return _session
@@ -965,7 +965,7 @@ def _auto_enrich_worker(dir_name: str, filter_type: str):
                 up_tmp.close()
 
                 # Single wolframscript: LLMSynthesize → parse → save
-                oeis_helpers_path = str(Path(PROJECT_ROOT) / "Helpers" / "Helpers.wl")
+                oeis_helpers_path = str(Path(PROJECT_ROOT) / "Kernel" / "Helpers.wl")
                 enrich_wl = f'''Get["{helpers_path}"];
 Get["{oeis_helpers_path}"];
 Module[{{sp, up, llmResult, cleanText, parsed, assocMatch, d}},
