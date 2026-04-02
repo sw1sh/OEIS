@@ -17,7 +17,7 @@ $flags = Select[$args, StringStartsQ[#, "--"] &];
 $positional = Select[$args, !StringStartsQ[#, "--"] &];
 
 $seqDir = If[Length[$positional] >= 1, $positional[[1]],
-  FileNameJoin[{$rootDir, "vendor", "oeisdata", "seq"}]];
+  FileNameJoin[{$rootDir, "oeisdata", "seq"}]];
 $outDir = If[Length[$positional] >= 2, $positional[[2]],
   FileNameJoin[{$rootDir, "Data"}]];
 $batchSize = If[Length[$positional] >= 3, ToExpression[$positional[[3]]], All];

@@ -8,7 +8,7 @@
 
 ## Phase 2 — Data Acquisition [DONE]
 
-- Shallow clone of `github.com/oeis/oeisdata` into `vendor/oeisdata/`
+- Shallow clone of `github.com/oeis/oeisdata` into `oeisdata/`
 - 393k `.seq` files available as raw data source
 - jOEIS (Java OEIS implementations) cloned into `joeis/` as reference
 

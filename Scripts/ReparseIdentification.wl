@@ -5,7 +5,7 @@ $rootDir = DirectoryName[DirectoryName[$InputFileName]];
 Get[FileNameJoin[{$rootDir, "Kernel", "OEISParser.wl"}]];
 
 $dataDir = FileNameJoin[{$rootDir, "Data"}];
-$seqDir = FileNameJoin[{$rootDir, "vendor", "oeisdata", "seq"}];
+$seqDir = FileNameJoin[{$rootDir, "oeisdata", "seq"}];
 
 (* Enrichment fields to preserve — never overwrite these *)
 $enrichFields = {"PureFunction", "LLMComment", "SequenceClassification", "VerifiedQ"};
