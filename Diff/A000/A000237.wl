@@ -1,0 +1,5 @@
+<|
+ "PureFunction" -> Function[n, Module[{v = {0}, bik, eulerT, m}, bik[p_] := Module[{c = CoefficientList[p, x], a, res}, m = Length[c] - 1; a[j_] := If[1 <= j <= m, c[[j + 1]], 0]; res = Table[(a[k] + If[EvenQ[k], Sum[a[j], {j, 1, k/2}], 0] + If[k == 1, 1, 0])/2, {k, 1, m}]; res]; eulerT[w_List] := Module[{u, M, a}, M = Length[w]; u = Table[Sum[If[Divisible[k, d], w[[k/d]], 0]/d, {d, 1, k}], {k, 1, M}]; a = ConstantArray[0, M]; Do[a[[k]] = (u[[k]] + Sum[j*a[[j]]*u[[k - j]], {j, 1, k - 1}])/k, {k, 1, M}]; a]; Do[v = Join[{0, 1}, eulerT[bik[Sum[v[[k + 1]]*x^k, {k, 0, Length[v] - 1}]]]], {n}]; v[[n + 1]]]],
+ "LLMComment" -> "Number of mixed Husimi trees with n nodes; translated from the PARI iterative definition using BIK and Euler transform.",
+ "SequenceClassification" -> "Combinatorial"
+|>

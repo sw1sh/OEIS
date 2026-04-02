@@ -1,0 +1,5 @@
+<|
+ "PureFunction" -> Function[n, Module[{s3, s4, t, z, nmax = n, sumvec}, s3[f_, h_, x_] := f[h, x]^3/6 + f[h, x]*(f[h, x^2]/2) + f[h, x^3]/3; s4[f_, h_, x_] := f[h, x]^4/24 + f[h, x]^2*(f[h, x^2]/4) + f[h, x]*(f[h, x^3]/3) + f[h, x^2]^2/8 + f[h, x^4]/4; Clear[t]; t[-1, z_] := 1; t[h_, z_] := t[h, z] = Table[z^k, {k, 0, nmax}] . Take[CoefficientList[z^(nmax + 1) + 1 + s3[t, h - 1, z]*z, z], nmax + 1]; sumvec = Sum[Take[CoefficientList[z^(nmax + 1) + s4[t, h - 1, z]*z - s4[t, h - 2, z]*z - (t[h - 1, z] - t[h - 2, z])*(t[h - 1, z] - 1), z], nmax + 1], {h, 1, Floor[nmax/2]}] + PadRight[{0, 1}, nmax + 1]; sumvec[[n + 1]]]],
+ "LLMComment" -> "Number of centered hydrocarbons with n atoms; directly translated from the given Mathematica code, extracting the nth term from the generated coefficient vector.",
+ "SequenceClassification" -> "Combinatorial"
+|>

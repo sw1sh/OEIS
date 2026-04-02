@@ -1,0 +1,5 @@
+<|
+ "PureFunction" -> Function[n, Module[{S3, S4, t, maxh, coeff}, S3[f_, h_, x_] := f[h, x]^3/6 + f[h, x]*(f[h, x^2]/2) + f[h, x^3]/3; S4[f_, h_, x_] := f[h, x]^4/24 + f[h, x]^2*(f[h, x^2]/4) + f[h, x]*(f[h, x^3]/3) + f[h, x^2]^2/8 + f[h, x^4]/4; Clear[t]; t[-1, z_] := 1; t[h_, z_] := t[h, z] = Table[coeff^k, {k, 0, n}] . Take[CoefficientList[coeff^(n + 1) + 1 + S3[t, h - 1, coeff]*coeff, coeff], n + 1]; maxh = Floor[n/2]; (Sum[Take[CoefficientList[coeff^(n + 1) + S4[t, h - 1, coeff]*coeff - S4[t, h - 2, coeff]*coeff - (t[h - 1, coeff] - t[h - 2, coeff])*(t[h - 1, coeff] - 1), coeff], n + 1], {h, 1, maxh}] + PadRight[{1, 1}, n + 1] + Sum[Take[CoefficientList[coeff^(n + 1) + (t[h, coeff] - t[h - 1, coeff])^2/2 + (t[h, coeff^2] - t[h - 1, coeff^2])/2, coeff], n + 1], {h, 0, maxh}])[[n + 1]]]],
+ "LLMComment" -> "Number of n-node unrooted quartic trees / alkanes; translated directly from the provided Mathematica Rains-Sloane algorithm.",
+ "SequenceClassification" -> "Combinatorial"
+|>

@@ -1,0 +1,5 @@
+<|
+ "PureFunction" -> Function[n, Module[{m = n, g4}, g4[v_List] := (v[[2]] + v[[3]] + v[[4]] + v[[5]])*(v[[2]] + v[[3]] + v[[6]] + v[[7]])*(v[[2]] + v[[4]] + v[[6]] + v[[8]]) - (v[[2]] + v[[3]] + v[[4]] + v[[5]])*(v[[2]] + v[[6]]) - (v[[2]] + v[[3]])*(v[[2]] + v[[4]] + v[[6]] + v[[8]]) + 2*v[[2]] - (v[[2]] + v[[4]])*(v[[2]] + v[[3]] + v[[6]] + v[[7]]); Sum[Module[{a = {a0, a1, a2, a3, a4, a5, a6, a7}, internal}, internal = m!/Times @@ Factorial /@ a; If[OddQ[a[[3]] + a[[4]] + a[[6]] + a[[1]]], internal = -internal]; Do[internal *= With[{b = ReplacePart[a, x + 1 -> a[[x + 1]] - 1]}, g4[b]^a[[x + 1]]], {x, 0, 7}]; internal], {a1, 0, m}, {a2, 0, m - a1}, {a3, 0, m - a1 - a2}, {a4, 0, m - a1 - a2 - a3}, {a5, 0, m - a1 - a2 - a3 - a4}, {a6, 0, m - a1 - a2 - a3 - a4 - a5}, {a7, 0, m - a1 - a2 - a3 - a4 - a5 - a6}, {a0, m - a1 - a2 - a3 - a4 - a5 - a6 - a7, m - a1 - a2 - a3 - a4 - a5 - a6 - a7}]/((m - 1)*(m - 2)*(m - 3))]],
+ "LLMComment" -> "Number of 4 X n normalized Latin rectangles; translated directly from the Java implementation (Doyle/Stones algorithm).",
+ "SequenceClassification" -> "Combinatorial"
+|>

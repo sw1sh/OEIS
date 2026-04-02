@@ -17,11 +17,14 @@ OEIS/
 ├── Kernel/
 │   ├── OEIS.wl                  # Main package (public API)
 │   └── OEISParser.wl            # .seq file parser + WL code classifier
-├── Data/                        # Per-sequence .wl files (393k, git-ignored)
+├── Data/                        # Per-sequence .wl files (393k, git-ignored, rebuilt)
 │   ├── A000/A000045.wl          # One Association per sequence
 │   ├── A001/ ... A393/
+├── Diff/                        # Enrichment fields (PureFunction, etc.) — committed
+│   └── A000/A000045.wl          # Plain Association with enrichment data
 ├── Scripts/
-│   ├── BuildData.wl             # Batch ingestion: .seq → .wl
+│   ├── Setup.sh                 # One-step: clone oeisdata + build + apply diffs
+│   ├── BuildData.wl             # Batch ingestion: .seq → .wl (--export-diff / --apply-diff)
 │   ├── LLMEnrich.wl             # LLM enrichment (PureFunction, comments)
 │   ├── EnrichSequences.wl       # Local enrichment (FormattedWLCode)
 │   ├── VerifyPureFunctions.wl   # Verify PFs against stored sequences
@@ -47,12 +50,18 @@ OEIS/
 
 ## Quick Start
 
-```wl
-(* Load the paclet *)
-PacletDirectoryLoad["/path/to/OEIS"];
-Needs["OEIS`"];
+```bash
+git clone <this-repo> && cd OEIS
+bash Scripts/Setup.sh    # clones oeisdata, builds Data/, applies enrichment diffs
+```
 
-(* Load a parsed+enriched sequence *)
+`Setup.sh` does three things:
+1. Shallow-clones [oeisdata](https://github.com/oeis/oeisdata) into `vendor/` (sparse, `seq/` only)
+2. Runs `BuildData.wl` to parse all 393k `.seq` files into `Data/`
+3. Merges stored enrichment fields from `Diff/` into the built data
+
+```wl
+(* Then in Wolfram Language *)
 data = Get["Data/A000/A000045.wl"]
 data["Name"]             (* "Fibonacci numbers" *)
 data["Sequence"]         (* {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, ...} *)
@@ -61,11 +70,118 @@ data["LLMComment"]       (* "Uses built-in Fibonacci function" *)
 data["FormattedWLCode"]  (* Classified HoldForm code blocks *)
 ```
 
+### Enrichment storage
+
+`Data/` is git-ignored (1.5 GB, 393k files). Only `Diff/` is committed — plain Associations containing just the enrichment fields (`PureFunction`, `LLMComment`, `SequenceClassification`).
+
+```wl
+(* Diff/A000/A000045.wl *)
+<|
+ "PureFunction" -> Function[n, Fibonacci[n]],
+ "LLMComment" -> "Uses built-in Fibonacci function.",
+ "SequenceClassification" -> "Recursive"
+|>
+```
+
+```bash
+# After enriching sequences, export enrichment fields:
+wolframscript -f Scripts/BuildData.wl --export-diff
+
+# To reconstruct enriched Data/ from scratch:
+wolframscript -f Scripts/BuildData.wl --apply-diff
+```
+
+## Dashboard
+
+A web dashboard for browsing, enriching, and verifying sequences interactively.
+
+![Dashboard sequence list](Docs/screenshots/dashboard-list.png)
+
+The sidebar shows all sequences with color-coded status indicators and filtering by enrichment state. Global stats (total, verified, missing PF) update in real time.
+
+![Dashboard detail view](Docs/screenshots/dashboard-detail.png)
+
+Selecting a sequence shows its terms, PureFunction, verification status, and LLM comment. Tabs provide a raw `.wl` editor, field inspector, batch auto-enrichment via LLM, and batch auto-verification.
+
+```bash
+cd Dashboard
+uv sync            # install dependencies
+uv run uvicorn server:app   # starts at http://localhost:8000
+```
+
+Requires a local Wolfram kernel (auto-detected) for indexing, verification, and LLM calls.
+
+## Enrichment
+
+Enrichment generates a `PureFunction` (a standalone `Function[n, ...]` that computes `a(n)`), an `LLMComment`, and a `SequenceClassification` for each sequence. There are two ways to run it:
+
+### Via Dashboard (interactive)
+
+1. Start the dashboard (`cd Dashboard && uv run uvicorn server:app`)
+2. Select a sequence and click the **Auto-Enrich** tab, or click a single sequence's enrich button in the **Editor** tab
+3. The dashboard calls `LLMSynthesize` through the Wolfram kernel, which routes to whichever LLM provider is configured
+
+### Via CLI (batch)
+
+```bash
+wolframscript -f Scripts/LLMEnrich.wl Data 1         # enrich from index 1
+wolframscript -f Scripts/LLMEnrich.wl Data 500 --lenient  # skip failures
+```
+
+`LLMEnrich.wl` uses the Google Cloud Code API (Gemini) by default, authenticating via a local Antigravity token.
+
+### LLM provider configuration
+
+**Dashboard** — uses Wolfram's `LLMSynthesize`, which supports any provider that Wolfram Language can talk to. The model is configured in the Prompt panel (click **Prompt** in the header bar). Set the model as a WL spec:
+
+| Provider | Model spec |
+|----------|-----------|
+| Anthropic | `{"Anthropic", "claude-sonnet-4-20250514"}` |
+| OpenAI | `{"OpenAI", "gpt-4o"}` |
+| Google | `{"Google", "gemini-2.5-flash"}` |
+| Default | `Automatic` (uses Wolfram's default) |
+
+For third-party providers, configure API keys via Wolfram's `ServiceConnect` before starting the dashboard:
+
+```wl
+(* Run once in a Wolfram session to store credentials *)
+ServiceConnect["OpenAI"]        (* prompts for API key *)
+ServiceConnect["Anthropic"]     (* prompts for API key *)
+```
+
+Or set environment variables before launching:
+
+```bash
+export OPENAI_API_KEY="sk-..."
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+**CLI (`LLMEnrich.wl`)** — currently hardcoded to Google Cloud Code API via Antigravity auth. To use a different provider, edit `$model` and the API call in `Scripts/LLMEnrich.wl`.
+
+### Prompt customization
+
+The enrichment prompt has two parts, both editable in the dashboard's **Prompt** panel:
+
+- **System prompt** — instructs the LLM to output a raw WL Association with `PureFunction`, `LLMComment`, and `Classification` keys
+- **Enrichment template** — the per-sequence prompt with `{{ID}}`, `{{Name}}`, `{{Sequence}}`, `{{Formulae}}`, `{{MathematicaCode}}`, `{{OtherCode}}`, and other placeholders filled from the sequence data
+
+Prompts are saved to `Dashboard/prompt.json` and persist across restarts.
+
+### Verification
+
+After enrichment, verify that PureFunctions produce correct terms:
+
+```bash
+wolframscript -f Scripts/VerifyPureFunctions.wl       # batch verify all
+```
+
+Or use the dashboard's **Auto-Verify** tab for interactive batch verification with live logs.
+
 ## Pipeline
 
 1. **Parse**: `BuildData.wl` reads raw `.seq` files → structured `.wl` Associations
 2. **Classify**: `OEISParser.wl` classifies WL code into `Table`, `LinearRecurrence`, `GeneratingFunction`, `PureFunction`, `DownValues`, etc.
-3. **Enrich**: `LLMEnrich.wl` generates `PureFunction`, `LLMComment`, `SequenceClassification` via Cloud Code API
+3. **Enrich**: LLM generates `PureFunction`, `LLMComment`, `SequenceClassification` (see above)
 4. **Verify**: `VerifyPureFunctions.wl` evaluates each PF and checks against stored sequence terms
 5. **Research**: Manual derivation for sequences lacking closed forms (see `Research/`)
 

@@ -1,0 +1,5 @@
+<|
+ "PureFunction" -> Function[n, Module[{coeffs = {1, 0, -3, 0, 2, 2, -4, -2, -2, 1, 1}, numer = {-1, 2, 1, 0, -10, -60, 75, 150, 158, 122, -190, -213, -113, -48, 64, 41}, terms}, If[n <= 4, n!, terms = Table[If[k <= 4, k!, 0], {k, 0, n}]; Do[terms[[i + 1]] = coeffs[[2]]*terms[[i]] + coeffs[[3]]*terms[[i - 1]] + coeffs[[4]]*terms[[i - 2]] + coeffs[[5]]*terms[[i - 3]] + coeffs[[6]]*terms[[i - 4]] + coeffs[[7]]*terms[[i - 5]] + coeffs[[8]]*terms[[i - 6]] + coeffs[[9]]*terms[[i - 7]] + coeffs[[10]]*terms[[i - 8]] + coeffs[[11]]*terms[[i - 9]], {i, 5, n}]; terms[[n + 1]]]]],
+ "LLMComment" -> "Computes the permanent of a cyclic n x n (0,1) matrix; for n>=5 satisfies a linear recurrence derived from the generating function denominator, computed here via the Mathematica recurrence approach",
+ "SequenceClassification" -> "Combinatorial"
+|>
